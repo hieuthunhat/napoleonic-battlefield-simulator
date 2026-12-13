@@ -1,7 +1,7 @@
 import type { OobNode } from '../data/schema';
 import { flattenOob, type FlatOobEntry } from '../data/validate';
 import type { UnitSnapshot } from '../sim/snapshot';
-import { aggregateBlock, blockGroups, type Block } from './blockModel';
+import { aggregateBlock, aggregateBlocks, blockGroups, type Block } from './blockModel';
 import type { Camera } from './camera';
 
 /** Max screen distance for a click to pick a unit. */
@@ -28,8 +28,14 @@ export class UnitIndex {
     this.divisions = [...g.divisions.keys()];
   }
 
+  /** One box enclosing every member on the field (framing, trails). */
   box(id: string, snaps: ReadonlyMap<string, UnitSnapshot>): Block | null {
     return aggregateBlock(id, this.leafOf.get(id) ?? [id], snaps, this.nodes);
+  }
+
+  /** One box per spatial cluster of members, as the block layer draws them; `primary` = most men. */
+  boxes(id: string, snaps: ReadonlyMap<string, UnitSnapshot>): (Block & { primary: boolean })[] {
+    return aggregateBlocks(id, this.leafOf.get(id) ?? [id], snaps, this.nodes);
   }
 }
 
@@ -57,13 +63,14 @@ export function nearestUnit(
   const limit = maxPx * cam.metresPerPixel;
   let best: string | null = null, bestScore = Infinity;
   for (const id of ids) {
-    const b = index.box(id, snaps);
-    if (!b) continue;
-    const d = distToBox(b, wx, wy);
-    if (d > limit) continue;
-    // Ties (e.g. the point is inside several boxes) go to the closer centre.
-    const score = d + 1e-3 * Math.hypot(wx - b.cx, wy - b.cy);
-    if (score < bestScore) { bestScore = score; best = id; }
+    // the drawn blocks: one per spatial cluster, so a click in the gap between two clusters misses
+    for (const b of index.boxes(id, snaps)) {
+      const d = distToBox(b, wx, wy);
+      if (d > limit) continue;
+      // Ties (e.g. the point is inside several boxes) go to the closer centre.
+      const score = d + 1e-3 * Math.hypot(wx - b.cx, wy - b.cy);
+      if (score < bestScore) { bestScore = score; best = id; }
+    }
   }
   return best;
 }

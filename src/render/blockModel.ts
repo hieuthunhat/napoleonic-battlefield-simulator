@@ -189,6 +189,94 @@ export function aggregateBlock(
   };
 }
 
+/**
+ * Single-link clustering distance: two members belong to the same block when the gap between their
+ * footprints (centre distance minus each member's half-extent) is at most this. Wide enough that a
+ * brigade's battalions in line, column or chequered squares stay one block; narrow enough that a detached
+ * battalion (a garrison, a skirmish screen sent 1 km forward, a brigade split across the field) gets its
+ * own block instead of stretching one box across the whole line.
+ */
+export const CLUSTER_GAP_M = 250;
+
+/** Half the larger side of a member's slot footprint, metres. */
+function radiusOf(n: OobNode, s: UnitSnapshot): number {
+  const [x0, x1, y0, y1] = extents(n.arm, s.formation, Math.max(1, Math.round(s.men / 25)), n.guns);
+  return Math.max(x1 - x0, y1 - y0) / 2;
+}
+
+/**
+ * Partition the members on the field (leaves with a snapshot) into spatial clusters: single-link, joined
+ * when their footprints are within `gap` metres. Deterministic: clusters and their members keep the
+ * order of `leafIds` (OOB pre-order). O(k^2) in the group's size, which is a few dozen at most.
+ */
+export function clusterLeaves(
+  leafIds: readonly string[],
+  snaps: ReadonlyMap<string, UnitSnapshot>,
+  nodes: ReadonlyMap<string, FlatOobEntry>,
+  gap = CLUSTER_GAP_M,
+): string[][] {
+  const ids: string[] = [], xs: number[] = [], ys: number[] = [], rs: number[] = [];
+  for (const lid of leafIds) {
+    const s = snaps.get(lid);
+    const e = nodes.get(lid);
+    if (!s || !e) continue;
+    ids.push(lid);
+    xs.push(s.pos[0]);
+    ys.push(s.pos[1]);
+    rs.push(radiusOf(e.node, s));
+  }
+  const k = ids.length;
+  if (k <= 1) return k ? [ids] : [];
+  const parent = ids.map((_, i) => i);
+  const find = (i: number): number => {
+    while (parent[i] !== i) i = parent[i] = parent[parent[i]!]!;
+    return i;
+  };
+  for (let i = 0; i < k; i++) {
+    for (let j = i + 1; j < k; j++) {
+      const lim = gap + rs[i]! + rs[j]!;
+      const dx = xs[i]! - xs[j]!, dy = ys[i]! - ys[j]!;
+      if (dx * dx + dy * dy > lim * lim) continue;
+      const a = find(i), b = find(j);
+      if (a !== b) parent[Math.max(a, b)] = Math.min(a, b); // root = lowest index: order-stable
+    }
+  }
+  const byRoot = new Map<number, string[]>();
+  for (let i = 0; i < k; i++) {
+    const r = find(i);
+    const l = byRoot.get(r);
+    if (l) l.push(ids[i]!);
+    else byRoot.set(r, [ids[i]!]);
+  }
+  return [...byRoot.values()];
+}
+
+/**
+ * One block per spatial cluster of the group's members (see clusterLeaves). `primary` marks the cluster
+ * with the most men (ties: the first), the one that carries the group's label.
+ */
+export function aggregateBlocks(
+  id: string,
+  leafIds: readonly string[],
+  snaps: ReadonlyMap<string, UnitSnapshot>,
+  nodes: ReadonlyMap<string, FlatOobEntry>,
+  gap = CLUSTER_GAP_M,
+): (Block & { primary: boolean })[] {
+  const out: (Block & { primary: boolean })[] = [];
+  let best = -1, bestMen = -Infinity;
+  for (const members of clusterLeaves(leafIds, snaps, nodes, gap)) {
+    const b = aggregateBlock(id, members, snaps, nodes);
+    if (!b) continue;
+    if (b.men > bestMen) {
+      bestMen = b.men;
+      best = out.length;
+    }
+    out.push({ ...b, primary: false });
+  }
+  if (best >= 0) out[best]!.primary = true;
+  return out;
+}
+
 const BAND = 0.1;
 const ramp = (mpp: number, at: number): number => {
   const lo = at * (1 - BAND), hi = at * (1 + BAND);

@@ -1,7 +1,7 @@
 import { Color, Container, Graphics, Text } from 'pixi.js';
 import type { BattleMeta } from '../data/schema';
 import type { UnitSnapshot } from '../sim/snapshot';
-import { aggregateBlock, type Block, type BlockGroups } from './blockModel';
+import { aggregateBlocks, type Block, type BlockGroups } from './blockModel';
 import type { Camera } from './camera';
 import { STATE_COLOURS, UNIFORMS } from './palette';
 
@@ -35,8 +35,8 @@ interface Tier {
 }
 
 /**
- * Far zoom: one block per division; mid zoom: one block per brigade, shaped by its formation.
- * Both aggregate from leaf snapshots (R10). Drawn in world metres with line widths and decorations
+ * Far zoom: division blocks; mid zoom: brigade blocks, shaped by their formation. Both aggregate from
+ * leaf snapshots (R10), one block per spatial cluster of the group's members (clusterLeaves). Drawn in world metres with line widths and decorations
  * sized in screen pixels (× m/px). Labels are created once per unit and reused.
  */
 export class BlockLayer {
@@ -81,11 +81,12 @@ export class BlockLayer {
     const [vx0, vy0] = cam.screenToWorld(-VIEW_MARGIN_PX, -VIEW_MARGIN_PX);
     const [vx1, vy1] = cam.screenToWorld(cam.viewW + VIEW_MARGIN_PX, cam.viewH + VIEW_MARGIN_PX);
     for (const [id, leaves] of groups) {
-      const b = aggregateBlock(id, leaves, snaps, this.groups.nodes);
-      if (!b) continue;
-      if (b.cx < vx0 || b.cx > vx1 || b.cy < vy0 || b.cy > vy1) continue;
-      const halfH = this.drawBlock(t.g, b, px, far);
-      this.label(t, b, px, halfH, far);
+      // one block per spatial cluster of the group's members; the label only on the largest
+      for (const b of aggregateBlocks(id, leaves, snaps, this.groups.nodes)) {
+        if (b.cx < vx0 || b.cx > vx1 || b.cy < vy0 || b.cy > vy1) continue;
+        const halfH = this.drawBlock(t.g, b, px, far);
+        if (b.primary) this.label(t, b, px, halfH, far);
+      }
     }
   }
 

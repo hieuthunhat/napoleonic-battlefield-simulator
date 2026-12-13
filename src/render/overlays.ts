@@ -110,20 +110,20 @@ export class Overlays {
       for (const id of tier) {
         const est = (this.index.leafOf.get(id) ?? [id]).some((l) => snaps.get(l)?.confidence === 'estimated');
         if (!est) continue;
-        const b = this.index.box(id, snaps);
-        if (!b) continue;
-        const pts = screenCorners(b, cam, 3, 6);
-        if (!pts.some(([x, y]) => inView(x, y))) continue;
-        dashedPoly(g, pts);
+        for (const b of this.index.boxes(id, snaps)) {
+          const pts = screenCorners(b, cam, 3, 6);
+          if (!pts.some(([x, y]) => inView(x, y))) continue;
+          dashedPoly(g, pts);
+        }
       }
       g.stroke({ width: 1, color: EST_COL, alpha: 0.85 });
     }
 
     const sel = selected ? this.index.box(selected, snaps) : null;
     if (toggles.trails && selected) this.drawTrail(cam, m, selected, sel ? sel.centroid : null);
-    if (sel) {
-      g.poly(screenCorners(sel, cam, 4, 10).flat(), true).stroke({ width: 2, color: SELECT_COL });
-    }
+    // outline each spatial cluster (as the blocks are drawn); the label goes on the largest
+    const selParts = sel && selected ? this.index.boxes(selected, snaps) : [];
+    for (const b of selParts) g.poly(screenCorners(b, cam, 4, 10).flat(), true).stroke({ width: 2, color: SELECT_COL });
 
     // Place names.
     this.placeLabels.visible = toggles.places;
@@ -144,7 +144,8 @@ export class Overlays {
         if (b) this.label(id, b, cam, false, inView);
       }
     }
-    if (sel && selected) this.label(selected, sel, cam, true, inView);
+    const selMain = selParts.find((b) => b.primary);
+    if (selMain && selected) this.label(selected, selMain, cam, true, inView);
   }
 
   private label(id: string, b: Block, cam: Camera, isSel: boolean, inView: (x: number, y: number) => boolean): void {

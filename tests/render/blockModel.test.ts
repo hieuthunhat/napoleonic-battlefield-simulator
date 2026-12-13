@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { OobNode } from '../../src/data/schema';
-import { aggregateBlock, blockGroups, cameraLodAlphas, lodAlphas } from '../../src/render/blockModel';
+import { aggregateBlock, aggregateBlocks, blockGroups, cameraLodAlphas, CLUSTER_GAP_M, clusterLeaves, lodAlphas } from '../../src/render/blockModel';
 import type { UnitSnapshot } from '../../src/sim/snapshot';
 
 const node = (id: string, men: number, children?: OobNode[], arm: OobNode['arm'] = 'infantry'): OobNode => ({
@@ -97,6 +97,63 @@ describe('aggregateBlock (R10)', () => {
     ]);
     const b = aggregateBlock('bde1', g.brigades.get('bde1')!, snaps, g.nodes)!;
     expect(b.centroid).toEqual([5, 10]);
+  });
+});
+
+describe('clusterLeaves / aggregateBlocks (no giant blocks)', () => {
+  const g = blockGroups(oob);
+  const div = g.divisions.get('div')!; // bn1, bn2, bn3, bty
+  // a single battalion-figure footprint, so the gap is ~ centre distance (radius ~ a few metres)
+  const tiny = (id: string, x: number, y: number, men = 25) => snap(id, x, y, men);
+
+  it('the link distance is ~250 m between footprints', () => {
+    expect(CLUSTER_GAP_M).toBe(250);
+    const near = new Map([['bn1', tiny('bn1', 0, 0)], ['bn2', tiny('bn2', 250, 0)]]);
+    expect(clusterLeaves(div, near, g.nodes)).toEqual([['bn1', 'bn2']]);
+    const far = new Map([['bn1', tiny('bn1', 0, 0)], ['bn2', tiny('bn2', 275, 0)]]);
+    expect(clusterLeaves(div, far, g.nodes)).toEqual([['bn1'], ['bn2']]);
+  });
+
+  it('single-link: a chain of close members is one cluster; a detached member is its own', () => {
+    const snaps = new Map([
+      ['bty', tiny('bty', 3500, 0)],
+      ['bn3', tiny('bn3', 400, 0)],
+      ['bn1', tiny('bn1', 0, 0)],
+      ['bn2', tiny('bn2', 200, 0)],
+    ]);
+    // order follows the OOB (leafIds), not the snapshot map
+    expect(clusterLeaves(div, snaps, g.nodes)).toEqual([['bn1', 'bn2', 'bn3'], ['bty']]);
+  });
+
+  it('wide lines side by side stay one block (gap measured between footprints, not centres)', () => {
+    // 1500 men in line = 30 files x 7.5 m = ~225 m frontage each; centres 400 m apart, gap ~175 m
+    const snaps = new Map([['bn1', snap('bn1', 0, 0, 1500)], ['bn3', snap('bn3', 400, 0, 1500)]]);
+    expect(clusterLeaves(div, snaps, g.nodes)).toEqual([['bn1', 'bn3']]);
+  });
+
+  it('one block per cluster, each enclosing only its members; the label goes on the largest', () => {
+    const snaps = new Map([
+      ['bn1', snap('bn1', 0, 0, 600)],
+      ['bn2', snap('bn2', 100, 0, 600)],
+      ['bty', snap('bty', 3000, 0, 150)],
+    ]);
+    const bs = aggregateBlocks('div', div, snaps, g.nodes);
+    expect(bs).toHaveLength(2);
+    expect(bs.map((b) => b.men)).toEqual([1200, 150]);
+    expect(bs.map((b) => b.primary)).toEqual([true, false]);
+    for (const b of bs) expect(b.w).toBeLessThan(400); // not one 3 km slab
+    expect(bs.every((b) => b.id === 'div' && b.name === 'DIV')).toBe(true);
+    const one = aggregateBlock('div', div, snaps, g.nodes)!;
+    expect(one.w).toBeGreaterThan(3000); // the old single box, still used for framing
+  });
+
+  it('is deterministic and empty without snapshots', () => {
+    const snaps = new Map([['bn2', snap('bn2', 900, 0, 600)], ['bn1', snap('bn1', 0, 0, 600)]]);
+    const a = aggregateBlocks('div', div, snaps, g.nodes);
+    const b = aggregateBlocks('div', div, new Map([...snaps].reverse()), g.nodes);
+    expect(a).toEqual(b);
+    expect(a.map((x) => x.primary)).toEqual([true, false]); // equal men: the first wins
+    expect(aggregateBlocks('div', div, new Map(), g.nodes)).toEqual([]);
   });
 });
 

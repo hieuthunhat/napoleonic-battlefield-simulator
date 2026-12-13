@@ -47,4 +47,18 @@ describe('select', () => {
     expect(b?.cx).toBeCloseTo(500);
     expect(idx.box('army', new Map())).toBeNull();
   });
+
+  it('a block split into spatial clusters is picked on a cluster, not in the gap between them', () => {
+    const idx = new UnitIndex(oob);
+    const snaps = new Map([['b1', snap('b1', 500, 500)], ['b2', snap('b2', 4500, 500)]]);
+    const cam = new Camera(1000, 200, 5000, 1000); // 5 m/px, whole map
+    const mid = { near: 0, mid: 1, far: 0 };
+    const [gx, gy] = cam.worldToScreen(2500, 500);
+    expect(pickUnit(idx, snaps, cam, gx, gy, mid)).toBeNull();
+    const [bx, by] = cam.worldToScreen(4500, 500);
+    expect(pickUnit(idx, snaps, cam, bx, by, mid)).toBe('bde');
+    expect(idx.boxes('bde', snaps)).toHaveLength(2);
+    expect(idx.box('bde', snaps)!.w).toBeGreaterThan(4000); // framing still spans both
+  });
 });
+

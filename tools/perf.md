@@ -53,8 +53,11 @@ main thread only; it does not slow the GPU.
    **R36 (after these measurements):** the mid/far threshold now follows the whole-map fit scale:
    `fit / 1.25`, clamped to 6–12 m/px (`farThreshold` in `src/sim/lod.ts`). The near threshold stays at
    4 m/px and 12 m/px remains the upper bound. Here fit is 7.54 m/px, so the far threshold is 6.03 m/px
-   (cross-fade 5.43–6.64) and the fit view draws ~60 division blocks, not 164 brigade blocks. The
-   "far" rows below are therefore a pessimistic bound: they drew more blocks than fit zoom draws now.
+   (cross-fade 5.43–6.64) and the fit view draws division blocks. Blocks are also split into spatial
+   clusters (single-link, 250 m gap between footprints; `clusterLeaves` in `src/render/blockModel.ts`), so
+   fit zoom draws 71 (12:00) to 120 (20:30) division-cluster blocks, against the 141–164 brigade blocks
+   measured below. The "far" rows are therefore a pessimistic bound for the block count. Clustering adds
+   ~0.1 ms per frame to the aggregation of both tiers (Node, M2: 0.37 → 0.50 ms at 19:45).
 
 5. "Before" is commit 3f94c60 plus only the stress flag (so the stress test could run). It was built in a
    temporary worktree and served side by side on another port, using the same procedure.
