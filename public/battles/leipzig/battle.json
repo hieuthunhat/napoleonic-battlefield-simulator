@@ -1,0 +1,53 @@
+{
+  "id": "leipzig",
+  "name": "Leipzig",
+  "date": "1813-10-16",
+  "belligerents": [
+    { "id": "fr", "name": "French and allies", "colour": "#2b4fa8" },
+    { "id": "ru", "name": "Russian", "colour": "#24402c" },
+    { "id": "pr", "name": "Prussian", "colour": "#2c3448" },
+    { "id": "au", "name": "Austrian", "colour": "#ecebe4" },
+    { "id": "sw", "name": "Swedish", "colour": "#e3c34a" }
+  ],
+  "start": "1813-10-16T07:00",
+  "end": "1813-10-19T14:00",
+  "segments": [
+    { "start": "1813-10-16T07:00", "end": "1813-10-16T18:00" },
+    { "start": "1813-10-17T13:00", "end": "1813-10-17T17:00" },
+    { "start": "1813-10-18T07:00", "end": "1813-10-18T18:00" },
+    { "start": "1813-10-19T07:00", "end": "1813-10-19T14:00" }
+  ],
+  "extent": {
+    "widthM": 17000,
+    "heightM": 15500,
+    "utmZone": 33,
+    "originLatLon": [51.395, 12.29]
+  },
+  "outcome": "Decisive Coalition victory",
+  "sources": [
+    {
+      "id": "meilenblaetter",
+      "citation": "Sächsische Meilenblätter (Berliner, Dresdner and Freiberger Exemplar), 1:12,000, surveyed 1780–1806 under Friedrich Ludwig Aster; sheets covering Leipzig and its surroundings. Sächsisches Staatsarchiv / SLUB Dresden, Deutsche Fotothek.",
+      "url": "https://www.deutschefotothek.de/"
+    },
+    {
+      "id": "leipzig-plan-1813",
+      "citation": "Plans of the city of Leipzig and its suburbs, 1813 (town wall, gates, Vorstädte and the Ranstädt causeway), as reproduced in Aster 1852–53 and in the Stadtgeschichtliches Museum Leipzig collection.",
+      "url": "https://www.stadtgeschichtliches-museum-leipzig.de/"
+    },
+    {
+      "id": "aster",
+      "citation": "Heinrich Aster, Die Gefechte und Schlachten bei Leipzig im October 1813, 2 vols. with plans, Dresden: Arnoldische Buchhandlung, 1852–53."
+    },
+    {
+      "id": "copernicus-dem",
+      "citation": "Copernicus GLO-30 Digital Elevation Model, tile N51 E012, © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA; distributed by ESA, 2021, doi:10.5270/ESA-c5d3d65.",
+      "url": "https://doi.org/10.5270/ESA-c5d3d65"
+    },
+    {
+      "id": "osm",
+      "citation": "OpenStreetMap contributors, map data © OpenStreetMap contributors, available under the Open Database Licence (ODbL), extract of 14 December 2026 (positions of surviving village cores, churches, manors, roads, rivers, floodplain woods and summits).",
+      "url": "https://www.openstreetmap.org/copyright"
+    }
+  ]
+}
