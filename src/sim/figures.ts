@@ -122,6 +122,7 @@ const poseOf = (c: Ctx, idx: number): { pose: Pose; frame: 0 | 1 } => {
 /**
  * Pure: world position and pose of every living figure. `alive[k]` is the figure index that
  * takes slot k, so ranks close up as men fall. Same inputs give identical output.
+ * `onlyIdx`: return just that figure (as placed among all of `alive`), e.g. for one body's position.
  */
 export function placeFigures(
   unit: OobNode,
@@ -129,6 +130,7 @@ export function placeFigures(
   m: number,
   alive: number[],
   enemyPos?: Vec,
+  onlyIdx?: number,
 ): Figure[] {
   const n = alive.length;
   if (n === 0) return [];
@@ -145,6 +147,7 @@ export function placeFigures(
   const out: Figure[] = [];
   for (let k = 0; k < n; k++) {
     const idx = alive[k];
+    if (onlyIdx !== undefined && idx !== onlyIdx) continue;
     let x: number;
     let y: number;
     let sub = -1;

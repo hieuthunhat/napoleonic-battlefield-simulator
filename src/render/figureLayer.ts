@@ -1,7 +1,7 @@
 import { Container, Particle, ParticleContainer, type Rectangle, type Texture } from 'pixi.js';
 import type { OobNode } from '../data/schema';
 import type { Body } from '../sim/casualties';
-import type { Figure } from '../sim/figures';
+import type { Figure, Pose } from '../sim/figures';
 import { gunPositions } from '../sim/formation';
 import type { UnitSnapshot } from '../sim/snapshot';
 import { CELL_H, CELL_W, METRES_PER_TEXEL, quadrantOf, type Atlas, type Quadrant } from './atlas';
@@ -11,6 +11,7 @@ const S = METRES_PER_TEXEL;
 /** Prototype markers sit 12 px above the topmost figure of the unit. */
 const MARKER_ABOVE = 12 * S;
 const BODY_MARGIN = 50;
+const POSE_INDEX: Record<Pose, number> = { stand: 0, walk: 1, fire: 2, 'hands-up': 3, fallen: 4 };
 
 /** Snap to the 2.5 m texel grid, as the prototype rounds figure positions to whole pixels. */
 const snap = (v: number): number => Math.round(v / S) * S;
@@ -76,6 +77,8 @@ export class FigureLayer {
   private figs: Pool;
   private top: Pool;
   private order: number[] = [];
+  private figCache = new Map<OobNode, Texture[]>();
+  private texOf: (Texture | null)[] = [];
   private acc = new Map<string, UnitAcc>();
   private figAnchor: [number, number];
   private gunAnchor: [number, number];
@@ -110,6 +113,14 @@ export class FigureLayer {
     return this.atlas.sub(r);
   }
 
+  /** Figure texture via a per-unit cache (the atlas lookup builds a string key per call). */
+  private figTex(node: OobNode, pose: Pose, frame: 0 | 1, q: Quadrant): Texture {
+    let c = this.figCache.get(node);
+    if (!c) this.figCache.set(node, (c = []));
+    const k = POSE_INDEX[pose] * 8 + frame * 4 + q;
+    return (c[k] ??= this.tex(this.atlas.frame(node.uniform, node.arm, pose, frame, q)));
+  }
+
   /**
    * figs: placed (and overlap-resolved) figures; bodies: null to skip; animTime: real seconds,
    * drives the flag wave and the routed-marker blink (frozen while paused, as in the prototype).
@@ -129,7 +140,9 @@ export class FigureLayer {
       const [x1, y1] = camera.screenToWorld(camera.viewW, camera.viewH);
       for (const b of bodies) {
         if (b.x < x0 - BODY_MARGIN || b.x > x1 + BODY_MARGIN || b.y < y0 - BODY_MARGIN || b.y > y1 + BODY_MARGIN) continue;
-        this.bodies.add(this.tex(this.atlas.frame(b.uniform, b.arm, 'fallen', 0, 0)), snap(b.x), snap(b.y));
+        const node = this.nodes.get(b.unitId);
+        const t = node ? this.figTex(node, 'fallen', 0, 0) : this.tex(this.atlas.frame(b.uniform, b.arm, 'fallen', 0, 0));
+        this.bodies.add(t, snap(b.x), snap(b.y));
       }
     }
     this.bodies.end();
@@ -137,13 +150,34 @@ export class FigureLayer {
     // per-unit accumulators (centroid, bbox, bearer)
     const acc = this.acc;
     for (const a of acc.values()) a.n = 0;
+    // Figures come grouped by unit, so the per-unit lookups below are cached on the last unit id; the
+    // soldier texture is resolved here too, leaving the y-sorted pass with no map lookups.
+    const texOf = this.texOf;
+    texOf.length = figs.length;
+    let lastId: string | undefined;
+    let a: UnitAcc | undefined;
+    let node: OobNode | undefined;
+    let s: UnitSnapshot | undefined;
+    let q0: Quadrant = 0;
     for (let i = 0; i < figs.length; i++) {
       const f = figs[i];
-      let a = acc.get(f.unitId);
-      if (!a) {
-        a = { n: 0, sx: 0, sy: 0, minX: 0, maxX: 0, minY: 0, bearer: -1, bestD: 0 };
-        acc.set(f.unitId, a);
+      if (f.unitId !== lastId) {
+        lastId = f.unitId;
+        a = acc.get(f.unitId);
+        if (!a) {
+          a = { n: 0, sx: 0, sy: 0, minX: 0, maxX: 0, minY: 0, bearer: -1, bestD: 0 };
+          acc.set(f.unitId, a);
+        }
+        node = this.nodes.get(f.unitId);
+        s = snapshots.get(f.unitId);
+        if (s) q0 = quadrantOf(s.facing);
       }
+      if (node && s) {
+        let q = q0;
+        if (node.arm === 'cavalry' && (q === 0 || q === 2)) q = f.idx % 2 === 1 ? 3 : 1;
+        texOf[i] = this.figTex(node, f.pose, f.frame, q);
+      } else texOf[i] = null;
+      if (!a) continue;
       if (a.n === 0) {
         a.sx = a.sy = 0;
         a.minX = a.maxX = f.x;
@@ -160,13 +194,17 @@ export class FigureLayer {
       a.bearer = -1;
       a.bestD = Infinity;
     }
+    lastId = undefined;
     for (let i = 0; i < figs.length; i++) {
       const f = figs[i];
-      const a = acc.get(f.unitId)!;
-      const d = (f.x - a.sx / a.n) ** 2 + (f.y - a.sy / a.n) ** 2;
-      if (d < a.bestD) {
-        a.bestD = d;
-        a.bearer = i;
+      if (f.unitId !== lastId) {
+        lastId = f.unitId;
+        a = acc.get(f.unitId)!;
+      }
+      const d = (f.x - a!.sx / a!.n) ** 2 + (f.y - a!.sy / a!.n) ** 2;
+      if (d < a!.bestD) {
+        a!.bestD = d;
+        a!.bearer = i;
       }
     }
 
@@ -192,13 +230,11 @@ export class FigureLayer {
     order.sort((p, q) => figs[p].y - figs[q].y);
     this.figs.begin();
     for (let k = 0; k < order.length; k++) {
-      const f = figs[order[k]];
-      const node = this.nodes.get(f.unitId);
-      const s = snapshots.get(f.unitId);
-      if (!node || !s) continue;
-      let q: Quadrant = quadrantOf(s.facing);
-      if (node.arm === 'cavalry' && (q === 0 || q === 2)) q = f.idx % 2 === 1 ? 3 : 1;
-      this.figs.add(this.tex(this.atlas.frame(node.uniform, node.arm, f.pose, f.frame, q)), snap(f.x), snap(f.y));
+      const i = order[k];
+      const t = texOf[i];
+      if (!t) continue;
+      const f = figs[i];
+      this.figs.add(t, snap(f.x), snap(f.y));
     }
     this.figs.end();
 

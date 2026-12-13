@@ -74,4 +74,35 @@ describe('Fx', () => {
     fx.step(1, new Map([['i', snap('i', 'engaged')]]), figs('i', 200));
     fx.draw(new Camera(800, 600, 4000, 3000));
   });
+
+  it('rebuilds its Graphics only when particles or the view changed, and never while hidden (Task 18)', () => {
+    const fx = mk([node('i', 'infantry')]);
+    const cam = new Camera(800, 600, 4000, 3000);
+    cam.zoomAt(400, 300, 0.25); // zoomed in, so a pan moves the view
+    const s = new Map([['i', snap('i', 'engaged')]]);
+    fx.alpha = 1;
+    fx.step(1, s, figs('i', 200));
+    fx.draw(cam);
+    expect(fx.redraws).toBe(1);
+    fx.step(0, s, figs('i', 200)); // paused
+    fx.draw(cam);
+    fx.draw(cam);
+    expect(fx.redraws).toBe(1);
+    cam.pan(10, 0);
+    fx.draw(cam);
+    expect(fx.redraws).toBe(2);
+    fx.alpha = 0; // far zoom: hidden
+    fx.step(0.1, s, figs('i', 200));
+    fx.draw(cam);
+    expect(fx.redraws).toBe(2);
+    fx.alpha = 1; // back in view: the pending change is drawn
+    fx.draw(cam);
+    expect(fx.redraws).toBe(3);
+    fx.clear();
+    fx.draw(cam);
+    expect(fx.redraws).toBe(4);
+    fx.clear(); // already empty: nothing to redraw
+    fx.draw(cam);
+    expect(fx.redraws).toBe(4);
+  });
 });

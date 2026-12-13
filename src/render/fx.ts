@@ -56,6 +56,11 @@ export class Fx {
   private col = new Uint32Array(POOL_MAX);
   /** 1 = flash square, 0 = round puff */
   private flash = new Uint8Array(POOL_MAX);
+  /** particles changed since the last redraw of the Graphics */
+  private dirty = false;
+  /** world-space cull rect of the last redraw */
+  private drawnView: [number, number, number, number] = [NaN, NaN, NaN, NaN];
+  private redrawCount = 0;
 
   constructor(
     container: Container,
@@ -69,14 +74,20 @@ export class Fx {
     return this.n;
   }
 
+  /** Graphics rebuilds so far (for tests: paused, unmoved or hidden frames skip the rebuild). */
+  get redraws(): number {
+    return this.redrawCount;
+  }
+
   set alpha(a: number) {
     this.g.alpha = a;
     this.g.visible = a > 0;
   }
 
   clear(): void {
+    if (this.n === 0) return;
     this.n = 0;
-    this.g.clear();
+    this.dirty = true;
   }
 
   /** First live particle, for tests. */
@@ -87,6 +98,7 @@ export class Fx {
   /** Advance the particles, then spawn new ones. dtMinutes <= 0 (paused) does nothing. */
   step(dtMinutes: number, snaps: ReadonlyMap<string, UnitSnapshot>, figs: readonly Figure[]): void {
     if (!(dtMinutes > 0)) return;
+    this.dirty = true;
     this.advance(dtMinutes);
     this.spawn(dtMinutes, snaps, figs);
   }
@@ -193,12 +205,22 @@ export class Fx {
     }
   }
 
+  /**
+   * Rebuild the Graphics, only when it is visible and the particles or the culled view changed since the
+   * last rebuild: paused or hidden frames cost nothing.
+   */
   draw(cam: Camera): void {
+    if (!this.g.visible) return;
+    const [x0, y0] = cam.screenToWorld(0, 0);
+    const [x1, y1] = cam.screenToWorld(cam.viewW, cam.viewH);
+    const v = this.drawnView;
+    if (!this.dirty && v[0] === x0 && v[1] === y0 && v[2] === x1 && v[3] === y1) return;
+    v[0] = x0; v[1] = y0; v[2] = x1; v[3] = y1;
+    this.dirty = false;
+    this.redrawCount++;
     const g = this.g;
     g.clear();
     if (this.n === 0) return;
-    const [x0, y0] = cam.screenToWorld(0, 0);
-    const [x1, y1] = cam.screenToWorld(cam.viewW, cam.viewH);
     for (let i = 0; i < this.n; i++) {
       const x = this.x[i], y = this.y[i];
       if (x < x0 - CULL || x > x1 + CULL || y < y0 - CULL || y > y1 + CULL) continue;

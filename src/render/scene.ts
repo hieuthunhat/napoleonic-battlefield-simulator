@@ -44,7 +44,9 @@ export class Scene {
   private leaves: string[];
   /** unit id -> its leaf descendants (itself for a leaf) */
   private leafOf = new Map<string, string[]>();
-  private last = new Map<string, Smoothed>();
+  /** unit id -> figure idx -> last smoothed position (nested: no per-figure string keys) */
+  private last = new Map<string, Map<number, Smoothed>>();
+  private lastCount = 0;
   private stamp = 0;
   private animTime = 0;
 
@@ -89,7 +91,7 @@ export class Scene {
       this.figures.draw(figs, this.casualties.bodiesAt(m), snaps, cam, this.animTime);
       if (scrubbed) this.fx.clear();
       else if (playing) this.fx.step(dtMinutes, snaps, figs);
-    } else if (scrubbed) this.fx.clear();
+    } else this.fx.clear(); // not stepped while hidden: drop them rather than show stale smoke on return
     this.fx.alpha = alphas.near;
     this.fx.draw(cam);
     this.blocks.draw(snaps, cam, alphas);
@@ -138,11 +140,18 @@ export class Scene {
   private smooth(figs: Figure[], snaps: ReadonlyMap<string, UnitSnapshot>, dtMinutes: number, glide: boolean): void {
     const now = this.stamp;
     const prev = now - 1;
+    let unitId = '';
+    let unit: Map<number, Smoothed> | undefined;
     for (const f of figs) {
-      const key = `${f.unitId}:${f.idx}`;
-      const e = this.last.get(key);
+      if (f.unitId !== unitId || !unit) {
+        unitId = f.unitId;
+        unit = this.last.get(unitId);
+        if (!unit) this.last.set(unitId, (unit = new Map()));
+      }
+      const e = unit.get(f.idx);
       if (!e) {
-        this.last.set(key, { x: f.x, y: f.y, stamp: now });
+        unit.set(f.idx, { x: f.x, y: f.y, stamp: now });
+        this.lastCount++;
         continue;
       }
       if (glide && e.stamp === prev) {
@@ -164,8 +173,14 @@ export class Scene {
       }
       e.stamp = now;
     }
-    if (this.last.size > 2 * figs.length + 1024) {
-      for (const [k, e] of this.last) if (e.stamp !== now) this.last.delete(k);
+    if (this.lastCount > 2 * figs.length + 1024) {
+      let n = 0;
+      for (const [id, u] of this.last) {
+        for (const [idx, e] of u) if (e.stamp !== now) u.delete(idx);
+        if (u.size === 0) this.last.delete(id);
+        n += u.size;
+      }
+      this.lastCount = n;
     }
   }
 }

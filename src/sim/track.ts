@@ -13,6 +13,8 @@ interface TimedKf {
 }
 
 interface Track {
+  /** the raw keyframe array this track was built from (its identity keys the build cache) */
+  raw: Keyframe[];
   kfs: TimedKf[];
   /** path[i] = polyline from kfs[i-1].pos through waypoints to kfs[i].pos (index 0 unused) */
   path: [number, number][][];
@@ -49,7 +51,21 @@ function buildTrack(data: BattleData, raw: Keyframe[]): Track {
     path.push(pts);
     cum.push(c);
   });
-  return { kfs, path, cum, stateSince, note };
+  return { raw, kfs, path, cum, stateSince, note };
+}
+
+/**
+ * Built tracks by keyframe-array identity. The editor replaces only the edited unit's array on each change
+ * (upsertKeyframe), so a rebuilt TrackSource reuses every other unit's track instead of rebuilding all.
+ */
+const built = new WeakMap<Keyframe[], { meta: BattleData['meta']; track: Track }>();
+
+function cachedTrack(data: BattleData, raw: Keyframe[]): Track {
+  const c = built.get(raw);
+  if (c && c.meta === data.meta) return c.track;
+  const track = buildTrack(data, raw);
+  built.set(raw, { meta: data.meta, track });
+  return track;
 }
 
 function shortestLerpDeg(a: number, b: number, f: number): number {
@@ -83,7 +99,7 @@ export class TrackSource implements SnapshotSource {
     }
     for (const [id, kfs] of Object.entries(data.tracks)) {
       if (kfs.length === 0) continue;
-      this.tracks.set(id, buildTrack(data, kfs));
+      this.tracks.set(id, cachedTrack(data, kfs));
       if (!this.nodes.has(id)) this.order.push(id);
     }
   }
@@ -134,6 +150,33 @@ export class TrackSource implements SnapshotSource {
       if (ps && pid) out.set(id, this.derive(id, pid, ps));
     }
     return out;
+  }
+
+  /**
+   * The keyframe array a unit's snapshots come from: its own track, else its nearest tracked ancestor's
+   * (children derive from the parent snapshot and the static OOB only). Undefined if never present.
+   */
+  sourceKeyframes(unitId: string): readonly Keyframe[] | undefined {
+    let id: string | null | undefined = unitId;
+    while (id) {
+      const tr = this.tracks.get(id);
+      if (tr) return tr.raw;
+      id = this.parent.get(id);
+    }
+    return undefined;
+  }
+
+  /**
+   * The snapshot of one unit, identical to `at(m).get(unitId)` but without sampling every other unit:
+   * a tracked unit samples its own track, an untracked one derives from its nearest tracked ancestor.
+   */
+  unitAt(unitId: string, m: number): UnitSnapshot | undefined {
+    const tr = this.tracks.get(unitId);
+    if (tr) return this.sample(unitId, tr, m);
+    const pid = this.parent.get(unitId);
+    if (!pid) return undefined;
+    const ps = this.unitAt(pid, m);
+    return ps ? this.derive(unitId, pid, ps) : undefined;
   }
 
   private share(id: string, pid: string): number {

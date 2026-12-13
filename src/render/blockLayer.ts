@@ -1,4 +1,4 @@
-import { Container, Graphics, Text } from 'pixi.js';
+import { Color, Container, Graphics, Text } from 'pixi.js';
 import type { BattleMeta } from '../data/schema';
 import type { UnitSnapshot } from '../sim/snapshot';
 import { aggregateBlock, type Block, type BlockGroups } from './blockModel';
@@ -11,6 +11,21 @@ const ICON_PX = 6;
 const ARROW_PX = 22;
 const LABEL_GAP_PX = 3;
 const VIEW_MARGIN_PX = 120;
+
+/**
+ * Colour strings resolved to numbers once: Pixi parses a string colour on every fill/stroke call, which
+ * showed up in the per-frame block redraw profile (Task 18).
+ */
+const colourCache = new Map<string, number>();
+const hex = (c: string): number => {
+  let n = colourCache.get(c);
+  if (n === undefined) colourCache.set(c, (n = new Color(c).toNumber()));
+  return n;
+};
+const BORDER = hex('#111111');
+const BLACK = hex('#000000');
+const WHITE = hex('#ffffff');
+const POLE = hex('#3a2a1a');
 
 interface Tier {
   root: Container;
@@ -82,28 +97,28 @@ export class BlockLayer {
     const fx = Math.sin(b.facing), fy = -Math.cos(b.facing);
     const pt = (u: number, v: number): [number, number] => [b.cx + rx * u + fx * v, b.cy + ry * u + fy * v];
     const corners = [pt(-w, -d), pt(w, -d), pt(w, d), pt(-w, d)];
-    const colour = this.colours.get(b.side) ?? '#888888';
-    g.poly(corners.flat()).fill({ color: colour, alpha: 0.85 }).stroke({ color: '#111111', width: px, alpha: 0.9 });
+    const colour = hex(this.colours.get(b.side) ?? '#888888');
+    g.poly(corners.flat()).fill({ color: colour, alpha: 0.85 }).stroke({ color: BORDER, width: px, alpha: 0.9 });
 
     // flag at the front centre (mid) — pixel flag in screen-px units
     if (!far && b.state !== 'routed') {
       const [fx0, fy0] = pt(0, d);
       const cols = b.state === 'surrendered' ? ['#ffffff', '#ffffff', '#ffffff'] : (UNIFORMS[b.uniform]?.flag ?? ['#999999', '#f2f2f2', '#999999']);
       const top = fy0 - 12 * px;
-      g.rect(fx0, top, px * 1.5, 12 * px).fill('#3a2a1a');
-      for (let c = 0; c < 3; c++) g.rect(fx0 + (1.5 + c * 3) * px, top, 3 * px, 5 * px).fill(cols[c]);
+      g.rect(fx0, top, px * 1.5, 12 * px).fill(POLE);
+      for (let c = 0; c < 3; c++) g.rect(fx0 + (1.5 + c * 3) * px, top, 3 * px, 5 * px).fill(hex(cols[c]!));
     }
 
     // state icon: coloured square at the centre; "!" for wavering/routed, white flag when surrendered
     const s = ICON_PX * px;
     const [ix, iy] = far ? [b.centroid[0], b.centroid[1]] : [b.cx, b.cy];
-    g.rect(ix - s / 2, iy - s / 2, s, s).fill(STATE_COLOURS[b.state] ?? '#444444').stroke({ color: '#000000', width: px });
+    g.rect(ix - s / 2, iy - s / 2, s, s).fill(hex(STATE_COLOURS[b.state] ?? '#444444')).stroke({ color: BLACK, width: px });
     if (b.state === 'wavering' || b.state === 'routed') {
-      g.rect(ix - px / 2, iy - s / 2 + px, px, s * 0.45).fill('#ffffff');
-      g.rect(ix - px / 2, iy + s / 2 - 2 * px, px, px).fill('#ffffff');
+      g.rect(ix - px / 2, iy - s / 2 + px, px, s * 0.45).fill(WHITE);
+      g.rect(ix - px / 2, iy + s / 2 - 2 * px, px, px).fill(WHITE);
     } else if (b.state === 'surrendered') {
-      g.rect(ix - px / 2, iy - s / 2 + px, px, s - 2 * px).fill('#3a2a1a');
-      g.rect(ix + px / 2, iy - s / 2 + px, s / 2 - px, s / 3).fill('#ffffff');
+      g.rect(ix - px / 2, iy - s / 2 + px, px, s - 2 * px).fill(POLE);
+      g.rect(ix + px / 2, iy - s / 2 + px, s / 2 - px, s / 3).fill(WHITE);
     }
 
     // heading arrow while moving
@@ -114,9 +129,9 @@ export class BlockLayer {
       const tx = ox + hx * len, ty = oy + hy * len;
       const ah = 7 * px;
       const head = [tx, ty, tx - hx * ah - hy * ah * 0.6, ty - hy * ah + hx * ah * 0.6, tx - hx * ah + hy * ah * 0.6, ty - hy * ah - hx * ah * 0.6];
-      g.moveTo(ox, oy).lineTo(tx - hx * ah * 0.5, ty - hy * ah * 0.5).stroke({ color: '#000000', width: 4 * px, alpha: 0.6 });
-      g.moveTo(ox, oy).lineTo(tx - hx * ah * 0.5, ty - hy * ah * 0.5).stroke({ color: '#ffffff', width: 2 * px });
-      g.poly(head).fill('#ffffff').stroke({ color: '#000000', width: px, alpha: 0.6 });
+      g.moveTo(ox, oy).lineTo(tx - hx * ah * 0.5, ty - hy * ah * 0.5).stroke({ color: BLACK, width: 4 * px, alpha: 0.6 });
+      g.moveTo(ox, oy).lineTo(tx - hx * ah * 0.5, ty - hy * ah * 0.5).stroke({ color: WHITE, width: 2 * px });
+      g.poly(head).fill(WHITE).stroke({ color: BLACK, width: px, alpha: 0.6 });
     }
     return Math.max(...corners.map((c) => Math.abs(c[1] - b.cy)));
   }

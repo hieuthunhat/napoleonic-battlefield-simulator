@@ -5,6 +5,7 @@
  */
 import { loadBattle } from '../data/load';
 import type { BattleData, BattleMeta } from '../data/schema';
+import { stressBattle, stressTarget } from '../data/stress';
 import { createApp, type Layers } from '../render/app';
 import { buildAtlas } from '../render/atlas';
 import { lodAlphas } from '../render/blockModel';
@@ -106,7 +107,8 @@ export async function bootBattleView(mount: HTMLElement, root: string, battle: s
     fetchJsonOr<Partial<Obstacles>>(`${base}/obstacles.json`, {}),
     fetchJsonOr<Place[]>(`${base}/places.json`, []),
   ]);
-  let data = loaded;
+  // ?battle=test&stress=N: fixture-only synthetic scale test (no-op for every other battle).
+  let data = stressBattle(loaded, stressTarget(battle, location.search));
   const obstacles: Obstacles = { rects: o.rects ?? [], polys: o.polys ?? [] };
   const meta = data.meta;
   document.title = `${meta.name} · ${opts.titleSuffix}`;
@@ -167,7 +169,8 @@ export async function bootBattleView(mount: HTMLElement, root: string, battle: s
   );
   const terrain = new TerrainLayer(layers.terrain, base, tmeta);
   const atlas = buildAtlas();
-  const scene = new Scene(layers, data, track, new Casualties(data, track), obstacles, atlas, cam);
+  let casualties = new Casualties(data, track);
+  const scene = new Scene(layers, data, track, casualties, obstacles, atlas, cam);
   const overlays = new Overlays(layers.overlay, index, track, places);
   new ResizeObserver(() => {
     cam.resize(mapEl.clientWidth, mapEl.clientHeight);
@@ -298,8 +301,9 @@ export async function bootBattleView(mount: HTMLElement, root: string, battle: s
     frameUnit,
     setData(d: BattleData): void {
       data = d;
-      track = new TrackSource(d);
-      scene.setSource(track, new Casualties(d, track));
+      track = new TrackSource(d); // reuses the tracks of unchanged units
+      casualties = new Casualties(d, track, casualties); // and their casualties and body positions
+      scene.setSource(track, casualties);
       overlays.setSource(track);
       bar.scrubbed = true;
       uiDirty = true;

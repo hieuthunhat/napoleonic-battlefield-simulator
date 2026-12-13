@@ -2,6 +2,7 @@ import type { Arm, BattleData, OobNode } from '../data/schema';
 import { flattenOob } from '../data/validate';
 import { placeFigures } from './figures';
 import { hash2, hashString } from './hash';
+import type { UnitSnapshot } from './snapshot';
 import type { TrackSource } from './track';
 
 const MEN_PER_FIGURE = 25;
@@ -24,10 +25,14 @@ interface Interval {
   end: number;
   /** lazily computed body position */
   pos?: [number, number];
+  /** the position also depended on melee opponents' snapshots (not only the unit's own source track) */
+  enemyDep?: boolean;
 }
 
 interface UnitCas {
   node: OobNode;
+  /** TrackSource.sourceKeyframes of the unit when built: everything below is a function of it */
+  src: readonly unknown[] | undefined;
   maxFigures: number;
   first: number;
   /** perm[rank] = figure idx dying at that rank */
@@ -51,18 +56,30 @@ export class Casualties {
   private units = new Map<string, UnitCas>();
   private ids: string[] = [];
 
-  constructor(private data: BattleData, private track: TrackSource) {
+  /**
+   * `prev`: the casualties of an earlier version of the same battle (same OOB), e.g. before an editor
+   * change. A unit whose source keyframes are the same array is reused with its cached body positions,
+   * except positions that also depended on melee opponents, which are recomputed.
+   */
+  constructor(private data: BattleData, private track: TrackSource, prev?: Casualties) {
     const nodes = flattenOob(data.oob);
     for (const [id, { node }] of nodes) {
       if (node.children?.length) continue;
+      const src = track.sourceKeyframes(id);
+      const old = prev?.units.get(id);
+      if (old && src && old.src === src && old.node === node) {
+        for (const iv of old.intervals) if (iv.enemyDep) iv.pos = undefined;
+        this.units.set(id, old);
+        continue;
+      }
       const bps = track.menBreakpoints(id);
       if (!bps || bps.length === 0) continue;
-      this.units.set(id, this.build(node, bps));
+      this.units.set(id, { ...this.build(node, bps), src });
     }
     this.ids = [...this.units.keys()].sort();
   }
 
-  private build(node: OobNode, bps: number[]): UnitCas {
+  private build(node: OobNode, bps: number[]): Omit<UnitCas, 'src'> {
     const id = node.id;
     const men = bps.map((m) => this.track.menAt(id, m));
     const maxFigures = Math.round(Math.max(node.men, ...men) / MEN_PER_FIGURE);
@@ -128,16 +145,18 @@ export class Casualties {
   private position(u: UnitCas, iv: Interval): [number, number] {
     if (iv.pos) return iv.pos;
     const id = u.node.id;
-    const snaps = this.track.at(iv.t);
-    const snap = snaps.get(id);
+    // One unit (and its melee opponents) only: a full track.at() per body made a seek cost ~1 s.
+    const snap = this.track.unitAt(id, iv.t);
     let pos: [number, number] = [0, 0];
     if (snap) {
       const count = iv.rank + 1;
       const self = u.perm[iv.rank]!;
       const alive: number[] = [];
       for (let idx = 0; idx < u.maxFigures; idx++) if (u.rank[idx]! < count || idx === self) alive.push(idx);
-      const enemy = snap.meleeWith.map((e) => snaps.get(e)).find((s) => s !== undefined);
-      const fig = placeFigures(u.node, snap, iv.t, alive, enemy?.pos).find((f) => f.idx === self);
+      if (snap.meleeWith.length > 0) iv.enemyDep = true;
+      let enemy: UnitSnapshot | undefined;
+      for (const e of snap.meleeWith) if ((enemy = this.track.unitAt(e, iv.t))) break;
+      const fig = placeFigures(u.node, snap, iv.t, alive, enemy?.pos, self)[0];
       if (fig) pos = [fig.x, fig.y];
     }
     iv.pos = pos;

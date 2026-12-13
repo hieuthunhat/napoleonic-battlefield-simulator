@@ -31,6 +31,8 @@ interface Box {
   rx: number; ry: number; // right axis
   fx: number; fy: number; // forward axis
   umin: number; umax: number; vmin: number; vmax: number;
+  /** insertion order: boxes are tested in this order */
+  order: number;
 }
 interface Mover { side: string; rank: number; dx: number; dy: number; ok: boolean }
 
@@ -67,6 +69,7 @@ function buildBoxes(figs: Figure[], units: Map<string, UnitInfo>): Map<string, B
         id: f.unitId, side: u.side, rank: yieldRank(u.arm),
         rx: Math.cos(a), ry: Math.sin(a), fx: Math.sin(a), fy: -Math.cos(a),
         umin: Infinity, umax: -Infinity, vmin: Infinity, vmax: -Infinity,
+        order: boxes.size,
       };
       boxes.set(key, b);
     }
@@ -116,7 +119,7 @@ function pushOutOfBox(b: Box, x: number, y: number, m: Mover, out: [number, numb
 }
 
 type Poly = { pts: [number, number][] };
-type Obst = { kind: 0; r: [number, number, number, number] } | { kind: 1; p: Poly };
+export type Obst = { kind: 0; r: [number, number, number, number] } | { kind: 1; p: Poly };
 
 function pushOutOfObstacle(o: Obst, x: number, y: number, out: [number, number]): boolean {
   if (o.kind === 0) {
@@ -157,32 +160,12 @@ function pushOutOfObstacle(o: Obst, x: number, y: number, out: [number, number])
   return true;
 }
 
-/**
- * Keep opposing figures out of each other's unit boxes and everyone out of obstacles.
- * Units in `meleePairs` are exempt from each other. One pass; returns new Figure objects.
- */
-export function resolveOverlap(
-  figs: Figure[],
-  units: Map<string, UnitInfo>,
-  obstacles: Obstacles,
-  meleePairs: Set<string>,
-): Figure[] {
-  const boxes = buildBoxes(figs, units);
-  const boxGrid = new Map<number, Box[]>();
-  for (const b of boxes.values()) {
-    // world AABB of the oriented box's corners
-    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
-    for (const u of [b.umin, b.umax]) {
-      for (const v of [b.vmin, b.vmax]) {
-        const x = u * b.rx + v * b.fx, y = u * b.ry + v * b.fy;
-        if (x < x0) x0 = x;
-        if (x > x1) x1 = x;
-        if (y < y0) y0 = y;
-        if (y > y1) y1 = y;
-      }
-    }
-    addToGrid(boxGrid, x0, y0, x1, y1, b);
-  }
+/** Static obstacles never change: their grid is built once per Obstacles object (not per frame). */
+const obstGrids = new WeakMap<Obstacles, Map<number, Obst[]>>();
+
+export function obstacleGrid(obstacles: Obstacles): Map<number, Obst[]> {
+  const cached = obstGrids.get(obstacles);
+  if (cached) return cached;
   const obstGrid = new Map<number, Obst[]>();
   for (const r of obstacles.rects) {
     addToGrid(obstGrid, r[0], r[1], r[2], r[3], { kind: 0, r } as Obst);
@@ -198,12 +181,51 @@ export function resolveOverlap(
     }
     addToGrid(obstGrid, x0, y0, x1, y1, { kind: 1, p: { pts } } as Obst);
   }
+  obstGrids.set(obstacles, obstGrid);
+  return obstGrid;
+}
 
-  const movers = new Map<string, Mover>();
+/**
+ * Keep opposing figures out of each other's unit boxes and everyone out of obstacles.
+ * Units in `meleePairs` are exempt from each other. One pass; returns new Figure objects.
+ */
+export function resolveOverlap(
+  figs: Figure[],
+  units: Map<string, UnitInfo>,
+  obstacles: Obstacles,
+  meleePairs: Set<string>,
+): Figure[] {
+  const boxes = buildBoxes(figs, units);
+  // One grid per (side, yield rank): a figure only walks the boxes that may push it (the other sides, at
+  // its own yield rank or above) instead of every box in its cell. In a dense battle most of a cell's boxes
+  // are its own side's.
+  const grids = new Map<string, { side: string; rank: number; grid: Map<number, Box[]> }>();
+  for (const b of boxes.values()) {
+    // world AABB of the oriented box's corners
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (const u of [b.umin, b.umax]) {
+      for (const v of [b.vmin, b.vmax]) {
+        const x = u * b.rx + v * b.fx, y = u * b.ry + v * b.fy;
+        if (x < x0) x0 = x;
+        if (x > x1) x1 = x;
+        if (y < y0) y0 = y;
+        if (y > y1) y1 = y;
+      }
+    }
+    const gk = `${b.side}|${b.rank}`;
+    let g = grids.get(gk);
+    if (!g) grids.set(gk, (g = { side: b.side, rank: b.rank, grid: new Map() }));
+    addToGrid(g.grid, x0, y0, x1, y1, b);
+  }
+  const obstGrid = obstacleGrid(obstacles);
+
+  const movers = new Map<string, Mover & { grids: Map<number, Box[]>[] }>();
   const tmp: [number, number] = [0, 0];
   const out: Figure[] = new Array(figs.length);
+  const lists: Box[][] = [];
+  const heads: number[] = [];
   let lastId = '';
-  let mover: Mover | undefined;
+  let mover: (Mover & { grids: Map<number, Box[]>[] }) | undefined;
   for (let i = 0; i < figs.length; i++) {
     const f = figs[i];
     let x = f.x, y = f.y;
@@ -215,18 +237,32 @@ export function resolveOverlap(
         if (u) {
           const a = u.facing;
           const ok = Number.isFinite(a);
-          mover = { side: u.side, rank: yieldRank(u.arm), dx: ok ? -Math.sin(a) : 0, dy: ok ? Math.cos(a) : 0, ok };
+          const rank = yieldRank(u.arm);
+          const mine: Map<number, Box[]>[] = [];
+          for (const g of grids.values()) if (g.side !== u.side && g.rank >= rank) mine.push(g.grid);
+          mover = { side: u.side, rank, dx: ok ? -Math.sin(a) : 0, dy: ok ? Math.cos(a) : 0, ok, grids: mine };
           movers.set(lastId, mover);
         }
       }
     }
-    const cell = cellKey(Math.floor(x / CELL), Math.floor(y / CELL));
-    if (mover) {
-      const cands = boxGrid.get(cell);
-      if (cands) {
-        for (let k = 0; k < cands.length; k++) {
-          const b = cands[k];
-          if (b.side === mover.side || mover.rank > b.rank || b.id === f.unitId) continue;
+    if (mover && mover.grids.length > 0) {
+      const cell = cellKey(Math.floor(x / CELL), Math.floor(y / CELL));
+      lists.length = 0;
+      for (const g of mover.grids) {
+        const l = g.get(cell);
+        if (l) lists.push(l);
+      }
+      if (lists.length > 0) {
+        // walk the cell's eligible boxes in box order (a k-way merge when more than one grid has some)
+        for (let k = 0; k < lists.length; k++) heads[k] = 0;
+        for (;;) {
+          let best = -1;
+          for (let k = 0; k < lists.length; k++) {
+            if (heads[k]! < lists[k]!.length && (best < 0 || lists[k]![heads[k]!]!.order < lists[best]![heads[best]!]!.order)) best = k;
+          }
+          if (best < 0) break;
+          const b = lists[best]![heads[best]!++]!;
+          if (b.id === f.unitId) continue;
           const pu = x * b.rx + y * b.ry;
           const pv = x * b.fx + y * b.fy;
           if (pu <= b.umin || pu >= b.umax || pv <= b.vmin || pv >= b.vmax) continue;
@@ -242,7 +278,10 @@ export function resolveOverlap(
         if (pushOutOfObstacle(oc[k], x, y, tmp)) { x = tmp[0]; y = tmp[1]; }
       }
     }
-    out[i] = { ...f, x, y };
+    // explicit literal (one hidden class), not a spread: this runs for every figure on screen each frame
+    const o: Figure = { unitId: f.unitId, idx: f.idx, x, y, pose: f.pose, frame: f.frame };
+    if (f.sub !== undefined) o.sub = f.sub;
+    out[i] = o;
   }
   return out;
 }
