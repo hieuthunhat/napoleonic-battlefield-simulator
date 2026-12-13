@@ -1,0 +1,117 @@
+import type { BattleData, Keyframe, OobNode } from './schema';
+import { parseLocalIso } from './isoTime';
+
+export interface ValidationIssue {
+  level: 'error' | 'warn';
+  path: string;
+  message: string;
+}
+
+export interface FlatOobEntry {
+  node: OobNode;
+  parentId: string | null;
+  depth: number;
+}
+
+const MIN = 60_000;
+const MELEE_TOLERANCE_MIN = 5;
+const MAX_GAP_MIN = 30;
+const CHILD_SUM_TOLERANCE = 1.1;
+
+export function flattenOob(oob: OobNode[]): Map<string, FlatOobEntry> {
+  const out = new Map<string, FlatOobEntry>();
+  const walk = (nodes: OobNode[], parentId: string | null, depth: number) => {
+    for (const node of nodes) {
+      out.set(node.id, { node, parentId, depth });
+      if (node.children) walk(node.children, node.id, depth + 1);
+    }
+  };
+  walk(oob, null, 0);
+  return out;
+}
+
+/** Brigade level: no children, or every child is a leaf (battalion). */
+function isBrigadeLevel(node: OobNode): boolean {
+  return !node.children?.length || node.children.every((c) => !c.children?.length);
+}
+
+type Issues = ValidationIssue[];
+const err = (issues: Issues, path: string, message: string) => issues.push({ level: 'error', path, message });
+const warn = (issues: Issues, path: string, message: string) => issues.push({ level: 'warn', path, message });
+
+function segmentIndex(d: BattleData, ms: number): number {
+  return d.meta.segments.findIndex((s) => ms >= parseLocalIso(s.start) && ms <= parseLocalIso(s.end));
+}
+
+function checkOob(d: BattleData, issues: Issues): void {
+  for (const [id, { node }] of flattenOob(d.oob)) {
+    const sum = (node.children ?? []).reduce((a, c) => a + c.men, 0);
+    if (node.children?.length && sum > node.men * CHILD_SUM_TOLERANCE) {
+      warn(issues, `oob.${id}.men`, `children's men (${sum}) exceed parent men (${node.men}) by more than 10%`);
+    }
+    node.sourceRefs.forEach((r, i) => checkRef(d, issues, `oob.${id}.sourceRefs[${i}]`, r));
+  }
+}
+
+function checkRef(d: BattleData, issues: Issues, path: string, ref: string): void {
+  if (!d.meta.sources.some((s) => s.id === ref)) err(issues, path, `sourceRef '${ref}' not in meta.sources`);
+}
+
+function checkMelee(d: BattleData, issues: Issues, unit: string, kf: Keyframe, path: string, oob: Map<string, FlatOobEntry>) {
+  for (const other of kf.meleeWith ?? []) {
+    if (!oob.has(other)) {
+      err(issues, `${path}.meleeWith`, `meleeWith id '${other}' not in OOB`);
+      continue;
+    }
+    const t = parseLocalIso(kf.t);
+    const reciprocal = (d.tracks[other] ?? []).some(
+      (o) =>
+        o.state === 'melee' &&
+        o.meleeWith?.includes(unit) &&
+        Math.abs(parseLocalIso(o.t) - t) <= MELEE_TOLERANCE_MIN * MIN,
+    );
+    if (!reciprocal) {
+      err(issues, `${path}.meleeWith`, `'${other}' is not in melee with '${unit}' within ±${MELEE_TOLERANCE_MIN} min`);
+    }
+  }
+}
+
+function checkGaps(d: BattleData, issues: Issues, unit: string, kfs: Keyframe[]) {
+  for (let i = 1; i < kfs.length; i++) {
+    const a = parseLocalIso(kfs[i - 1].t);
+    const b = parseLocalIso(kfs[i].t);
+    const seg = segmentIndex(d, a);
+    if (seg < 0 || seg !== segmentIndex(d, b)) continue;
+    const gap = (b - a) / MIN;
+    if (gap > MAX_GAP_MIN) warn(issues, `tracks.${unit}[${i}].t`, `gap of ${gap} min since previous keyframe exceeds ${MAX_GAP_MIN}`);
+  }
+}
+
+function checkTrack(d: BattleData, issues: Issues, unit: string, kfs: Keyframe[], oob: Map<string, FlatOobEntry>) {
+  const entry = oob.get(unit);
+  if (!entry) {
+    err(issues, `tracks.${unit}`, `tracks key '${unit}' not in OOB`);
+    return;
+  }
+  let sorted = true;
+  kfs.forEach((kf, i) => {
+    const path = `tracks.${unit}[${i}]`;
+    const ms = parseLocalIso(kf.t);
+    if (i > 0 && ms < parseLocalIso(kfs[i - 1].t)) sorted = false;
+    if (segmentIndex(d, ms) < 0) err(issues, `${path}.t`, `keyframe t ${kf.t} is outside every segment`);
+    if (kf.men > entry.node.men) warn(issues, `${path}.men`, `keyframe men ${kf.men} > OOB men ${entry.node.men}`);
+    kf.sourceRefs.forEach((r, j) => checkRef(d, issues, `${path}.sourceRefs[${j}]`, r));
+    checkMelee(d, issues, unit, kf, path, oob);
+  });
+  if (!sorted) err(issues, `tracks.${unit}`, 'keyframes not sorted by t');
+  else if (isBrigadeLevel(entry.node)) checkGaps(d, issues, unit, kfs);
+}
+
+export function validateBattle(d: BattleData): ValidationIssue[] {
+  const issues: Issues = [];
+  const oob = flattenOob(d.oob);
+  checkOob(d, issues);
+  for (const [unit, kfs] of Object.entries(d.tracks)) checkTrack(d, issues, unit, kfs, oob);
+  d.events.forEach((e, i) => e.sourceRefs.forEach((r, j) => checkRef(d, issues, `events[${i}].sourceRefs[${j}]`, r)));
+  return issues;
+}

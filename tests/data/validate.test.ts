@@ -1,0 +1,90 @@
+import { describe, it, expect } from 'vitest';
+import { validateBattle, flattenOob } from '../../src/data/validate';
+import type { BattleData } from '../../src/data/schema';
+import { minimal } from './fixture';
+
+const T = (hm: string) => `1815-06-18T${hm}`;
+const base = () => minimal() as unknown as BattleData;
+const msgs = (d: BattleData, level: 'error' | 'warn') =>
+  validateBattle(d).filter((i) => i.level === level);
+
+function withTwoUnits(): BattleData {
+  const d = base();
+  d.oob[0].children!.push({ ...d.oob[0].children![0], id: 'bde-2', name: '2nd' });
+  const proto = d.tracks['bde-1'][0];
+  const mk = (t: string, state: any, meleeWith?: string[]) => ({
+    ...proto, t: T(t), state, ...(meleeWith ? { meleeWith } : {}),
+  });
+  d.tracks['bde-1'] = [mk('11:00', 'melee', ['bde-2']), mk('11:20', 'holding')];
+  d.tracks['bde-2'] = [mk('11:02', 'melee', ['bde-1']), mk('11:20', 'holding')];
+  return d;
+}
+
+describe('validateBattle', () => {
+  it('ok: minimal battle -> []', () => {
+    expect(validateBattle(base())).toEqual([]);
+  });
+
+  it('error: keyframe t outside every segment', () => {
+    const d = base();
+    d.tracks['bde-1'][1].t = T('23:00');
+    expect(msgs(d, 'error').some((i) => i.path === 'tracks.bde-1[1].t')).toBe(true);
+  });
+
+  it('error: tracks key not in OOB', () => {
+    const d = base();
+    d.tracks['ghost'] = d.tracks['bde-1'];
+    expect(msgs(d, 'error').some((i) => i.path === 'tracks.ghost')).toBe(true);
+  });
+
+  it('error: meleeWith id not in OOB', () => {
+    const d = base();
+    Object.assign(d.tracks['bde-1'][0], { state: 'melee', meleeWith: ['nobody'] });
+    expect(msgs(d, 'error').some((i) => i.path === 'tracks.bde-1[0].meleeWith' && /OOB/.test(i.message))).toBe(true);
+  });
+
+  it('error: meleeWith unit not in melee at that t (must be reciprocal within ±5 min)', () => {
+    const d = withTwoUnits();
+    expect(msgs(d, 'error')).toEqual([]);
+    d.tracks['bde-2'][0].t = T('11:10');
+    expect(msgs(d, 'error').some((i) => i.path === 'tracks.bde-1[0].meleeWith')).toBe(true);
+  });
+
+  it('error: sourceRef not in meta.sources', () => {
+    const d = base();
+    d.tracks['bde-1'][0].sourceRefs = ['nope'];
+    expect(msgs(d, 'error').some((i) => i.path.startsWith('tracks.bde-1[0].sourceRefs'))).toBe(true);
+  });
+
+  it('error: keyframes not sorted by t', () => {
+    const d = base();
+    d.tracks['bde-1'].reverse();
+    expect(msgs(d, 'error').some((i) => i.path === 'tracks.bde-1' && /sorted/.test(i.message))).toBe(true);
+  });
+
+  it('warn: keyframe men > OOB men', () => {
+    const d = base();
+    d.tracks['bde-1'][0].men = 900;
+    expect(msgs(d, 'warn').some((i) => i.path === 'tracks.bde-1[0].men')).toBe(true);
+  });
+
+  it('warn: gap > 30 battle-minutes between keyframes of a brigade-level unit', () => {
+    const d = base();
+    d.tracks['bde-1'][1].t = T('11:31');
+    expect(msgs(d, 'warn').some((i) => /gap/.test(i.message))).toBe(true);
+  });
+
+  it("warn: children's men sum > parent men by > 10%", () => {
+    const d = base();
+    d.oob[0].men = 700;
+    expect(msgs(d, 'warn').some((i) => i.path === 'oob.army-fr.men')).toBe(true);
+  });
+});
+
+describe('flattenOob', () => {
+  it('maps ids to node, parent and depth', () => {
+    const m = flattenOob(base().oob);
+    expect(m.get('army-fr')).toMatchObject({ parentId: null, depth: 0 });
+    expect(m.get('bde-1')).toMatchObject({ parentId: 'army-fr', depth: 1 });
+  });
+});

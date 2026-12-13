@@ -120,6 +120,7 @@ export const EventSchema = z.object({
   t: z.string(),
   text: z.string(),
   units: z.array(z.string()),
+  confidence: ConfidenceSchema,
   sourceRefs: z.array(z.string()).min(1),
 });
 export type BattleEvent = z.infer<typeof EventSchema>;
