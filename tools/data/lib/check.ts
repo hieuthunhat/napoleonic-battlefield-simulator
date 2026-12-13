@@ -231,7 +231,9 @@ export function sanityCheck(
         }
         if (c > 0) counted.set(b.id, (counted.get(b.id) ?? 0) + c);
       }
-      if (flat.get(id)!.node.arm === 'cavalry') {
+      // a sub-step sample (`only` set) looks only at the active cavalry leaves; clearance always has the cavalry
+      // leaf as `id`, so the test is on `id` alone
+      if (flat.get(id)!.node.arm === 'cavalry' && (!only || only.has(id))) {
         const r = CAVALRY_CLEARANCE;
         const r2 = r * r;
         for (const [oid, ofigs] of figsBy) {
