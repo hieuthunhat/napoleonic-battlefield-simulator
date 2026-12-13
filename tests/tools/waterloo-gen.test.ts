@@ -8,7 +8,7 @@ import { TrackSource } from '../../src/sim/track';
 import { ESTIMATED, splitPath, TrackBuilder } from '../../tools/data/lib/builder';
 import { Geo } from '../../tools/data/lib/geo';
 import { BATTLE_DIR, loadInputs } from '../../tools/data/waterloo/common';
-import { generate } from '../../tools/data/waterloo/generate';
+import { checkGenerated, generate } from '../../tools/data/waterloo/generate';
 import { battleProjection } from '../../tools/terrain/projection';
 
 const inp = loadInputs();
@@ -118,6 +118,33 @@ describe('TrackBuilder', () => {
     expect(b.last('a')!.state).toBe('melee');
   });
 
+  it('never carries confidence over: kf defaults to reconstructed, hold to estimated', () => {
+    const b = new TrackBuilder(meta, oob);
+    b.kf('a', '11:00', { pos: [0, 0], facing: 0, formation: 'line', state: 'holding', confidence: 'documented', src: SRC });
+    b.kf('a', '11:10', { pos: [10, 0] });
+    expect(b.last('a')!.confidence).toBe('reconstructed');
+    b.hold('a', '11:20');
+    expect(b.last('a')!.confidence).toBe(ESTIMATED);
+    b.kf('a', '11:30', { pos: [20, 0] });
+    expect(b.last('a')!.confidence).toBe('reconstructed');
+    b.kf('a', '11:40', { pos: [30, 0], confidence: 'documented' });
+    b.kf('a', '11:50', { men: 900 });
+    expect(b.last('a')!.confidence).toBe('reconstructed');
+  });
+
+  it('accepts HH:MM, +Nd HH:MM and full ISO local times', () => {
+    const b = new TrackBuilder(meta, oob);
+    expect(b.iso('13:05')).toBe('1815-06-18T13:05');
+    expect(b.iso('+1d 06:00')).toBe('1815-06-19T06:00');
+    expect(b.iso('+14d 06:00')).toBe('1815-07-02T06:00');
+    expect(b.iso('1815-06-18T12:00')).toBe('1815-06-18T12:00');
+    expect(b.minutes('+1d 11:00')).toBe(24 * 60);
+    expect(() => b.iso('1pm')).toThrow();
+    b.kf('a', '1815-06-18T11:00', { pos: [0, 0], facing: 0, formation: 'line', state: 'holding', src: SRC });
+    b.kf('a', '11:30', { pos: [5, 0] });
+    expect(b.keyframes('a').map((k) => k.t)).toEqual(['1815-06-18T11:00', '1815-06-18T11:30']);
+  });
+
   it('detach keeps a child visible from the start; rollUp derives the parent', () => {
     const b = new TrackBuilder(meta, oob);
     b.kf('a', '11:00', { pos: [0, 0], facing: 90, formation: 'line', state: 'holding', src: SRC });
@@ -154,8 +181,13 @@ describe('Waterloo generator', () => {
     expect(issues.filter((i) => i.message.includes('gap'))).toEqual([]);
   });
 
-  it('matches the committed output', () => {
-    const disk = JSON.parse(readFileSync(join(BATTLE_DIR, 'tracks.json'), 'utf8'));
-    expect(disk).toEqual(one.tracks);
+  it('matches the committed output (tracks.json and events.json, byte for byte)', () => {
+    const text = (v: unknown) => `${JSON.stringify(v, null, 2)}\n`;
+    expect(readFileSync(join(BATTLE_DIR, 'tracks.json'), 'utf8')).toBe(text(one.tracks));
+    expect(readFileSync(join(BATTLE_DIR, 'events.json'), 'utf8')).toBe(text(one.events));
+  });
+
+  it('has no overlap or obstacle issues at 1-minute sampling', () => {
+    expect(checkGenerated(inp, one)).toEqual([]);
   });
 });

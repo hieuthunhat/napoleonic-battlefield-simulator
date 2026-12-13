@@ -12,9 +12,21 @@ import { bearing, type Vec } from './geo';
 export const ESTIMATED: Confidence = CONFIDENCES[CONFIDENCES.length - 1]!;
 
 const RAD = Math.PI / 180;
+const ISO_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?$/;
+const DAY_RE = /^(?:\+(\d+)d\s+)?(\d{2}:\d{2}(?::\d{2})?)$/;
+
+/**
+ * A battle time accepted by every TrackBuilder method: `"HH:MM"` on the first day, `"+Nd HH:MM"` N days later,
+ * or a full ISO local time `"YYYY-MM-DDTHH:MM"`.
+ */
+export type Time = string;
 const MAX_GAP_MIN = 30;
 
-/** Authoring input. Omitted fields carry over from the unit's previous keyframe (except waypoints, meleeWith, note). */
+/**
+ * Authoring input. Omitted fields carry over from the unit's previous keyframe, except `waypoints`, `meleeWith`,
+ * `note` and `confidence`: confidence never carries over; it defaults to 'reconstructed' in `kf` and to
+ * ESTIMATED in `hold`/`holdAll`/`fillGaps` and the en-route legs of `march`.
+ */
 export interface KfIn {
   pos?: Vec;
   facing?: number;
@@ -103,13 +115,26 @@ export class TrackBuilder {
     this.day = meta.start.slice(0, 10);
   }
 
-  /** "13:05" -> "1815-06-18T13:05" (the battle's first day). */
-  iso(hhmm: string): string {
-    return `${this.day}T${hhmm}`;
+  /**
+   * A battle time (`Time`) as an ISO local time. Accepted forms:
+   * - `"13:05"` (or `"13:05:30"`): on the battle's first day (the date of `meta.start`);
+   * - `"+1d 06:00"`: that clock time N days after the first day (multi-day battles);
+   * - `"1813-10-18T06:00"`: a full ISO local time, used as is.
+   */
+  iso(time: Time): string {
+    if (ISO_RE.test(time)) return time;
+    const m = DAY_RE.exec(time);
+    if (!m) throw new Error(`bad time '${time}': use HH:MM, +Nd HH:MM or YYYY-MM-DDTHH:MM`);
+    const days = m[1] ? Number(m[1]) : 0;
+    if (!days) return `${this.day}T${m[2]}`;
+    const d = new Date(`${this.day}T00:00Z`);
+    d.setUTCDate(d.getUTCDate() + days);
+    return `${d.toISOString().slice(0, 10)}T${m[2]}`;
   }
 
-  minutes(hhmm: string): number {
-    return toMinutes(this.meta, this.iso(hhmm));
+  /** Battle-minutes (from `meta.start`) of a `Time`. */
+  minutes(time: Time): number {
+    return toMinutes(this.meta, this.iso(time));
   }
 
   node(id: string): OobNode {
@@ -131,7 +156,7 @@ export class TrackBuilder {
   }
 
   /** Latest keyframe at or before `hhmm` (or the latest overall). */
-  last(id: string, hhmm?: string): Keyframe | undefined {
+  last(id: string, hhmm?: Time): Keyframe | undefined {
     const list = this.tracks.get(id) ?? [];
     const m = hhmm === undefined ? Infinity : this.minutes(hhmm);
     let found: Keyframe | undefined;
@@ -139,8 +164,8 @@ export class TrackBuilder {
     return found;
   }
 
-  /** Add a keyframe. Fields left out carry over from the previous keyframe of the unit. */
-  kf(id: string, hhmm: string, k: KfIn): this {
+  /** Add a keyframe. Fields left out carry over from the previous keyframe of the unit (see KfIn). */
+  kf(id: string, hhmm: Time, k: KfIn): this {
     const node = this.node(id);
     const t = this.iso(hhmm);
     const m = toMinutes(this.meta, t);
@@ -160,7 +185,7 @@ export class TrackBuilder {
       state,
       men: Math.round(k.men ?? prev?.men ?? node.men),
       morale: k.morale ?? prev?.morale ?? 80,
-      confidence: k.confidence ?? prev?.confidence ?? 'reconstructed',
+      confidence: k.confidence ?? 'reconstructed',
       sourceRefs: [...need(k.src ?? prev?.sourceRefs, 'src')],
     };
     if (k.waypoints?.length) kf.waypoints = k.waypoints.map((p) => [p[0], p[1]] as Vec);
@@ -177,12 +202,12 @@ export class TrackBuilder {
   }
 
   /** Stay put (position from the previous keyframe); other fields may change. */
-  hold(id: string, hhmm: string, k: KfIn = {}): this {
+  hold(id: string, hhmm: Time, k: KfIn = {}): this {
     return this.kf(id, hhmm, { confidence: ESTIMATED, ...k });
   }
 
   /** Every tracked unit whose last keyframe is before `hhmm` holds until then (estimated). */
-  holdAll(hhmm: string, filter: (id: string) => boolean = () => true): this {
+  holdAll(hhmm: Time, filter: (id: string) => boolean = () => true): this {
     const m = this.minutes(hhmm);
     for (const id of this.trackedIds()) {
       const list = this.tracks.get(id)!;
@@ -195,11 +220,16 @@ export class TrackBuilder {
   /**
    * Move from the unit's current position along `path` (the last point is the destination), leaving at `start`
    * and arriving at `end`. One keyframe per path vertex at times proportional to distance (rounded to the minute;
-   * a vertex that would share a minute becomes a waypoint). Columns face the way they go; artillery travels in
-   * column of route (gun line along the road), turning a minute after setting off and a minute before arriving.
-   * At `end` the unit takes `arrive` (facing, formation, state...).
+   * a vertex that would share a minute becomes a waypoint). The en-route keyframes are ESTIMATED; the arrival
+   * defaults to 'reconstructed'. At `end` the unit takes `arrive` (facing, formation, state...).
+   *
+   * Facing on the march: infantry and cavalry face the way they go. Artillery is a workaround: the renderer has
+   * no limbered/column-of-route formation, so a marching battery keeps formation 'battery' and is given
+   * facing = direction of travel + 90 deg, which lays its gun line along the road (guns spaced along the route,
+   * crews beside it) instead of sweeping a 20 m-per-gun front across the fields. It turns to travel facing one
+   * minute after `start` and to the arrival facing at `end` (the en-route legs end one minute before `end`).
    */
-  march(id: string, start: string, end: string, path: Vec[], arrive: KfIn & { facing: number; state: UnitState }, move: KfIn = {}): this {
+  march(id: string, start: Time, end: Time, path: Vec[], arrive: KfIn & { facing: number; state: UnitState }, move: KfIn = {}): this {
     const prev = this.last(id, start);
     if (!prev) throw new Error(`march: '${id}' has no keyframe before ${start}`);
     const arty = this.node(id).arm === 'artillery';
@@ -235,10 +265,10 @@ export class TrackBuilder {
 
   /** `kf` at a battle-minute instead of a clock string. */
   kfAt(id: string, m: number, k: KfIn): this {
-    return this.kf(id, this.isoAt(m).slice(11), k);
+    return this.kf(id, this.isoAt(m), k);
   }
 
-  event(hhmm: string, text: string, units: string[], confidence: Confidence, src: string[]): this {
+  event(hhmm: Time, text: string, units: string[], confidence: Confidence, src: string[]): this {
     for (const u of units) this.node(u);
     if (!src.length) throw new Error(`event @${hhmm}: sourceRefs required`);
     const t = this.iso(hhmm);
@@ -258,7 +288,7 @@ export class TrackBuilder {
    * ancestor (at each of the ancestor's keyframe times and at `hhmm`). Call before authoring the child, so it
    * never vanishes: track.ts hides a tracked unit before its first keyframe.
    */
-  detach(child: string, hhmm: string): this {
+  detach(child: string, hhmm: Time): this {
     if (this.has(child)) throw new Error(`detach: '${child}' already has a track`);
     let anc = this.nodes.get(child)?.parentId ?? null;
     while (anc && !this.has(anc)) anc = this.nodes.get(anc)!.parentId;
@@ -354,6 +384,11 @@ export class TrackBuilder {
   /**
    * Derive a parent's track from its children, all of which must be tracked: men-weighted centre, summed men,
    * the largest child's formation/state. Keyframes at every child keyframe time.
+   *
+   * The rolled-up position is a bookkeeping centroid for the unit card, the OOB tree and framing; it is not a
+   * place where troops stand (only leaves are drawn). With detached children (e.g. a Nassau battalion in
+   * Hougoumont and its brigade at Papelotte) it can lie in empty ground between them. Never use it as an anchor
+   * for other units.
    */
   rollUp(parent: string): this {
     const kids = this.node(parent).children ?? [];

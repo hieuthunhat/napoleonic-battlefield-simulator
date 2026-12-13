@@ -282,9 +282,13 @@
   },
   {
     "t": "1815-06-18T13:30",
-    "text": "D'Erlon's four divisions stand in columns on the inner brow behind the guns, ready to attack; Wellington pulls his most exposed battalions back behind the crest.",
+    "text": "D'Erlon's four divisions stand in columns on the inner brow behind the guns, ready to attack. Wellington draws the most exposed battalions of his right wing back under shelter of the crest; Bylandt's brigade, by Siborne's account, is still deployed on the exterior slope east of the chaussée.",
     "units": [
-      "fr-i-corps"
+      "fr-i-corps",
+      "br-1div-2bde-3gds-2",
+      "br-1div-1bde-1gds-3",
+      "br-3div-5bde",
+      "nl-2div-1bde"
     ],
     "confidence": "documented",
     "sourceRefs": [

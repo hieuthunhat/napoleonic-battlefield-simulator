@@ -25,7 +25,9 @@ export const GRAND_BATTERY = [
 ];
 const GB_START = 80; // first battery's centre, metres along GB_RIDGE from the chaussée
 const GB_SPACING = 135;
-const GB_SECOND_LINE = 40; // metres behind the crest for alternate batteries
+const GB_SECOND_LINE = 40;
+/** Time of the "Grand Battery in position" event: every battery's march must end by then. */
+const GB_IN_POSITION = '12:45'; // metres behind the crest for alternate batteries
 
 /** Point and facing on a deployment line: facing is the line's left (`left`) or right normal. */
 function onLine(poly: Vec[], s: number, side: 'left' | 'right'): { p: Vec; f: number } {
@@ -55,11 +57,11 @@ function allied(w: Waterloo): void {
     { id: 'br-1div-2bde-coldstream-2', pos: [1330, 2270], facing: 200, formation: 'column', morale: 85 },
     { id: 'br-1div-2bde-3gds-2', pos: [1460, 2210], facing: 200, formation: 'column', morale: 85 },
     { id: 'br-1div-1bde-1gds-3', pos: [1640, 2120], facing: 195, formation: 'column', morale: 85 },
-    { id: 'br-1div-1bde-1gds-2', pos: [1570, 2070], facing: 195, formation: 'column', morale: 85, note: 'In right rear of the 3rd Bn, on the reverse slope' },
+    { id: 'br-1div-1bde-1gds-2', pos: [1530, 2050], facing: 195, formation: 'column', morale: 85, note: 'In right rear of the 3rd Bn, on the reverse slope' },
     { id: 'br-1div-art-sandham', pos: [1450, 2300], facing: 200, formation: 'battery' },
     { id: 'br-1div-art-kuhlmann', pos: [1760, 2060], facing: 195, formation: 'battery' },
     // Hougoumont: Guards light companies relieved in the wood by the Nassauers and Hanoverians shortly before 11:30
-    { id: 'br-1div-2bde-ltcoys', pos: g.at('hg-west-lane'), facing: 225, formation: 'open-order', morale: 85, note: "Macdonell's light companies: buildings, gardens and the lane west of the buildings" },
+    { id: 'br-1div-2bde-ltcoys', pos: g.at('hg-house'), facing: 200, formation: 'garrison', morale: 85, note: "Macdonell's light companies (Coldstream and 3rd Guards) hold the buildings and gardens of Hougoumont, loopholed and with platforms along the walls" },
     { id: 'br-1div-1bde-ltcoys', pos: g.at('hg-great-orchard'), facing: 150, formation: 'open-order', morale: 85, note: "Saltoun's light companies in the great orchard" },
     { id: 'nl-2div-2bde-nassau2-1', pos: [1400, 2960], facing: 205, formation: 'open-order', morale: 75, note: '1/2nd Nassau holds the wood' },
     { id: 'br-3div-1hanbde-hougoumont', pos: [1545, 3075], facing: 190, formation: 'open-order', morale: 75, note: 'Hanoverian Feldjäger company and 100 men of Lüneburg in the wood' },
@@ -84,7 +86,7 @@ function allied(w: Waterloo): void {
     { id: 'br-5div-art-rogers', pos: [2800, 1665], facing: 170, formation: 'battery', confidence: ESTIMATED },
     { id: 'nl-2div-art-bijleveld', pos: [2960, 1630], facing: 170, formation: 'battery', note: 'Half the battery with Bylandt behind the hedge, half with the Nassauers west of the Papelotte lane' },
     { id: 'br-5div-9bde', pos: [2950, 1410], facing: 170, formation: 'line', note: 'Pack: 200 yards behind the Wavre road, left on the knoll behind Best' },
-    { id: 'br-6div-4hanbde', pos: [3150, 1520], facing: 165, formation: 'column', morale: 70 },
+    { id: 'br-6div-4hanbde', pos: [3180, 1475], facing: 165, formation: 'column', morale: 70, note: 'Best: Landwehr battalions of Lüneburg, Verden and Osterode in front line, Münden in reserve, behind the knoll' },
     { id: 'br-4div-art-rettberg', pos: [3140, 1610], facing: 165, formation: 'battery', note: 'On the knoll, a natural fieldwork' },
     { id: 'br-5div-5hanbde', pos: [3330, 1480], facing: 160, formation: 'column', morale: 70, note: 'Vincke: the left of the infantry, behind the junction of the Papelotte lane with the Wavre road' },
     { id: 'br-5div-art-braun', pos: [3330, 1580], facing: 160, formation: 'battery', confidence: ESTIMATED },
@@ -95,7 +97,7 @@ function allied(w: Waterloo): void {
     { id: 'al-cav-art-gardiner', pos: [3700, 1260], facing: 155, formation: 'battery', confidence: ESTIMATED },
     // Saxe-Weimar's brigade in the Smohain valley
     { id: 'nl-2div-2bde-nassau2-2', pos: [3650, 1700], facing: 170, formation: 'column', morale: 70, note: 'On the exterior slope west of the lane from Papelotte' },
-    { id: 'nl-2div-2bde-nassau2-3', pos: [3880, 1720], facing: 165, formation: 'column', morale: 70, note: "Its light company (Capt. Rettberg) holds Papelotte" },
+    { id: 'nl-2div-2bde-nassau2-3', pos: [4070, 1690], facing: 170, formation: 'garrison', morale: 70, note: "Papelotte farm. Siborne puts only this battalion's light company (Capt. Rettberg) in the farm and the rest on the slope west of the lane; with one OOB leaf the battalion is shown in the farm" },
     { id: 'nl-2div-2bde-oranjenassau-1', pos: rel(g.at('La Haie'), 10, -60), facing: 175, formation: 'garrison', morale: 70, note: 'Orange-Nassau holds La Haie and Smohain' },
     { id: 'nl-2div-2bde-oranjenassau-2', pos: g.at('Smohain'), facing: 180, formation: 'garrison', morale: 70 },
     { id: 'nl-2div-2bde-jager', pos: [4600, 1650], facing: 180, formation: 'open-order', morale: 70, confidence: ESTIMATED },
@@ -172,11 +174,17 @@ function french(w: Waterloo): void {
   const foy = onLine(R2, 920, 'right');
   placeRow(foy.p, foy.f, ['92-1', '92-2', '93-1', '93-2'].map((b) => ({ id: `fr-ii-9div-1bde-${b}`, formation: 'line' as const })), 12);
   add('fr-ii-9div-2bde', local(foy.p, foy.f, 0, 55), foy.f, 'line');
-  add('fr-ii-9div-art', local(foy.p, foy.f, 0, -60), foy.f, 'battery');
+  {
+    const o = onLine(R2, 1110, 'right');
+    add('fr-ii-9div-art', local(o.p, o.f, 0, -60), o.f, 'battery');
+  }
   const jer = onLine(R2, 1560, 'right');
   placeRow(jer.p, jer.f, ['1leg-1', '1leg-2', '1leg-3', '3lig-1', '3lig-2'].map((b) => ({ id: `fr-ii-6div-1bde-${b}`, formation: 'line' as const })), 12);
-  placeRow(local(jer.p, jer.f, 0, 55), jer.f, ['1lig-1', '1lig-2', '1lig-3', '2lig-1', '2lig-2', '2lig-3'].map((b) => ({ id: `fr-ii-6div-2bde-${b}`, formation: 'line' as const })), 12);
-  add('fr-ii-6div-art', local(onLine(R2, 1380, 'right').p, onLine(R2, 1380, 'right').f, 0, -60), onLine(R2, 1380, 'right').f, 'battery');
+  placeRow(local(jer.p, jer.f, 0, 55), jer.f, ['2lig-1', '2lig-2', '2lig-3', '1lig-1', '1lig-2', '1lig-3'].map((b) => ({ id: `fr-ii-6div-2bde-${b}`, formation: 'line' as const })), 12);
+  {
+    const o = onLine(R2, 1880, 'right');
+    add('fr-ii-6div-art', local(o.p, o.f, 0, -40), o.f, 'battery');
+  }
   // Piré across the Nivelles road, three deployed lines on the reverse slope; horse battery on the height by the road
   add('fr-ii-2cavdiv-1bde', [620, 3300], 20, 'line');
   add('fr-ii-2cavdiv-2bde', [645, 3365], 20, 'line');
@@ -202,17 +210,17 @@ function french(w: Waterloo): void {
   add('fr-vi-20div-art', [2350, 3560], 0, 'battery');
   add('fr-vi-art-horse', [2370, 3690], 0, 'battery');
   // Domon and Subervie in close column on the other side of the road, horse batteries on their right
-  add('fr-3cavdiv-1bde', [2640, 3240], 0, 'column');
-  add('fr-3cavdiv-2bde', [2640, 3320], 0, 'column');
-  add('fr-5cavdiv-1bde', [2640, 3420], 0, 'column');
-  add('fr-5cavdiv-2bde', [2640, 3510], 0, 'column');
-  add('fr-3cavdiv-art', [2770, 3280], 0, 'battery');
-  add('fr-5cavdiv-art', [2770, 3470], 0, 'battery');
+  add('fr-3cavdiv-1bde', [2760, 3240], 0, 'column');
+  add('fr-3cavdiv-2bde', [2760, 3320], 0, 'column');
+  add('fr-5cavdiv-1bde', [2760, 3420], 0, 'column');
+  add('fr-5cavdiv-2bde', [2760, 3510], 0, 'column');
+  add('fr-3cavdiv-art', [2890, 3280], 0, 'battery');
+  add('fr-5cavdiv-art', [2890, 3470], 0, 'battery');
 
   // The Imperial Guard in front of Rossomme: lines of battalions 20 yards apart, the chaussée between the two halves
   const guard = { morale: 95, confidence: ESTIMATED, note: undefined as string | undefined };
   const W = 2470;
-  const E = 2680;
+  const E = 2720;
   add('fr-guard-gren-3', [W, 3850], 0, 'column', { ...guard, note: 'Middle Guard; the order of the six lines is not given by Siborne' });
   add('fr-guard-chass-3', [E, 3850], 0, 'column', guard);
   add('fr-guard-gren-4', [W, 3905], 0, 'column', guard);
@@ -252,61 +260,66 @@ function hougoumont(w: Waterloo): void {
 
   // 11:25-11:35 Bauduin: the right of Jérôme's division advances on the SW boundary of the wood and extends into skirmishers
   for (const id of [L('1leg-1'), L('1leg-2'), L('1leg-3'), L('3lig-1'), L('3lig-2')]) b.hold(id, '11:25', { state: 'marching', formation: 'column', src: sib });
-  b.kf(L('1leg-1'), '11:35', { pos: [1265, 3010], facing: 50, formation: 'open-order', state: 'engaged', src: sib, note: 'The 1er Léger extends into a line of skirmishers against the wood' });
-  b.kf(L('1leg-2'), '11:35', { pos: [1320, 3100], facing: 45, formation: 'open-order', state: 'engaged', src: sib });
-  b.kf(L('1leg-3'), '11:35', { pos: [1430, 3185], facing: 30, formation: 'open-order', state: 'engaged', src: sib });
-  b.kf(L('3lig-1'), '11:35', { pos: [1185, 3175], facing: 40, state: 'holding', src: sib, note: 'Supporting column' });
-  b.kf(L('3lig-2'), '11:35', { pos: [1265, 3235], facing: 40, state: 'holding', src: sib });
+  b.kf(L('1leg-1'), '11:35', { confidence: 'reconstructed', pos: [1265, 3010], facing: 50, formation: 'open-order', state: 'engaged', src: sib, note: 'The 1er Léger extends into a line of skirmishers against the wood' });
+  b.kf(L('1leg-2'), '11:35', { confidence: 'reconstructed', pos: [1320, 3100], facing: 45, formation: 'open-order', state: 'engaged', src: sib });
+  b.kf(L('1leg-3'), '11:35', { confidence: 'reconstructed', pos: [1430, 3185], facing: 30, formation: 'open-order', state: 'engaged', src: sib });
+  b.kf(L('3lig-1'), '11:35', { confidence: 'reconstructed', pos: [1185, 3175], facing: 40, state: 'holding', src: sib, note: 'Supporting column' });
+  b.kf(L('3lig-2'), '11:35', { confidence: 'reconstructed', pos: [1265, 3235], facing: 40, state: 'holding', src: sib });
   b.hold(NAS, '11:33', { state: 'engaged', src: sib });
   b.hold(HAN, '11:33', { state: 'engaged', src: sib });
   // 11:50 into the wood, driving the Nassauers and Hanoverian riflemen
-  b.kf(L('1leg-1'), '11:50', { pos: [1340, 2990], men: 320, morale: 80, src: sib, note: 'Into the wood; General Bauduin is killed leading the brigade' });
-  b.kf(L('1leg-2'), '11:50', { pos: [1425, 3060], men: 320, src: sib });
-  b.kf(L('1leg-3'), '11:50', { pos: [1535, 3110], facing: 10, men: 325, src: sib });
-  b.kf(L('3lig-1'), '11:50', { pos: [1215, 3150], state: 'marching', src: sib });
-  b.kf(L('3lig-2'), '11:50', { pos: [1330, 3180], state: 'marching', src: sib });
+  b.kf(L('1leg-1'), '11:50', { confidence: 'reconstructed', pos: [1340, 2990], men: 320, morale: 80, src: sib, note: 'Into the wood; General Bauduin is killed leading the brigade' });
+  b.kf(L('1leg-2'), '11:50', { confidence: 'reconstructed', pos: [1425, 3060], men: 320, src: sib });
+  b.kf(L('1leg-3'), '11:50', { confidence: 'reconstructed', pos: [1535, 3110], facing: 10, men: 325, src: sib });
+  b.kf(L('3lig-1'), '11:50', { confidence: 'reconstructed', pos: [1215, 3150], state: 'marching', src: sib });
+  b.kf(L('3lig-2'), '11:50', { confidence: 'reconstructed', pos: [1330, 3180], state: 'marching', src: sib });
   b.hold(L('3lig-2'), '12:10', { state: 'marching', src: sib });
-  b.kf(NAS, '11:50', { pos: [1440, 2905], men: 820, morale: 60, src: sib, note: 'Driven back through the wood' });
-  b.kf(HAN, '11:50', { pos: [1585, 2965], facing: 210, men: 260, morale: 55, src: sib });
+  b.kf(NAS, '11:50', { confidence: 'reconstructed', pos: [1440, 2905], men: 820, morale: 60, src: sib, note: 'Driven back through the wood' });
+  b.kf(HAN, '11:50', { confidence: 'reconstructed', pos: [1585, 2965], facing: 210, men: 260, morale: 55, src: sib });
   // 11:55-12:05 the Guards light companies relieve them and clear much of the wood; Nassau to the garden, Hanoverians behind
   b.hold(SAL, '11:30', { state: 'holding', src: sib });
+  b.hold(SAL, '11:58', { src: sib });
   b.hold(MAC, '11:30', { state: 'holding', src: sib });
-  b.hold(MAC, '11:52', { src: sib });
-  b.kf(SAL, '12:00', { pos: [1545, 3010], facing: 190, state: 'engaged', src: sib, note: 'Saltoun dashes into the wood to relieve the Nassauers and Hanoverians' });
-  b.kf(MAC, '12:00', { pos: [1310, 2930], facing: 205, state: 'engaged', src: sib });
-  b.kf(NAS, '12:00', { pos: g.at('hg-garden'), facing: 151, formation: 'garrison', state: 'holding', men: 800, morale: 65, src: sib, note: 'Withdrawn into the walled garden; loopholes and platforms along the wall' });
-  b.kf(HAN, '12:00', { pos: g.at('hg-little-orchard'), facing: 190, formation: 'open-order', state: 'rallying', men: 240, morale: 50, waypoints: [[1610, 2800], [1520, 2640]], src: sib });
+  b.hold(MAC, '11:49', { src: sib });
+  b.kf(MAC, '11:55', { confidence: ESTIMATED, pos: g.at('hg-west-lane'), formation: 'open-order', facing: 205, state: 'marching', waypoints: [g.at('hg-north-gate'), [1215, 2752]], src: sib });
+  b.kf(SAL, '12:04', { confidence: 'reconstructed', pos: [1545, 3010], facing: 190, state: 'engaged', src: sib, note: 'Saltoun dashes into the wood to relieve the Nassauers and Hanoverians' });
+  b.kf(MAC, '12:00', { confidence: 'reconstructed', pos: [1310, 2930], facing: 205, state: 'engaged', src: sib, note: 'Into the wood with Saltoun; a few men stay in the buildings (not shown: one OOB leaf)' });
+  b.kf(NAS, '11:51', { confidence: ESTIMATED, formation: 'column', state: 'marching', src: sib });
+  b.kf(NAS, '11:56', { confidence: 'reconstructed', pos: g.at('hg-garden'), facing: 151, formation: 'garrison', state: 'holding', men: 800, morale: 65, src: sib, note: 'Withdrawn into the walled garden; loopholes and platforms along the wall' });
+  b.kf(HAN, '12:02', { confidence: 'reconstructed', pos: g.at('hg-little-orchard'), facing: 190, formation: 'open-order', state: 'rallying', men: 240, morale: 50, waypoints: [[1700, 2800], [1680, 2570], [1430, 2580]], src: sib });
   b.hold(HAN, '12:15', { state: 'holding', morale: 55, src: sib });
   b.hold(L('1leg-1'), '11:53', { src: sib });
-  b.kf(L('1leg-1'), '12:05', { pos: [1290, 3045], men: 305, morale: 70, src: sib, note: 'Checked and pushed back to the edge of the wood' });
-  b.kf(L('1leg-2'), '12:05', { pos: [1375, 3140], men: 305, morale: 70, src: sib });
-  b.kf(L('1leg-3'), '12:05', { pos: [1495, 3190], men: 310, morale: 70, src: sib });
+  b.kf(L('1leg-1'), '12:05', { confidence: 'reconstructed', pos: [1290, 3045], men: 305, morale: 70, src: sib, note: 'Checked and pushed back to the edge of the wood' });
+  b.kf(L('1leg-2'), '12:05', { confidence: 'reconstructed', pos: [1375, 3140], men: 305, morale: 70, src: sib });
+  b.kf(L('1leg-3'), '12:05', { confidence: 'reconstructed', pos: [1495, 3190], men: 310, morale: 70, src: sib });
   // 12:05-12:25 Jérôme sends Soye's brigade; part of Foy's division attacks the front (Gauthier)
   for (const n of ['1lig-1', '1lig-2', '1lig-3', '2lig-1', '2lig-2', '2lig-3']) b.hold(S(n), '12:05', { state: 'marching', formation: 'column', src: sib });
-  b.kf(S('1lig-1'), '12:25', { pos: [1260, 3115], facing: 30, state: 'engaged', src: sib, note: "Soye's brigade reinforces the attack on the wood" });
-  b.kf(S('1lig-2'), '12:25', { pos: [1410, 3080], facing: 20, state: 'engaged', src: sib });
-  b.kf(S('1lig-3'), '12:25', { pos: [1490, 3060], facing: 10, state: 'engaged', src: sib });
-  b.kf(S('2lig-1'), '12:25', { pos: [1150, 2935], facing: 45, formation: 'open-order', state: 'engaged', src: sib, note: 'Against the right (west) of the buildings' });
-  b.kf(S('2lig-2'), '12:25', { pos: [1125, 3040], facing: 40, state: 'holding', src: sib });
-  b.kf(S('2lig-3'), '12:25', { pos: [1200, 3110], facing: 40, state: 'holding', src: sib });
+  b.kf(S('1lig-1'), '12:25', { confidence: 'reconstructed', pos: [1260, 3115], facing: 30, state: 'engaged', src: sib, note: "Soye's brigade reinforces the attack on the wood" });
+  b.kf(S('1lig-2'), '12:25', { confidence: 'reconstructed', pos: [1410, 3080], facing: 20, state: 'engaged', src: sib });
+  b.hold(S('1lig-3'), '12:14', { src: sib });
+  b.kf(S('1lig-3'), '12:25', { confidence: 'reconstructed', pos: [1490, 3060], waypoints: [[1290, 3255], [1490, 3160]], facing: 10, state: 'engaged', src: sib });
+  b.kf(S('2lig-1'), '12:25', { confidence: 'reconstructed', pos: [1150, 2935], facing: 45, formation: 'open-order', state: 'engaged', src: sib, note: 'Against the right (west) of the buildings' });
+  b.kf(S('2lig-2'), '12:25', { confidence: 'reconstructed', pos: [1125, 3040], facing: 40, state: 'holding', src: sib });
+  b.kf(S('2lig-3'), '12:25', { confidence: 'reconstructed', pos: [1200, 3110], facing: 40, state: 'holding', src: sib });
   for (const n of ['92-1', '92-2', '93-1', '93-2']) b.hold(F(n), '12:05', { state: 'marching', formation: 'column', src: sib });
-  b.kf(F('92-1'), '12:25', { pos: [1690, 3010], facing: 330, formation: 'open-order', state: 'engaged', src: sib, note: "Part of Foy's division attacks the front of Hougoumont, east of the wood" });
-  b.kf(F('92-2'), '12:25', { pos: [1795, 2990], facing: 330, state: 'engaged', src: sib });
-  b.kf(F('93-1'), '12:25', { pos: [1740, 3110], facing: 330, state: 'holding', src: sib });
-  b.kf(F('93-2'), '12:25', { pos: [1830, 3080], facing: 330, state: 'holding', src: sib });
+  b.kf(F('92-1'), '12:25', { confidence: 'reconstructed', pos: [1690, 3010], facing: 330, formation: 'open-order', state: 'engaged', src: sib, note: "Part of Foy's division attacks the front of Hougoumont, east of the wood" });
+  b.kf(F('92-2'), '12:25', { confidence: 'reconstructed', pos: [1795, 2990], facing: 330, state: 'engaged', src: sib });
+  b.kf(F('93-1'), '12:25', { confidence: 'reconstructed', pos: [1740, 3110], facing: 330, state: 'holding', src: sib });
+  b.kf(F('93-2'), '12:25', { confidence: 'reconstructed', pos: [1830, 3080], facing: 330, state: 'holding', src: sib });
   // 12:20 the Guards light companies are driven out: Macdonell's to the lane and haystack west, Saltoun's to the orchard
-  b.kf(L('1leg-1'), '12:20', { pos: [1230, 3000], facing: 20, men: 300, morale: 75, src: sib });
-  b.kf(L('1leg-2'), '12:20', { pos: [1390, 2960], facing: 340, men: 300, morale: 75, src: sib });
-  b.kf(L('1leg-3'), '12:20', { pos: [1490, 2950], facing: 330, men: 305, morale: 75, src: sib });
+  b.kf(L('1leg-1'), '12:20', { confidence: 'reconstructed', pos: [1230, 3000], facing: 20, men: 300, morale: 75, src: sib });
+  b.kf(L('1leg-2'), '12:20', { confidence: 'reconstructed', pos: [1390, 2960], facing: 340, men: 300, morale: 75, src: sib });
+  b.kf(L('1leg-3'), '12:20', { confidence: 'reconstructed', pos: [1490, 2950], facing: 330, men: 305, morale: 75, src: sib });
   b.hold(L('3lig-1'), '12:08', { state: 'marching', src: sib });
-  b.kf(L('3lig-1'), '12:20', { pos: [1340, 3040], facing: 30, state: 'engaged', src: sib });
-  b.kf(L('3lig-2'), '12:20', { pos: [1440, 3030], facing: 20, state: 'engaged', src: sib });
-  b.kf(MAC, '12:20', { pos: g.at('hg-west-lane'), facing: 225, men: 190, src: sib, note: 'Forced out of the wood: into the lane west of the buildings and behind the haystack' });
-  b.kf(SAL, '12:20', { pos: g.at('hg-great-orchard'), facing: 160, men: 155, morale: 75, src: sib });
+  b.kf(L('3lig-1'), '12:20', { confidence: 'reconstructed', pos: [1340, 3040], facing: 30, state: 'engaged', src: sib });
+  b.kf(L('3lig-2'), '12:20', { confidence: 'reconstructed', pos: [1440, 3030], facing: 20, state: 'engaged', src: sib });
+  b.kf(MAC, '12:20', { confidence: 'reconstructed', pos: g.at('hg-west-lane'), facing: 225, men: 190, src: sib, note: 'Forced out of the wood: into the lane west of the buildings and behind the haystack' });
+  b.kf(MAC, '12:28', { confidence: ESTIMATED, formation: 'column', state: 'marching', men: 187, src: sib });
+  b.kf(SAL, '12:20', { confidence: 'reconstructed', pos: g.at('hg-great-orchard'), facing: 160, men: 155, morale: 75, src: sib });
   b.hold(NAS, '12:20', { state: 'engaged', src: sib });
   // 12:25 the rush on the garden: the loopholed wall thirty yards behind the hedge
-  b.kf(L('1leg-2'), '12:25', { pos: [1415, 2886], facing: 331, men: 290, src: sib, note: 'Rushes the garden and is cut down by fire from the loopholed wall' });
-  b.kf(L('1leg-3'), '12:25', { pos: [1525, 2823], facing: 331, men: 295, src: sib });
+  b.kf(L('1leg-2'), '12:25', { confidence: 'reconstructed', pos: [1415, 2886], facing: 331, men: 290, src: sib, note: 'Rushes the garden and is cut down by fire from the loopholed wall' });
+  b.kf(L('1leg-3'), '12:25', { confidence: 'reconstructed', pos: [1525, 2823], facing: 331, men: 295, src: sib });
   b.kf(L('1leg-2'), '12:40', { men: 255, morale: 50, state: 'wavering', confidence: ESTIMATED, src: sib });
   b.kf(L('1leg-3'), '12:40', { men: 265, morale: 55, confidence: ESTIMATED, src: sib });
   b.kf(NAS, '12:40', { men: 780, morale: 70, confidence: ESTIMATED, src: sib });
@@ -314,51 +327,51 @@ function hougoumont(w: Waterloo): void {
   b.kf(L('1leg-3'), '12:55', { pos: [1522, 2890], men: 260, confidence: ESTIMATED, src: sib });
 
   // 12:30-12:45 the north gate: Macdonell's men, outflanked, fall back into the yard; the French force the gate
-  b.kf(L('1leg-1'), '12:30', { pos: [1185, 2835], facing: 30, men: 295, src: sib, note: "Jérôme's light troops go round the right (west) of the buildings" });
-  b.kf(S('2lig-1'), '12:30', { pos: [1160, 2890], src: sib });
-  b.kf(MAC, '12:33', { pos: [1299, 2770], facing: 200, formation: 'garrison', men: 185, waypoints: [[1218, 2752], [1262, 2722]], src: sib, note: 'Outflanked, they withdraw into the great yard by the north gate and barricade it' });
-  b.kf(L('1leg-1'), '12:34', { pos: [1232, 2728], facing: 130, formation: 'column', waypoints: [[1208, 2752]], src: sa });
-  b.kf(L('1leg-1'), '12:36', { pos: [1252, 2731], meleeWith: [MAC], men: 290, src: sa, confidence: 'documented', note: 'The north gate is forced (traditionally by Sous-Lt Legros, "l\'Enfonceur", of the 1er Léger); the party inside is a few dozen men, not the battalion' });
+  b.kf(L('1leg-1'), '12:30', { confidence: 'reconstructed', pos: [1185, 2835], facing: 30, men: 295, src: sib, note: "Jérôme's light troops go round the right (west) of the buildings" });
+  b.kf(S('2lig-1'), '12:30', { confidence: 'reconstructed', pos: [1160, 2890], src: sib });
+  b.kf(MAC, '12:33', { confidence: 'reconstructed', pos: [1299, 2770], facing: 200, formation: 'garrison', state: 'holding', men: 185, waypoints: [[1218, 2752], [1262, 2722]], src: sib, note: 'Outflanked, they withdraw into the great yard by the north gate and barricade it' });
+  b.kf(L('1leg-1'), '12:34', { confidence: 'reconstructed', pos: [1232, 2728], facing: 130, formation: 'column', waypoints: [[1208, 2752]], src: sa });
+  b.kf(L('1leg-1'), '12:36', { pos: [1236, 2718], meleeWith: [MAC], men: 290, src: sa, confidence: 'documented', note: 'The north gate is forced (traditionally by Sous-Lt Legros, "l\'Enfonceur", of the 1er Léger); the party inside is a few dozen men, not the battalion' });
   b.kf(MAC, '12:36', { pos: [1297, 2767], meleeWith: [L('1leg-1')], src: sa, confidence: 'documented', note: 'Struggle in the north yard' });
-  b.kf(L('1leg-1'), '12:44', { meleeWith: [MAC], men: 262, src: sa, confidence: 'documented' });
-  b.kf(MAC, '12:44', { meleeWith: [L('1leg-1')], men: 178, src: sa, confidence: 'documented' });
-  b.kf(L('1leg-1'), '12:45', { pos: [1225, 2715], state: 'engaged', formation: 'open-order', facing: 330, morale: 60, src: sib, note: 'The gate is forced shut; every Frenchman inside is killed but a drummer boy' });
-  b.kf(MAC, '12:45', { pos: [1299, 2770], state: 'engaged', morale: 85, src: sib, note: 'Macdonell, Wyndham, Gooch, Hervey and Sgt Graham close the gate' });
+  b.kf(L('1leg-1'), '12:44', { meleeWith: [MAC], men: 262, src: sa, confidence: 'reconstructed' });
+  b.kf(MAC, '12:44', { meleeWith: [L('1leg-1')], men: 178, src: sa, confidence: 'reconstructed' });
+  b.kf(L('1leg-1'), '12:45', { confidence: 'reconstructed', pos: [1225, 2715], state: 'engaged', formation: 'open-order', facing: 330, morale: 60, src: sib, note: 'The gate is forced shut; every Frenchman inside is killed but a drummer boy' });
+  b.kf(MAC, '12:45', { confidence: 'reconstructed', pos: [1299, 2770], state: 'engaged', morale: 85, src: sib, note: 'Macdonell, Wyndham, Gooch, Hervey and Sgt Graham close the gate' });
   // 12:45-13:00 the skirmishers pass round the rear of Hougoumont, over the avenue, and shoot up Webber Smith's battery
-  b.kf(L('1leg-1'), '12:55', { pos: [1150, 2585], facing: 20, men: 255, waypoints: [[1170, 2690]], src: sib });
-  b.kf(S('2lig-1'), '12:45', { pos: [1175, 2790], facing: 60, src: sib });
-  b.kf(S('2lig-1'), '13:00', { pos: [1232, 2700], facing: 100, men: 520, src: sib, note: 'Supports gather by the wall of the farmyard and try the gate again' });
+  b.kf(L('1leg-1'), '12:55', { confidence: 'reconstructed', pos: [1150, 2585], facing: 20, men: 255, waypoints: [[1170, 2690]], src: sib });
+  b.kf(S('2lig-1'), '12:45', { confidence: 'reconstructed', pos: [1160, 2812], facing: 60, src: sib });
+  b.kf(S('2lig-1'), '13:00', { confidence: 'reconstructed', pos: [1232, 2700], facing: 100, men: 520, src: sib, note: 'Supports gather by the wall of the farmyard and try the gate again' });
   // Woodford's four companies of the Coldstream (no separate leaf: the battalion moves; 4 companies went at first)
-  b.hold(COLD, '12:52', { state: 'holding', src: sib });
-  b.kf(COLD, '13:05', { pos: [1185, 2480], facing: 195, formation: 'line', state: 'engaged', src: sib, note: "Woodford's four companies come down to check the skirmishers (only part of the battalion at this stage)" });
-  b.kf(L('1leg-1'), '13:05', { pos: [1160, 2640], facing: 10, formation: 'column', men: 250, morale: 50, src: sib, note: 'Falls back on the farmyard wall' });
-  b.kf(COLD, '13:12', { pos: [1180, 2585], src: sib, note: 'Woodford charges; the French give way at once' });
-  b.kf(L('1leg-1'), '13:12', { state: 'wavering', men: 245, morale: 40, src: sib });
-  b.kf(L('1leg-1'), '13:20', { pos: [1090, 2840], state: 'rallying', men: 240, morale: 40, waypoints: [[1110, 2740]], src: sib });
-  b.kf(S('2lig-1'), '13:12', { pos: [1205, 2712], state: 'wavering', men: 505, morale: 45, src: sib });
-  b.kf(S('2lig-1'), '13:20', { pos: [1150, 2950], state: 'rallying', facing: 40, men: 500, morale: 45, src: sib });
-  b.kf(COLD, '13:22', { pos: [1195, 2690], facing: 215, men: 935, src: sib, note: 'Part enters the farm by the side door in the lane; the rest hold the inclosures towards the Nivelles road' });
+  b.hold(COLD, '13:00', { state: 'holding', src: sib });
+  b.kf(COLD, '13:07', { confidence: 'reconstructed', pos: [1185, 2480], facing: 195, formation: 'line', state: 'engaged', src: sib, note: "Woodford's four companies come down to check the skirmishers (only part of the battalion at this stage)" });
+  b.kf(L('1leg-1'), '13:05', { confidence: 'reconstructed', pos: [1160, 2640], facing: 10, formation: 'column', men: 250, morale: 50, src: sib, note: 'Falls back on the farmyard wall' });
+  b.kf(COLD, '13:12', { confidence: 'reconstructed', pos: [1180, 2585], src: sib, note: 'Woodford charges; the French give way at once' });
+  b.kf(L('1leg-1'), '13:12', { confidence: 'reconstructed', state: 'wavering', men: 245, morale: 40, src: sib });
+  b.kf(L('1leg-1'), '13:20', { confidence: 'reconstructed', pos: [1090, 2840], state: 'rallying', men: 240, morale: 40, waypoints: [[1110, 2740]], src: sib });
+  b.kf(S('2lig-1'), '13:12', { confidence: 'reconstructed', pos: [1205, 2712], state: 'wavering', men: 505, morale: 45, src: sib });
+  b.kf(S('2lig-1'), '13:20', { confidence: 'reconstructed', pos: [1150, 2950], state: 'rallying', facing: 40, men: 500, morale: 45, src: sib });
+  b.kf(COLD, '13:22', { confidence: 'reconstructed', pos: [1195, 2690], facing: 215, men: 935, src: sib, note: 'Part enters the farm by the side door in the lane; the rest hold the inclosures towards the Nivelles road' });
   b.hold(L('1leg-1'), '13:30', { state: 'holding', morale: 45, src: sib });
   b.hold(S('2lig-1'), '13:30', { state: 'holding', morale: 50, src: sib });
-  b.kf(MAC, '13:10', { men: 176, src: sib, note: 'A grenadier climbing the gate is shot by Sgt Graham' });
+  b.kf(MAC, '13:10', { confidence: ESTIMATED, men: 176, src: sib, note: 'A grenadier climbing the gate is shot by Sgt Graham' });
 
   // 12:45-13:25 the great orchard: a column tries to turn the garden; Saltoun charges it; Foy's light troops push him back; he retakes the orchard
-  b.kf(L('3lig-2'), '12:45', { pos: [1615, 2810], facing: 330, formation: 'column', state: 'engaged', men: 470, src: sib, note: 'Debouching from the wood into the orchard to turn the garden' });
-  b.kf(SAL, '12:45', { facing: 170, src: sib });
-  b.kf(SAL, '12:50', { pos: [1585, 2745], state: 'engaged', men: 150, src: sib, note: 'Saltoun charges the head of the column and drives it back into the wood' });
-  b.kf(L('3lig-2'), '12:50', { state: 'wavering', men: 455, morale: 50, src: sib });
-  b.kf(L('3lig-2'), '12:58', { pos: [1510, 2985], state: 'rallying', men: 450, src: sib });
+  b.kf(L('3lig-2'), '12:45', { confidence: 'reconstructed', pos: [1615, 2810], facing: 330, formation: 'column', state: 'engaged', men: 470, src: sib, note: 'Debouching from the wood into the orchard to turn the garden' });
+  b.kf(SAL, '12:45', { confidence: 'reconstructed', facing: 170, src: sib });
+  b.kf(SAL, '12:50', { confidence: 'reconstructed', pos: [1585, 2745], state: 'engaged', men: 150, src: sib, note: 'Saltoun charges the head of the column and drives it back into the wood' });
+  b.kf(L('3lig-2'), '12:50', { confidence: 'reconstructed', state: 'wavering', men: 455, morale: 50, src: sib });
+  b.kf(L('3lig-2'), '12:58', { confidence: 'reconstructed', pos: [1510, 2985], waypoints: [[1600, 2905]], state: 'rallying', men: 450, src: sib });
   b.hold(L('3lig-2'), '13:15', { state: 'holding', morale: 55, src: sib });
-  b.kf(F('92-1'), '13:00', { pos: [1705, 2770], facing: 320, src: sib });
-  b.kf(F('92-1'), '13:10', { pos: [1690, 2640], facing: 290, men: 395, src: sib, note: "Foy's light troops creep along the eastern hedge of the inclosures" });
-  b.kf(F('92-2'), '13:00', { pos: [1720, 2860], facing: 320, formation: 'column', src: sib });
-  b.kf(F('92-2'), '13:10', { pos: [1640, 2790], state: 'engaged', men: 400, src: sib, note: 'Direct attack on the front of the orchard' });
-  b.kf(F('93-1'), '13:10', { pos: [1760, 2930], src: sib });
-  b.kf(SAL, '13:00', { pos: g.at('hg-great-orchard'), src: sib });
-  b.kf(SAL, '13:15', { pos: g.at('hg-hollow-way'), facing: 160, men: 135, morale: 60, src: sib, note: 'Gradually withdraws, tree by tree, to the hollow way in rear of the orchard' });
-  b.kf(SAL, '13:25', { pos: g.at('hg-orchard-front'), facing: 160, men: 130, morale: 75, src: sib, note: 'Reinforced by two companies of the 3rd Guards along the hedge, Saltoun clears the orchard and reoccupies its front hedge' });
-  b.kf(F('92-1'), '13:25', { pos: [1790, 2720], facing: 300, men: 385, morale: 55, src: sib, note: 'Driven down the outer hedge into the hollow' });
-  b.kf(F('92-2'), '13:25', { pos: [1700, 2880], formation: 'column', men: 385, morale: 55, src: sib });
+  b.kf(F('92-1'), '13:00', { confidence: 'reconstructed', pos: [1705, 2770], facing: 320, src: sib });
+  b.kf(F('92-1'), '13:10', { confidence: 'reconstructed', pos: [1690, 2640], facing: 290, men: 395, src: sib, note: "Foy's light troops creep along the eastern hedge of the inclosures" });
+  b.kf(F('92-2'), '13:00', { confidence: 'reconstructed', pos: [1720, 2860], facing: 320, formation: 'column', src: sib });
+  b.kf(F('92-2'), '13:10', { confidence: 'reconstructed', pos: [1640, 2790], state: 'engaged', men: 400, src: sib, note: 'Direct attack on the front of the orchard' });
+  b.kf(F('93-1'), '13:10', { confidence: 'reconstructed', pos: [1760, 2930], src: sib });
+  b.kf(SAL, '13:00', { confidence: 'reconstructed', pos: g.at('hg-great-orchard'), src: sib });
+  b.kf(SAL, '13:15', { confidence: 'reconstructed', pos: g.at('hg-hollow-way'), facing: 160, men: 135, morale: 60, src: sib, note: 'Gradually withdraws, tree by tree, to the hollow way in rear of the orchard' });
+  b.kf(SAL, '13:25', { confidence: 'reconstructed', pos: g.at('hg-orchard-front'), facing: 160, men: 130, morale: 75, src: sib, note: 'Reinforced by two companies of the 3rd Guards along the hedge, Saltoun clears the orchard and reoccupies its front hedge' });
+  b.kf(F('92-1'), '13:25', { confidence: 'reconstructed', pos: [1790, 2720], facing: 300, men: 385, morale: 55, src: sib, note: 'Driven down the outer hedge into the hollow' });
+  b.kf(F('92-2'), '13:25', { confidence: 'reconstructed', pos: [1700, 2880], formation: 'column', men: 385, morale: 55, src: sib });
 
   // batteries round Hougoumont
   b.hold('br-1div-art-sandham', '11:35', { state: 'engaged', src: sib, confidence: 'documented', note: "Sandham's battery fires the first Allied shot, a howitzer shell over a column moving on Hougoumont" });
@@ -368,26 +381,26 @@ function hougoumont(w: Waterloo): void {
   b.hold('fr-ii-5div-art', '11:45', { state: 'engaged', src: sib });
   b.hold('br-1div-art-kuhlmann', '11:45', { state: 'engaged', src: sib, confidence: ESTIMATED });
   b.hold('br-3div-art-lloyd', '11:45', { state: 'engaged', src: sib, confidence: ESTIMATED });
-  b.march('al-cav-art-bull', '11:35', '11:47', [[1580, 1900], [1560, 2230]], { facing: 195, state: 'engaged', src: sib, note: "Bull's howitzer troop, on the ridge in rear of the great orchard, shells the French out of the inclosures by the wood" }, { src: sib });
+  b.march('al-cav-art-bull', '11:35', '11:47', [[1585, 1900], [1580, 2120], [1560, 2230]], { facing: 195, state: 'engaged', src: sib, note: "Bull's howitzer troop, on the ridge in rear of the great orchard, shells the French out of the inclosures by the wood" }, { src: sib });
   // Kellermann's twelve horse guns pushed into the front line facing Hougoumont
   const lp = (s: number, back: number): Vec => {
     const o = onLine(R2, s, 'right');
     return local(o.p, o.f, 0, back);
   };
-  b.march('fr-iiicav-11div-art', '11:38', '11:52', [lp(1215, 150), lp(1215, 0), lp(1150, -70)], { facing: 25, state: 'engaged', src: sib, note: 'Kellermann pushes his horse artillery into the front line facing Hougoumont' }, { src: sib });
-  b.march('fr-iiicav-12div-art', '11:38', '11:50', [lp(600, 150), lp(600, 0), lp(740, -60)], { facing: 335, state: 'engaged', src: sib }, { src: sib });
+  b.march('fr-iiicav-11div-art', '11:38', '11:52', [lp(1270, 150), lp(1270, 0), lp(1230, -70)], { facing: 25, state: 'engaged', src: sib, note: 'Kellermann pushes his horse artillery into the front line facing Hougoumont' }, { src: sib });
+  b.march('fr-iiicav-12div-art', '11:38', '11:50', [lp(600, 150), lp(600, 0), lp(660, -80)], { facing: 335, state: 'engaged', src: sib }, { src: sib });
   // Piré's horse battery duels with Bull, then Bolton, Sympher and Webber Smith
   b.hold('fr-ii-2cavdiv-art', '11:55', { state: 'engaged', src: sib });
   b.hold('br-2div-art-bolton', '12:05', { state: 'engaged', src: sib, note: "Two guns under Napier first, then the whole battery, fire up the valley at Jérôme's columns" });
   b.hold('br-2div-art-sympher', '12:08', { state: 'engaged', src: sib });
   b.hold('al-cav-art-webbersmith', '12:00', { state: 'engaged', src: sib });
   b.march('al-cav-art-webbersmith', '12:08', '12:20', [[1000, 2165], [1170, 2170], [1235, 2395]], { facing: 200, state: 'engaged', src: sib, note: 'Moves across the Nivelles road to the front of the extreme right of the first line' }, { src: sib });
-  b.kf('al-cav-art-webbersmith', '12:56', { state: 'wavering', men: 160, morale: 45, src: sib, note: 'Skirmishers in the broken ground and high corn below kill gunners and horses' });
-  b.kf('al-cav-art-webbersmith', '13:02', { pos: [1185, 2290], state: 'rallying', men: 155, morale: 50, src: sib, note: 'Withdrawn into a hollow way leading to the Nivelles road to refit' });
+  b.kf('al-cav-art-webbersmith', '12:56', { confidence: 'reconstructed', state: 'wavering', men: 160, morale: 45, src: sib, note: 'Skirmishers in the broken ground and high corn below kill gunners and horses' });
+  b.kf('al-cav-art-webbersmith', '13:02', { confidence: 'reconstructed', pos: [1185, 2290], state: 'rallying', men: 155, morale: 50, src: sib, note: 'Withdrawn into a hollow way leading to the Nivelles road to refit' });
   b.hold('al-cav-art-webbersmith', '13:20', { state: 'holding', morale: 60, src: sib });
   // Adam moves up to the plateau when the attack on Hougoumont begins
   b.hold('br-2div-3bde', '11:35', { state: 'marching', src: sib });
-  b.kf('br-2div-3bde', '11:50', { pos: [1180, 1830], facing: 205, state: 'holding', src: sib, note: 'Advanced beyond the cross road onto the plateau overlooking the Nivelles road' });
+  b.kf('br-2div-3bde', '11:50', { confidence: 'reconstructed', pos: [1180, 1830], facing: 205, state: 'holding', src: sib, note: 'Advanced beyond the cross road onto the plateau overlooking the Nivelles road' });
 }
 
 function grandBatteryAndDerlon(w: Waterloo): void {
@@ -397,12 +410,17 @@ function grandBatteryAndDerlon(w: Waterloo): void {
   // The batteries leave their stations from noon, in column of route. The Guard 12-pdrs and Lobau's come up the
   // chaussée from behind Rossomme (between the halves of the Guard, then between Lobau and Domon, past La Belle
   // Alliance); Reille's crosses behind Bachelu's front; I Corps' batteries come straight forward.
-  const road: Vec[] = [[2585, 4240], [2577, 3950], [2560, 3450], [2548, 3150], [2559, 3000], [2552, 2760]];
+  // the Brussels-Charleroi chaussée (features.geojson road-brussels-charleroi), Rossomme to La Belle Alliance
+  const road: Vec[] = [
+    [2610, 4222], [2618, 4183], [2633, 4012], [2627, 3922], [2645, 3781], [2649, 3710], [2653, 3632], [2656, 3426],
+    [2646, 3365], [2643, 3215], [2635, 3162], [2631, 3070], [2612, 2938], [2619, 2898], [2608, 2841],
+  ];
+  const fromRoad = (y: number): Vec[] => road.filter((q) => q[1] <= y);
   const routes: Record<string, { start: string; end: string; via: Vec[] }> = {
-    'fr-vi-art-12pdr': { start: '11:52', end: '12:24', via: [[2440, 3462], ...road.slice(2)] },
-    'fr-guard-art-12pdr2': { start: '11:44', end: '12:32', via: road },
-    'fr-guard-art-12pdr1': { start: '11:51', end: '12:39', via: road },
-    'fr-guard-art-12pdr3': { start: '11:58', end: '12:46', via: road },
+    'fr-vi-art-12pdr': { start: '11:46', end: '12:16', via: [[2440, 3470], [2600, 3470], ...fromRoad(3440)] },
+    'fr-guard-art-12pdr2': { start: '11:42', end: '12:30', via: road },
+    'fr-guard-art-12pdr3': { start: '11:48', end: '12:36', via: road },
+    'fr-guard-art-12pdr1': { start: '11:55', end: '12:43', via: [[2400, 4262], ...road] },
     'fr-i-art-12pdr': { start: '12:02', end: '12:28', via: [] },
     'fr-ii-art-12pdr': { start: '12:02', end: '12:34', via: [[2250, 2930], [2470, 2760]] },
   };
@@ -413,13 +431,14 @@ function grandBatteryAndDerlon(w: Waterloo): void {
     const { p: crest } = along(GB_RIDGE, s);
     const f = bearing(crest, [crest[0] - 60, 1650]);
     const p = i % 2 ? local(crest, f, 0, GB_SECOND_LINE) : crest;
-    const r = routes[id] ?? { start: '12:10', end: '12:35', via: [] };
+    const r = routes[id] ?? { start: '12:10', end: '12:35', via: [] as Vec[] };
     const guard = id.startsWith('fr-guard');
+    if (b.minutes(r.end) > b.minutes(GB_IN_POSITION)) throw new Error(`${id} arrives after the 'in position' event`);
     b.march(id, r.start, r.end, [...r.via, p], {
       facing: f, state: 'holding', confidence: guard ? ESTIMATED : 'reconstructed', src: sa,
       note: i === 0 ? 'The Grand Battery forms on the intervening ridge, left on the Charleroi road (Siborne counts 74 guns; the ~80-gun account with three Guard 12-pdr companies is followed here)' : undefined,
     }, { src: sa });
-    b.kf(id, '13:00', { state: 'engaged', morale: 85, src: sa, note: i === 0 ? 'The Grand Battery opens on the Allied centre and left' : undefined });
+    b.kf(id, '13:00', { confidence: 'reconstructed', state: 'engaged', morale: 85, src: sa, note: i === 0 ? 'The Grand Battery opens on the Allied centre and left' : undefined });
     b.kf(id, '13:30', { men: b.node(id).men - 5, confidence: ESTIMATED, src: sa });
   });
 
@@ -450,14 +469,16 @@ function grandBatteryAndDerlon(w: Waterloo): void {
       b.hold(id, '12:50', { state: 'marching', src: sib });
     }
     const t2 = lead ? '13:00' : '13:10';
-    b.kf(id, t2, { pos, facing: f, state: 'forming-up', src: sib, note: id === 'fr-i-1div-1bde' ? "Quiot's brigade forms by the chaussée to attack La Haye Sainte" : undefined });
+    b.kf(id, t2, { pos, facing: f, state: 'forming-up', confidence: 'reconstructed', src: sib, note: id === 'fr-i-1div-1bde' ? "Quiot's brigade forms by the chaussée to attack La Haye Sainte" : undefined });
     b.hold(id, '13:30', { morale: 85, src: sib, confidence: 'reconstructed', note: id === 'fr-i-2div-1bde' ? 'Formed in columns of deployed battalions behind the guns, ready to advance' : undefined });
   }
   // Allied guns answer; the most exposed battalions suffer
   for (const id of ['al-reserve-art-ross', 'br-5div-art-rogers', 'nl-2div-art-bijleveld', 'br-4div-art-rettberg', 'br-5div-art-braun']) {
     b.hold(id, '13:02', { state: 'engaged', confidence: ESTIMATED, src: sib });
   }
-  b.kf('nl-2div-1bde', '13:30', { men: 2440, morale: 55, confidence: ESTIMATED, src: sib, note: 'Under the Grand Battery on the exterior slope' });
+  // losses start when the Grand Battery opens: hold men and morale until 13:00
+  for (const id of ['nl-2div-1bde', 'br-5div-8bde', 'br-5div-9bde', 'br-6div-4hanbde', 'nl-2div-art-bijleveld']) b.hold(id, '13:00', { src: sib });
+  b.kf('nl-2div-1bde', '13:30', { men: 2440, morale: 55, confidence: ESTIMATED, src: sib, note: "Still deployed on the exterior slope under the Grand Battery (Siborne). Modern research (e.g. de Wit) holds that Bylandt had already been drawn back behind the hedge of the Ohain road; Siborne's position is followed" });
   b.kf('br-5div-8bde', '13:30', { men: 1895, confidence: ESTIMATED, src: sib });
   b.kf('br-5div-9bde', '13:30', { men: 1672, confidence: ESTIMATED, src: sib });
   b.kf('br-6div-4hanbde', '13:30', { men: 2565, confidence: ESTIMATED, src: sib });
@@ -468,6 +489,10 @@ function rightFlankAndOutposts(w: Waterloo): void {
   const { b } = w;
   const sib = src('siborne');
   // ~12:00 a French cavalry reconnaissance from the low ground by Papelotte; Best forms squares
+  b.hold('br-6div-4hanbde', '11:56', { src: sib });
+  b.kf('br-6div-4hanbde', '11:58', { confidence: 'reconstructed', formation: 'square', src: sib, note: 'Best forms battalion squares against the French cavalry (one OOB leaf: shown as one square)' });
+  b.hold('br-6div-4hanbde', '12:08', { src: sib });
+  b.kf('br-6div-4hanbde', '12:10', { confidence: 'reconstructed', formation: 'column', src: sib, note: 'The cavalry gone, back into column' });
   b.hold('fr-i-1cavdiv-1bde', '11:48', { state: 'marching', formation: 'column', src: sib });
   b.kf('fr-i-1cavdiv-1bde', '12:00', { pos: [3470, 1860], facing: 320, state: 'holding', waypoints: [[3920, 2060]], confidence: ESTIMATED, src: sib, note: 'A strong reconnaissance to see whether the knoll held by Best and Rettberg is entrenched' });
   b.kf('fr-i-1cavdiv-1bde', '12:05', { state: 'marching', confidence: ESTIMATED, src: sib });
@@ -475,8 +500,8 @@ function rightFlankAndOutposts(w: Waterloo): void {
   // ~13:00 Domon and Subervie sent to the right, towards the Wood of Paris (they arrive in phase 2)
   // in parallel lanes, eastward behind Milhaud and the Guard light cavalry; artillery in column of route
   const lanes: [string, number][] = [
-    ['fr-3cavdiv-1bde', 900], ['fr-3cavdiv-2bde', 900], ['fr-3cavdiv-art', 900],
-    ['fr-5cavdiv-1bde', 900], ['fr-5cavdiv-2bde', 900], ['fr-5cavdiv-art', 900],
+    ['fr-3cavdiv-1bde', 800], ['fr-3cavdiv-2bde', 800], ['fr-3cavdiv-art', 800],
+    ['fr-5cavdiv-1bde', 800], ['fr-5cavdiv-2bde', 800], ['fr-5cavdiv-art', 800],
   ];
   for (const [id, dx] of lanes) {
     const arty = b.node(id).arm === 'artillery';
@@ -503,7 +528,7 @@ function events(w: Waterloo): void {
   b.event('12:25', 'French skirmishers rush what they take for the garden hedge and are cut down by fire from the loopholed garden wall thirty yards beyond it.', ['fr-ii-6div-1bde', 'nl-2div-2bde-nassau2-1'], 'documented', sib);
   b.event('12:36', "Outflanked west of the buildings, Macdonell's men fall back into the great yard by the north gate. The French force the gate (by tradition led by Sous-Lieutenant Legros of the 1er Léger) and a desperate struggle follows in the yard.", ['fr-ii-6div-1bde-1leg-1', 'br-1div-2bde-ltcoys'], 'documented', sa);
   b.event('12:45', 'Macdonell, Wyndham, Gooch, Hervey and Sergeant Graham of the Coldstream force the north gate shut. The Frenchmen inside are killed, all but a drummer boy.', ['br-1div-2bde-ltcoys', 'fr-ii-6div-1bde-1leg-1'], 'documented', sa);
-  b.event('12:45', 'The Grand Battery is in position on the ridge east of the Charleroi road, 600 to 800 yards from the Allied line, with the 12-pounders on the left by the road.', ['fr-i-art-12pdr', 'fr-ii-art-12pdr', 'fr-vi-art-12pdr', 'fr-guard-art-12pdr1', 'fr-guard-art-12pdr2', 'fr-guard-art-12pdr3', 'fr-i-1div-art', 'fr-i-2div-art', 'fr-i-3div-art', 'fr-i-4div-art'], 'reconstructed', sa);
+  b.event(GB_IN_POSITION, 'The Grand Battery is in position on the ridge east of the Charleroi road, 600 to 800 yards from the Allied line, with the 12-pounders on the left by the road.', ['fr-i-art-12pdr', 'fr-ii-art-12pdr', 'fr-vi-art-12pdr', 'fr-guard-art-12pdr1', 'fr-guard-art-12pdr2', 'fr-guard-art-12pdr3', 'fr-i-1div-art', 'fr-i-2div-art', 'fr-i-3div-art', 'fr-i-4div-art'], 'reconstructed', sa);
   b.event('12:50', 'Lord Saltoun charges the head of a French column debouching from the wood into the great orchard and drives it back.', ['br-1div-1bde-ltcoys', 'fr-ii-6div-1bde-3lig-2'], 'documented', sib);
   b.event('12:56', "French skirmishers who have passed round the rear of Hougoumont shoot up Webber Smith's horse battery from the broken ground and high corn; it pulls back into a hollow way to refit.", ['fr-ii-6div-1bde-1leg-1', 'al-cav-art-webbersmith'], 'documented', sib);
   b.event('13:00', "Napoleon makes out troops near Saint-Lambert: Bülow's advance guard. Domon and Subervie are sent to the right, and Soult adds a postscript to his 1 p.m. letter urging Grouchy to come on.", ['fr-3cavdiv', 'fr-5cavdiv', 'pr-iv-corps'], 'documented', src('sibHof'));
@@ -512,7 +537,24 @@ function events(w: Waterloo): void {
   b.event('13:10', "The French supports try the north gate again; a grenadier who climbs it is shot by Sergeant Graham.", ['fr-ii-6div-2bde-2lig-1', 'br-1div-2bde-ltcoys'], 'documented', sib);
   b.event('13:15', "Foy's light troops creep along the eastern hedge while others attack the orchard in front; Saltoun falls back tree by tree to the hollow way. Two companies of the 3rd Guards come down the hedge to help him.", ['fr-ii-9div-1bde', 'br-1div-1bde-ltcoys'], 'documented', sib);
   b.event('13:25', "Saltoun retakes the great orchard. The orchard's front hedge, the garden wall, the lane and the avenue are now Hougoumont's outer line.", ['br-1div-1bde-ltcoys', 'fr-ii-9div-1bde'], 'documented', sib);
-  b.event('13:30', "D'Erlon's four divisions stand in columns on the inner brow behind the guns, ready to attack; Wellington pulls his most exposed battalions back behind the crest.", ['fr-i-corps'], 'documented', sib);
+  b.event('13:30', "D'Erlon's four divisions stand in columns on the inner brow behind the guns, ready to attack. Wellington draws the most exposed battalions of his right wing back under shelter of the crest; Bylandt's brigade, by Siborne's account, is still deployed on the exterior slope east of the chaussée.", ['fr-i-corps', ...RIGHT_WING_PULLBACK.map((r) => r[0]), 'nl-2div-1bde'], 'documented', sib);
+}
+
+/** Front-line battalions of the right wing drawn back behind the crest (Siborne ch. XI): id, metres back. */
+const RIGHT_WING_PULLBACK: [string, number][] = [
+  ['br-1div-2bde-3gds-2', 60], ['br-1div-1bde-1gds-3', 60], ['br-3div-5bde', 60],
+];
+
+function rightWingPullBack(w: Waterloo): void {
+  const { b } = w;
+  for (const [id, back] of RIGHT_WING_PULLBACK) {
+    const k = b.last(id)!;
+    b.hold(id, '13:20', { src: src('siborne') });
+    b.kf(id, '13:30', {
+      pos: local(k.pos as Vec, k.facing, 0, back), confidence: 'reconstructed', src: src('siborne'),
+      note: 'Withdrawn under shelter of the crest from the cannonade (Siborne: about half past one or a quarter to two)',
+    });
+  }
 }
 
 export function phase1(w: Waterloo): void {
@@ -521,6 +563,7 @@ export function phase1(w: Waterloo): void {
   hougoumont(w);
   grandBatteryAndDerlon(w);
   rightFlankAndOutposts(w);
+  rightWingPullBack(w);
   events(w);
   // everyone on the field holds to the end of the phase
   w.b.holdAll('13:30');

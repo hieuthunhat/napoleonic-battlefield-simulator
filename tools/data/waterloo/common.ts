@@ -46,6 +46,7 @@ export function waterlooGeo(inp: Inputs): Geo {
   const g = new Geo(inp.meta.extent, inp.places);
   g.define('crossroads', g.ll(50.6803, 4.4117)); // Charleroi chaussée x Ohain road (task-15 report)
   g.define('hg-north-gate', [1271, 2743]); // mid north side of the Hougoumont farm compound
+  g.define('hg-house', [1300, 2770]); // the great yard and château: a garrison here stays clear of the buildings
   g.define('hg-garden', [1426, 2770]); // inside the walled great garden
   g.define('hg-great-orchard', [1565, 2670]);
   g.define('hg-orchard-front', [1598, 2735]); // just inside the orchard's south (front) hedge
