@@ -22,11 +22,13 @@ import { loadWoods, woodCheck, type WoodAllowance, type WoodIssue } from '../lib
 import { BATTLE_DIR, loadInputs, Borodino, type Inputs } from './common';
 import { phase1, PHASE1_ROLLUPS, PHASE1_WOODS } from './phase1';
 import { phase2, PHASE2_ROLLUPS, phase2Woods } from './phase2';
+import { phase3, PHASE3_ROLLUPS, phase3Woods } from './phase3';
 
 /** Phase scripts in order, with the end of the time span each covers and the units each allows in a wood. */
 export const PHASES: { name: string; end: string; run: (w: Borodino) => void; rollUps: string[]; woods: () => WoodAllowance[] }[] = [
   { name: 'phase 1', end: '08:00', run: phase1, rollUps: PHASE1_ROLLUPS, woods: () => PHASE1_WOODS },
   { name: 'phase 2', end: '11:00', run: phase2, rollUps: PHASE2_ROLLUPS, woods: phase2Woods },
+  { name: 'phase 3', end: '14:00', run: phase3, rollUps: PHASE3_ROLLUPS, woods: phase3Woods },
 ];
 
 export function generate(inp: Inputs = loadInputs()): { tracks: Tracks; events: BattleEvent[]; w: Borodino } {

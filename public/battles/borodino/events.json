@@ -458,5 +458,199 @@
     "sourceRefs": [
       "mikaberidze"
     ]
+  },
+  {
+    "t": "1812-09-07T11:00",
+    "text": "Napoleon sends Friant's division of Davout's corps against Semyonovskoye, with what is left of Ney's and Davout's infantry on its flanks and Murat's cavalry behind it.",
+    "units": [
+      "fr-33e-1",
+      "fr-48e-1",
+      "fr-iii-25div-inf"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "mikaberidze"
+    ]
+  },
+  {
+    "t": "1812-09-07T11:00",
+    "text": "Uvarov's I Cavalry Corps and Platov's Cossacks set off to turn the French left; Uvarov fords the Kolocha after 11 o'clock.",
+    "units": [
+      "ru-1cav-1bde",
+      "ru-1cav-2bde",
+      "ru-1cav-3bde",
+      "ru-platov-sep"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "mikaberidze",
+      "foord"
+    ]
+  },
+  {
+    "t": "1812-09-07T11:00",
+    "text": "Baggovut's II Corps, on the march from the right, sends Eugen of Württemberg's 4th Division in behind the 2nd Army and Olsufiev's 17th Division on to Tuchkov at Utitsa.",
+    "units": [
+      "ru-ii-4div-1bde",
+      "ru-ii-17div-1bde"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "mikaberidze"
+    ]
+  },
+  {
+    "t": "1812-09-07T11:30",
+    "text": "Uvarov's cavalry comes down on the Voina north of Borodino. Delzons' 84e Ligne, the 8e Léger and the Croatian regiment form squares.",
+    "units": [
+      "ru-1cav-3bde",
+      "fr-84e-1",
+      "fr-8leger",
+      "fr-iv-13div-1bde-cro"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "mikaberidze",
+      "foord"
+    ]
+  },
+  {
+    "t": "1812-09-07T11:35",
+    "text": "Friant's 33e and 48e storm Semyonovskoye, its houses long since pulled down for the earthworks, and fight the 2nd Grenadier Division hand to hand on the edge of the ravine. Friant is wounded.",
+    "units": [
+      "fr-33e-2",
+      "fr-48e-1",
+      "fr-48e-2",
+      "ru-viii-2grdiv-1bde",
+      "ru-viii-2grdiv-2bde",
+      "ru-viii-2grdiv-3bde"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "mikaberidze"
+    ]
+  },
+  {
+    "t": "1812-09-07T11:38",
+    "text": "Poniatowski takes the Utitsa kurgan. Tuchkov I leads the Pavlovsk Grenadiers back onto it with the bayonet and is mortally wounded; the Poles are thrown off.",
+    "units": [
+      "fr-v-16div-1bde",
+      "ru-iii-1grdiv-2bde"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "mikaberidze",
+      "foord"
+    ]
+  },
+  {
+    "t": "1812-09-07T11:46",
+    "text": "The Life Guard Cossacks charge the squares without orders and lose heavily; a second attempt by the Elisavetgrad Hussars fares no better.",
+    "units": [
+      "ru-1cav-2bde",
+      "ru-1cav-3bde",
+      "fr-84e-1"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "mikaberidze",
+      "foord"
+    ]
+  },
+  {
+    "t": "1812-09-07T11:50",
+    "text": "Semyonovskoye is lost. Konovnitsyn takes the 2nd Army back some 500 m to the high ground east of the village, beyond the Semyonovka ravine; the Izmailovsky and Lithuanian Guard form squares there.",
+    "units": [
+      "ru-viii-2grdiv-1bde",
+      "ru-iii-3div-1bde",
+      "ru-lg-izmailovsky-1",
+      "ru-lg-lithuanian-1"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "mikaberidze",
+      "foord"
+    ]
+  },
+  {
+    "t": "1812-09-07T12:00",
+    "text": "Platov's Cossacks ford the Voina above Bezzubovo and come down into the French rear, among the trains and the Italian infantry. Eugène hurries back across the Kolocha with Broussier's division, and the attack on the Kurgan battery is put off.",
+    "units": [
+      "ru-platov-1bde",
+      "fr-iv-itg-inf",
+      "fr-iv-14div-2bde"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "mikaberidze",
+      "foord"
+    ]
+  },
+  {
+    "t": "1812-09-07T12:08",
+    "text": "Latour-Maubourg's cuirassiers, the Saxons in front, charge the Guard squares three times. Each time they pull up short under the fire of the faces and go about.",
+    "units": [
+      "fr-saxon-gdc",
+      "fr-saxon-zastrow",
+      "fr-ivcav-7cuir-2bde",
+      "fr-pl-14cuir",
+      "ru-lg-izmailovsky-1",
+      "ru-lg-izmailovsky-2"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "mikaberidze",
+      "foord"
+    ]
+  },
+  {
+    "t": "1812-09-07T12:30",
+    "text": "Uvarov, unwilling to throw his regulars at formed infantry, halts and sends to Kutuzov for orders.",
+    "units": [
+      "ru-1cav-1bde"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "mikaberidze",
+      "foord"
+    ]
+  },
+  {
+    "t": "1812-09-07T12:40",
+    "text": "Borozdin II's cuirassiers charge the Saxon cuirassiers in flank as they recoil from the third charge; the Saxons are badly cut up and go back across the ravine.",
+    "units": [
+      "ru-v-1cuir-2bde",
+      "fr-saxon-gdc",
+      "fr-saxon-zastrow"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "mikaberidze",
+      "foord"
+    ]
+  },
+  {
+    "t": "1812-09-07T12:45",
+    "text": "Ostermann-Tolstoy's IV Corps is ordered from the quiet right towards the centre; the Preobrazhensky and Semenovsky Guard stand behind Semyonovskoye under the French guns.",
+    "units": [
+      "ru-iv-11div-1bde",
+      "ru-v-gddiv-1bde"
+    ],
+    "confidence": "estimated",
+    "sourceRefs": [
+      "mikaberidze"
+    ]
+  },
+  {
+    "t": "1812-09-07T13:00",
+    "text": "Olsufiev's 17th Division joins the left at the Utitsa kurgan, where Baggovut takes command. Along the whole front a heavy cannonade follows while Napoleon waits for Eugène.",
+    "units": [
+      "ru-ii-17div-1bde",
+      "fr-v-16div-art"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "mikaberidze"
+    ]
   }
 ]

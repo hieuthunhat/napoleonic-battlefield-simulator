@@ -199,8 +199,8 @@ const frI = grp(
     ]),
     grp('fr-i-2div', '2nd Division', 'GdD Friant', [
       fi('fr-i-2div-1bde', '1st Brigade (15e Léger)', 5, { commander: 'GdB Dufour', guns: 4 }),
-      fi('fr-i-2div-2bde', '2nd Brigade (33e Ligne)', 5, { commander: 'GdB van Dedem van de Gelder', guns: 4 }),
-      fi('fr-i-2div-3bde', '3rd Brigade (48e Ligne)', 5, { commander: 'Col. Groisne', guns: 4 }),
+      grp('fr-i-2div-2bde', '2nd Brigade (33e Ligne)', 'GdB van Dedem van de Gelder', [frRegt('fr-33e', '33e Ligne', undefined, 5, 4)], { arm: 'infantry' }),
+      grp('fr-i-2div-3bde', '3rd Brigade (48e Ligne)', 'Col. Groisne', [frRegt('fr-48e', '48e Ligne', undefined, 5, 4)], { arm: 'infantry' }),
       fi('fr-i-2div-jn', '2/ and 3/Joseph Napoléon Regiment (Spanish)', 2, {
         commander: 'Col. de Tschudy',
         nation: 'Spain (Joseph Napoléon Regiment)',
@@ -296,7 +296,10 @@ const frIV = grp(
   [
     grp('fr-iv-13div', '13th Division', 'GdD Delzons', [
       grp('fr-iv-13div-1bde', '1st Brigade', 'GdB Huard de Saint-Aubin', [
-        fi('fr-iv-13div-1bde-fr', '8e Léger, 84e Ligne', 6, { guns: 4 }),
+        grp('fr-iv-13div-1bde-fr', '8e Léger, 84e Ligne', undefined, [
+          fi('fr-8leger', '8e Léger (2 battalions)', 2, { guns: 2 }),
+          frRegt('fr-84e', '84e Ligne', undefined, 4, 2),
+        ], { arm: 'infantry' }),
         fi('fr-iv-13div-1bde-cro', '1st Provisional Croatian Regiment', 2, { nation: 'Illyria (Croatia)', uniform: 'au-grenz' }),
       ]),
       grp('fr-iv-13div-2bde', '2nd Brigade (92e, 106e Ligne)', 'GdB Plauzonne', [
@@ -544,7 +547,10 @@ const ruIV = grp('ru-iv-corps', 'IV Infantry Corps', 'LG Count Alexander Osterma
 const ruV = grp('ru-v-corps', 'V (Guard) Corps', 'LG Nikolay Lavrov', [
   grp('ru-v-gddiv', 'Guard Infantry Division', 'LG Nikolay Lavrov', [
     ri('ru-v-gddiv-1bde', '1st Brigade (Life Guard Preobrazhensky, Life Guard Semenovsky)', 6, { commander: 'MG Baron Grigory Rosen I', ...G }),
-    ri('ru-v-gddiv-2bde', '2nd Brigade (Life Guard Izmailovsky, Life Guard Lithuanian)', 6, { commander: 'Col. Matvey Khrapovitsky', ...G }),
+    grp('ru-v-gddiv-2bde', '2nd Brigade (Life Guard Izmailovsky, Life Guard Lithuanian)', 'Col. Matvey Khrapovitsky', [
+      grp('ru-lg-izmailovsky', 'Life Guard Izmailovsky Regiment', 'Col. Matvey Khrapovitsky', [1, 2, 3].map((n) => ri(`ru-lg-izmailovsky-${n}`, `${n === 1 ? '1st' : n === 2 ? '2nd' : '3rd'} Battalion, Life Guard Izmailovsky`, 1, G)), { arm: 'infantry', ...G }),
+      grp('ru-lg-lithuanian', 'Life Guard Lithuanian Regiment', 'Col. Ivan Udom II', [1, 2, 3].map((n) => ri(`ru-lg-lithuanian-${n}`, `${n === 1 ? '1st' : n === 2 ? '2nd' : '3rd'} Battalion, Life Guard Lithuanian`, 1, G)), { arm: 'infantry', ...G }),
+    ], { arm: 'infantry', ...G }),
     grp('ru-v-gddiv-3bde', '3rd Brigade (Life Guard Jäger, Life Guard Finland)', 'Col. Karl Bistrom I', [
       grp('ru-lg-jager', 'Life Guard Jäger Regiment', 'Col. Karl Bistrom I', [
         ri('ru-lg-jager-1', '1st Battalion, Life Guard Jäger', 1, G),

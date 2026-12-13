@@ -488,7 +488,7 @@
             "side": "fr",
             "arm": "infantry",
             "uniform": "fr-line",
-            "men": 6772,
+            "men": 6762,
             "guns": 26,
             "sourceRefs": [
               "mikaberidze-vovsi-ns",
@@ -505,7 +505,7 @@
                 "side": "fr",
                 "arm": "infantry",
                 "uniform": "fr-line",
-                "men": 2137,
+                "men": 2127,
                 "guns": 4,
                 "sourceRefs": [
                   "mikaberidze-vovsi-ns",
@@ -687,7 +687,7 @@
             "side": "fr",
             "arm": "infantry",
             "uniform": "fr-line",
-            "men": 7645,
+            "men": 7655,
             "guns": 26,
             "sourceRefs": [
               "mikaberidze-vovsi-ns",
@@ -721,13 +721,124 @@
                 "side": "fr",
                 "arm": "infantry",
                 "uniform": "fr-line",
-                "men": 2175,
+                "men": 2180,
                 "guns": 4,
                 "sourceRefs": [
                   "mikaberidze-vovsi-ns",
                   "nafziger-812ica",
                   "napoleonistyka-oob",
                   "wp-borodino"
+                ],
+                "children": [
+                  {
+                    "id": "fr-33e",
+                    "name": "33e Ligne",
+                    "nation": "France",
+                    "side": "fr",
+                    "arm": "infantry",
+                    "uniform": "fr-line",
+                    "men": 2180,
+                    "guns": 4,
+                    "sourceRefs": [
+                      "mikaberidze-vovsi-ns",
+                      "nafziger-812ica",
+                      "napoleonistyka-oob",
+                      "wp-borodino"
+                    ],
+                    "children": [
+                      {
+                        "id": "fr-33e-1",
+                        "name": "1/33e Ligne",
+                        "nation": "France",
+                        "side": "fr",
+                        "arm": "infantry",
+                        "uniform": "fr-line",
+                        "men": 420,
+                        "sourceRefs": [
+                          "mikaberidze-vovsi-ns",
+                          "nafziger-812ica",
+                          "napoleonistyka-oob",
+                          "wp-borodino"
+                        ]
+                      },
+                      {
+                        "id": "fr-33e-2",
+                        "name": "2/33e Ligne",
+                        "nation": "France",
+                        "side": "fr",
+                        "arm": "infantry",
+                        "uniform": "fr-line",
+                        "men": 420,
+                        "sourceRefs": [
+                          "mikaberidze-vovsi-ns",
+                          "nafziger-812ica",
+                          "napoleonistyka-oob",
+                          "wp-borodino"
+                        ]
+                      },
+                      {
+                        "id": "fr-33e-3",
+                        "name": "3/33e Ligne",
+                        "nation": "France",
+                        "side": "fr",
+                        "arm": "infantry",
+                        "uniform": "fr-line",
+                        "men": 420,
+                        "sourceRefs": [
+                          "mikaberidze-vovsi-ns",
+                          "nafziger-812ica",
+                          "napoleonistyka-oob",
+                          "wp-borodino"
+                        ]
+                      },
+                      {
+                        "id": "fr-33e-4",
+                        "name": "4/33e Ligne",
+                        "nation": "France",
+                        "side": "fr",
+                        "arm": "infantry",
+                        "uniform": "fr-line",
+                        "men": 420,
+                        "sourceRefs": [
+                          "mikaberidze-vovsi-ns",
+                          "nafziger-812ica",
+                          "napoleonistyka-oob",
+                          "wp-borodino"
+                        ]
+                      },
+                      {
+                        "id": "fr-33e-5",
+                        "name": "5/33e Ligne",
+                        "nation": "France",
+                        "side": "fr",
+                        "arm": "infantry",
+                        "uniform": "fr-line",
+                        "men": 420,
+                        "sourceRefs": [
+                          "mikaberidze-vovsi-ns",
+                          "nafziger-812ica",
+                          "napoleonistyka-oob",
+                          "wp-borodino"
+                        ]
+                      },
+                      {
+                        "id": "fr-33e-art",
+                        "name": "33e Ligne regimental artillery",
+                        "nation": "France",
+                        "side": "fr",
+                        "arm": "artillery",
+                        "uniform": "fr-artillery",
+                        "men": 80,
+                        "guns": 4,
+                        "sourceRefs": [
+                          "mikaberidze-vovsi-ns",
+                          "nafziger-812ica",
+                          "napoleonistyka-oob",
+                          "wp-borodino"
+                        ]
+                      }
+                    ]
+                  }
                 ]
               },
               {
@@ -738,13 +849,124 @@
                 "side": "fr",
                 "arm": "infantry",
                 "uniform": "fr-line",
-                "men": 2175,
+                "men": 2180,
                 "guns": 4,
                 "sourceRefs": [
                   "mikaberidze-vovsi-ns",
                   "nafziger-812ica",
                   "napoleonistyka-oob",
                   "wp-borodino"
+                ],
+                "children": [
+                  {
+                    "id": "fr-48e",
+                    "name": "48e Ligne",
+                    "nation": "France",
+                    "side": "fr",
+                    "arm": "infantry",
+                    "uniform": "fr-line",
+                    "men": 2180,
+                    "guns": 4,
+                    "sourceRefs": [
+                      "mikaberidze-vovsi-ns",
+                      "nafziger-812ica",
+                      "napoleonistyka-oob",
+                      "wp-borodino"
+                    ],
+                    "children": [
+                      {
+                        "id": "fr-48e-1",
+                        "name": "1/48e Ligne",
+                        "nation": "France",
+                        "side": "fr",
+                        "arm": "infantry",
+                        "uniform": "fr-line",
+                        "men": 420,
+                        "sourceRefs": [
+                          "mikaberidze-vovsi-ns",
+                          "nafziger-812ica",
+                          "napoleonistyka-oob",
+                          "wp-borodino"
+                        ]
+                      },
+                      {
+                        "id": "fr-48e-2",
+                        "name": "2/48e Ligne",
+                        "nation": "France",
+                        "side": "fr",
+                        "arm": "infantry",
+                        "uniform": "fr-line",
+                        "men": 420,
+                        "sourceRefs": [
+                          "mikaberidze-vovsi-ns",
+                          "nafziger-812ica",
+                          "napoleonistyka-oob",
+                          "wp-borodino"
+                        ]
+                      },
+                      {
+                        "id": "fr-48e-3",
+                        "name": "3/48e Ligne",
+                        "nation": "France",
+                        "side": "fr",
+                        "arm": "infantry",
+                        "uniform": "fr-line",
+                        "men": 420,
+                        "sourceRefs": [
+                          "mikaberidze-vovsi-ns",
+                          "nafziger-812ica",
+                          "napoleonistyka-oob",
+                          "wp-borodino"
+                        ]
+                      },
+                      {
+                        "id": "fr-48e-4",
+                        "name": "4/48e Ligne",
+                        "nation": "France",
+                        "side": "fr",
+                        "arm": "infantry",
+                        "uniform": "fr-line",
+                        "men": 420,
+                        "sourceRefs": [
+                          "mikaberidze-vovsi-ns",
+                          "nafziger-812ica",
+                          "napoleonistyka-oob",
+                          "wp-borodino"
+                        ]
+                      },
+                      {
+                        "id": "fr-48e-5",
+                        "name": "5/48e Ligne",
+                        "nation": "France",
+                        "side": "fr",
+                        "arm": "infantry",
+                        "uniform": "fr-line",
+                        "men": 420,
+                        "sourceRefs": [
+                          "mikaberidze-vovsi-ns",
+                          "nafziger-812ica",
+                          "napoleonistyka-oob",
+                          "wp-borodino"
+                        ]
+                      },
+                      {
+                        "id": "fr-48e-art",
+                        "name": "48e Ligne regimental artillery",
+                        "nation": "France",
+                        "side": "fr",
+                        "arm": "artillery",
+                        "uniform": "fr-artillery",
+                        "men": 80,
+                        "guns": 4,
+                        "sourceRefs": [
+                          "mikaberidze-vovsi-ns",
+                          "nafziger-812ica",
+                          "napoleonistyka-oob",
+                          "wp-borodino"
+                        ]
+                      }
+                    ]
+                  }
                 ]
               },
               {
@@ -2077,7 +2299,7 @@
             "side": "fr",
             "arm": "infantry",
             "uniform": "fr-line",
-            "men": 8020,
+            "men": 8015,
             "guns": 22,
             "sourceRefs": [
               "mikaberidze-vovsi-ns",
@@ -2094,7 +2316,7 @@
                 "side": "fr",
                 "arm": "infantry",
                 "uniform": "fr-line",
-                "men": 3855,
+                "men": 3850,
                 "guns": 4,
                 "sourceRefs": [
                   "mikaberidze-vovsi-ns",
@@ -2110,13 +2332,125 @@
                     "side": "fr",
                     "arm": "infantry",
                     "uniform": "fr-line",
-                    "men": 2915,
+                    "men": 2910,
                     "guns": 4,
                     "sourceRefs": [
                       "mikaberidze-vovsi-ns",
                       "nafziger-812ica",
                       "napoleonistyka-oob",
                       "wp-borodino"
+                    ],
+                    "children": [
+                      {
+                        "id": "fr-8leger",
+                        "name": "8e Léger (2 battalions)",
+                        "nation": "France",
+                        "side": "fr",
+                        "arm": "infantry",
+                        "uniform": "fr-line",
+                        "men": 985,
+                        "guns": 2,
+                        "sourceRefs": [
+                          "mikaberidze-vovsi-ns",
+                          "nafziger-812ica",
+                          "napoleonistyka-oob",
+                          "wp-borodino"
+                        ]
+                      },
+                      {
+                        "id": "fr-84e",
+                        "name": "84e Ligne",
+                        "nation": "France",
+                        "side": "fr",
+                        "arm": "infantry",
+                        "uniform": "fr-line",
+                        "men": 1925,
+                        "guns": 2,
+                        "sourceRefs": [
+                          "mikaberidze-vovsi-ns",
+                          "nafziger-812ica",
+                          "napoleonistyka-oob",
+                          "wp-borodino"
+                        ],
+                        "children": [
+                          {
+                            "id": "fr-84e-1",
+                            "name": "1/84e Ligne",
+                            "nation": "France",
+                            "side": "fr",
+                            "arm": "infantry",
+                            "uniform": "fr-line",
+                            "men": 470,
+                            "sourceRefs": [
+                              "mikaberidze-vovsi-ns",
+                              "nafziger-812ica",
+                              "napoleonistyka-oob",
+                              "wp-borodino"
+                            ]
+                          },
+                          {
+                            "id": "fr-84e-2",
+                            "name": "2/84e Ligne",
+                            "nation": "France",
+                            "side": "fr",
+                            "arm": "infantry",
+                            "uniform": "fr-line",
+                            "men": 470,
+                            "sourceRefs": [
+                              "mikaberidze-vovsi-ns",
+                              "nafziger-812ica",
+                              "napoleonistyka-oob",
+                              "wp-borodino"
+                            ]
+                          },
+                          {
+                            "id": "fr-84e-3",
+                            "name": "3/84e Ligne",
+                            "nation": "France",
+                            "side": "fr",
+                            "arm": "infantry",
+                            "uniform": "fr-line",
+                            "men": 470,
+                            "sourceRefs": [
+                              "mikaberidze-vovsi-ns",
+                              "nafziger-812ica",
+                              "napoleonistyka-oob",
+                              "wp-borodino"
+                            ]
+                          },
+                          {
+                            "id": "fr-84e-4",
+                            "name": "4/84e Ligne",
+                            "nation": "France",
+                            "side": "fr",
+                            "arm": "infantry",
+                            "uniform": "fr-line",
+                            "men": 470,
+                            "sourceRefs": [
+                              "mikaberidze-vovsi-ns",
+                              "nafziger-812ica",
+                              "napoleonistyka-oob",
+                              "wp-borodino"
+                            ]
+                          },
+                          {
+                            "id": "fr-84e-art",
+                            "name": "84e Ligne regimental artillery",
+                            "nation": "France",
+                            "side": "fr",
+                            "arm": "artillery",
+                            "uniform": "fr-artillery",
+                            "men": 45,
+                            "guns": 2,
+                            "sourceRefs": [
+                              "mikaberidze-vovsi-ns",
+                              "nafziger-812ica",
+                              "napoleonistyka-oob",
+                              "wp-borodino"
+                            ]
+                          }
+                        ]
+                      }
                     ]
                   },
                   {
@@ -2294,7 +2628,7 @@
             "side": "fr",
             "arm": "infantry",
             "uniform": "fr-line",
-            "men": 8022,
+            "men": 8027,
             "guns": 22,
             "sourceRefs": [
               "mikaberidze-vovsi-ns",
@@ -2361,7 +2695,7 @@
                 "side": "fr",
                 "arm": "infantry",
                 "uniform": "fr-line",
-                "men": 3852,
+                "men": 3857,
                 "guns": 4,
                 "sourceRefs": [
                   "mikaberidze-vovsi-ns",
@@ -4555,7 +4889,7 @@
                     "side": "ru",
                     "arm": "infantry",
                     "uniform": "ru-guard",
-                    "men": 3830,
+                    "men": 3825,
                     "sourceRefs": [
                       "mikaberidze-ns",
                       "nafziger-812icb",
@@ -4571,12 +4905,140 @@
                     "side": "ru",
                     "arm": "infantry",
                     "uniform": "ru-guard",
-                    "men": 3835,
+                    "men": 3840,
                     "sourceRefs": [
                       "mikaberidze-ns",
                       "nafziger-812icb",
                       "mikaberidze",
                       "wp-borodino"
+                    ],
+                    "children": [
+                      {
+                        "id": "ru-lg-izmailovsky",
+                        "name": "Life Guard Izmailovsky Regiment",
+                        "commander": "Col. Matvey Khrapovitsky",
+                        "nation": "Russia",
+                        "side": "ru",
+                        "arm": "infantry",
+                        "uniform": "ru-guard",
+                        "men": 1920,
+                        "sourceRefs": [
+                          "mikaberidze-ns",
+                          "nafziger-812icb",
+                          "mikaberidze",
+                          "wp-borodino"
+                        ],
+                        "children": [
+                          {
+                            "id": "ru-lg-izmailovsky-1",
+                            "name": "1st Battalion, Life Guard Izmailovsky",
+                            "nation": "Russia",
+                            "side": "ru",
+                            "arm": "infantry",
+                            "uniform": "ru-guard",
+                            "men": 640,
+                            "sourceRefs": [
+                              "mikaberidze-ns",
+                              "nafziger-812icb",
+                              "mikaberidze",
+                              "wp-borodino"
+                            ]
+                          },
+                          {
+                            "id": "ru-lg-izmailovsky-2",
+                            "name": "2nd Battalion, Life Guard Izmailovsky",
+                            "nation": "Russia",
+                            "side": "ru",
+                            "arm": "infantry",
+                            "uniform": "ru-guard",
+                            "men": 640,
+                            "sourceRefs": [
+                              "mikaberidze-ns",
+                              "nafziger-812icb",
+                              "mikaberidze",
+                              "wp-borodino"
+                            ]
+                          },
+                          {
+                            "id": "ru-lg-izmailovsky-3",
+                            "name": "3rd Battalion, Life Guard Izmailovsky",
+                            "nation": "Russia",
+                            "side": "ru",
+                            "arm": "infantry",
+                            "uniform": "ru-guard",
+                            "men": 640,
+                            "sourceRefs": [
+                              "mikaberidze-ns",
+                              "nafziger-812icb",
+                              "mikaberidze",
+                              "wp-borodino"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "ru-lg-lithuanian",
+                        "name": "Life Guard Lithuanian Regiment",
+                        "commander": "Col. Ivan Udom II",
+                        "nation": "Russia",
+                        "side": "ru",
+                        "arm": "infantry",
+                        "uniform": "ru-guard",
+                        "men": 1920,
+                        "sourceRefs": [
+                          "mikaberidze-ns",
+                          "nafziger-812icb",
+                          "mikaberidze",
+                          "wp-borodino"
+                        ],
+                        "children": [
+                          {
+                            "id": "ru-lg-lithuanian-1",
+                            "name": "1st Battalion, Life Guard Lithuanian",
+                            "nation": "Russia",
+                            "side": "ru",
+                            "arm": "infantry",
+                            "uniform": "ru-guard",
+                            "men": 640,
+                            "sourceRefs": [
+                              "mikaberidze-ns",
+                              "nafziger-812icb",
+                              "mikaberidze",
+                              "wp-borodino"
+                            ]
+                          },
+                          {
+                            "id": "ru-lg-lithuanian-2",
+                            "name": "2nd Battalion, Life Guard Lithuanian",
+                            "nation": "Russia",
+                            "side": "ru",
+                            "arm": "infantry",
+                            "uniform": "ru-guard",
+                            "men": 640,
+                            "sourceRefs": [
+                              "mikaberidze-ns",
+                              "nafziger-812icb",
+                              "mikaberidze",
+                              "wp-borodino"
+                            ]
+                          },
+                          {
+                            "id": "ru-lg-lithuanian-3",
+                            "name": "3rd Battalion, Life Guard Lithuanian",
+                            "nation": "Russia",
+                            "side": "ru",
+                            "arm": "infantry",
+                            "uniform": "ru-guard",
+                            "men": 640,
+                            "sourceRefs": [
+                              "mikaberidze-ns",
+                              "nafziger-812icb",
+                              "mikaberidze",
+                              "wp-borodino"
+                            ]
+                          }
+                        ]
+                      }
                     ]
                   },
                   {

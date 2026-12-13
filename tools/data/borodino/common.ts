@@ -37,6 +37,8 @@ export const SRC = {
   mikYer: ['mikaberidze', 'yermolov'],
   /** Mikaberidze, Labaume and Yermolov for Bonamy's storm of the Kurgan battery and its recapture */
   mikLabYer: ['mikaberidze', 'labaume', 'yermolov'],
+  /** Mikaberidze plus Foord (1914), who gives the times of Uvarov's raid and the Guard squares at Semyonovskoye */
+  mikFoord: ['mikaberidze', 'foord'],
   /** positions of rear units: Mikaberidze's maps for the corps' sectors, the orders of battle for what stood there */
   mikOobFr: ['mikaberidze', 'mikaberidze-vovsi-ns'],
   mikOobRu: ['mikaberidze', 'mikaberidze-ns'],

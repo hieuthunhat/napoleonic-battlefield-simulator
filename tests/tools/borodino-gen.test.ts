@@ -95,4 +95,29 @@ describe('Borodino generator', () => {
       expect(melee(id), id).toBe(true);
     }
   });
+
+  it('has the key events of 11:00-14:00: Semyonovskoye, the Guard squares, the raid and Utitsa', () => {
+    const text = one.events.map((e) => e.text).join('\n');
+    for (const s of ['Friant', 'Semyonovskoye is lost', 'squares', 'Uvarov', 'Platov', 'Broussier', 'Tuchkov', 'Borozdin']) {
+      expect(text).toContain(s);
+    }
+    const meleeWith = (id: string, other: string) => one.tracks[id]!.some((k) => k.state === 'melee' && (k.meleeWith ?? []).includes(other));
+    // documented contact only, named on both sides
+    const pairs: [string, string][] = [
+      ['fr-33e-2', 'ru-viii-2grdiv-1bde'],
+      ['fr-48e-2', 'ru-viii-2grdiv-2bde'],
+      ['fr-48e-1', 'ru-viii-2grdiv-3bde'],
+      ['fr-v-16div-1bde', 'ru-iii-1grdiv-2bde'],
+      ['ru-v-1cuir-2bde', 'fr-saxon-gdc'],
+      ['ru-v-1cuir-2bde', 'fr-saxon-zastrow'],
+    ];
+    for (const [a, b] of pairs) {
+      expect(meleeWith(a, b), `${a} -> ${b}`).toBe(true);
+      expect(meleeWith(b, a), `${b} -> ${a}`).toBe(true);
+    }
+    // the cavalry charges on the squares never close: no melee for the squares or the Russian horse at the Voina
+    for (const id of ['ru-lg-izmailovsky-1', 'ru-lg-izmailovsky-2', 'ru-1cav-2bde', 'ru-1cav-3bde', 'fr-84e-1', 'fr-iv-itg-inf']) {
+      expect(one.tracks[id]!.some((k) => k.state === 'melee'), id).toBe(false);
+    }
+  });
 });
