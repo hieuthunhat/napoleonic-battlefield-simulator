@@ -10,6 +10,8 @@
  * - Eugène sends Morand's division at the Kurgan battery (the Raevsky redoubt): Bonamy's 30e Ligne storms it about
  *   09:50 and is thrown out about 10:15 by the counter-attack Yermolov leads with the Ufa Regiment and the 19th and
  *   40th Jäger, Paskevich's regiments falling on the flanks. Bonamy is taken; Kutaisov is killed.
+ * - The battalions of Davout's 4th and 5th Divisions not yet committed leave the Utitsa wood and re-form in the
+ *   open; nothing formed stands in a wood after about 08:30 (the generator checks it).
  * - Poniatowski takes Utitsa; Tuchkov's jäger burn the village and fall back on the kurgan; artillery duel.
  * - Kutuzov moves Baggovut's II Corps from the right to the left and sends Guard regiments towards Semyonovskoye;
  *   Junot's VIII Corps moves up behind Davout; Friant's division comes up behind the flèches.
@@ -21,6 +23,7 @@
  */
 import type { Confidence } from '../../../src/data/schema';
 import { ESTIMATED, type KfIn } from '../lib/builder';
+import type { WoodAllowance } from '../lib/woods';
 import { along, bearing, type Vec } from '../lib/geo';
 import { src, type Borodino } from './common';
 
@@ -99,31 +102,46 @@ const PORT = 'fr-iii-10div-1bde-port';
 const l24 = (p: Vec): Vec => [p[0], p[1] + 36];
 
 /**
- * Rally area for the wrecked combined grenadier and Neverovsky battalions: the ground south of the 2nd Army's
- * reserve battery (2wa-art-12). Columns of slots fill from the east, each from the south, so that no battalion
- * crosses one already there; the last four come in from the south-west.
+ * Rally area for the wrecked combined grenadier and Neverovsky battalions: the open ground behind (east of) the
+ * 2nd Army's reserve battery (2wa-art-12). The way there from the flèches goes round the north tip of the wood
+ * tongue that reaches up from the Utitsa wood behind the flèches (wood-264000682, x 5200-5800, y 6225-6650), then
+ * round the south end of the battery. Columns of slots fill from the east, each from the north, so that no
+ * battalion crosses one already there.
  */
 const REAR: Record<string, Vec> = {};
 [
+  [CG('12-2'), CG('12-1')],
   [CG('7-1'), NEV('odessa', 1), NEV('odessa', 3), CG('7-2')],
   [CG('27-2'), CG('27-1'), CG('26-2'), CG('2g-2')],
   [CG('24-2'), CG('2g-1'), NEV('tarnopol', 3), CG('24-1')],
-  [NEV('tarnopol', 1)],
-  [NEV('vilna', 1), NEV('vilna', 3), CG('12-1'), CG('12-2')],
-].forEach((col, ci) => col.forEach((id, ri) => (REAR[id] = [6120 - ci * 80, 6570 - ri * 80])));
-/** the rally area's entrance from the flèches, clear of the 27th Division's guns */
-const REAR_GATE: Vec = [5690, 6280];
+  [NEV('vilna', 3), NEV('vilna', 1), NEV('tarnopol', 1)],
+].forEach((col, ci) => col.forEach((id, ri) => (REAR[id] = [6520 - ci * 80, 5960 + ri * 80])));
+/** the way into the rally area: north-east of the wood tongue's tip, then round the south end of the battery */
+const REAR_WAY: Vec[] = [[5730, 6040], [5990, 6320], [6130, 6300]];
+/** round the north tip of the wood tongue (the wood starts about 60 m south of it) */
+const TIP: Vec = [5480, 6160];
+/**
+ * The lane between the two files of the combined grenadiers in the second line (x 5100 and x 5240), the only
+ * open way from the north to the southern flèche between those files and the wood tongue.
+ */
+const LANE_N: Vec = [5170, 5995];
+const LANE_S: Vec = [5170, 6385];
 
 function fleches(c: Ctx): void {
   const { go, mv, clash, w } = c;
   const { b } = w;
-  const toRear = (id: string, t0: string, t1: string, via: Vec[], k: KfIn = {}) =>
-    mv(id, t0, t1, [...via, ...(via.some((p) => p[1] > 6600) ? [] : [REAR_GATE]), REAR[id]!], 240, { state: 'rallying', src: MIK, confidence: E, ...k }, { state: 'rallying', src: MIK });
+  // (`east`: the unit already stands east of the wood tongue and goes straight round the battery)
+  const toRear = (id: string, t0: string, t1: string, via: Vec[], k: KfIn = {}, east = false) =>
+    mv(id, t0, t1, [...via, ...REAR_WAY.slice(east ? 1 : 0), REAR[id]!], 240, { state: 'rallying', src: MIK, confidence: E, ...k }, { state: 'rallying', src: MIK });
   b.detach(PORT, '08:00');
 
-  // ---- 08:02-08:30 the wrecked flèche batteries and the fresh combined grenadiers in the second line go back
+  // ---- 08:00-08:30 the wrecked flèche batteries and the 12th Division's combined grenadiers, thrown back into the
+  // wood edge behind the southern flèche, go back: out of the wood, up the lane in the second line and round its
+  // north end
+  toRear(CG('12-2'), '08:00', '08:22', [[5110, 6560], [5170, 6490], LANE_S, LANE_N, [5450, 5990]], { men: 200 });
+  toRear(CG('12-1'), '08:01', '08:24', [[5040, 6570], [5120, 6480], LANE_S, LANE_N, [5450, 5990]], { men: 200 });
   mv(ART_N, '08:02', '08:24', [[4800, 6080], [4840, 5930], [5000, 5930], [5450, 5900], [5900, 5560], [6600, 5520]], 255, { state: 'rallying', src: MIK, confidence: E, note: 'The remnant of the northern flèche battery goes back to refit' }, { state: 'rallying', src: MIK });
-  mv(ART_S, '08:00', '08:20', [[5000, 6390], [5300, 6390], REAR_GATE, [6000, 6250], [6350, 6300]], 255, { state: 'rallying', src: MIK, confidence: E }, { state: 'rallying', src: MIK });
+  mv(ART_S, '08:07', '08:41', [[5000, 6390], LANE_S, [5170, 6060], LANE_N, [5250, 5950], [5450, 5980], ...REAR_WAY, [6660, 6160]], 255, { state: 'rallying', src: MIK, confidence: E }, { state: 'rallying', src: MIK });
 
   // ---- 08:02-08:22 the third attack: Ledru's rallied brigades on the northern flèche, the 24e Léger on the
   // middle one, the 61e's last fresh battalions on the southern; Razout's division moves up in support
@@ -132,13 +150,19 @@ function fleches(c: Ctx): void {
   mv(L24, '08:04', '08:19', [l24([4860, 6240])], 85, { state: 'marching', src: MIK, note: 'The 24e Léger attacks the middle flèche; the Portuguese stay in support' }, { src: MIK });
   mv(B('61e', 4), '08:06', '08:19', [[4700, 6570], [4780, 6440]], 80, { state: 'marching', src: MIK, note: "The 61e's 4th and 5th Battalions lead Davout's part of the third attack" }, { src: MIK });
   mv(B('61e', 5), '08:07', '08:19', [[4720, 6650], [4790, 6520]], 80, { state: 'marching', src: MIK }, { src: MIK });
-  [[4330, 6390], [4330, 6480], [4330, 6570]].forEach((p, i) =>
-    mv(B('61e', i + 1), '08:00', '08:10', [p as Vec], 95, { state: 'rallying', src: MIK, confidence: E }, { state: 'wavering', src: MIK }));
+  // the 61e's three wrecked battalions rally in the open north of the wood edge, behind the guns: up the lane
+  // between the 57e's battery and the Portuguese, then west (the deepest slot first)
+  [4300, 4400, 4500].forEach((x, i) =>
+    mv(B('61e', i + 1), `08:0${i}`, `08:1${i}`, [[4515, 6385 - i * 10], [4515, 6260], [x, 6220]], 95, { state: 'rallying', src: MIK, confidence: E }, { state: 'wavering', src: MIK }));
   mv(RAZ1, '08:00', '08:05', [[4300, 5840]], 90, { state: 'holding', src: MIK, confidence: E }, { src: MIK });
   mv(RAZ2, '08:10', '08:24', [[4560, 6020]], 90, { state: 'engaged', src: MIK, note: "Razout's division moves up behind Ledru" }, { src: MIK });
   mv(RAZ3, '08:12', '08:26', [[4540, 6140]], 90, { state: 'engaged', src: MIK, confidence: E }, { src: MIK });
-  mv(B('25e', 1), '08:08', '08:24', [[4440, 6650], [4560, 6400]], 90, { state: 'engaged', src: MIK, confidence: E }, { src: MIK });
-  mv(B('25e', 2), '08:09', '08:24', [[4440, 6720], [4570, 6630]], 90, { state: 'engaged', src: MIK, confidence: E }, { src: MIK });
+  // the 25e's first two battalions come out of the wood edge and move up behind the 61e, on open ground
+  mv(B('25e', 1), '08:08', '08:22', [[4190, 6480], [4440, 6450], [4560, 6390]], 90, { state: 'engaged', src: MIK, confidence: E }, { src: MIK });
+  mv(B('25e', 2), '08:09', '08:24', [[4200, 6560], [4260, 6480], [4460, 6475], [4580, 6460]], 90, { state: 'engaged', src: MIK, confidence: E }, { src: MIK });
+  // (these start in the wood edge: the 12th Division's grenadiers thrown back into it, the 61e and 25e battalions
+  // that attacked through it)
+  Object.assign(PHASE2_WOOD_EXITS, { [CG('12-1')]: '08:05', [CG('12-2')]: '08:04', [B('61e', 3)]: '08:12', [B('61e', 4)]: '08:19', [B('61e', 5)]: '08:19', [B('25e', 1)]: '08:22', [B('25e', 2)]: '08:24' });
   // the Württembergers come up on the left, by the edge of the Semyonovka ravine
   mv(WUR, '08:05', '08:38', [[3500, 5955], [4100, 5955], [4650, 5905]], 90, { state: 'engaged', src: MIK, note: "Marchand's Württembergers come up on the left of the flèches" }, { src: MIK });
 
@@ -159,22 +183,31 @@ function fleches(c: Ctx): void {
   for (const id of [L3, L2, L24, B('61e', 4), B('61e', 5)]) go(id, '08:30', null, 90, { state: 'engaged', src: MIK, confidence: E });
   // round the north of the combined grenadiers still in the second line, then south-east to the rally area
   const NORTH_OF_BLOCK: Vec[] = [[5150, 5985], [5450, 5985]];
-  toRear(NEV('odessa', 1), '08:30', '08:55', NORTH_OF_BLOCK, { morale: 35 });
-  toRear(NEV('odessa', 3), '08:33', '08:58', NORTH_OF_BLOCK, { morale: 35 });
-  toRear(CG('7-2'), '08:36', '09:01', NORTH_OF_BLOCK);
-  toRear(CG('7-1'), '08:18', '08:44', [[5050, 5930], ...NORTH_OF_BLOCK]);
-  mv(NEV('vilna', 1), '08:30', '08:40', [[5300, 6400]], 260, { state: 'rallying', morale: 35, src: MIK, confidence: E }, { state: 'wavering', src: MIK });
-  mv(NEV('vilna', 3), '08:30', '08:40', [[5330, 6500]], 260, { state: 'rallying', morale: 35, src: MIK, confidence: E }, { state: 'wavering', src: MIK });
-  mv(ART_M, '08:30', '08:50', [[5050, 6390], [5300, 6390], REAR_GATE, [6000, 6260], [6420, 6520]], 255, { state: 'rallying', morale: 30, src: MIK, confidence: E, note: 'The middle flèche battery loses its guns; the survivors go back' }, { state: 'rallying', src: MIK });
+  toRear(NEV('odessa', 1), '08:30', '08:52', NORTH_OF_BLOCK, { morale: 35 });
+  toRear(NEV('odessa', 3), '08:32', '08:55', NORTH_OF_BLOCK, { morale: 35 });
+  toRear(CG('7-2'), '08:34', '08:58', NORTH_OF_BLOCK);
+  toRear(CG('7-1'), '08:24', '08:48', [[5050, 5930], ...NORTH_OF_BLOCK]);
+  // the Vilna battalions fall back into the open pocket between the southern flèche and the wood tongue
+  mv(NEV('vilna', 1), '08:33', '08:41', [[5080, 6605]], 260, { state: 'rallying', morale: 35, src: MIK, confidence: E }, { state: 'wavering', src: MIK });
+  mv(NEV('vilna', 3), '08:30', '08:38', [[5150, 6625]], 260, { state: 'rallying', morale: 35, src: MIK, confidence: E }, { state: 'wavering', src: MIK });
+  // the middle flèche battery, its guns lost, goes back behind Neverovsky's battalions
+  mv(ART_M, '08:41', '09:01', [[5050, 6150], [5070, 6020], [5150, 5985], [5450, 5985], ...REAR_WAY, [6640, 6300]], 255, { state: 'rallying', morale: 30, src: MIK, confidence: E, note: 'The middle flèche battery loses its guns; the survivors go back' }, { state: 'rallying', src: MIK });
   go(L3, '08:37', HOLD_N1, 90, { state: 'engaged', src: MIK, note: 'The flèches are in French hands again' });
   go(L2, '08:37', HOLD_N2, 90, { state: 'engaged', src: MIK, confidence: E });
   go(L24, '08:38', l24(HOLD_M), 90, { state: 'engaged', src: MIK, confidence: E });
   go(B('61e', 4), '08:38', HOLD_S1, 90, { state: 'engaged', src: MIK, confidence: E });
   go(B('61e', 5), '08:38', HOLD_S2, 90, { state: 'engaged', src: MIK, confidence: E });
 
-  // ---- 08:00-08:50 Konovnitsyn's 3rd Division comes over from Tuchkov at the Utitsa kurgan
-  mv(KON1, '08:00', '08:46', [[6200, 7250], [5650, 6850], [5250, 6620], [5040, 6480]], 260, { state: 'marching', src: MIK, note: "Bagration calls Konovnitsyn's 3rd Division from Tuchkov's corps to the flèches" }, { src: MIK });
-  mv(KON2, '08:03', '08:47', [[6250, 7450], [5700, 6980], [5300, 6720], [5060, 6575]], 260, { state: 'marching', src: MIK }, { src: MIK });
+  // ---- 08:00-09:02 Konovnitsyn's 3rd Division comes over from Tuchkov at the Utitsa kurgan: north up the open
+  // ground east of the Utitsa wood, round the east side of the wood tongue to wait north-east of its tip until the
+  // beaten battalions have gone by, then west and down the lane in the second line to the southern flèche
+  const KON_WAIT1: Vec = [5800, 6330];
+  const KON_WAIT2: Vec = [5830, 6420];
+  mv(KON1, '08:00', '08:36', [[6550, 7100], [6530, 6780], [6300, 6590], [5850, 6420], KON_WAIT1], 290, { state: 'holding', src: MIK, confidence: E, note: "Bagration calls Konovnitsyn's 3rd Division from Tuchkov's corps to the flèches" }, { state: 'marching', src: MIK });
+  mv(KON2, '08:03', '08:38', [[6600, 7300], [6560, 6900], [6380, 6640], [5870, 6480], KON_WAIT2], 290, { state: 'holding', src: MIK, confidence: E }, { state: 'marching', src: MIK });
+  const KON_IN: Vec[] = [[5400, 6010], LANE_N, LANE_S];
+  mv(KON1, '08:42', '08:59', [[5550, 6100], ...KON_IN, [4975, 6465]], 260, { state: 'marching', src: MIK }, { src: MIK });
+  mv(KON2, '08:44', '09:01', [[5580, 6150], [5450, 6040], ...KON_IN, [4985, 6550]], 260, { state: 'marching', src: MIK }, { src: MIK });
   // Neverovsky's Tarnopol Regiment and the combined grenadiers of the 24th Division come in on the north
   mv(NEV('tarnopol', 1), '08:40', '08:50', [[5250, 5870], [5000, 6005]], 250, { state: 'marching', src: MIK, confidence: E }, { src: MIK });
   mv(NEV('tarnopol', 3), '08:41', '08:51', [[5300, 5900], [5150, 5960], [5000, 6100]], 255, { state: 'marching', src: MIK, confidence: E }, { src: MIK });
@@ -184,26 +217,27 @@ function fleches(c: Ctx): void {
   clash('08:52', L3, null, NEV('tarnopol', 1), [4965, 6005], { ...n1, note: [undefined, 'The Tarnopol Regiment retakes the northern flèche'] });
   clash('08:52', L2, null, NEV('tarnopol', 3), [4965, 6100], n1);
   clash('08:52', L24, null, CG('24-1'), [5070, 6245], n1);
-  clash('08:52', B('61e', 4), null, KON1, [4975, 6465], { ...n1, note: [undefined, "Konovnitsyn's 3rd Division throws the French out of the southern flèche"] });
-  clash('08:52', B('61e', 5), null, KON2, [4985, 6550], n1);
+  clash('09:00', B('61e', 4), null, KON1, [4975, 6465], { ...n1, note: [undefined, "Konovnitsyn's 3rd Division throws the French out of the southern flèche"] });
+  clash('09:02', B('61e', 5), null, KON2, [4985, 6550], n1);
   clash('09:01', L3, null, NEV('tarnopol', 1), null, { ...e1, men: [900, 330] });
   clash('09:01', L2, null, NEV('tarnopol', 3), null, { ...e1, men: [950, 340] });
   clash('09:01', L24, null, CG('24-1'), null, { ...e1, men: [850, 300] });
-  clash('09:01', B('61e', 4), null, KON1, null, { ...e1, men: [250, 1800] });
-  clash('09:01', B('61e', 5), null, KON2, null, { ...e1, men: [260, 1400] });
+  clash('09:05', B('61e', 4), null, KON1, null, { ...e1, men: [250, 1800] });
+  clash('09:06', B('61e', 5), null, KON2, null, { ...e1, men: [260, 1400] });
   // 09:02-09:12 the French are thrown back; the Russians re-occupy the flèches
   mv(L3, '09:02', '09:12', [[4690, 6000]], 90, { state: 'rallying', morale: 45, src: MIK, note: 'Thrown out of the flèches' }, { state: 'wavering', src: MIK });
   mv(L2, '09:02', '09:12', [[4690, 6095]], 90, { state: 'rallying', morale: 45, src: MIK, confidence: E }, { state: 'wavering', src: MIK });
   // the 24e Léger backs off facing the flèche (a march would turn it, and its inherited slot with it)
   go(L24, '09:02', null, 90, { state: 'wavering', src: MIK, confidence: E });
   go(L24, '09:14', l24([4640, 6230]), 90, { state: 'rallying', morale: 45, src: MIK, confidence: E });
-  mv(B('61e', 4), '09:02', '09:14', [[4460, 6470]], 95, { state: 'rallying', morale: 35, src: MIK, confidence: E }, { state: 'wavering', src: MIK });
-  mv(B('61e', 5), '09:02', '09:14', [[4460, 6550]], 95, { state: 'rallying', morale: 35, src: MIK, confidence: E }, { state: 'wavering', src: MIK });
+  // (they rally just behind the flèche, north of the wood edge and clear of the 25e waiting behind them)
+  mv(B('61e', 4), '09:06', '09:16', [[4730, 6290]], 95, { state: 'rallying', morale: 35, src: MIK, confidence: E }, { state: 'wavering', src: MIK });
+  mv(B('61e', 5), '09:07', '09:17', [[4740, 6365]], 95, { state: 'rallying', morale: 35, src: MIK, confidence: E }, { state: 'wavering', src: MIK });
   go(NEV('tarnopol', 1), '09:09', [4900, 6005], 265, { state: 'engaged', src: MIK, confidence: E });
   go(NEV('tarnopol', 3), '09:09', [4895, 6100], 265, { state: 'engaged', src: MIK, confidence: E });
   go(CG('24-1'), '09:09', [5010, 6235], 255, { state: 'engaged', src: MIK, confidence: E });
-  go(KON1, '09:09', [4920, 6460], 265, { state: 'engaged', src: MIK, confidence: E });
-  go(KON2, '09:09', [4925, 6550], 265, { state: 'engaged', src: MIK, confidence: E });
+  go(KON1, '09:12', [4920, 6452], 265, { state: 'engaged', src: MIK, confidence: E });
+  go(KON2, '09:11', [4925, 6562], 265, { state: 'engaged', src: MIK, confidence: E });
 
   // ---- 08:40-09:30 Duka's cuirassiers charge the French north of the flèches. The Württembergers form square
   // and Murat, nearly taken, finds refuge inside it; the cuirassiers pull up short of the square, go about and
@@ -222,8 +256,10 @@ function fleches(c: Ctx): void {
   go(WUR, '09:24', null, null, { formation: 'column', state: 'engaged', src: MIK, confidence: E });
 
   // ---- 09:15-09:30 the combined grenadiers of the second line, much reduced, go back to the rally area
+  // (the 27th Division's 1st battalion, beside the wood tongue, first steps north clear of it; its 2nd already
+  // stands east of the tongue and goes straight round the battery)
   [CG('27-2'), CG('27-1'), CG('26-2'), CG('2g-2'), CG('24-2'), CG('2g-1')].forEach((id, i) =>
-    toRear(id, `09:${String(12 + i * 3)}`, `09:${30 + i * 3}`, [], { state: 'holding', men: 300, note: i === 0 ? 'The combined grenadier battalions, much reduced, re-form in the rear' : undefined }));
+    toRear(id, `09:${String(12 + i * 3)}`, `09:${30 + i * 3}`, id === CG('27-1') ? [[5290, 6235]] : [], { state: 'holding', men: 300, note: i === 0 ? 'The combined grenadier battalions, much reduced, re-form in the rear' : undefined }, id === CG('27-2')));
 
   // (the 2nd Combined Grenadiers of the 2nd Grenadier Division first step back clear of their neighbours)
   go(CG('2g-2'), '09:16', null, null, { src: MIK, confidence: E });
@@ -248,9 +284,13 @@ function fleches(c: Ctx): void {
   clash('09:47', B('25e', 2), null, KON2, null, { ...e1, men: [330, 1200] });
   for (const id of [L3, L2, RAZ3, B('25e', 1), B('25e', 2)]) go(id, '09:48', null, 90, { state: 'engaged', src: MIK, confidence: E });
   // the defenders of the northern and middle flèches are spent and go to the rear; Konovnitsyn's men give ground
+  // (the Vilna battalions, rallied behind the southern flèche, go first: up the lane, now empty, and round the
+  // north of the wood tongue)
+  toRear(NEV('vilna', 3), '09:36', '09:56', [LANE_S, [5170, 6110], TIP]);
+  toRear(NEV('vilna', 1), '09:38', '09:58', [LANE_S, [5170, 6110], TIP]);
   toRear(NEV('tarnopol', 3), '09:48', '10:08', [[5200, 6180]], { morale: 35 });
-  toRear(CG('24-1'), '09:49', '10:09', [[5260, 6250]], { morale: 30 });
-  toRear(NEV('tarnopol', 1), '09:51', '10:11', [[5100, 6080], [5300, 6200]], { morale: 35 });
+  toRear(CG('24-1'), '09:49', '10:12', [[5260, 6250]], { morale: 30 });
+  toRear(NEV('tarnopol', 1), '09:51', '10:15', [[5100, 6080], [5300, 6200]], { morale: 35 });
   mv(KON1, '09:48', '09:56', [[5070, 6445]], 265, { state: 'engaged', morale: 60, src: MIK, confidence: E }, { src: MIK });
   mv(KON2, '09:48', '09:56', [[5080, 6545]], 265, { state: 'engaged', morale: 60, src: MIK, confidence: E }, { src: MIK });
   go(L3, '09:55', HOLD_N1, 90, { state: 'engaged', src: MIK, confidence: E });
@@ -278,15 +318,67 @@ function fleches(c: Ctx): void {
   // ---- 10:10-10:40 Konovnitsyn brings the 2nd Army back behind the Semyonovka ravine to Semyonovskoye
   const line: [string, string, Vec][] = [
     [GR(1), '10:11', [5300, 5880]], [GR(2), '10:13', [5400, 5975]], [GR(3), '10:14', [5490, 6060]],
-    [KON1, '10:11', [5600, 6110]], [KON2, '10:15', [5720, 6130]],
+    [KON1, '10:15', [5600, 6110]], [KON2, '10:11', [5720, 6130]],
   ];
-  line.forEach(([id, t, p], i) => mv(id, t, '10:40', id === KON2 ? [[5180, 6340], p] : id === KON1 ? [[5050, 6250], p] : [p], 225, { state: 'holding', src: MIK, confidence: E, note: i === 0 ? 'Konovnitsyn takes command and brings the 2nd Army back behind the Semyonovka ravine' : undefined }, { state: id === GR(3) ? 'marching' : 'rallying', src: MIK }));
-  // the last battalions go back by the edge of the wood, south of the 27th Division's guns
-  const SW: Vec[] = [[5400, 6660], [5700, 6660]];
-  toRear(CG('12-2'), '10:12', '10:38', SW, { men: 200 });
-  toRear(CG('12-1'), '10:15', '10:42', SW, { men: 200 });
-  toRear(NEV('vilna', 3), '10:24', '10:46', [[5380, 6620], ...SW.slice(1)]);
-  toRear(NEV('vilna', 1), '10:28', '10:52', [[5380, 6620], ...SW.slice(1)]);
+  line.forEach(([id, t, p], i) => mv(id, t, '10:40', id === KON2 ? [[5180, 6300], [5300, 6190], p] : id === KON1 ? [[5050, 6250], p] : [p], 225, { state: 'holding', src: MIK, confidence: E, note: i === 0 ? 'Konovnitsyn takes command and brings the 2nd Army back behind the Semyonovka ravine' : undefined }, { state: id === GR(3) ? 'marching' : 'rallying', src: MIK }));
+}
+
+// ---------------------------------------------------------------------------------------------- out of the wood
+/**
+ * Units allowed inside a wood polygon in this phase, until the given time: those that start it in the wood edge
+ * behind the southern flèche, and the rest of Davout's 4th and 5th Divisions, which spent the first attacks in and
+ * along the Utitsa wood, coming out of it (see `leaveWood`). Filled in as the phase is authored.
+ */
+export const PHASE2_WOOD_EXITS: Record<string, string> = {};
+
+/** Units allowed in a wood in this phase: those leaving the Utitsa wood, and the rest of V Corps still on the forest road. */
+export function phase2Woods(): WoodAllowance[] {
+  return [
+    ...Object.entries(PHASE2_WOOD_EXITS).map(([id, until]) => ({ match: id, until, why: 'leaving the Utitsa wood' })),
+    { match: /^fr-v-/, until: '08:30', why: 'the rest of V Corps coming out of the forest by the Old Smolensk road' },
+  ];
+}
+
+/**
+ * 08:00-08:25 the battalions of Compans' and Dessaix's divisions not yet in the fight, and their guns, leave the
+ * Utitsa wood. Compans' (5th) Division re-forms on the open ground between the wood edge and Friant's division,
+ * west of the flèches; Dessaix's (4th) Division, Dessaix wounded, on the open ground west of the wood, where it
+ * stands as Davout's reserve. The sources put the 4th and 5th Divisions in and along the wood for the first
+ * attacks and the later attacks across the open ground before the flèches; where the uncommitted battalions
+ * stood meanwhile they do not say ('estimated').
+ */
+function leaveWood(c: Ctx): void {
+  const { mv } = c;
+  const out = (id: string, t0: string, t1: string, path: Vec[], note?: string) => {
+    mv(id, t0, t1, path, 90, { state: 'holding', src: MIK, confidence: E, note }, { state: 'marching', src: MIK });
+    PHASE2_WOOD_EXITS[id] = t1;
+  };
+  // Compans: three files of battalions, x 3980 / 3890 / 3800, rows from the north; the deepest slots fill first
+  out(B('111e', 1), '08:00', '08:10', [[3830, 6800], [3800, 6545]], "The uncommitted battalions of Compans' division come out of the wood and re-form in the open west of the flèches");
+  out(B('111e', 2), '08:01', '08:11', [[3840, 6850], [3800, 6608]]);
+  out(B('111e', 3), '08:02', '08:12', [[3850, 6900], [3800, 6671]]);
+  out(B('25e', 3), '08:00', '08:09', [[4120, 6720], [3890, 6545]]);
+  out(B('25e', 4), '08:01', '08:10', [[4120, 6790], [3890, 6608]]);
+  out(B('25e', 5), '08:02', '08:11', [[4120, 6860], [3890, 6671]]);
+  out(B('57e', 4), '08:10', '08:18', [[4150, 6700], [3980, 6545]]);
+  out(B('57e', 5), '08:11', '08:19', [[4160, 6760], [3980, 6608]]);
+  out(B('57e', 1), '08:08', '08:20', [[4250, 6880], [4080, 6750], [3980, 6671]]);
+  out(B('57e', 2), '08:10', '08:22', [[4250, 6960], [4000, 6800], [3890, 6730]]);
+  out(B('57e', 3), '08:12', '08:24', [[4250, 7040], [3920, 6830], [3800, 6730]]);
+  out(B('25e', 'art'), '08:10', '08:22', [[3800, 6900], [3640, 6800], [3610, 6650]]);
+  out('fr-i-5div-art', '08:04', '08:16', [[3700, 6880], [3700, 6670]]);
+  // Dessaix: west through the wood to the open ground beyond its west edge
+  out('fr-i-4div-art', '08:00', '08:16', [[3300, 7150], [2740, 7100]], "Dessaix's division, Dessaix wounded, comes back out of the wood to the open ground west of it as Davout's reserve");
+  out(B('108e', 4), '08:04', '08:18', [[3400, 7190], [2880, 7110]]);
+  out(B('108e', 5), '08:05', '08:19', [[3400, 7230], [2880, 7180]]);
+  out(B('108e', 1), '08:06', '08:17', [[3400, 7040], [2970, 7040]]);
+  out(B('108e', 2), '08:07', '08:18', [[3400, 7100], [2970, 7110]]);
+  out(B('108e', 3), '08:08', '08:19', [[3400, 7170], [2970, 7180]]);
+  out(B('85e', 3), '08:09', '08:20', [[3450, 7060], [3060, 7040]]);
+  out(B('85e', 4), '08:10', '08:21', [[3450, 7120], [3060, 7110]]);
+  out(B('85e', 5), '08:11', '08:22', [[3450, 7190], [3060, 7180]]);
+  out(B('108e', 'art'), '08:12', '08:24', [[3450, 7250], [3150, 7110]]);
+  out(B('85e', 'art'), '08:14', '08:26', [[3450, 7280], [3240, 7110]]);
 }
 
 // ---------------------------------------------------------------------------------------------- the Kurgan battery
@@ -388,7 +480,8 @@ function utitsa(c: Ctx): void {
   mv('fr-v-16div-2bde', '08:32', '08:55', [[5600, 8250], [5780, 8330]], 75, { state: 'engaged', src: MIK, confidence: E }, { src: MIK });
   b.hold(SHAKH, '08:40', { state: 'engaged', src: MIK });
   mv(SHAKH, '08:50', '09:05', [[6320, 7960]], 235, { state: 'engaged', src: MIK, note: 'The jäger set Utitsa on fire and fall back on the kurgan' }, { state: 'marching', src: MIK });
-  mv('ru-karpov', '08:50', '09:15', [[6900, 8200]], 250, { state: 'holding', src: MIK, confidence: E }, { src: ORU });
+  // Karpov's Cossacks draw back east, clear of the Polish columns and short of the wood
+  mv('ru-karpov', '08:50', '09:15', [[6560, 8250]], 250, { state: 'holding', src: MIK, confidence: E }, { src: ORU });
   mv('fr-v-16div-1bde', '09:05', '09:20', [[6100, 8080]], 55, { state: 'engaged', src: MIK, confidence: E, note: 'Beyond the burning village, facing the kurgan' }, { src: MIK });
   mv('fr-v-16div-2bde', '09:08', '09:25', [[5950, 8340], [6100, 8280]], 50, { state: 'engaged', src: MIK, confidence: E }, { src: MIK });
   mv('fr-v-cav-20bde', '09:00', '09:20', [[5700, 8480]], 60, { state: 'holding', src: MIK, confidence: E }, { src: OFR });
@@ -451,6 +544,7 @@ function events(c: Ctx): void {
 export function phase2(w: Borodino): void {
   const c = ctx(w);
   fleches(c);
+  leaveWood(c);
   kurgan(c);
   eugene(c);
   utitsa(c);

@@ -11,6 +11,7 @@
  * marked 'reconstructed'. Positions of units the sources only place by sector are 'estimated'.
  */
 import type { Confidence } from '../../../src/data/schema';
+import type { WoodAllowance } from '../lib/woods';
 import { ESTIMATED } from '../lib/builder';
 import { along, local, type Vec } from '../lib/geo';
 import { OLD_SMOLENSK_ROAD, src, type Borodino, type Dep } from './common';
@@ -116,7 +117,7 @@ function russians(w: Borodino): void {
   add(CG('2g-2'), [5250, 6170], 260, 'column', { ...vor, confidence: E });
   add(CG('26-2'), [5230, 6230], 260, 'column', { ...vor, confidence: E });
   add(CG('27-1'), [5240, 6330], 260, 'column', { ...vor, confidence: E });
-  add(CG('27-2'), [5370, 6280], 260, 'column', { ...vor, confidence: E });
+  add(CG('27-2'), [5900, 6100], 260, 'column', { ...vor, confidence: E });
   const nev = { src: MIK, morale: 85, confidence: E };
   add(NEV('odessa', 1), [5250, 5830], 250, 'column', { ...nev, note: "Neverovsky's 27th Division in second line behind the flèches" });
   add(NEV('odessa', 3), [5330, 5870], 250, 'column', nev);
@@ -124,13 +125,13 @@ function russians(w: Borodino): void {
   add(NEV('tarnopol', 3), [5480, 5850], 250, 'column', nev);
   add(NEV('vilna', 1), [5350, 6450], 270, 'column', nev);
   add(NEV('vilna', 3), [5360, 6560], 270, 'column', nev);
-  add(NEV('simbirsk', 1), [5470, 6450], 270, 'column', nev);
-  add(NEV('simbirsk', 3), [5480, 6560], 270, 'column', nev);
+  add(NEV('simbirsk', 1), [6600, 6380], 270, 'column', nev);
+  add(NEV('simbirsk', 3), [6600, 6460], 270, 'column', nev);
   add(NEV('49j', 1), [4780, 6800], 240, 'open-order', { ...nev, note: "Jäger of the 49th and 50th in the edge of the Utitsa wood, covering the left of the flèches" });
   add(NEV('49j', 3), [4890, 6760], 240, 'open-order', nev);
   add(NEV('50j', 1), [5020, 6820], 240, 'open-order', nev);
   add(NEV('50j', 3), [5150, 6880], 240, 'open-order', nev);
-  add('ru-viii-27div-art', [5600, 6400], 260, 'battery', est);
+  add('ru-viii-27div-art', [6700, 6420], 260, 'battery', est);
   add('ru-2wa-art-12', [6000, 5900], 255, 'battery', est);
   // 2nd Western Army cavalry: Sievers behind VII Corps, Duka's cuirassiers behind Semyonovskoye
   add('ru-4cav-1bde', [5600, 4850], 270, 'column', est);
@@ -148,7 +149,7 @@ function russians(w: Borodino): void {
   add('ru-iii-1grdiv-2bde', [7000, 7650], 245, 'column');
   add('ru-iii-1grdiv-3bde', [6900, 7250], 245, 'column');
   add('ru-karpov', [6350, 8380], 250, 'column', est);
-  add('ru-opol-moscow-1div', [7350, 7150], 245, 'column', { ...est, morale: 60, note: 'Part of the Moscow opolchenie (about 7,000 men) behind Tuchkov; which division stood here is not recorded' });
+  add('ru-opol-moscow-1div', [7100, 6900], 245, 'column', { ...est, morale: 60, note: 'Part of the Moscow opolchenie (about 7,000 men) behind Tuchkov; which division stood here is not recorded' });
   // the Guard and the reserves near Knyazkovo; the 1st Army's artillery park at Psarevo
   add('ru-v-gddiv-1bde', [6900, 4700], 270, 'column', { ...est, morale: 90, note: 'The Guard Corps in reserve near Knyazkovo' });
   add('ru-v-gddiv-2bde', [6900, 4950], 270, 'column', { ...est, morale: 90 });
@@ -626,4 +627,18 @@ export const PHASE1_ROLLUPS = [
   'ru-lg-jager', 'ru-v-gddiv-3bde',
   'ru-odessa', 'ru-tarnopol', 'ru-vilna', 'ru-simbirsk', 'ru-49j', 'ru-50j',
   'ru-viii-27div-1bde', 'ru-viii-27div-2bde', 'ru-viii-27div-3bde', 'ru-viii-2cgdiv-1bde', 'ru-viii-2cgdiv-2bde',
+];
+
+/**
+ * Units this phase authors inside a wood polygon, until the given time (the generator's wood check skips them
+ * there): Davout's 4th and 5th Divisions, which formed in the Utitsa wood and made the first attacks through and
+ * along it (Mikaberidze), and Poniatowski's V Corps, which came up the Old Smolensk road through the forest.
+ */
+export const PHASE1_WOODS: WoodAllowance[] = [
+  { match: /^fr-(25e|57e|61e|85e|108e|111e)-/, until: '08:00', why: "Davout's 4th and 5th Divisions in the Utitsa wood" },
+  { match: /^fr-i-[45]div-art$/, until: '08:00', why: "the 4th and 5th Divisions' guns with them" },
+  { match: /^fr-v-/, until: '08:00', why: 'V Corps on the Old Smolensk road through the forest' },
+  // written before the wood check, at the edge of the wood tongue behind the southern flèche
+  { match: /^ru-vilna-[13]$/, until: '07:45', why: "Neverovsky's Vilna battalions at the edge of the wood tongue" },
+  { match: /^ru-cg-12-[12]$/, until: '07:59', why: "the 12th Division's grenadiers thrown back into the wood edge" },
 ];

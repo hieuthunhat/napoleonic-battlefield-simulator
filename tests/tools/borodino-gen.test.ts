@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { flattenOob, validateBattle } from '../../src/data/validate';
 import { BATTLE_DIR, borodinoGeo, loadInputs } from '../../tools/data/borodino/common';
-import { checkGenerated, generate } from '../../tools/data/borodino/generate';
+import { checkGenerated, checkWoods, generate } from '../../tools/data/borodino/generate';
 import { battleProjection } from '../../tools/terrain/projection';
 
 const inp = loadInputs();
@@ -65,6 +65,10 @@ describe('Borodino generator', () => {
 
   it('has no overlap or obstacle issues at 1-minute sampling', () => {
     expect(checkGenerated(inp, one)).toEqual([]);
+  });
+
+  it('keeps formed troops out of the woods except where a phase allows it', () => {
+    expect(checkWoods(inp, one)).toEqual([]);
   });
 
   it('puts every leaf on the map from the start', () => {

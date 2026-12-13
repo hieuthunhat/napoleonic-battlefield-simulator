@@ -4,7 +4,9 @@
  *   npm run gen:borodino            write public/battles/borodino/{tracks,events}.json
  *   npm run gen:borodino -- --check write nothing; exit 1 if the committed files differ or a sanity issue exists
  *
- * Generation fails (exit 1, nothing written) on any overlap / obstacle issue, sampled every minute.
+ * Generation fails (exit 1, nothing written) on any overlap / obstacle issue, or on formed troops standing in a wood
+ * (centre inside a features.geojson wood polygon; open order and garrisons excepted) other than where a phase
+ * allows it, sampled every minute.
  *
  * Reads battle.json, oob.json and the baked terrain places/obstacles only. Deterministic: every run regenerates
  * all phases written so far from scratch, so the output depends only on this code and those inputs.
@@ -16,14 +18,15 @@ import type { BattleEvent, Tracks } from '../../../src/data/schema';
 import { flattenOob } from '../../../src/data/validate';
 import { TrackSource } from '../../../src/sim/track';
 import { sanityCheck, type SanityIssue } from '../lib/check';
+import { loadWoods, woodCheck, type WoodAllowance, type WoodIssue } from '../lib/woods';
 import { BATTLE_DIR, loadInputs, Borodino, type Inputs } from './common';
-import { phase1, PHASE1_ROLLUPS } from './phase1';
-import { phase2, PHASE2_ROLLUPS } from './phase2';
+import { phase1, PHASE1_ROLLUPS, PHASE1_WOODS } from './phase1';
+import { phase2, PHASE2_ROLLUPS, phase2Woods } from './phase2';
 
-/** Phase scripts in order, with the end of the time span each covers. */
-export const PHASES = [
-  { name: 'phase 1', end: '08:00', run: phase1, rollUps: PHASE1_ROLLUPS },
-  { name: 'phase 2', end: '11:00', run: phase2, rollUps: PHASE2_ROLLUPS },
+/** Phase scripts in order, with the end of the time span each covers and the units each allows in a wood. */
+export const PHASES: { name: string; end: string; run: (w: Borodino) => void; rollUps: string[]; woods: () => WoodAllowance[] }[] = [
+  { name: 'phase 1', end: '08:00', run: phase1, rollUps: PHASE1_ROLLUPS, woods: () => PHASE1_WOODS },
+  { name: 'phase 2', end: '11:00', run: phase2, rollUps: PHASE2_ROLLUPS, woods: phase2Woods },
 ];
 
 export function generate(inp: Inputs = loadInputs()): { tracks: Tracks; events: BattleEvent[]; w: Borodino } {
@@ -43,6 +46,16 @@ export const CHECK_STEP_MIN = 1;
 export function checkGenerated(inp: Inputs, out: ReturnType<typeof generate>): SanityIssue[] {
   const end = out.w.b.minutes(PHASES[PHASES.length - 1]!.end);
   return sanityCheck({ meta: inp.meta, oob: inp.oob, tracks: out.tracks, events: out.events }, inp.obstacles, 0, end, CHECK_STEP_MIN);
+}
+
+/** Formed troops in a wood over the phases written so far, other than where a phase allows it (empty when clean). */
+export function checkWoods(inp: Inputs, out: ReturnType<typeof generate>): WoodIssue[] {
+  const { b } = out.w;
+  const end = b.minutes(PHASES[PHASES.length - 1]!.end);
+  const allow = PHASES.flatMap((p) => p.woods()).map((a) => ({ ...a, m: b.minutes(a.until) }));
+  const allowed = (id: string, m: number) => allow.some((a) => m <= a.m && (typeof a.match === 'string' ? a.match === id : a.match.test(id)));
+  const woods = loadWoods(inp.meta, join(BATTLE_DIR, 'features.geojson'));
+  return woodCheck({ meta: inp.meta, oob: inp.oob, tracks: out.tracks, events: out.events }, woods, 0, end, CHECK_STEP_MIN, allowed);
 }
 
 function main(): void {
@@ -68,6 +81,10 @@ function main(): void {
   }
   console.log(`sanity (every ${CHECK_STEP_MIN} min): ${issues.length} issues`);
   if (issues.length) failed = true;
+  const inWood = checkWoods(inp, out);
+  for (const i of inWood.sort((a, b) => a.a.localeCompare(b.a))) console.log(`in-wood: ${i.a} (${i.wood}) from ${i.first}, ${i.samples} samples`);
+  console.log(`woods (every ${CHECK_STEP_MIN} min): ${inWood.length} units in a wood`);
+  if (inWood.length) failed = true;
 
   const files: [string, string][] = [['tracks.json', toJsonText(tracks)], ['events.json', toJsonText(events)]];
   if (checkOnly) {
