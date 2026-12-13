@@ -1,1 +1,294 @@
-[]
+[
+  {
+    "t": "1815-06-18T11:00",
+    "text": "Both armies stand ready. Wellington's Anglo-Allied army holds the Mont-Saint-Jean ridge, with outposts in Hougoumont, La Haye Sainte, Papelotte, La Haie and Smohain; Napoleon's army is drawn up in three lines either side of La Belle Alliance. Chassé's Netherlands division guards Braine-l'Alleud, off the map to the west.",
+    "units": [
+      "al-army",
+      "fr-army"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne"
+    ]
+  },
+  {
+    "t": "1815-06-18T11:00",
+    "text": "The Prussians are not yet in sight: only the advance guard of Bülow's IV Corps has reached Chapelle-Saint-Lambert, off the map to the east; the rest of the corps is strung out on the march from Wavre.",
+    "units": [
+      "pr-iv-corps"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne",
+      "hofschroer"
+    ]
+  },
+  {
+    "t": "1815-06-18T11:30",
+    "text": "Reille opens the battle at Hougoumont: a column from the right of Jérôme's division (Bauduin's brigade) advances on the south-west of the wood and spreads out into skirmishers.",
+    "units": [
+      "fr-ii-6div-1bde",
+      "nl-2div-2bde-nassau2-1",
+      "br-3div-1hanbde-hougoumont"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne"
+    ]
+  },
+  {
+    "t": "1815-06-18T11:35",
+    "text": "Sandham's battery fires the first Allied round, a howitzer shell over a French column; Cleeves' battery follows, Reille's batteries reply, and Kellermann pushes his horse guns forward against Hougoumont.",
+    "units": [
+      "br-1div-art-sandham",
+      "br-3div-art-cleeves",
+      "fr-iiicav-11div-art",
+      "fr-iiicav-12div-art"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne"
+    ]
+  },
+  {
+    "t": "1815-06-18T11:40",
+    "text": "General Bauduin is killed early in the attack on the wood; Cubières takes over the 1er Léger.",
+    "units": [
+      "fr-ii-6div-1bde"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "adkin"
+    ]
+  },
+  {
+    "t": "1815-06-18T11:50",
+    "text": "The French skirmishers enter the wood and drive the Nassauers and Hanoverian riflemen before them. Bull's howitzer troop, just placed on the ridge behind the great orchard, shells them out of the inclosures over the defenders' heads.",
+    "units": [
+      "fr-ii-6div-1bde",
+      "nl-2div-2bde-nassau2-1",
+      "br-3div-1hanbde-hougoumont",
+      "al-cav-art-bull"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne"
+    ]
+  },
+  {
+    "t": "1815-06-18T12:00",
+    "text": "The light companies of the Guards under Saltoun and Macdonell dash into the wood, relieve the Nassauers and Hanoverians and check the French.",
+    "units": [
+      "br-1div-1bde-ltcoys",
+      "br-1div-2bde-ltcoys"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne"
+    ]
+  },
+  {
+    "t": "1815-06-18T12:00",
+    "text": "French cavalry from the low ground by Papelotte reconnoitres the knoll held by Best and Rettberg. Best forms squares and the horsemen retire.",
+    "units": [
+      "fr-i-1cavdiv-1bde",
+      "br-6div-4hanbde"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne"
+    ]
+  },
+  {
+    "t": "1815-06-18T12:20",
+    "text": "Jérôme feeds in Soye's brigade and part of Foy's division attacks the front; the Guards light companies are forced out of the wood, Macdonell's to the lane and haystack west of the buildings, Saltoun's to the great orchard.",
+    "units": [
+      "fr-ii-6div-2bde",
+      "fr-ii-9div-1bde",
+      "br-1div-1bde-ltcoys",
+      "br-1div-2bde-ltcoys"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne"
+    ]
+  },
+  {
+    "t": "1815-06-18T12:25",
+    "text": "French skirmishers rush what they take for the garden hedge and are cut down by fire from the loopholed garden wall thirty yards beyond it.",
+    "units": [
+      "fr-ii-6div-1bde",
+      "nl-2div-2bde-nassau2-1"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne"
+    ]
+  },
+  {
+    "t": "1815-06-18T12:36",
+    "text": "Outflanked west of the buildings, Macdonell's men fall back into the great yard by the north gate. The French force the gate (by tradition led by Sous-Lieutenant Legros of the 1er Léger) and a desperate struggle follows in the yard.",
+    "units": [
+      "fr-ii-6div-1bde-1leg-1",
+      "br-1div-2bde-ltcoys"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne",
+      "adkin"
+    ]
+  },
+  {
+    "t": "1815-06-18T12:45",
+    "text": "Macdonell, Wyndham, Gooch, Hervey and Sergeant Graham of the Coldstream force the north gate shut. The Frenchmen inside are killed, all but a drummer boy.",
+    "units": [
+      "br-1div-2bde-ltcoys",
+      "fr-ii-6div-1bde-1leg-1"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne",
+      "adkin"
+    ]
+  },
+  {
+    "t": "1815-06-18T12:45",
+    "text": "The Grand Battery is in position on the ridge east of the Charleroi road, 600 to 800 yards from the Allied line, with the 12-pounders on the left by the road.",
+    "units": [
+      "fr-i-art-12pdr",
+      "fr-ii-art-12pdr",
+      "fr-vi-art-12pdr",
+      "fr-guard-art-12pdr1",
+      "fr-guard-art-12pdr2",
+      "fr-guard-art-12pdr3",
+      "fr-i-1div-art",
+      "fr-i-2div-art",
+      "fr-i-3div-art",
+      "fr-i-4div-art"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "siborne",
+      "adkin"
+    ]
+  },
+  {
+    "t": "1815-06-18T12:50",
+    "text": "Lord Saltoun charges the head of a French column debouching from the wood into the great orchard and drives it back.",
+    "units": [
+      "br-1div-1bde-ltcoys",
+      "fr-ii-6div-1bde-3lig-2"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne"
+    ]
+  },
+  {
+    "t": "1815-06-18T12:56",
+    "text": "French skirmishers who have passed round the rear of Hougoumont shoot up Webber Smith's horse battery from the broken ground and high corn; it pulls back into a hollow way to refit.",
+    "units": [
+      "fr-ii-6div-1bde-1leg-1",
+      "al-cav-art-webbersmith"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne"
+    ]
+  },
+  {
+    "t": "1815-06-18T13:00",
+    "text": "Napoleon makes out troops near Saint-Lambert: Bülow's advance guard. Domon and Subervie are sent to the right, and Soult adds a postscript to his 1 p.m. letter urging Grouchy to come on.",
+    "units": [
+      "fr-3cavdiv",
+      "fr-5cavdiv",
+      "pr-iv-corps"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne",
+      "hofschroer"
+    ]
+  },
+  {
+    "t": "1815-06-18T13:00",
+    "text": "The Grand Battery opens on the Allied centre and left.",
+    "units": [
+      "fr-i-art-12pdr",
+      "fr-ii-art-12pdr",
+      "fr-vi-art-12pdr",
+      "fr-guard-art-12pdr1",
+      "fr-guard-art-12pdr2",
+      "fr-guard-art-12pdr3",
+      "fr-i-1div-art",
+      "fr-i-2div-art",
+      "fr-i-3div-art",
+      "fr-i-4div-art"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "siborne",
+      "adkin"
+    ]
+  },
+  {
+    "t": "1815-06-18T13:05",
+    "text": "Four companies of the Coldstream under Woodford come down from the ridge, check the skirmishers, charge them away and enter Hougoumont by the side door; the rest hold the inclosures towards the Nivelles road.",
+    "units": [
+      "br-1div-2bde-coldstream-2",
+      "fr-ii-6div-1bde-1leg-1",
+      "fr-ii-6div-2bde-2lig-1"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne"
+    ]
+  },
+  {
+    "t": "1815-06-18T13:10",
+    "text": "The French supports try the north gate again; a grenadier who climbs it is shot by Sergeant Graham.",
+    "units": [
+      "fr-ii-6div-2bde-2lig-1",
+      "br-1div-2bde-ltcoys"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne"
+    ]
+  },
+  {
+    "t": "1815-06-18T13:15",
+    "text": "Foy's light troops creep along the eastern hedge while others attack the orchard in front; Saltoun falls back tree by tree to the hollow way. Two companies of the 3rd Guards come down the hedge to help him.",
+    "units": [
+      "fr-ii-9div-1bde",
+      "br-1div-1bde-ltcoys"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne"
+    ]
+  },
+  {
+    "t": "1815-06-18T13:25",
+    "text": "Saltoun retakes the great orchard. The orchard's front hedge, the garden wall, the lane and the avenue are now Hougoumont's outer line.",
+    "units": [
+      "br-1div-1bde-ltcoys",
+      "fr-ii-9div-1bde"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne"
+    ]
+  },
+  {
+    "t": "1815-06-18T13:30",
+    "text": "D'Erlon's four divisions stand in columns on the inner brow behind the guns, ready to attack; Wellington pulls his most exposed battalions back behind the crest.",
+    "units": [
+      "fr-i-corps"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne"
+    ]
+  }
+]
