@@ -16,9 +16,10 @@ const TIMES = [0, 95.5, 210, 330, 420.25, 525, 600];
 describe('TrackSource.unitAt (Task 18)', () => {
   it('equals at(m).get(id) for every unit, tracked or inherited', () => {
     const tr = new TrackSource(waterloo);
+    const ids = new Set(TIMES.flatMap((m) => [...tr.at(m).keys()])); // every unit present at any sampled time
     for (const m of TIMES) {
       const all = tr.at(m);
-      for (const id of tr.at(600).keys()) expect(tr.unitAt(id, m)).toEqual(all.get(id));
+      for (const id of ids) expect(tr.unitAt(id, m)).toEqual(all.get(id));
     }
     expect(tr.unitAt('no-such-unit', 300)).toBeUndefined();
   });

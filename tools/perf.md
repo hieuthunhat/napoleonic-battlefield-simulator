@@ -1,5 +1,14 @@
 # Performance check (Task 18)
 
+## Verdict
+
+| Target | M2, 1× | Mid-range stand-in (M2 at 2× CPU throttle) |
+|---|---|---|
+| Waterloo ≥ 60 fps, near and far zoom | Met | Met at near and far zoom. **Missed at 19:45 in the near/mid cross-fade band (45 fps).** |
+| ≥ 30 fps with ~20,000 figures | Met (37 fps) | **At risk: 18–22 fps.** On a real mid-range laptop this floor is unverified, and on these numbers likely missed. |
+
+4× throttling is a **pessimistic bound**, not the mid-range stand-in.
+
 ## Targets (plan, Task 18)
 
 - Waterloo, `?battle=waterloo`, at 16:30 and 19:45, near zoom (centre) and far zoom: **≥ 60 fps**.
@@ -11,7 +20,8 @@
 - Canvas 1106 × 663 CSS px at devicePixelRatio 2, so the backing store is 2212 × 1326. The display runs at 60 Hz.
 
 **Caveat:** this machine is not a "mid-range laptop". It is faster than the plan's reference machine. As a
-rough proxy, every scenario was also run with Chrome DevTools **4× CPU throttling**. Throttling slows the
+stand-in for one, the key scenarios were also run with Chrome DevTools **2× CPU throttling**. Every scenario
+was also run with **4× throttling** as a pessimistic bound. Throttling slows the
 main thread only; it does not slow the GPU.
 
 ## Method
@@ -62,9 +72,19 @@ The fps cells show **fps / work mean (p95) in ms**.
 | 19:45 | fade | 58 / 11.5 (16.2) | 60 / 9.8 (11.7) |
 | 19:45 | far | 60 / 3.1 (4.5) | 60 / 2.5 (2.9) |
 
-**Target met:** 60 fps at near and far zoom, at both times.
+**Target met on the M2:** 60 fps at near and far zoom, at both times.
 
-### Waterloo at 4× CPU throttling (mid-range proxy)
+### Waterloo at 2× CPU throttling (mid-range stand-in, after the fixes)
+
+| Time | near | nearWide | fade | far |
+|---|---|---|---|---|
+| 16:30 | 60 / 6.7 (8.9) | 60 / 9.2 (11.6) | 59.3 / 13.8 (16.7) | 60 / 4.4 (5.8) |
+| 19:45 | 60 / 7.9 (9.9) | 60 / 11.8 (14.0) | **45.1 / 20.2 (25.0)** | 60 / 4.5 (5.6) |
+
+Near and far zoom hold 60 fps. **At 19:45 the cross-fade band (3.6–4.4 m/px), where figures and brigade blocks
+are both drawn, misses the 60 fps target at 45 fps.** The 16:30 cross-fade run is borderline at 59.3 fps.
+
+### Waterloo at 4× CPU throttling (pessimistic bound)
 
 | Time | Zoom | Before | After |
 |---|---|---|---|
@@ -93,9 +113,16 @@ screen**. That view is the worst case for both.
 |---|---|---|
 | 1×, 12:00 | 30.1 / 32.2 (34.6) | **37.1 / 25.8 (27.5)** |
 | 1×, 11:25 (charge) | — | 44.8 / 21.0 (23.7) |
-| 4×, 12:00 | 6.6 / 147 (342; the spikes are new bodies, see fix 1) | 9.1 / 104 (110) |
+| 2×, 12:00 | — | **17.9 / 53.3 (57.6)** |
+| 2×, 11:25 (charge) | — | **21.8 / 43.1 (49.3)** |
+| 4×, 12:00 (pessimistic bound) | 6.6 / 147 (342; the spikes are new bodies, see fix 1) | 9.1 / 104 (110) |
 
-**Target met at 1×:** at least 30 fps. At 4× throttling, 20,000 on-screen figures are well short of 30 fps.
+**Met on the M2 at 1× only.** On the 2× mid-range stand-in, 20,000 on-screen figures run at 18–22 fps.
+**The global floor of 30 fps at about 20,000 figures on a mid-range laptop is at risk: it is unverified, and on
+these numbers it would be missed.**
+
+This measures the worst case, every figure on screen. In a real large battle such as Leipzig, culling would
+cut that number at near zoom, but that path is untested at this scale: see "Carry into the Leipzig plan".
 
 The copies are spread along the front, shifted east by 4 m each. They overlap their own side heavily but
 create no new enemy contact. An earlier layout put the copies on a 25 × 20 m grid. That made both armies
@@ -158,3 +185,19 @@ interpenetrate, which put 80 % of all figures inside an enemy box. With that lay
 - **The cross-fade band (3.6–4.4 m/px).** This band draws figures and blocks together. Under 4× throttling at
   19:45 it is the slowest case. It is transitional, and the remaining cost is spread across Pixi's per-frame
   Graphics rebuild of the block layer.
+
+## Carry into the Leipzig plan
+
+- **The brief's untried fallbacks.**
+  - Cull off-screen units before `placeFigures`. `Scene.place` already skips units more than 200 m outside
+    the view; tighten this, and cull before casualties too.
+  - Skip `resolveOverlap` for units far from any enemy box (a unit-level test).
+- **Smoke as sprites.** Draw the Fx particles as pooled sprites in a ParticleContainer instead of rebuilding
+  Graphics circles every playing frame. That rebuild is about 9–13 % of a frame. This changes how smoke looks,
+  so it needs a visual review.
+- **Near-LOD culling at 20k is untested.** The stress fixture cannot zoom: the test map's fit scale is finer
+  than the camera's maximum zoom. Every stress run therefore had all ~20k figures on screen. Leipzig needs a
+  large-map stress case, or a zoomable fixture, to measure near zoom with most units off screen.
+- **The near/mid cross-fade band.** It misses 60 fps on the 2× stand-in at 19:45. Options:
+  - redraw the block-layer Graphics only when something changes;
+  - narrow the fade band.
