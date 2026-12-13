@@ -502,7 +502,7 @@ function rightFlankAndOutposts(w: Waterloo): void {
   const sib = src('siborne');
   // ~12:00 a French cavalry reconnaissance from the low ground by Papelotte; Best forms squares
   b.hold('br-6div-4hanbde', '11:56', { src: sib });
-  b.kf('br-6div-4hanbde', '11:58', { confidence: 'reconstructed', formation: 'square', src: sib, note: 'Best forms battalion squares against the French cavalry (one OOB leaf: shown as one square)' });
+  b.kf('br-6div-4hanbde', '11:58', { confidence: 'reconstructed', formation: 'square', src: sib, note: 'Best forms battalion squares against the French cavalry (one OOB leaf, drawn by the renderer as a chequer of battalion sub-squares)' });
   b.hold('br-6div-4hanbde', '12:08', { src: sib });
   b.kf('br-6div-4hanbde', '12:10', { confidence: 'reconstructed', formation: 'column', src: sib, note: 'The cavalry gone, back into column' });
   b.hold('fr-i-1cavdiv-1bde', '11:48', { state: 'marching', formation: 'column', src: sib });

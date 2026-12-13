@@ -889,5 +889,235 @@
     "sourceRefs": [
       "siborne"
     ]
+  },
+  {
+    "t": "1815-06-18T18:02",
+    "text": "Ney, ordered by Napoleon to take La Haye Sainte at any cost, sends in Donzelot's division with the 13e Léger at its head and a company of sappers.",
+    "units": [
+      "fr-i-2div-1bde",
+      "fr-i-2div-2bde",
+      "br-3div-2kglbde-2lt"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne"
+    ]
+  },
+  {
+    "t": "1815-06-18T18:05",
+    "text": "Hiller's 16th Brigade storms Plancenoit in three columns and takes the churchyard, in the French right rear.",
+    "units": [
+      "pr-iv-16bde"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "hofschroer"
+    ]
+  },
+  {
+    "t": "1815-06-18T18:15",
+    "text": "In La Haye Sainte the rifle ammunition is gone. The garrison holds the doors and loopholes with the bayonet while the French fire the barn again and climb onto the roofs.",
+    "units": [
+      "br-3div-2kglbde-2lt",
+      "br-3div-2kglbde-5line-ltcoy",
+      "fr-i-2div-1bde"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne",
+      "adkin"
+    ]
+  },
+  {
+    "t": "1815-06-18T18:15",
+    "text": "Napoleon sends Duhesme's Young Guard, eight battalions, to retake Plancenoit.",
+    "units": [
+      "fr-guard-yg-1bde",
+      "fr-guard-yg-2bde"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne"
+    ]
+  },
+  {
+    "t": "1815-06-18T18:18",
+    "text": "La Haye Sainte falls. The French force the gateway; Baring orders the survivors back through the house into the garden, where many are bayoneted or taken. Baring gets back to the main line with 42 men of about 400.",
+    "units": [
+      "br-3div-2kglbde-2lt",
+      "br-3div-2kglbde-5line-ltcoy",
+      "fr-i-2div-1bde"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne",
+      "adkin"
+    ]
+  },
+  {
+    "t": "1815-06-18T18:20",
+    "text": "Hill brings Adam's brigade forward to the crest above the Hougoumont inclosures, where it stands in squares under the skirmishers' fire.",
+    "units": [
+      "br-2div-3bde"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "siborne"
+    ]
+  },
+  {
+    "t": "1815-06-18T18:30",
+    "text": "The crisis of the centre. The French run guns up to the knoll and the sandpit by La Haye Sainte and fire case shot into Alten's squares at a hundred yards; their skirmishers reach the crest. Halkett's and Kielmansegge's squares melt away where they stand.",
+    "units": [
+      "fr-i-2div-art",
+      "fr-i-2div-2bde",
+      "fr-i-2div-1bde",
+      "br-3div-5bde",
+      "br-3div-1hanbde-main"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne"
+    ]
+  },
+  {
+    "t": "1815-06-18T18:38",
+    "text": "The Prince of Orange orders Ompteda to deploy the 5th Line KGL and drive the French from the garden. The battalion advances in line; cuirassiers hidden in the hollow ride it down. Ompteda is killed; the King's German Legion's 5th Line is all but destroyed.",
+    "units": [
+      "br-3div-2kglbde-5line",
+      "fr-ivcav-14div-2bde"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne",
+      "adkin"
+    ]
+  },
+  {
+    "t": "1815-06-18T18:45",
+    "text": "The Young Guard retakes Plancenoit and drives Hiller out of the churchyard.",
+    "units": [
+      "fr-guard-yg-1bde",
+      "fr-guard-yg-2bde",
+      "pr-iv-16bde"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "hofschroer"
+    ]
+  },
+  {
+    "t": "1815-06-18T18:45",
+    "text": "Alten is badly wounded; Kielmansegge takes command of the 3rd Division. Ompteda's brigade is a remnant, and the line between the chaussée and Halkett is broken.",
+    "units": [
+      "br-3div-1hanbde-main",
+      "br-3div-5bde",
+      "br-3div-2kglbde-1lt",
+      "br-3div-2kglbde-8line",
+      "br-3div-2kglbde-5line"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "siborne"
+    ]
+  },
+  {
+    "t": "1815-06-18T18:58",
+    "text": "Wellington brings the Brunswick line battalions into the gap between Halkett and Kielmansegge. Under the fire they give way; the Duke rallies them in person. Kruse's Nassauers are brought up behind them.",
+    "units": [
+      "bw-2bde",
+      "na-bde-1",
+      "na-bde-2"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "siborne"
+    ]
+  },
+  {
+    "t": "1815-06-18T19:00",
+    "text": "Hiller and Ryssel's 14th Brigade storm Plancenoit again and drive the Young Guard out of most of the village.",
+    "units": [
+      "pr-iv-16bde",
+      "pr-iv-14bde",
+      "fr-guard-yg-1bde",
+      "fr-guard-yg-2bde"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "hofschroer"
+    ]
+  },
+  {
+    "t": "1815-06-18T19:00",
+    "text": "Zieten's advance guard reaches the field by the Ohain road. Müffling, Wellington's Prussian liaison, persuades Zieten to come to the Allied left rather than join Bülow.",
+    "units": [
+      "pr-i-1bde"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne",
+      "hofschroer"
+    ]
+  },
+  {
+    "t": "1815-06-18T19:05",
+    "text": "Vivian and Vandeleur, freed by the Prussians coming up on the left, move their light cavalry brigades behind the centre.",
+    "units": [
+      "br-cav-6bde",
+      "br-cav-4bde"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "siborne"
+    ]
+  },
+  {
+    "t": "1815-06-18T19:10",
+    "text": "Two Old Guard battalions, of the 2e Grenadiers and 2e Chasseurs (Morand; Pelet), go into Plancenoit with the bayonet, drums beating, without firing a shot. In some twenty minutes they clear the village and throw the Prussians back some 600 yards; the Young Guard re-occupies it.",
+    "units": [
+      "fr-guard-gren-2",
+      "fr-guard-chass-2",
+      "pr-iv-16bde",
+      "pr-iv-14bde",
+      "fr-guard-yg-1bde",
+      "fr-guard-yg-2bde"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "hofschroer"
+    ]
+  },
+  {
+    "t": "1815-06-18T19:25",
+    "text": "Zieten's leading troops come down by Smohain and Papelotte, and Durutte's right gives ground. In the dusk and smoke Prussian guns and skirmishers fire on Prince Bernhard's Nassauers about Smohain, taking their uniforms for French, and drive them out before the mistake is found (not drawn: where and by which units is not clear).",
+    "units": [
+      "pr-i-1bde",
+      "pr-i-art-1bde",
+      "fr-i-4div-2bde",
+      "nl-2div-2bde-oranjenassau-2",
+      "nl-2div-2bde-oranjenassau-1"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "hofschroer"
+    ]
+  },
+  {
+    "t": "1815-06-18T19:30",
+    "text": "Lobau's VI Corps, outflanked by Plancenoit and pressed by Bülow's 13th and 15th Brigades, has fallen back towards the chaussée.",
+    "units": [
+      "fr-vi-19div-1bde",
+      "fr-vi-19div-2bde",
+      "fr-vi-20div-1bde",
+      "fr-vi-20div-2bde",
+      "pr-iv-13bde",
+      "pr-iv-15bde"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne",
+      "hofschroer"
+    ]
   }
 ]
