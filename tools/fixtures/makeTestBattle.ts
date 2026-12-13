@@ -4,7 +4,7 @@
  * charged by cuirassier waves, waver -> rout -> rally, a firing battery, a short melee, a farm garrison
  * and a surrender. Everything cites the single "fixture" source with confidence 'estimated'.
  */
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { bakeTerrain, M_PER_PX, type MetreFeature } from '../terrain/bake';
 
@@ -22,9 +22,9 @@ const rect = (x0: number, y0: number, x1: number, y1: number) => [[[x0, y0], [x1
 const features: MetreFeature[] = [
   { kind: 'field', geom: 'polygon', parts: rect(60, 260, 260, 400), props: { crop: 'rye' } },
   { kind: 'road', geom: 'line', parts: [[[0, 220], [250, 230], [500, 200], [750, 240]]], props: {} },
-  { kind: 'wood', geom: 'polygon', parts: rect(520, 40, 680, 150), props: {} },
+  { kind: 'wood', geom: 'polygon', parts: rect(520, 40, 680, 150), props: { name: 'Bois du Test' } },
   { kind: 'building', geom: 'polygon', parts: rect(300, 120, 318, 132), props: {} },
-  { kind: 'walled-farm', geom: 'polygon', parts: rect(380, 300, 450, 350), props: {} },
+  { kind: 'walled-farm', geom: 'polygon', parts: rect(380, 300, 450, 350), props: { name: 'Ferme du Test' } },
 ];
 
 const outDir = resolve('public/battles/test');
@@ -226,4 +226,22 @@ const write = (name: string, v: unknown) => writeFileSync(resolve(outDir, `${nam
 write('oob', oob);
 write('tracks', tracks);
 write('events', events);
+// Battle-select index (ruling R21): replace this battle's entry, keep any others.
+const indexPath = resolve('public/battles/index.json');
+const strength = (side: string) => oob.filter((n) => n.side === side).reduce((a, n) => a + n.men, 0);
+const entry = {
+  id: battle.id,
+  name: battle.name,
+  date: battle.date,
+  thumbnail: `battles/${battle.id}/terrain/thumbnail.png`,
+  belligerents: battle.belligerents.map((b) => b.name),
+  strengths: battle.belligerents.map((b) => strength(b.id)),
+  outcome: battle.outcome,
+};
+const index = (existsSync(indexPath) ? JSON.parse(readFileSync(indexPath, 'utf8')) : []) as { id: string }[];
+const at = index.findIndex((e) => e.id === entry.id);
+if (at >= 0) index[at] = entry;
+else index.push(entry);
+writeFileSync(indexPath, JSON.stringify(index, null, 2) + '\n');
+
 console.log(`test battle written: maxZoom=${meta.maxZoom}, ${W * M_PER_PX}x${H * M_PER_PX} m`);

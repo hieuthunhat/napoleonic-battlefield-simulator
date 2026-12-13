@@ -132,6 +132,33 @@ export function featuresToObstacles(features: MetreFeature[]): Obstacles {
   return ob;
 }
 
+// ---------- place names ----------
+
+/** A map label for a named feature (props.name), in battle metres. */
+export interface Place {
+  name: string;
+  x: number;
+  y: number;
+}
+
+/** Named features → labels at the centre of their bounding box. */
+export function featurePlaces(features: MetreFeature[]): Place[] {
+  const out: Place[] = [];
+  for (const f of features) {
+    const name = typeof f.props.name === 'string' ? f.props.name.trim() : '';
+    if (!name) continue;
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (const part of f.parts) {
+      for (const [x, y] of part) {
+        x0 = Math.min(x0, x); x1 = Math.max(x1, x);
+        y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+      }
+    }
+    if (x0 <= x1) out.push({ name, x: (x0 + x1) / 2, y: (y0 + y1) / 2 });
+  }
+  return out;
+}
+
 // ---------- bake ----------
 
 /** Paint everything onto one raster at 2.5 m/px. `elev` is not mutated. */
@@ -178,7 +205,10 @@ const writePng = (path: string, r: Raster): void => {
   writeFileSync(path, PNG.sync.write(png));
 };
 
-/** Bake the terrain into outDir: z{0..N}/{tx}_{ty}.png, obstacles.json, meta.json. */
+/**
+ * Bake the terrain into outDir: z{0..N}/{tx}_{ty}.png, obstacles.json, places.json, meta.json, and
+ * thumbnail.png (the whole map at z0, unpadded, for the battle-select card).
+ */
 export function bakeTerrain(opts: {
   elev: Float32Array; w: number; h: number; features: MetreFeature[]; outDir: string;
 }): TerrainMeta {
@@ -192,8 +222,10 @@ export function bakeTerrain(opts: {
     mkdirSync(dir, { recursive: true });
     for (const { tx, ty, tile } of cutTiles(levels[z])) writePng(join(dir, `${tx}_${ty}.png`), tile);
   }
+  writePng(join(outDir, 'thumbnail.png'), levels[0]);
   const meta: TerrainMeta = { maxZoom, metresPerPixelAtMax: M_PER_PX, widthPx: w, heightPx: h };
   writeFileSync(join(outDir, 'obstacles.json'), JSON.stringify(featuresToObstacles(features)));
+  writeFileSync(join(outDir, 'places.json'), JSON.stringify(featurePlaces(features)));
   writeFileSync(join(outDir, 'meta.json'), JSON.stringify(meta, null, 2));
   return meta;
 }

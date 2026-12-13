@@ -1,0 +1,17 @@
+[
+  {
+    "id": "test",
+    "name": "Synthetic test battle",
+    "date": "1815-06-18",
+    "thumbnail": "battles/test/terrain/thumbnail.png",
+    "belligerents": [
+      "French",
+      "Allied"
+    ],
+    "strengths": [
+      2610,
+      2000
+    ],
+    "outcome": "Synthetic fixture"
+  }
+]

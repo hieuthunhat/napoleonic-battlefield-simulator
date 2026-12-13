@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { PNG } from 'pngjs';
 import { afterAll, describe, expect, it } from 'vitest';
-import { bakeTerrain, featuresToObstacles, type MetreFeature } from '../../tools/terrain/bake';
+import { bakeTerrain, featurePlaces, featuresToObstacles, type MetreFeature } from '../../tools/terrain/bake';
 
 const feats: MetreFeature[] = [
   { kind: 'building', geom: 'polygon', parts: [[[10, 10], [30, 10], [30, 20], [10, 20]]], props: {} },
@@ -70,6 +70,21 @@ describe('obstacles', () => {
   });
 });
 
+describe('featurePlaces', () => {
+  it('named features become place labels at their bbox centre; unnamed ones are skipped', () => {
+    const places = featurePlaces([
+      { kind: 'walled-farm', geom: 'polygon', parts: [[[80, 80], [120, 80], [120, 110], [80, 110]]], props: { name: 'Hougoumont' } },
+      { kind: 'road', geom: 'line', parts: [[[0, 0], [100, 50]]], props: { name: 'Chaussée' } },
+      { kind: 'wood', geom: 'polygon', parts: [[[0, 0], [10, 0], [10, 10]]], props: {} },
+      { kind: 'wood', geom: 'polygon', parts: [[[0, 0], [10, 0], [10, 10]]], props: { name: '  ' } },
+    ]);
+    expect(places).toEqual([
+      { name: 'Hougoumont', x: 100, y: 95 },
+      { name: 'Chaussée', x: 50, y: 25 },
+    ]);
+  });
+});
+
 describe('bakeTerrain', () => {
   const dir = mkdtempSync(join(tmpdir(), 'bake-'));
   afterAll(() => rmSync(dir, { recursive: true, force: true }));
@@ -83,8 +98,11 @@ describe('bakeTerrain', () => {
     expect(JSON.parse(readFileSync(join(dir, 'meta.json'), 'utf8'))).toEqual(meta);
     const ob = JSON.parse(readFileSync(join(dir, 'obstacles.json'), 'utf8'));
     expect(ob).toEqual(featuresToObstacles(feats));
+    expect(JSON.parse(readFileSync(join(dir, 'places.json'), 'utf8'))).toEqual(featurePlaces(feats));
     expect(readdirSync(join(dir, 'z0')).sort()).toEqual(['0_0.png']);
     expect(readdirSync(join(dir, 'z1')).sort()).toEqual(['0_0.png', '1_0.png']);
+    const thumb = PNG.sync.read(readFileSync(join(dir, 'thumbnail.png')));
+    expect([thumb.width, thumb.height]).toEqual([150, 35]);
     const png = PNG.sync.read(readFileSync(join(dir, 'z1', '0_0.png')));
     expect([png.width, png.height]).toEqual([256, 256]);
     expect(png.data[3]).toBe(255);
