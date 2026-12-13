@@ -48,6 +48,65 @@
       "id": "osm",
       "citation": "OpenStreetMap contributors, map data © OpenStreetMap contributors, available under the Open Database Licence (ODbL), extract of 14 December 2026 (positions of surviving village cores, churches, manors, roads, rivers, floodplain woods and summits).",
       "url": "https://www.openstreetmap.org/copyright"
+    },
+    {
+      "id": "nafziger-813jia",
+      "citation": "George F. Nafziger, French Order of Battle for Leipzig, 16–19 October 1813 (division strengths; II, V, VI Corps battalion returns of 1 October; Guard cavalry of 15 October; after Quistorp, Rousset, Fabry and French Archives cartons C2-536 to 544), Nafziger Collection of Napoleonic Orders of Battle, file 813JIA, U.S. Army Combined Arms Research Library, Fort Leavenworth; online at The Napoleon Series.",
+      "url": "https://www.napoleon-series.org/nafzigger/813JIA.pdf"
+    },
+    {
+      "id": "nafziger-813jib",
+      "citation": "George F. Nafziger, Allied Order of Battle for Leipzig, 16–19 October 1813 (Armies of Bohemia, Silesia, the North and Poland; regimental strengths after Plotho, Quistorp, Zweguintov and the Austrian General Staff, Befreiungskriege 1813), Nafziger Collection of Napoleonic Orders of Battle, file 813JIB, U.S. Army Combined Arms Research Library; online at The Napoleon Series.",
+      "url": "https://www.napoleon-series.org/nafzigger/813JIB.pdf"
+    },
+    {
+      "id": "nafziger-813jjg",
+      "citation": "George F. Nafziger, French Forces, Battle of Möckern, 16 October 1813 (VI Corps battalion returns; III Corps 8th and 9th Division strengths; Dombrowski's 27th Division), after the Prussian General Staff, Recueil des plans des combats et batailles livrés par l'armée prussienne pendant les campagnes des années 1813, 14 et 15, Nafziger Collection, file 813JJG; online at The Napoleon Series.",
+      "url": "https://www.napoleon-series.org/nafzigger/813JJG.pdf"
+    },
+    {
+      "id": "nafziger-813jjy",
+      "citation": "George F. Nafziger, Russian Corps of Langeron, 18 October 1813 (regimental and battery strengths), after B. von Quistorp, Geschichte der Nord-Armee im Jahre 1813, Berlin, 1894, Nafziger Collection, file 813JJY; online at The Napoleon Series.",
+      "url": "https://www.napoleon-series.org/nafzigger/813JJY.pdf"
+    },
+    {
+      "id": "nafziger-813jza",
+      "citation": "George F. Nafziger, French II, V, and VI Corps and III Reserve Cavalry Corps, 1 October 1813 (battalion and squadron returns), French Archives, Nafziger Collection, file 813JZA; online at The Napoleon Series.",
+      "url": "https://www.napoleon-series.org/nafzigger/813JZA.pdf"
+    },
+    {
+      "id": "nafziger-813jzb",
+      "citation": "George F. Nafziger, Abstract Return, French III and XI Corps and II Cavalry Corps, 1 October 1813 (division, cavalry and artillery strengths, guns), French Archives carton C2-538, Nafziger Collection, file 813JZB; online at The Napoleon Series.",
+      "url": "https://www.napoleon-series.org/nafzigger/813JZB.pdf"
+    },
+    {
+      "id": "nafziger-813jjw",
+      "citation": "George F. Nafziger, French III, IV, XI Army Corps and I and II Cavalry Corps, Early October 1813 (organisation, squadrons per regiment, batteries), Nafziger Collection, file 813JJW; online at The Napoleon Series.",
+      "url": "https://www.napoleon-series.org/nafzigger/813JJW.pdf"
+    },
+    {
+      "id": "nafziger-813jzc",
+      "citation": "George F. Nafziger, French V Cavalry Corps, 10 October 1813 (regimental returns), French Archives carton C2-544, Nafziger Collection, file 813JZC; online at The Napoleon Series.",
+      "url": "https://www.napoleon-series.org/nafzigger/813JZC.pdf"
+    },
+    {
+      "id": "nafziger-813jzd",
+      "citation": "George F. Nafziger, French Guard Cavalry Corps, 15 October 1813 (regimental returns), French Archives carton C2-537, Nafziger Collection, file 813JZD; online at The Napoleon Series.",
+      "url": "https://www.napoleon-series.org/nafzigger/813JZD.pdf"
+    },
+    {
+      "id": "millar-ns-leipzig",
+      "citation": "Stephen Millar, Allied Order-of-Battle at Leipzig: 16–18 October 1813 (Armies of Bohemia, Silesia, the North and Poland; commanders, battalions and squadrons; national totals of about 150,000 Russians, 115,000 Austrians, 75,000 Prussians and 19,000 Swedes), The Napoleon Series, September 2004.",
+      "url": "https://www.napoleon-series.org/military-info/battles/1813/CentralGermany/leipzig/c_leipzigoob.html"
+    },
+    {
+      "id": "napoleonistyka-leipzig",
+      "citation": "French Order of Battle: Leipzig 1813 (II–XI Army Corps, the Reserve Cavalry and the Imperial Guard, with division strengths and guns), napoleonistyka.atspace.com, accessed 14 December 2026.",
+      "url": "http://napoleonistyka.atspace.com/French_Order_of_Battle_LEIPZIG_1.htm"
+    },
+    {
+      "id": "chandler-1966",
+      "citation": "David G. Chandler, The Campaigns of Napoleon, New York: Macmillan, 1966, pp. 922 and 932–933 (army strengths: French about 177,000 on 16–17 October and 195,000 on 18–19 October; Schwarzenberg and Blücher about 257,000 on 16 October; Allied reinforcements on 18 October)."
     }
   ]
 }
