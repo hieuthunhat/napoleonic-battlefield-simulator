@@ -904,7 +904,7 @@
     ]
   },
   {
-    "t": "1815-06-18T18:05",
+    "t": "1815-06-18T18:12",
     "text": "Hiller's 16th Brigade storms Plancenoit in three columns and takes the churchyard, in the French right rear.",
     "units": [
       "pr-iv-16bde"
@@ -982,15 +982,14 @@
   },
   {
     "t": "1815-06-18T18:38",
-    "text": "The Prince of Orange orders Ompteda to deploy the 5th Line KGL and drive the French from the garden. The battalion advances in line; cuirassiers hidden in the hollow ride it down. Ompteda is killed; the King's German Legion's 5th Line is all but destroyed.",
+    "text": "The Prince of Orange orders Ompteda to deploy the 5th Line KGL and drive the French from the garden. The battalion advances in line and French cuirassiers ride it down. Ompteda is killed; the 5th Line is all but destroyed.",
     "units": [
       "br-3div-2kglbde-5line",
       "fr-ivcav-14div-2bde"
     ],
     "confidence": "documented",
     "sourceRefs": [
-      "siborne",
-      "adkin"
+      "siborne"
     ]
   },
   {
@@ -1074,10 +1073,10 @@
   },
   {
     "t": "1815-06-18T19:10",
-    "text": "Two Old Guard battalions, of the 2e Grenadiers and 2e Chasseurs (Morand; Pelet), go into Plancenoit with the bayonet, drums beating, without firing a shot. In some twenty minutes they clear the village and throw the Prussians back some 600 yards; the Young Guard re-occupies it.",
+    "text": "Two Old Guard battalions, the 1st of the 2e Grenadiers and the 1st of the 2e Chasseurs (Morand; Pelet), go into Plancenoit with the bayonet, drums beating, without firing a shot. In some twenty minutes they clear the village and throw the Prussians back some 600 yards; the Young Guard re-occupies it.",
     "units": [
-      "fr-guard-gren-2",
-      "fr-guard-chass-2",
+      "fr-guard-gren-2-1",
+      "fr-guard-chass-2-1",
       "pr-iv-16bde",
       "pr-iv-14bde",
       "fr-guard-yg-1bde",
@@ -1089,8 +1088,8 @@
     ]
   },
   {
-    "t": "1815-06-18T19:25",
-    "text": "Zieten's leading troops come down by Smohain and Papelotte, and Durutte's right gives ground. In the dusk and smoke Prussian guns and skirmishers fire on Prince Bernhard's Nassauers about Smohain, taking their uniforms for French, and drive them out before the mistake is found (not drawn: where and by which units is not clear).",
+    "t": "1815-06-18T19:27",
+    "text": "Zieten's leading troops come down between La Haie and Smohain towards Papelotte; his guns open and Durutte's right begins to give ground. In the dusk and smoke Prussian guns and skirmishers fire on Prince Bernhard's Nassauers about Smohain, taking their uniforms for French, and drive them out before the mistake is found (not drawn: where and by which units is not clear).",
     "units": [
       "pr-i-1bde",
       "pr-i-art-1bde",

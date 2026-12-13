@@ -5658,7 +5658,7 @@
       ]
     },
     {
-      "t": "1815-06-18T19:20",
+      "t": "1815-06-18T19:26",
       "pos": [
         4150,
         1900
@@ -5675,7 +5675,7 @@
       ]
     },
     {
-      "t": "1815-06-18T19:22",
+      "t": "1815-06-18T19:27",
       "pos": [
         4150,
         1900
@@ -5685,24 +5685,7 @@
       "state": "wavering",
       "men": 1500,
       "morale": 35,
-      "note": "Taken in flank by the Prussians coming down from Smohain and by Zieten's guns, Durutte's right gives ground",
-      "confidence": "reconstructed",
-      "sourceRefs": [
-        "siborne",
-        "hofschroer"
-      ]
-    },
-    {
-      "t": "1815-06-18T19:28",
-      "pos": [
-        4000,
-        2070
-      ],
-      "facing": 40,
-      "formation": "column",
-      "state": "engaged",
-      "men": 1470,
-      "morale": 40,
+      "note": "Under the fire of Zieten's guns, with Prussian columns coming down past Smohain on its flank, Durutte's right begins to give ground",
       "confidence": "reconstructed",
       "sourceRefs": [
         "siborne",
@@ -5712,15 +5695,15 @@
     {
       "t": "1815-06-18T19:30",
       "pos": [
-        4000,
-        2070
+        4040,
+        2030
       ],
       "facing": 40,
       "formation": "column",
       "state": "engaged",
       "men": 1470,
       "morale": 40,
-      "confidence": "estimated",
+      "confidence": "reconstructed",
       "sourceRefs": [
         "siborne",
         "hofschroer"
@@ -18160,7 +18143,7 @@
       "facing": 75,
       "formation": "column",
       "state": "engaged",
-      "men": 1978,
+      "men": 1948,
       "morale": 85,
       "confidence": "estimated",
       "sourceRefs": [
@@ -18177,7 +18160,7 @@
       "facing": 75,
       "formation": "column",
       "state": "engaged",
-      "men": 1820,
+      "men": 1700,
       "morale": 85,
       "confidence": "estimated",
       "sourceRefs": [
@@ -18563,7 +18546,7 @@
       "facing": 75,
       "formation": "column",
       "state": "engaged",
-      "men": 1588,
+      "men": 1558,
       "morale": 85,
       "confidence": "estimated",
       "sourceRefs": [
@@ -18580,7 +18563,7 @@
       "facing": 75,
       "formation": "column",
       "state": "engaged",
-      "men": 1430,
+      "men": 1310,
       "morale": 85,
       "confidence": "estimated",
       "sourceRefs": [
@@ -19320,7 +19303,7 @@
       "facing": 75,
       "formation": "column",
       "state": "engaged",
-      "men": 1338,
+      "men": 1308,
       "morale": 85,
       "confidence": "estimated",
       "sourceRefs": [
@@ -19337,7 +19320,7 @@
       "facing": 75,
       "formation": "column",
       "state": "engaged",
-      "men": 1180,
+      "men": 1060,
       "morale": 85,
       "confidence": "estimated",
       "sourceRefs": [
@@ -19723,7 +19706,7 @@
       "facing": 75,
       "formation": "column",
       "state": "engaged",
-      "men": 568,
+      "men": 538,
       "morale": 85,
       "confidence": "estimated",
       "sourceRefs": [
@@ -19740,7 +19723,7 @@
       "facing": 75,
       "formation": "column",
       "state": "engaged",
-      "men": 410,
+      "men": 290,
       "morale": 85,
       "confidence": "estimated",
       "sourceRefs": [
@@ -22668,7 +22651,7 @@
         3950,
         3600
       ],
-      "facing": 284.9,
+      "facing": 296.6,
       "formation": "column",
       "state": "marching",
       "men": 840,
@@ -22683,9 +22666,9 @@
       "t": "1815-06-18T18:11",
       "pos": [
         3650,
-        3520
+        3450
       ],
-      "facing": 284.9,
+      "facing": 296.6,
       "formation": "column",
       "state": "marching",
       "men": 840,
@@ -22700,7 +22683,7 @@
       "t": "1815-06-18T18:12",
       "pos": [
         3650,
-        3520
+        3450
       ],
       "facing": 70,
       "formation": "line",
@@ -22717,7 +22700,7 @@
       "t": "1815-06-18T18:30",
       "pos": [
         3650,
-        3520
+        3450
       ],
       "facing": 70,
       "formation": "line",
@@ -22734,7 +22717,7 @@
       "t": "1815-06-18T19:00",
       "pos": [
         3650,
-        3520
+        3450
       ],
       "facing": 70,
       "formation": "line",
@@ -22751,7 +22734,7 @@
       "t": "1815-06-18T19:30",
       "pos": [
         3650,
-        3520
+        3450
       ],
       "facing": 70,
       "formation": "line",
@@ -29479,7 +29462,7 @@
       "meleeWith": [
         "br-3div-2kglbde-5line"
       ],
-      "note": "Siborne names only 'cuirassiers' (Adkin: a regiment that had been lying in the hollow west of the farm): Vial's brigade here is a reconstruction",
+      "note": "Siborne names only 'cuirassiers': Vial's brigade here is a reconstruction",
       "confidence": "reconstructed",
       "sourceRefs": [
         "siborne"
@@ -30424,7 +30407,7 @@
       ]
     },
     {
-      "t": "1815-06-18T18:50",
+      "t": "1815-06-18T19:00",
       "pos": [
         2470,
         3965
@@ -30440,31 +30423,33 @@
       ]
     },
     {
-      "t": "1815-06-18T18:51",
+      "t": "1815-06-18T19:30",
       "pos": [
         2470,
         3965
       ],
-      "facing": 82.5,
+      "facing": 0,
       "formation": "column",
-      "state": "marching",
+      "state": "holding",
       "men": 1100,
       "morale": 95,
       "confidence": "estimated",
       "sourceRefs": [
         "siborne"
       ]
-    },
+    }
+  ],
+  "fr-guard-gren-2-1": [
     {
-      "t": "1815-06-18T18:53",
+      "t": "1815-06-18T11:00",
       "pos": [
-        2600,
-        3948
+        2434,
+        3965
       ],
-      "facing": 90,
+      "facing": 0,
       "formation": "column",
-      "state": "marching",
-      "men": 1100,
+      "state": "holding",
+      "men": 560,
       "morale": 95,
       "confidence": "estimated",
       "sourceRefs": [
@@ -30472,15 +30457,15 @@
       ]
     },
     {
-      "t": "1815-06-18T18:58",
+      "t": "1815-06-18T11:30",
       "pos": [
-        3050,
-        3948
+        2434,
+        3965
       ],
-      "facing": 64.4,
+      "facing": 0,
       "formation": "column",
-      "state": "marching",
-      "men": 1100,
+      "state": "holding",
+      "men": 560,
       "morale": 95,
       "confidence": "estimated",
       "sourceRefs": [
@@ -30488,7 +30473,295 @@
       ]
     },
     {
-      "t": "1815-06-18T19:03",
+      "t": "1815-06-18T12:00",
+      "pos": [
+        2434,
+        3965
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "holding",
+      "men": 560,
+      "morale": 95,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T12:30",
+      "pos": [
+        2434,
+        3965
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "holding",
+      "men": 560,
+      "morale": 95,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T13:00",
+      "pos": [
+        2434,
+        3965
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "holding",
+      "men": 560,
+      "morale": 95,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T13:30",
+      "pos": [
+        2434,
+        3965
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "holding",
+      "men": 560,
+      "morale": 95,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T14:00",
+      "pos": [
+        2434,
+        3965
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "holding",
+      "men": 560,
+      "morale": 95,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T14:30",
+      "pos": [
+        2434,
+        3965
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "holding",
+      "men": 560,
+      "morale": 95,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T15:00",
+      "pos": [
+        2434,
+        3965
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "holding",
+      "men": 560,
+      "morale": 95,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T15:30",
+      "pos": [
+        2434,
+        3965
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "holding",
+      "men": 560,
+      "morale": 95,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T16:00",
+      "pos": [
+        2434,
+        3965
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "holding",
+      "men": 560,
+      "morale": 95,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T16:30",
+      "pos": [
+        2434,
+        3965
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "holding",
+      "men": 560,
+      "morale": 95,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T17:00",
+      "pos": [
+        2434,
+        3965
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "holding",
+      "men": 560,
+      "morale": 95,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T17:30",
+      "pos": [
+        2434,
+        3965
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "holding",
+      "men": 560,
+      "morale": 95,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T18:00",
+      "pos": [
+        2434,
+        3965
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "holding",
+      "men": 560,
+      "morale": 95,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T18:30",
+      "pos": [
+        2434,
+        3965
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "holding",
+      "men": 560,
+      "morale": 95,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T18:48",
+      "pos": [
+        2434,
+        3965
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "holding",
+      "men": 560,
+      "morale": 95,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T18:49",
+      "pos": [
+        2434,
+        3965
+      ],
+      "facing": 270,
+      "formation": "column",
+      "state": "marching",
+      "men": 560,
+      "morale": 95,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T18:50",
+      "pos": [
+        2360,
+        3965
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "marching",
+      "men": 560,
+      "morale": 95,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T18:52",
+      "pos": [
+        2360,
+        3780
+      ],
+      "facing": 90.6,
+      "formation": "column",
+      "state": "marching",
+      "men": 560,
+      "morale": 95,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T19:04",
       "pos": [
         3380,
         3790
@@ -30496,7 +30769,7 @@
       "facing": 86.6,
       "formation": "column",
       "state": "marching",
-      "men": 1100,
+      "men": 560,
       "morale": 95,
       "confidence": "estimated",
       "sourceRefs": [
@@ -30512,7 +30785,7 @@
       "facing": 86.6,
       "formation": "column",
       "state": "marching",
-      "men": 1100,
+      "men": 560,
       "morale": 95,
       "confidence": "estimated",
       "sourceRefs": [
@@ -30528,7 +30801,7 @@
       "facing": 90,
       "formation": "column",
       "state": "marching",
-      "men": 1100,
+      "men": 560,
       "morale": 95,
       "confidence": "reconstructed",
       "sourceRefs": [
@@ -30544,13 +30817,13 @@
       "facing": 90,
       "formation": "column",
       "state": "melee",
-      "men": 1080,
+      "men": 550,
       "morale": 95,
       "meleeWith": [
         "pr-iv-16bde"
       ],
-      "note": "In column of attack, drums beating, without firing a shot: the Old Guard clears the churchyard and the streets with the bayonet",
-      "confidence": "documented",
+      "note": "In column of attack, drums beating, without firing a shot: the Old Guard clears the churchyard and the streets with the bayonet (documented by Hofschröer and Siborne; men and the spot drawn are reconstructed)",
+      "confidence": "reconstructed",
       "sourceRefs": [
         "siborne"
       ]
@@ -30564,7 +30837,7 @@
       "facing": 90,
       "formation": "column",
       "state": "melee",
-      "men": 1000,
+      "men": 505,
       "morale": 95,
       "meleeWith": [
         "pr-iv-16bde"
@@ -30583,7 +30856,7 @@
       "facing": 90,
       "formation": "column",
       "state": "engaged",
-      "men": 990,
+      "men": 495,
       "morale": 95,
       "confidence": "reconstructed",
       "sourceRefs": [
@@ -30599,7 +30872,7 @@
       "facing": 90,
       "formation": "column",
       "state": "holding",
-      "men": 990,
+      "men": 495,
       "morale": 95,
       "note": "The Guard battalions halt and hold the village; the Young Guard re-occupies the houses behind them",
       "confidence": "estimated",
@@ -30616,7 +30889,7 @@
       "facing": 90,
       "formation": "column",
       "state": "holding",
-      "men": 990,
+      "men": 495,
       "morale": 95,
       "confidence": "estimated",
       "sourceRefs": [
@@ -32333,7 +32606,7 @@
       ]
     },
     {
-      "t": "1815-06-18T18:45",
+      "t": "1815-06-18T19:00",
       "pos": [
         2720,
         3965
@@ -32349,68 +32622,375 @@
       ]
     },
     {
-      "t": "1815-06-18T18:46",
+      "t": "1815-06-18T19:30",
       "pos": [
         2720,
         3965
       ],
-      "facing": 74.1,
+      "facing": 0,
       "formation": "column",
-      "state": "marching",
+      "state": "holding",
       "men": 1060,
       "morale": 95,
-      "note": "One battalion each of the 2e Grenadiers and 2e Chasseurs à pied (Morand; Pelet) is sent; the OOB leaf is the two-battalion regiment, so the whole leaf moves here",
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    }
+  ],
+  "fr-guard-chass-2-1": [
+    {
+      "t": "1815-06-18T11:00",
+      "pos": [
+        2684,
+        3965
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "holding",
+      "men": 540,
+      "morale": 95,
       "confidence": "estimated",
       "sourceRefs": [
         "siborne"
       ]
     },
     {
-      "t": "1815-06-18T18:47",
+      "t": "1815-06-18T11:30",
       "pos": [
-        2790,
-        3945
+        2684,
+        3965
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "holding",
+      "men": 540,
+      "morale": 95,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T12:00",
+      "pos": [
+        2684,
+        3965
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "holding",
+      "men": 540,
+      "morale": 95,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T12:30",
+      "pos": [
+        2684,
+        3965
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "holding",
+      "men": 540,
+      "morale": 95,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T13:00",
+      "pos": [
+        2684,
+        3965
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "holding",
+      "men": 540,
+      "morale": 95,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T13:30",
+      "pos": [
+        2684,
+        3965
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "holding",
+      "men": 540,
+      "morale": 95,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T14:00",
+      "pos": [
+        2684,
+        3965
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "holding",
+      "men": 540,
+      "morale": 95,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T14:30",
+      "pos": [
+        2684,
+        3965
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "holding",
+      "men": 540,
+      "morale": 95,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T15:00",
+      "pos": [
+        2684,
+        3965
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "holding",
+      "men": 540,
+      "morale": 95,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T15:30",
+      "pos": [
+        2684,
+        3965
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "holding",
+      "men": 540,
+      "morale": 95,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T16:00",
+      "pos": [
+        2684,
+        3965
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "holding",
+      "men": 540,
+      "morale": 95,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T16:30",
+      "pos": [
+        2684,
+        3965
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "holding",
+      "men": 540,
+      "morale": 95,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T17:00",
+      "pos": [
+        2684,
+        3965
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "holding",
+      "men": 540,
+      "morale": 95,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T17:30",
+      "pos": [
+        2684,
+        3965
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "holding",
+      "men": 540,
+      "morale": 95,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T18:00",
+      "pos": [
+        2684,
+        3965
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "holding",
+      "men": 540,
+      "morale": 95,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T18:30",
+      "pos": [
+        2684,
+        3965
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "holding",
+      "men": 540,
+      "morale": 95,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T18:44",
+      "pos": [
+        2684,
+        3965
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "holding",
+      "men": 540,
+      "morale": 95,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T18:45",
+      "pos": [
+        2684,
+        3965
+      ],
+      "facing": 270,
+      "formation": "column",
+      "state": "marching",
+      "men": 540,
+      "morale": 95,
+      "note": "1/2e Chasseurs (Pelet) and 1/2e Grenadiers, under Morand, are sent; the 2nd battalions stay with the reserve. Their presence is documented; strengths, routes and positions are reconstructed",
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T18:46",
+      "pos": [
+        2595,
+        3965
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "marching",
+      "men": 540,
+      "morale": 95,
+      "note": "1/2e Chasseurs (Pelet) and 1/2e Grenadiers, under Morand, are sent; the 2nd battalions stay with the reserve. Their presence is documented; strengths, routes and positions are reconstructed",
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T18:49",
+      "pos": [
+        2595,
+        3780
       ],
       "facing": 90,
       "formation": "column",
       "state": "marching",
-      "men": 1060,
+      "men": 540,
       "morale": 95,
-      "note": "One battalion each of the 2e Grenadiers and 2e Chasseurs à pied (Morand; Pelet) is sent; the OOB leaf is the two-battalion regiment, so the whole leaf moves here",
+      "note": "1/2e Chasseurs (Pelet) and 1/2e Grenadiers, under Morand, are sent; the 2nd battalions stay with the reserve. Their presence is documented; strengths, routes and positions are reconstructed",
       "confidence": "estimated",
       "sourceRefs": [
         "siborne"
       ]
     },
     {
-      "t": "1815-06-18T18:52",
+      "t": "1815-06-18T19:03",
       "pos": [
-        3050,
-        3945
+        3680,
+        3780
       ],
-      "facing": 52.3,
+      "facing": 31,
       "formation": "column",
       "state": "marching",
-      "men": 1060,
+      "men": 540,
       "morale": 95,
-      "note": "One battalion each of the 2e Grenadiers and 2e Chasseurs à pied (Morand; Pelet) is sent; the OOB leaf is the two-battalion regiment, so the whole leaf moves here",
+      "note": "1/2e Chasseurs (Pelet) and 1/2e Grenadiers, under Morand, are sent; the 2nd battalions stay with the reserve. Their presence is documented; strengths, routes and positions are reconstructed",
       "confidence": "estimated",
       "sourceRefs": [
         "siborne"
       ]
     },
     {
-      "t": "1815-06-18T18:58",
+      "t": "1815-06-18T19:05",
       "pos": [
-        3380,
-        3690
+        3740,
+        3680
       ],
       "facing": 90,
       "formation": "column",
       "state": "marching",
-      "men": 1060,
+      "men": 540,
       "morale": 95,
-      "note": "One battalion each of the 2e Grenadiers and 2e Chasseurs à pied (Morand; Pelet) is sent; the OOB leaf is the two-battalion regiment, so the whole leaf moves here",
+      "note": "1/2e Chasseurs (Pelet) and 1/2e Grenadiers, under Morand, are sent; the 2nd battalions stay with the reserve. Their presence is documented; strengths, routes and positions are reconstructed",
       "confidence": "estimated",
       "sourceRefs": [
         "siborne"
@@ -32420,14 +33000,14 @@
       "t": "1815-06-18T19:07",
       "pos": [
         3900,
-        3690
+        3680
       ],
       "facing": 90,
       "formation": "column",
       "state": "marching",
-      "men": 1060,
+      "men": 540,
       "morale": 95,
-      "note": "One battalion each of the 2e Grenadiers and 2e Chasseurs à pied (Morand; Pelet) is sent; the OOB leaf is the two-battalion regiment, so the whole leaf moves here",
+      "note": "1/2e Chasseurs (Pelet) and 1/2e Grenadiers, under Morand, are sent; the 2nd battalions stay with the reserve. Their presence is documented; strengths, routes and positions are reconstructed",
       "confidence": "estimated",
       "sourceRefs": [
         "siborne"
@@ -32437,14 +33017,14 @@
       "t": "1815-06-18T19:08",
       "pos": [
         3900,
-        3690
+        3680
       ],
       "facing": 90,
       "formation": "column",
       "state": "marching",
-      "men": 1060,
+      "men": 540,
       "morale": 95,
-      "note": "One battalion each of the 2e Grenadiers and 2e Chasseurs à pied (Morand; Pelet) is sent; the OOB leaf is the two-battalion regiment, so the whole leaf moves here",
+      "note": "1/2e Chasseurs (Pelet) and 1/2e Grenadiers, under Morand, are sent; the 2nd battalions stay with the reserve. Their presence is documented; strengths, routes and positions are reconstructed",
       "confidence": "reconstructed",
       "sourceRefs": [
         "siborne"
@@ -32459,13 +33039,13 @@
       "facing": 90,
       "formation": "column",
       "state": "melee",
-      "men": 1050,
+      "men": 535,
       "morale": 95,
       "meleeWith": [
         "pr-iv-14bde",
         "pr-iv-16bde"
       ],
-      "confidence": "documented",
+      "confidence": "reconstructed",
       "sourceRefs": [
         "siborne"
       ]
@@ -32479,7 +33059,7 @@
       "facing": 90,
       "formation": "column",
       "state": "melee",
-      "men": 1040,
+      "men": 530,
       "morale": 95,
       "meleeWith": [
         "pr-iv-14bde",
@@ -32499,7 +33079,7 @@
       "facing": 90,
       "formation": "column",
       "state": "melee",
-      "men": 980,
+      "men": 485,
       "morale": 95,
       "meleeWith": [
         "pr-iv-14bde",
@@ -32519,7 +33099,7 @@
       "facing": 90,
       "formation": "column",
       "state": "engaged",
-      "men": 970,
+      "men": 475,
       "morale": 95,
       "confidence": "reconstructed",
       "sourceRefs": [
@@ -32535,7 +33115,7 @@
       "facing": 90,
       "formation": "column",
       "state": "holding",
-      "men": 970,
+      "men": 475,
       "morale": 95,
       "confidence": "estimated",
       "sourceRefs": [
@@ -32551,7 +33131,7 @@
       "facing": 90,
       "formation": "column",
       "state": "holding",
-      "men": 970,
+      "men": 475,
       "morale": 95,
       "confidence": "estimated",
       "sourceRefs": [
@@ -34105,7 +34685,7 @@
       ]
     },
     {
-      "t": "1815-06-18T19:00",
+      "t": "1815-06-18T18:59",
       "pos": [
         3816,
         3778
@@ -34121,12 +34701,44 @@
       ]
     },
     {
-      "t": "1815-06-18T19:01",
+      "t": "1815-06-18T19:00",
       "pos": [
         3816,
         3778
       ],
-      "facing": 292.5,
+      "facing": 330.3,
+      "formation": "column",
+      "state": "routed",
+      "men": 1900,
+      "morale": 30,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T19:01",
+      "pos": [
+        3760,
+        3680
+      ],
+      "facing": 299.7,
+      "formation": "column",
+      "state": "routed",
+      "men": 1900,
+      "morale": 30,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T19:02",
+      "pos": [
+        3620,
+        3600
+      ],
+      "facing": 299.7,
       "formation": "column",
       "state": "routed",
       "men": 1900,
@@ -34139,40 +34751,8 @@
     {
       "t": "1815-06-18T19:03",
       "pos": [
-        3700,
-        3730
-      ],
-      "facing": 290.6,
-      "formation": "column",
-      "state": "routed",
-      "men": 1900,
-      "morale": 30,
-      "confidence": "estimated",
-      "sourceRefs": [
-        "siborne"
-      ]
-    },
-    {
-      "t": "1815-06-18T19:05",
-      "pos": [
         3620,
-        3700
-      ],
-      "facing": 290.6,
-      "formation": "column",
-      "state": "routed",
-      "men": 1900,
-      "morale": 30,
-      "confidence": "estimated",
-      "sourceRefs": [
-        "siborne"
-      ]
-    },
-    {
-      "t": "1815-06-18T19:06",
-      "pos": [
-        3620,
-        3700
+        3600
       ],
       "facing": 90,
       "formation": "column",
@@ -34188,7 +34768,7 @@
       "t": "1815-06-18T19:12",
       "pos": [
         3620,
-        3700
+        3600
       ],
       "facing": 90,
       "formation": "column",
@@ -34204,7 +34784,7 @@
       "t": "1815-06-18T19:30",
       "pos": [
         3620,
-        3700
+        3600
       ],
       "facing": 90,
       "formation": "column",
@@ -34632,23 +35212,7 @@
         3700,
         3870
       ],
-      "facing": 296.6,
-      "formation": "column",
-      "state": "routed",
-      "men": 1700,
-      "morale": 30,
-      "confidence": "estimated",
-      "sourceRefs": [
-        "siborne"
-      ]
-    },
-    {
-      "t": "1815-06-18T18:59",
-      "pos": [
-        3560,
-        3800
-      ],
-      "facing": 318,
+      "facing": 270,
       "formation": "column",
       "state": "routed",
       "men": 1700,
@@ -34661,10 +35225,10 @@
     {
       "t": "1815-06-18T19:01",
       "pos": [
-        3470,
-        3700
+        3450,
+        3870
       ],
-      "facing": 318,
+      "facing": 270,
       "formation": "column",
       "state": "routed",
       "men": 1700,
@@ -34677,8 +35241,8 @@
     {
       "t": "1815-06-18T19:02",
       "pos": [
-        3470,
-        3700
+        3450,
+        3870
       ],
       "facing": 90,
       "formation": "column",
@@ -34693,8 +35257,8 @@
     {
       "t": "1815-06-18T19:12",
       "pos": [
-        3470,
-        3700
+        3450,
+        3870
       ],
       "facing": 90,
       "formation": "column",
@@ -34709,8 +35273,8 @@
     {
       "t": "1815-06-18T19:30",
       "pos": [
-        3470,
-        3700
+        3450,
+        3870
       ],
       "facing": 90,
       "formation": "column",
@@ -46510,7 +47074,6 @@
       "morale": 56,
       "confidence": "estimated",
       "sourceRefs": [
-        "adkin",
         "siborne"
       ]
     },
@@ -46527,7 +47090,6 @@
       "morale": 56,
       "confidence": "estimated",
       "sourceRefs": [
-        "adkin",
         "siborne"
       ]
     },
@@ -46544,7 +47106,6 @@
       "morale": 54,
       "confidence": "estimated",
       "sourceRefs": [
-        "adkin",
         "siborne"
       ]
     },
@@ -46561,7 +47122,6 @@
       "morale": 50,
       "confidence": "estimated",
       "sourceRefs": [
-        "adkin",
         "siborne"
       ]
     },
@@ -46578,7 +47138,6 @@
       "morale": 37,
       "confidence": "estimated",
       "sourceRefs": [
-        "adkin",
         "siborne"
       ]
     },
@@ -46595,7 +47154,6 @@
       "morale": 37,
       "confidence": "estimated",
       "sourceRefs": [
-        "adkin",
         "siborne"
       ]
     },
@@ -47870,8 +48428,8 @@
       "meleeWith": [
         "fr-i-2div-1bde"
       ],
-      "note": "The French force the gateway and swarm over the walls and roofs; Baring orders the survivors back through the house into the garden. The narrow passage is choked and men are bayoneted in the house",
-      "confidence": "documented",
+      "note": "The French force the gateway and swarm over the walls and roofs; Baring orders the survivors back through the house into the garden. The narrow passage is choked and men are bayoneted in the house (documented; men estimated, and the fight is drawn in the garden)",
+      "confidence": "reconstructed",
       "sourceRefs": [
         "siborne"
       ]
@@ -47906,8 +48464,8 @@
       "state": "routed",
       "men": 42,
       "morale": 15,
-      "note": "Baring and 42 men (of about 400 who had held the farm, the KGL light companies and the Nassauers together) get back to the main line",
-      "confidence": "documented",
+      "note": "Baring and 42 men (of about 400 who had held the farm, the KGL light companies and the Nassauers together) get back to the main line (the count is documented; the route drawn is reconstructed)",
+      "confidence": "reconstructed",
       "sourceRefs": [
         "siborne",
         "adkin"
@@ -48397,11 +48955,10 @@
       "state": "engaged",
       "men": 370,
       "morale": 80,
-      "note": "The Prince of Orange orders Ompteda to deploy the 5th Line and drive the French from the garden; Ompteda warns of the cuirassiers in the hollow and is overruled",
+      "note": "The Prince of Orange orders Ompteda to deploy the 5th Line and attack the French near the farm",
       "confidence": "reconstructed",
       "sourceRefs": [
-        "siborne",
-        "adkin"
+        "siborne"
       ]
     },
     {
@@ -48418,8 +48975,7 @@
       "note": "The battalion advances in line and drives the tirailleurs back towards the garden hedge",
       "confidence": "reconstructed",
       "sourceRefs": [
-        "siborne",
-        "adkin"
+        "siborne"
       ]
     },
     {
@@ -48436,11 +48992,10 @@
       "meleeWith": [
         "fr-ivcav-14div-2bde"
       ],
-      "note": "Cuirassiers burst on the right flank of the line and ride along it: the battalion is cut to pieces; Ompteda, on horseback in the midst of the French, is killed",
-      "confidence": "documented",
+      "note": "Cuirassiers fall on the flank of the line: the battalion is cut to pieces and Ompteda is killed (documented; men and the spot drawn are reconstructed)",
+      "confidence": "reconstructed",
       "sourceRefs": [
-        "siborne",
-        "adkin"
+        "siborne"
       ]
     },
     {
@@ -48459,8 +49014,7 @@
       ],
       "confidence": "estimated",
       "sourceRefs": [
-        "siborne",
-        "adkin"
+        "siborne"
       ]
     },
     {
@@ -48476,8 +49030,7 @@
       "morale": 10,
       "confidence": "reconstructed",
       "sourceRefs": [
-        "siborne",
-        "adkin"
+        "siborne"
       ]
     },
     {
@@ -48491,11 +49044,10 @@
       "state": "rallying",
       "men": 150,
       "morale": 10,
-      "note": "Some 30 of the battalion escape to the main line at once; stragglers come in afterwards (men estimated)",
+      "note": "The survivors, with the stragglers who come in, rally behind the crest (number estimated)",
       "confidence": "reconstructed",
       "sourceRefs": [
-        "siborne",
-        "adkin"
+        "siborne"
       ]
     },
     {
@@ -48905,7 +49457,7 @@
       "meleeWith": [
         "fr-i-2div-1bde"
       ],
-      "confidence": "documented",
+      "confidence": "estimated",
       "sourceRefs": [
         "siborne"
       ]
@@ -72276,7 +72828,7 @@
       "men": 6500,
       "morale": 80,
       "meleeWith": [
-        "fr-guard-chass-2"
+        "fr-guard-chass-2-1"
       ],
       "confidence": "reconstructed",
       "sourceRefs": [
@@ -72295,7 +72847,7 @@
       "men": 6000,
       "morale": 80,
       "meleeWith": [
-        "fr-guard-chass-2"
+        "fr-guard-chass-2-1"
       ],
       "confidence": "estimated",
       "sourceRefs": [
@@ -72865,8 +73417,8 @@
       "men": 4700,
       "morale": 45,
       "meleeWith": [
-        "fr-guard-gren-2",
-        "fr-guard-chass-2"
+        "fr-guard-gren-2-1",
+        "fr-guard-chass-2-1"
       ],
       "confidence": "reconstructed",
       "sourceRefs": [
@@ -72885,8 +73437,8 @@
       "men": 4100,
       "morale": 45,
       "meleeWith": [
-        "fr-guard-gren-2",
-        "fr-guard-chass-2"
+        "fr-guard-gren-2-1",
+        "fr-guard-chass-2-1"
       ],
       "confidence": "estimated",
       "sourceRefs": [
@@ -74001,7 +74553,7 @@
   ],
   "pr-i-1bde": [
     {
-      "t": "1815-06-18T18:58",
+      "t": "1815-06-18T18:52",
       "pos": [
         5150,
         10
@@ -74018,7 +74570,7 @@
       ]
     },
     {
-      "t": "1815-06-18T18:59",
+      "t": "1815-06-18T18:53",
       "pos": [
         5150,
         10
@@ -74034,7 +74586,7 @@
       ]
     },
     {
-      "t": "1815-06-18T19:10",
+      "t": "1815-06-18T19:05",
       "pos": [
         4560,
         520
@@ -74050,12 +74602,12 @@
       ]
     },
     {
-      "t": "1815-06-18T19:16",
+      "t": "1815-06-18T19:11",
       "pos": [
         4500,
         900
       ],
-      "facing": 180,
+      "facing": 188.1,
       "formation": "column",
       "state": "marching",
       "men": 6000,
@@ -74066,9 +74618,9 @@
       ]
     },
     {
-      "t": "1815-06-18T19:21",
+      "t": "1815-06-18T19:17",
       "pos": [
-        4500,
+        4450,
         1250
       ],
       "facing": 180,
@@ -74082,10 +74634,26 @@
       ]
     },
     {
-      "t": "1815-06-18T19:22",
+      "t": "1815-06-18T19:23",
       "pos": [
-        4500,
-        1250
+        4450,
+        1650
+      ],
+      "facing": 180,
+      "formation": "column",
+      "state": "marching",
+      "men": 6000,
+      "morale": 80,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "hofschroer"
+      ]
+    },
+    {
+      "t": "1815-06-18T19:24",
+      "pos": [
+        4450,
+        1650
       ],
       "facing": 180,
       "formation": "column",
@@ -74098,18 +74666,34 @@
       ]
     },
     {
-      "t": "1815-06-18T19:30",
+      "t": "1815-06-18T19:25",
       "pos": [
-        4500,
-        1350
+        4450,
+        1650
       ],
       "facing": 180,
       "formation": "column",
       "state": "engaged",
       "men": 6000,
       "morale": 80,
-      "note": "Its leading battalions push on between La Haie and Smohain towards Papelotte",
+      "note": "The head of the column is down between La Haie and Smohain, its skirmishers in the hedges towards Papelotte (position reconstructed)",
       "confidence": "reconstructed",
+      "sourceRefs": [
+        "hofschroer"
+      ]
+    },
+    {
+      "t": "1815-06-18T19:30",
+      "pos": [
+        4450,
+        1690
+      ],
+      "facing": 185,
+      "formation": "column",
+      "state": "engaged",
+      "men": 5950,
+      "morale": 80,
+      "confidence": "estimated",
       "sourceRefs": [
         "hofschroer"
       ]
@@ -74297,7 +74881,7 @@
   ],
   "pr-i-art-1bde": [
     {
-      "t": "1815-06-18T19:04",
+      "t": "1815-06-18T19:00",
       "pos": [
         5150,
         10
@@ -74313,7 +74897,7 @@
       ]
     },
     {
-      "t": "1815-06-18T19:05",
+      "t": "1815-06-18T19:01",
       "pos": [
         5150,
         10
@@ -74329,7 +74913,7 @@
       ]
     },
     {
-      "t": "1815-06-18T19:15",
+      "t": "1815-06-18T19:12",
       "pos": [
         4560,
         520
@@ -74345,7 +74929,7 @@
       ]
     },
     {
-      "t": "1815-06-18T19:21",
+      "t": "1815-06-18T19:19",
       "pos": [
         4330,
         950
@@ -74361,7 +74945,7 @@
       ]
     },
     {
-      "t": "1815-06-18T19:25",
+      "t": "1815-06-18T19:23",
       "pos": [
         4250,
         1250
@@ -74377,7 +74961,7 @@
       ]
     },
     {
-      "t": "1815-06-18T19:26",
+      "t": "1815-06-18T19:24",
       "pos": [
         4250,
         1250
@@ -74393,7 +74977,7 @@
       ]
     },
     {
-      "t": "1815-06-18T19:28",
+      "t": "1815-06-18T19:26",
       "pos": [
         4250,
         1250
