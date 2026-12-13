@@ -1,0 +1,49 @@
+{
+  "id": "borodino",
+  "name": "Borodino",
+  "date": "1812-09-07",
+  "belligerents": [
+    { "id": "fr", "name": "French (Grande Armée)", "colour": "#2b4fa8" },
+    { "id": "ru", "name": "Russian", "colour": "#24402c" }
+  ],
+  "start": "1812-09-07T05:30",
+  "end": "1812-09-07T19:00",
+  "segments": [{ "start": "1812-09-07T05:30", "end": "1812-09-07T19:00" }],
+  "extent": {
+    "widthM": 9200,
+    "heightM": 10600,
+    "utmZone": 36,
+    "originLatLon": [55.562, 35.755]
+  },
+  "outcome": "French tactical victory; Russian army withdraws intact",
+  "sources": [
+    {
+      "id": "mikaberidze",
+      "citation": "Alexander Mikaberidze, The Battle of Borodino: Napoleon Against Kutuzov, Barnsley: Pen & Sword Military, 2007 (battlefield maps reproducing the 1812 survey plans; the flèches, the Raevsky redoubt, Semyonovskoye and the Utitsa sector)."
+    },
+    {
+      "id": "general-staff-plan",
+      "citation": "Russian General Staff (Military Topographical Depot), plan of the Borodino battlefield, 1839–40, surveyed for the 1839 Borodino commemoration (villages, woods, the Old and New Smolensk roads and the earthworks of 1812)."
+    },
+    {
+      "id": "napoleon-empire",
+      "citation": "napoleon-empire.org, The Battle of Borodino (Moskowa), with GPS positions of Borodino, the Shevardino redoubt, Fomkino, the Raevsky redoubt, the three flèches and Utitsa; the 5 September crossing of the Kolocha north of Aleksinki.",
+      "url": "https://napoleon-empire.org/en/battles/borodino.php"
+    },
+    {
+      "id": "glinka",
+      "citation": "Sergei N. Glinka, Iz zapisok o 1812 gode (From the notes on 1812): Russian jaegers holding the copses and the villages of Aleksinki, Fomkino and Doronino.",
+      "url": "https://booksite.ru/fulltext/gli/nka/glinka_s_n/iz/iz_zapisok/6.htm"
+    },
+    {
+      "id": "copernicus-dem",
+      "citation": "Copernicus GLO-30 Digital Elevation Model, tile N55 E035, © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA; distributed by ESA, 2021, doi:10.5270/ESA-c5d3d65.",
+      "url": "https://doi.org/10.5270/ESA-c5d3d65"
+    },
+    {
+      "id": "osm",
+      "citation": "OpenStreetMap contributors, map data © OpenStreetMap contributors, available under the Open Database Licence (ODbL), extract of 14 December 2026 (villages, the Kolocha and its tributaries, the Smolensk roads, woods, the reconstructed flèches and Shevardino redoubt, the railway for dem-fix).",
+      "url": "https://www.openstreetmap.org/copyright"
+    }
+  ]
+}
