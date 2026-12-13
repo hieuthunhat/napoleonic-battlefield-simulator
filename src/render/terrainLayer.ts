@@ -10,13 +10,23 @@ type Loader = (url: string) => Promise<Texture>;
 interface Entry {
   display: Container | null;
   visible: boolean;
+  /** drawn above the rest: a tile of the current view (vs. a previous one kept underneath) */
+  top: boolean;
 }
 
-/** Streams baked terrain tiles (z{n}/{tx}_{ty}.png) as world-metre sprites. */
+/**
+ * Streams baked terrain tiles (z{n}/{tx}_{ty}.png) as world-metre sprites.
+ *
+ * No blank frames on a zoom-level switch (or a pan onto unloaded tiles): the tiles of the last fully
+ * loaded view stay visible underneath (zIndex 0) until every wanted tile has loaded (zIndex 1), and only
+ * then are hidden.
+ */
 export class TerrainLayer {
   private entries = new Map<string, Entry>(); // insertion order = LRU order
   private warned = new Set<string>();
   private destroyed = false;
+  /** the tiles of the last view whose wanted tiles had all loaded */
+  private settled = new Set<string>();
 
   constructor(
     private container: Container,
@@ -24,7 +34,9 @@ export class TerrainLayer {
     private meta: TerrainMeta,
     private loadTexture: Loader = (url) => Assets.load(url),
     private maxTiles = MAX_LOADED_TILES,
-  ) {}
+  ) {
+    container.sortableChildren = true;
+  }
 
   /** Coarsest zoom level whose m/px <= camera m/px. */
   zoomFor(mpp: number): number {
@@ -57,14 +69,22 @@ export class TerrainLayer {
             this.entries.delete(url); // touch
             this.entries.set(url, e);
           } else {
-            this.entries.set(url, { display: null, visible: true });
+            this.entries.set(url, { display: null, visible: true, top: true });
             this.load(url, tx * tileM, ty * tileM, tileM);
           }
         }
       }
+      let ready = true;
+      for (const url of want) if (!this.entries.get(url)!.display) ready = false;
+      if (ready) this.settled = want;
       for (const [url, e] of this.entries) {
-        e.visible = want.has(url);
-        if (e.display) e.display.visible = e.visible;
+        const top = want.has(url);
+        e.visible = top || this.settled.has(url);
+        e.top = top;
+        if (e.display) {
+          e.display.visible = e.visible;
+          e.display.zIndex = top ? 1 : 0;
+        }
       }
       this.evict();
     } catch (err) {
@@ -81,6 +101,7 @@ export class TerrainLayer {
       }
       d.position.set(x, y);
       d.visible = e.visible;
+      d.zIndex = e.top ? 1 : 0;
       e.display = d;
       this.container.addChild(d);
       this.evict();
@@ -119,5 +140,6 @@ export class TerrainLayer {
   destroy(): void {
     this.destroyed = true;
     this.entries.clear();
+    this.settled.clear();
   }
 }
