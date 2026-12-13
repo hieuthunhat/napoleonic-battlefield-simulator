@@ -13,8 +13,10 @@
  * - The battalions of Davout's 4th and 5th Divisions not yet committed leave the Utitsa wood and re-form in the
  *   open; nothing formed stands in a wood after about 08:30 (the generator checks it).
  * - Poniatowski takes Utitsa; Tuchkov's jäger burn the village and fall back on the kurgan; artillery duel.
- * - Kutuzov moves Baggovut's II Corps from the right to the left and sends Guard regiments towards Semyonovskoye;
- *   Junot's VIII Corps moves up behind Davout; Friant's division comes up behind the flèches.
+ * - Kutuzov moves Baggovut's II Corps from the right to the left: Eugen of Württemberg's 4th Division goes into
+ *   reserve behind Semyonovskoye (about 10:30), Olsufiev's 17th Division on to Tuchkov at Utitsa (about 10:50), its
+ *   jäger into the wood beside the Utitsa kurgan (Foord). Guard regiments are sent towards Semyonovskoye; Junot's
+ *   VIII Corps moves up behind Davout; Friant's division comes up behind the flèches.
  *
  * Narrative and times: Mikaberidze (2007); the Kurgan battery also after Labaume (Eugène's staff) and Yermolov's
  * memoirs. The accounts' clock times for this phase disagree by up to an hour (Bagration's wound is put anywhere
@@ -34,6 +36,7 @@ const MY = src('mikYer');
 const MLY = src('mikLabYer');
 const OFR = src('mikOobFr');
 const ORU = src('mikOobRu');
+const MF = src('mikFoord');
 
 // ---------------------------------------------------------------------------------------------- ids
 const B = (reg: string, n: number | 'art') => `fr-${reg}-${n}`;
@@ -59,6 +62,10 @@ const JAG19 = 'ru-vi-24div-3bde';
 const PASK1 = 'ru-vii-26div-1bde';
 const PASKJ = 'ru-vii-26div-3bde';
 const KURGAN_ART = 'ru-vii-26div-art';
+/** Olsufiev's 3rd Brigade, the 30th and 48th Jäger */
+export const D17J = 'ru-ii-17div-3bde';
+/** where it waits in open order inside the edge of the wood east of the Utitsa kurgan (the edge is ~110 m west) */
+export const D17J_WOOD: Vec = [6960, 7880];
 const FRIANT = ['fr-i-2div-1bde', 'fr-i-2div-2bde', 'fr-i-2div-3bde'];
 
 interface Ctx {
@@ -501,8 +508,18 @@ function reserves(c: Ctx): void {
   const ju: [string, Vec][] = [['fr-viii-23div-1bde', [3300, 5560]], ['fr-viii-23div-2bde', [3300, 5705]], ['fr-viii-24div-bde', [3300, 5845]]];
   ju.forEach(([id, p], i) => mv(id, `10:${30 + i * 6}`, `10:${50 + i * 4}`, [[2780, 5860], p], 95, { state: 'holding', src: MIK, confidence: E, note: i === 0 ? "Junot's VIII Corps is ordered forward to close the gap between Davout and Poniatowski" : undefined }, { src: MIK }));
 
-  // Baggovut's II Corps leaves the right wing for the left by the road behind the line (its guns follow later)
+  // Baggovut's II Corps leaves the right wing for the left by the road behind the line (its guns follow later).
+  // Foord has it ordered off about 07:30 and arriving about 9 a.m.; Mikaberidze has the order about 9. Both put the
+  // 4th Division in reserve behind Semyonovskoye and the 17th with Tuchkov at Utitsa before Semyonovskoye falls and
+  // before the Poles' attack on the Utitsa kurgan about 11:30. The corps marches at a normal pace (about 70 m a
+  // minute) from the order at 09:15, so the 4th Division stands behind Semyonovskoye by 10:35 and the 17th at the
+  // edge of the wood beside the Utitsa kurgan by 11:00 ('reconstructed' times, between the two accounts).
   const road: Vec[] = [[7280, 1200], [7280, 2350], [7310, 3300], [7300, 4150]];
+  /** the 4th Division: down the road, then south-west behind the Guard and west to the ground behind Semyonovskoye */
+  const road4: Vec[] = [...road, [7100, 4350], [7050, 5000], [7060, 5650], [6700, 5700]];
+  /** the 17th Division: down the road and on south behind the line to Tuchkov at Utitsa */
+  const road17: Vec[] = [...road, [7360, 4400], [7360, 5500], [7350, 6600], [7330, 6950], [7200, 7050]];
+  const len = (pts: Vec[]) => pts.slice(1).reduce((a, p, i) => a + Math.hypot(p[0] - pts[i]![0], p[1] - pts[i]![1]), 0);
   const onto = (id: string, t0: string, t1: string, s: number) => {
     const { p } = along(road, s);
     mv(id, t0, t1, [p], 180, { state: 'marching', formation: 'column', src: MIK, confidence: E, }, { formation: 'column', src: MIK });
@@ -511,11 +528,29 @@ function reserves(c: Ctx): void {
   mv('ru-ii-4div-3bde', '09:10', '09:22', [[6940, 2490], [7280, 2500]], 180, { state: 'marching', formation: 'column', src: MIK, confidence: E, note: "Kutuzov orders Baggovut's II Corps from the right wing to the left" }, { formation: 'column', src: MIK });
   onto('ru-ii-4div-2bde', '09:15', '09:22', 1160);
   onto('ru-ii-4div-1bde', '09:15', '09:23', 1030);
-  w.columnMarch(road, '09:25', '11:00', [['ru-ii-4div-3bde', 1300], ['ru-ii-4div-2bde', 1160], ['ru-ii-4div-1bde', 1030]], 1600, { state: 'marching', confidence: E, src: MIK }, { src: MIK });
-  mv('ru-ii-17div-3bde', '09:55', '10:07', [[6920, 1780], [7280, 1760]], 180, { state: 'marching', formation: 'column', src: MIK, confidence: E }, { formation: 'column', src: MIK });
-  onto('ru-ii-17div-2bde', '10:00', '10:07', 420);
-  onto('ru-ii-17div-1bde', '10:00', '10:08', 290);
-  w.columnMarch(road, '10:10', '11:00', [['ru-ii-17div-3bde', 560], ['ru-ii-17div-2bde', 420], ['ru-ii-17div-1bde', 290]], 1100, { state: 'marching', confidence: E, src: MIK }, { src: MIK });
+  w.columnMarch(road4, '09:25', '10:17', [['ru-ii-4div-3bde', 1300], ['ru-ii-4div-2bde', 1160], ['ru-ii-4div-1bde', 1030]], len(road4) - 1300, { state: 'marching', formation: 'column', confidence: E, src: MF }, { src: MF });
+  // the 4th Division forms behind Semyonovskoye, two brigades in front, the 1st behind (spots 'estimated')
+  const d4: [string, string, Vec[]][] = [
+    ['ru-ii-4div-3bde', '10:18', [[6400, 5640], [6100, 5560]]],
+    ['ru-ii-4div-2bde', '10:20', [[6400, 5700], [6100, 5740]]],
+    ['ru-ii-4div-1bde', '10:22', [[6500, 5680], [6280, 5650]]],
+  ];
+  for (const [id, t0, path] of d4) {
+    const t1 = `10:${String(Number(t0.slice(3)) + 12)}`;
+    mv(id, t0, t1, path, 250, { state: 'holding', formation: 'column', src: MF, confidence: E, note: id === 'ru-ii-4div-3bde' ? "Eugen of Württemberg's 4th Division forms in reserve behind Semyonovskoye" : undefined }, { formation: 'column', src: MF });
+  }
+  mv('ru-ii-17div-3bde', '09:22', '09:34', [[6920, 1780], [7280, 1760]], 180, { state: 'marching', formation: 'column', src: MIK, confidence: E }, { formation: 'column', src: MIK });
+  onto('ru-ii-17div-2bde', '09:27', '09:34', 420);
+  onto('ru-ii-17div-1bde', '09:27', '09:35', 290);
+  w.columnMarch(road17, '09:36', '10:48', [['ru-ii-17div-3bde', 560], ['ru-ii-17div-2bde', 420], ['ru-ii-17div-1bde', 290]], len(road17) - 560, { state: 'marching', formation: 'column', confidence: E, src: MF }, { src: MF });
+  // Olsufiev's 1st and 2nd Brigades close up behind Tuchkov's grenadiers; the 3rd (the 30th and 48th Jäger) goes
+  // on into the edge of the wood east of the Utitsa kurgan and waits there in open order (phase 3: it breaks out
+  // of the wood on the Poles' flank)
+  mv('ru-ii-17div-1bde', '10:49', '10:58', [[7000, 7130]], 240, { state: 'holding', formation: 'column', src: MF, confidence: E }, { formation: 'column', src: MF });
+  mv('ru-ii-17div-2bde', '10:49', '10:56', [[7130, 7250]], 240, { state: 'holding', formation: 'column', src: MF, confidence: E }, { formation: 'column', src: MF });
+  mv(D17J, '10:49', '10:56', [[7080, 7400], [7010, 7680]], 250, { state: 'holding', formation: 'column', src: MF, confidence: E, note: "Olsufiev's 17th Division reaches Tuchkov at Utitsa; its jäger go into the edge of the wood beside the kurgan" }, { formation: 'column', src: MF });
+  c.go(D17J, '10:57', null, 250, { formation: 'open-order', state: 'holding', src: MF, confidence: E });
+  mv(D17J, '10:57', '11:00', [D17J_WOOD], 250, { state: 'holding', formation: 'open-order', src: MF, confidence: E }, { formation: 'open-order', src: MF });
   // Guard regiments sent towards Semyonovskoye
   mv('ru-v-gddiv-2bde', '10:15', '11:00', [[6400, 5050], [6000, 5130], [5850, 5200], [5800, 5420]], 250, { state: 'marching', src: MIK, confidence: E, note: 'The Izmailovsky and Lithuanian Guard regiments are sent to Semyonovskoye' }, { src: MIK });
   mv('ru-lg-finland', '10:20', '11:00', [[6450, 5380], [6320, 5420]], 250, { state: 'marching', src: MIK, confidence: E }, { src: MIK });
@@ -532,6 +567,8 @@ function events(c: Ctx): void {
   b.event('08:55', "Duka's cuirassiers charge the French north of the flèches. Murat, nearly taken, escapes into a square of the Württemberg infantry; the cuirassiers twice pull up short of the square under its fire and go back across the Semyonovka.", [DUKA1, WUR], 'reconstructed', MIK);
   b.event('09:00', "Eugène's guns open on the Kurgan battery; Gérard's and then Broussier's divisions cross the Kolocha below Borodino to support Morand.", ['fr-iv-art', 'fr-i-3div-1bde', 'fr-iv-14div-1bde'], 'reconstructed', ML);
   b.event('09:15', "Kutuzov orders Baggovut's II Corps from the quiet right wing to the left; the 4th Division marches first, the 17th follows.", ['ru-ii-4div-1bde', 'ru-ii-17div-1bde'], 'reconstructed', MIK);
+  b.event('10:30', "Eugen of Württemberg's 4th Division of Baggovut's corps comes up into reserve behind Semyonovskoye.", ['ru-ii-4div-1bde', 'ru-ii-4div-3bde'], 'reconstructed', MF);
+  b.event('10:50', "Olsufiev's 17th Division reaches Tuchkov at Utitsa: two brigades close up behind the grenadiers, the 30th and 48th Jäger go into the wood beside the kurgan.", ['ru-ii-17div-1bde', D17J], 'reconstructed', MF);
   b.event('09:40', 'Ney and Davout storm the flèches a fourth time and take them.', [L3, L2, RAZ3, B('25e', 1), B('25e', 2), NEV('tarnopol', 1), KON1, KON2], 'reconstructed', MIK);
   b.event('09:49', "Morand's division attacks the Kurgan battery. Bonamy's 30e Ligne, far ahead of the rest, storms it with the bayonet and takes the guns.", [B('30e', 1), B('30e', 2), KURGAN_ART, PASKJ], 'documented', MLY);
   b.event('10:01', "Bagration leads the 2nd Grenadier Division and the remnants of his army in a general counter-attack on the flèches. He is struck in the left leg by a shell fragment and carried from the field (the accounts put the wound anywhere between 9 and 11 a.m.); he dies of it on 24 September. The attack falters.", [GR(1), GR(2), KON1, RAZ2], 'reconstructed', MIK);

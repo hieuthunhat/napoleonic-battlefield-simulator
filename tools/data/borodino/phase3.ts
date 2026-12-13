@@ -14,9 +14,10 @@
  *   without orders and lose heavily. Platov's Cossacks ford the Voina higher up and ride among the Italian infantry.
  *   Eugène brings Broussier's division back across the Kolocha; the attack on the Kurgan battery waits. Uvarov halts
  *   and sends for orders (he withdraws about 15:00, phase 4).
- * - At Utitsa Poniatowski takes the kurgan; Tuchkov retakes it with the Pavlovsk Grenadiers and is mortally wounded.
- *   Baggovut's 17th Division comes up behind him, the 4th Division behind the 2nd Army; the Guard's 1st Brigade moves
- *   up behind Semyonovskoye and Ostermann-Tolstoy's IV Corps starts for the centre.
+ * - At Utitsa Poniatowski takes the kurgan; Tuchkov retakes it with the Pavlovsk Grenadiers while Olsufiev's jäger
+ *   (17th Division, come up from the right in phase 2) break out of the wood on the Poles' flank and rear; Tuchkov is
+ *   mortally wounded and Baggovut takes command of the left (Foord). The Guard's 1st Brigade moves up behind
+ *   Semyonovskoye and Ostermann-Tolstoy's IV Corps starts for the centre.
  *
  * Narrative and times: Mikaberidze (2007) and Foord (1914), who gives the times of Uvarov's crossing (after 11) and
  * of his approach to the Voina (about 11.30). The French charge sequence and which unit met which are 'estimated'.
@@ -29,6 +30,7 @@ import { bearing, local, type Vec } from '../lib/geo';
 import { footprint } from '../lib/layout';
 import type { WoodAllowance } from '../lib/woods';
 import { src, type Borodino } from './common';
+import { D17J } from './phase2';
 
 const E = ESTIMATED;
 const RAD = Math.PI / 180;
@@ -473,38 +475,50 @@ function raid(c: Ctx): void {
 const POL1 = 'fr-v-16div-1bde';
 const PAVLOVSK = 'ru-iii-1grdiv-2bde';
 const KURGAN: Vec = [6450, 7800];
+const SHAKH = 'ru-iii-3div-3bde';
 
 function utitsa(c: Ctx): void {
-  const { go, mv, clash } = c;
+  const { go, mv, w } = c;
+  const { b } = w;
   // ---- 11:15-11:40 Poniatowski attacks the kurgan again; the jäger and the guns fall back on the grenadiers
+  // (the jäger go back south-east, towards the wood, clear of the ground the Pavlovsk Grenadiers and Olsufiev's
+  // jäger will cross)
   go('fr-v-16div-art', '11:10', null, null, { state: 'engaged', src: MIK, confidence: E });
-  go('ru-iii-3div-3bde', '11:16', null, null, { state: 'engaged', src: MIK, confidence: E });
-  mv('ru-iii-3div-3bde', '11:17', '11:28', [[6700, 8050]], 250, { state: 'wavering', formation: 'column', src: MIK, confidence: E }, { formation: 'column', state: 'wavering', src: MIK });
+  go(SHAKH, '11:16', null, null, { state: 'engaged', src: MIK, confidence: E });
+  mv(SHAKH, '11:17', '11:28', [[6720, 8100]], 250, { state: 'wavering', formation: 'column', src: MIK, confidence: E }, { formation: 'column', state: 'wavering', src: MIK });
   mv('ru-iii-3div-art', '11:26', '11:36', [[6620, 7400]], 235, { state: 'engaged', src: MIK, confidence: E, note: 'The guns are pulled back from the kurgan as the Poles come on' }, { src: MIK });
   mv(POL1, '11:22', '11:38', [KURGAN], 55, { state: 'engaged', src: MF, note: "Poniatowski's 16th Division takes the Utitsa kurgan" }, { src: MF });
-  // ---- 11:44-11:56 Tuchkov leads the Pavlovsk Grenadiers back onto the kurgan with the bayonet
+  // ---- 11:36-11:56 Tuchkov leads the Pavlovsk Grenadiers back onto the kurgan with the bayonet; Olsufiev's jäger
+  // break out of the wood and fall on the Poles' right flank and rear (Foord)
   mv(PAVLOVSK, '11:36', '11:44', [[6560, 7830]], 285, { state: 'engaged', src: MF, note: 'Tuchkov leads the Pavlovsk Grenadiers against the kurgan in person' }, { src: MF });
-  clash('11:45', POL1, KURGAN, PAVLOVSK, null, { src: MF, note: [undefined, 'Tuchkov is struck in the chest at the head of the Pavlovsk Grenadiers and carried off mortally wounded'] });
-  clash('11:55', POL1, null, PAVLOVSK, null, { src: MF, confidence: E, men: [2150, 1500] });
+  mv(D17J, '11:37', '11:40', [[6790, 7930]], 265, { state: 'engaged', formation: 'open-order', src: MF, confidence: E }, { formation: 'open-order', src: MF });
+  go(D17J, '11:41', null, 265, { formation: 'column', state: 'engaged', src: MF, confidence: E, note: "Olsufiev breaks out of the wood with the 30th and 48th Jäger" });
+  mv(D17J, '11:41', '11:44', [[6500, 7935]], 275, { state: 'engaged', formation: 'column', src: MF, confidence: E }, { formation: 'column', src: MF });
+  /** POL1 fights the grenadiers in front and the jäger on its right flank at once */
+  const triple = (t: string, conf: Confidence, men?: [number, number, number], note?: [string | undefined, string | undefined, string | undefined]) => {
+    const pj = b.last(D17J, t)!.pos as Vec;
+    const pp = b.last(PAVLOVSK, t)!.pos as Vec;
+    b.kf(POL1, t, { pos: KURGAN, facing: bearing(KURGAN, pp), meleeWith: [PAVLOVSK, D17J], src: MF, confidence: conf, men: men?.[0], note: note?.[0] });
+    b.kf(PAVLOVSK, t, { pos: pp, facing: bearing(pp, KURGAN), meleeWith: [POL1], src: MF, confidence: conf, men: men?.[1], note: note?.[1] });
+    b.kf(D17J, t, { pos: pj, facing: bearing(pj, KURGAN), meleeWith: [POL1], src: MF, confidence: conf, men: men?.[2], note: note?.[2] });
+  };
+  triple('11:45', 'reconstructed', undefined, [undefined, 'Tuchkov is struck in the chest at the head of the Pavlovsk Grenadiers and carried off mortally wounded; Baggovut takes command of the left', 'The jäger charge the Poles in flank and rear']);
+  triple('11:55', E, [2000, 1500, 1500]);
   mv(POL1, '11:56', '12:10', [[6150, 8030]], 55, { state: 'rallying', morale: 50, src: MF, note: 'The Poles are thrown off the kurgan' }, { state: 'wavering', src: MF });
   go(PAVLOVSK, '11:57', null, null, { state: 'engaged', src: MF, confidence: E });
   mv(PAVLOVSK, '12:00', '12:06', [[6560, 7860]], 245, { state: 'engaged', src: MF, confidence: E }, { src: MF });
+  // Olsufiev's fresh jäger follow the Poles down the slope and take over the skirmish line towards Utitsa;
+  // Shakhovsky's jäger, much reduced, re-form behind them by the wood
+  go(D17J, '11:57', null, null, { state: 'engaged', src: MF, confidence: E });
+  mv(D17J, '12:06', '12:14', [[6320, 7960]], 235, { state: 'engaged', formation: 'open-order', src: MF, confidence: E }, { src: MF });
   mv('ru-iii-3div-art', '12:08', '12:20', [[6468, 7767]], 245, { state: 'engaged', src: MIK, confidence: E, note: 'The guns go back onto the kurgan' }, { src: MIK });
-  mv('ru-iii-3div-3bde', '12:10', '12:22', [[6320, 7960]], 235, { state: 'engaged', formation: 'open-order', morale: 60, src: MIK, confidence: E }, { formation: 'column', src: MIK });
+  go(SHAKH, '12:10', null, 250, { state: 'holding', morale: 50, src: MIK, confidence: E });
   go(POL1, '12:40', null, null, { state: 'engaged', morale: 60, src: MIK, confidence: E });
 }
 
 // ---------------------------------------------------------------------------------------------- reserves
 function reserves(c: Ctx): void {
   const { mv } = c;
-  // Baggovut's 4th Division (Eugen of Württemberg) comes in behind the 2nd Army
-  const d4 = ['ru-ii-4div-3bde', 'ru-ii-4div-2bde', 'ru-ii-4div-1bde'];
-  file(c, d4, '11:00', 3, [[7300, 4200], [7100, 4350], [7050, 5000], [7060, 5400]], [[7050, 5880], [7050, 5720], [7050, 5560]], 250, 60,
-    (i) => ({ state: 'holding', formation: 'column', src: MIK, confidence: E, note: i ? undefined : "Eugen of Württemberg's 4th Division comes in behind the 2nd Army" }), { formation: 'column', src: MIK });
-  // Olsufiev's 17th Division goes on to Tuchkov's corps at Utitsa; Baggovut takes command there
-  const d17 = ['ru-ii-17div-3bde', 'ru-ii-17div-2bde', 'ru-ii-17div-1bde'];
-  file(c, d17, '11:00', 3, [[7300, 3300], [7300, 4200], [7360, 4400], [7360, 5500], [7350, 6600], [7330, 6950], [7200, 7050]], [[6900, 7420], [7000, 7130], [7130, 7250]], 240, 50,
-    (i) => ({ state: 'holding', formation: 'column', src: MIK, confidence: E, note: i === 2 ? "Olsufiev's 17th Division reaches the Utitsa kurgan; Baggovut takes command of the left after Tuchkov's fall" : undefined }), { formation: 'column', src: MIK });
   // the Preobrazhensky and Semenovsky Guard move up behind Semyonovskoye, where they stand under fire all afternoon
   mv('ru-v-gddiv-1bde', '12:00', '12:30', [[6700, 4950], [6550, 5150]], 250, { state: 'holding', src: MIK, confidence: E, note: 'The Preobrazhensky and Semenovsky Guard move up behind Semyonovskoye' }, { src: MIK });
   // Ostermann-Tolstoy's IV Corps is ordered from the right towards the centre
@@ -520,10 +534,9 @@ function events(c: Ctx): void {
   const { b } = c.w;
   b.event('11:00', "Napoleon sends Friant's division of Davout's corps against Semyonovskoye, with what is left of Ney's and Davout's infantry on its flanks and Murat's cavalry behind it.", [BN('33e', 1), BN('48e', 1), WUR], 'reconstructed', MIK);
   b.event('11:00', "Uvarov's I Cavalry Corps and Platov's Cossacks set off to turn the French left; Uvarov fords the Kolocha after 11 o'clock.", [UV(1), UV(2), UV(3), 'ru-platov-sep'], 'documented', MF);
-  b.event('11:00', "Baggovut's II Corps, on the march from the right, sends Eugen of Württemberg's 4th Division in behind the 2nd Army and Olsufiev's 17th Division on to Tuchkov at Utitsa.", ['ru-ii-4div-1bde', 'ru-ii-17div-1bde'], 'reconstructed', MIK);
   b.event('11:30', "Uvarov's cavalry comes down on the Voina north of Borodino. Delzons' 84e Ligne, the 8e Léger and the Croatian regiment form squares.", [UV(3), BN('84e', 1), 'fr-8leger', CRO], 'documented', MF);
   b.event('11:35', "Friant's 33e and 48e storm Semyonovskoye, its houses long since pulled down for the earthworks, and fight the 2nd Grenadier Division hand to hand on the edge of the ravine. Friant is wounded.", [BN('33e', 2), BN('48e', 1), BN('48e', 2), GR(1), GR(2), GR(3)], 'reconstructed', MIK);
-  b.event('11:38', 'Poniatowski takes the Utitsa kurgan. Tuchkov I leads the Pavlovsk Grenadiers back onto it with the bayonet and is mortally wounded; the Poles are thrown off.', [POL1, PAVLOVSK], 'reconstructed', MF);
+  b.event('11:38', "Poniatowski takes the Utitsa kurgan. Tuchkov I leads the Pavlovsk Grenadiers back onto it with the bayonet while Olsufiev breaks out of the wood with the 30th and 48th Jäger and charges the Poles in the rear; the Poles are thrown off. Tuchkov is mortally wounded and Baggovut takes command of the left.", [POL1, PAVLOVSK, D17J], 'reconstructed', MF);
   b.event('11:46', 'The Life Guard Cossacks charge the squares without orders and lose heavily; a second attempt by the Elisavetgrad Hussars fares no better.', [UV(2), UV(3), BN('84e', 1)], 'documented', MF);
   b.event('11:50', 'Semyonovskoye is lost. Konovnitsyn takes the 2nd Army back some 500 m to the high ground east of the village, beyond the Semyonovka ravine; the Izmailovsky and Lithuanian Guard form squares there.', [GR(1), KON1, IZM(1), LIT(1)], 'reconstructed', MF);
   b.event('12:00', "Platov's Cossacks ford the Voina above Bezzubovo and come down into the French rear, among the trains and the Italian infantry. Eugène hurries back across the Kolocha with Broussier's division, and the attack on the Kurgan battery is put off.", ['ru-platov-1bde', 'fr-iv-itg-inf', 'fr-iv-14div-2bde'], 'reconstructed', MF);
@@ -531,7 +544,7 @@ function events(c: Ctx): void {
   b.event('12:30', 'Uvarov, unwilling to throw his regulars at formed infantry, halts and sends to Kutuzov for orders.', [UV(1)], 'documented', MF);
   b.event('12:40', "Borozdin II's cuirassiers charge the Saxon cuirassiers in flank as they recoil from the third charge; the Saxons are badly cut up and go back across the ravine.", [BOROZDIN, ...SAXONS], 'reconstructed', MF);
   b.event('12:45', "Ostermann-Tolstoy's IV Corps is ordered from the quiet right towards the centre; the Preobrazhensky and Semenovsky Guard stand behind Semyonovskoye under the French guns.", ['ru-iv-11div-1bde', 'ru-v-gddiv-1bde'], 'estimated', MIK);
-  b.event('13:00', "Olsufiev's 17th Division joins the left at the Utitsa kurgan, where Baggovut takes command. Along the whole front a heavy cannonade follows while Napoleon waits for Eugène.", ['ru-ii-17div-1bde', 'fr-v-16div-art'], 'reconstructed', MIK);
+  b.event('13:00', "Baggovut holds the Utitsa kurgan with Tuchkov's grenadiers and Olsufiev's 17th Division. Along the whole front a heavy cannonade follows while Napoleon waits for Eugène.", ['ru-ii-17div-1bde', PAVLOVSK, 'fr-v-16div-art'], 'reconstructed', MIK);
 }
 
 export function phase3(w: Borodino): void {

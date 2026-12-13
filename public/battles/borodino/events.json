@@ -447,6 +447,19 @@
   },
   {
     "t": "1812-09-07T10:30",
+    "text": "Eugen of Württemberg's 4th Division of Baggovut's corps comes up into reserve behind Semyonovskoye.",
+    "units": [
+      "ru-ii-4div-1bde",
+      "ru-ii-4div-3bde"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "mikaberidze",
+      "foord"
+    ]
+  },
+  {
+    "t": "1812-09-07T10:30",
     "text": "Friant's division is brought up behind the flèches and Junot's Westphalian corps is ordered forward to close the gap between Davout and Poniatowski.",
     "units": [
       "fr-i-2div-1bde",
@@ -457,6 +470,19 @@
     "confidence": "reconstructed",
     "sourceRefs": [
       "mikaberidze"
+    ]
+  },
+  {
+    "t": "1812-09-07T10:50",
+    "text": "Olsufiev's 17th Division reaches Tuchkov at Utitsa: two brigades close up behind the grenadiers, the 30th and 48th Jäger go into the wood beside the kurgan.",
+    "units": [
+      "ru-ii-17div-1bde",
+      "ru-ii-17div-3bde"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "mikaberidze",
+      "foord"
     ]
   },
   {
@@ -485,18 +511,6 @@
     "sourceRefs": [
       "mikaberidze",
       "foord"
-    ]
-  },
-  {
-    "t": "1812-09-07T11:00",
-    "text": "Baggovut's II Corps, on the march from the right, sends Eugen of Württemberg's 4th Division in behind the 2nd Army and Olsufiev's 17th Division on to Tuchkov at Utitsa.",
-    "units": [
-      "ru-ii-4div-1bde",
-      "ru-ii-17div-1bde"
-    ],
-    "confidence": "reconstructed",
-    "sourceRefs": [
-      "mikaberidze"
     ]
   },
   {
@@ -532,10 +546,11 @@
   },
   {
     "t": "1812-09-07T11:38",
-    "text": "Poniatowski takes the Utitsa kurgan. Tuchkov I leads the Pavlovsk Grenadiers back onto it with the bayonet and is mortally wounded; the Poles are thrown off.",
+    "text": "Poniatowski takes the Utitsa kurgan. Tuchkov I leads the Pavlovsk Grenadiers back onto it with the bayonet while Olsufiev breaks out of the wood with the 30th and 48th Jäger and charges the Poles in the rear; the Poles are thrown off. Tuchkov is mortally wounded and Baggovut takes command of the left.",
     "units": [
       "fr-v-16div-1bde",
-      "ru-iii-1grdiv-2bde"
+      "ru-iii-1grdiv-2bde",
+      "ru-ii-17div-3bde"
     ],
     "confidence": "reconstructed",
     "sourceRefs": [
@@ -643,9 +658,10 @@
   },
   {
     "t": "1812-09-07T13:00",
-    "text": "Olsufiev's 17th Division joins the left at the Utitsa kurgan, where Baggovut takes command. Along the whole front a heavy cannonade follows while Napoleon waits for Eugène.",
+    "text": "Baggovut holds the Utitsa kurgan with Tuchkov's grenadiers and Olsufiev's 17th Division. Along the whole front a heavy cannonade follows while Napoleon waits for Eugène.",
     "units": [
       "ru-ii-17div-1bde",
+      "ru-iii-1grdiv-2bde",
       "fr-v-16div-art"
     ],
     "confidence": "reconstructed",

@@ -71635,7 +71635,8 @@
       "men": 2540,
       "morale": 85,
       "meleeWith": [
-        "ru-iii-1grdiv-2bde"
+        "ru-iii-1grdiv-2bde",
+        "ru-ii-17div-3bde"
       ],
       "confidence": "reconstructed",
       "sourceRefs": [
@@ -71652,10 +71653,11 @@
       "facing": 105.3,
       "formation": "column",
       "state": "melee",
-      "men": 2150,
+      "men": 2000,
       "morale": 85,
       "meleeWith": [
-        "ru-iii-1grdiv-2bde"
+        "ru-iii-1grdiv-2bde",
+        "ru-ii-17div-3bde"
       ],
       "confidence": "estimated",
       "sourceRefs": [
@@ -71672,7 +71674,7 @@
       "facing": 105.3,
       "formation": "column",
       "state": "wavering",
-      "men": 2150,
+      "men": 2000,
       "morale": 85,
       "confidence": "estimated",
       "sourceRefs": [
@@ -71689,7 +71691,7 @@
       "facing": 232.5,
       "formation": "column",
       "state": "wavering",
-      "men": 2150,
+      "men": 2000,
       "morale": 85,
       "confidence": "estimated",
       "sourceRefs": [
@@ -71706,7 +71708,7 @@
       "facing": 232.5,
       "formation": "column",
       "state": "wavering",
-      "men": 2150,
+      "men": 2000,
       "morale": 85,
       "confidence": "estimated",
       "sourceRefs": [
@@ -71723,7 +71725,7 @@
       "facing": 55,
       "formation": "column",
       "state": "rallying",
-      "men": 2150,
+      "men": 2000,
       "morale": 50,
       "note": "The Poles are thrown off the kurgan",
       "confidence": "reconstructed",
@@ -71741,7 +71743,7 @@
       "facing": 55,
       "formation": "column",
       "state": "engaged",
-      "men": 2150,
+      "men": 2000,
       "morale": 60,
       "confidence": "estimated",
       "sourceRefs": [
@@ -71757,7 +71759,7 @@
       "facing": 55,
       "formation": "column",
       "state": "engaged",
-      "men": 2150,
+      "men": 2000,
       "morale": 60,
       "confidence": "estimated",
       "sourceRefs": [
@@ -71773,7 +71775,7 @@
       "facing": 55,
       "formation": "column",
       "state": "engaged",
-      "men": 2150,
+      "men": 2000,
       "morale": 60,
       "confidence": "estimated",
       "sourceRefs": [
@@ -71789,7 +71791,7 @@
       "facing": 55,
       "formation": "column",
       "state": "engaged",
-      "men": 2150,
+      "men": 2000,
       "morale": 60,
       "confidence": "estimated",
       "sourceRefs": [
@@ -92591,7 +92593,8 @@
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     },
     {
@@ -92607,11 +92610,12 @@
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     },
     {
-      "t": "1812-09-07T09:33",
+      "t": "1812-09-07T09:28",
       "pos": [
         7280,
         2350
@@ -92623,27 +92627,12 @@
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     },
     {
-      "t": "1812-09-07T10:00",
-      "pos": [
-        7294.7,
-        2816.4
-      ],
-      "facing": 179.4,
-      "formation": "column",
-      "state": "marching",
-      "men": 1695,
-      "morale": 80,
-      "confidence": "estimated",
-      "sourceRefs": [
-        "mikaberidze"
-      ]
-    },
-    {
-      "t": "1812-09-07T10:28",
+      "t": "1812-09-07T09:41",
       "pos": [
         7310,
         3300
@@ -92655,139 +92644,29 @@
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     },
     {
-      "t": "1812-09-07T10:30",
-      "pos": [
-        7309.6,
-        3334.2
-      ],
-      "facing": 180.7,
-      "formation": "column",
-      "state": "marching",
-      "men": 1695,
-      "morale": 80,
-      "confidence": "estimated",
-      "sourceRefs": [
-        "mikaberidze"
-      ]
-    },
-    {
-      "t": "1812-09-07T10:59",
-      "pos": [
-        7303.8,
-        3829.5
-      ],
-      "facing": 180.7,
-      "formation": "column",
-      "state": "marching",
-      "men": 1695,
-      "morale": 80,
-      "confidence": "estimated",
-      "sourceRefs": [
-        "mikaberidze"
-      ]
-    },
-    {
-      "t": "1812-09-07T11:00",
-      "pos": [
-        7303.8,
-        3829.5
-      ],
-      "facing": 180.7,
-      "formation": "column",
-      "state": "marching",
-      "men": 1695,
-      "morale": 80,
-      "confidence": "estimated",
-      "sourceRefs": [
-        "mikaberidze"
-      ]
-    },
-    {
-      "t": "1812-09-07T11:06",
-      "pos": [
-        7303.8,
-        3829.5
-      ],
-      "facing": 180.7,
-      "formation": "column",
-      "state": "marching",
-      "men": 1695,
-      "morale": 80,
-      "confidence": "estimated",
-      "sourceRefs": [
-        "mikaberidze"
-      ]
-    },
-    {
-      "t": "1812-09-07T11:07",
-      "pos": [
-        7303.8,
-        3829.5
-      ],
-      "facing": 180.7,
-      "formation": "column",
-      "state": "marching",
-      "men": 1695,
-      "morale": 80,
-      "confidence": "estimated",
-      "sourceRefs": [
-        "mikaberidze"
-      ]
-    },
-    {
-      "t": "1812-09-07T11:09",
-      "pos": [
-        7302.2,
-        3959.5
-      ],
-      "facing": 180.7,
-      "formation": "column",
-      "state": "marching",
-      "men": 1695,
-      "morale": 80,
-      "confidence": "estimated",
-      "sourceRefs": [
-        "mikaberidze"
-      ]
-    },
-    {
-      "t": "1812-09-07T11:12",
-      "pos": [
-        7300.6,
-        4099.5
-      ],
-      "facing": 180.3,
-      "formation": "column",
-      "state": "marching",
-      "men": 1695,
-      "morale": 80,
-      "confidence": "estimated",
-      "sourceRefs": [
-        "mikaberidze"
-      ]
-    },
-    {
-      "t": "1812-09-07T11:13",
+      "t": "1812-09-07T09:53",
       "pos": [
         7300,
-        4200
+        4150
       ],
-      "facing": 233.1,
+      "facing": 225,
       "formation": "column",
       "state": "marching",
       "men": 1695,
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     },
     {
-      "t": "1812-09-07T11:17",
+      "t": "1812-09-07T09:57",
       "pos": [
         7100,
         4350
@@ -92799,62 +92678,151 @@
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     },
     {
-      "t": "1812-09-07T11:29",
+      "t": "1812-09-07T10:06",
       "pos": [
         7050,
         5000
       ],
-      "facing": 178.6,
+      "facing": 179.1,
       "formation": "column",
       "state": "marching",
       "men": 1695,
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     },
     {
-      "t": "1812-09-07T11:35",
+      "t": "1812-09-07T10:15",
       "pos": [
         7060,
-        5400
+        5650
       ],
-      "facing": 183.6,
+      "facing": 262.1,
       "formation": "column",
       "state": "marching",
       "men": 1695,
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     },
     {
-      "t": "1812-09-07T11:38",
+      "t": "1812-09-07T10:16",
       "pos": [
-        7050,
-        5560
+        6967.4,
+        5662.9
       ],
-      "facing": 183.6,
+      "facing": 262.1,
       "formation": "column",
       "state": "marching",
       "men": 1695,
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     },
     {
-      "t": "1812-09-07T11:39",
+      "t": "1812-09-07T10:17",
       "pos": [
-        7050,
-        5560
+        6967.4,
+        5662.9
+      ],
+      "facing": 262.1,
+      "formation": "column",
+      "state": "marching",
+      "men": 1695,
+      "morale": 80,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "mikaberidze",
+        "foord"
+      ]
+    },
+    {
+      "t": "1812-09-07T10:22",
+      "pos": [
+        6967.4,
+        5662.9
+      ],
+      "facing": 262.1,
+      "formation": "column",
+      "state": "marching",
+      "men": 1695,
+      "morale": 80,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "mikaberidze",
+        "foord"
+      ]
+    },
+    {
+      "t": "1812-09-07T10:23",
+      "pos": [
+        6967.4,
+        5662.9
+      ],
+      "facing": 267.9,
+      "formation": "column",
+      "state": "marching",
+      "men": 1695,
+      "morale": 80,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "mikaberidze",
+        "foord"
+      ]
+    },
+    {
+      "t": "1812-09-07T10:30",
+      "pos": [
+        6500,
+        5680
+      ],
+      "facing": 277.8,
+      "formation": "column",
+      "state": "marching",
+      "men": 1695,
+      "morale": 80,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "mikaberidze",
+        "foord"
+      ]
+    },
+    {
+      "t": "1812-09-07T10:33",
+      "pos": [
+        6280,
+        5650
+      ],
+      "facing": 277.8,
+      "formation": "column",
+      "state": "marching",
+      "men": 1695,
+      "morale": 80,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "mikaberidze",
+        "foord"
+      ]
+    },
+    {
+      "t": "1812-09-07T10:34",
+      "pos": [
+        6280,
+        5650
       ],
       "facing": 250,
       "formation": "column",
@@ -92863,14 +92831,49 @@
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
+      ]
+    },
+    {
+      "t": "1812-09-07T11:00",
+      "pos": [
+        6280,
+        5650
+      ],
+      "facing": 250,
+      "formation": "column",
+      "state": "holding",
+      "men": 1695,
+      "morale": 80,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "mikaberidze",
+        "foord"
+      ]
+    },
+    {
+      "t": "1812-09-07T11:30",
+      "pos": [
+        6280,
+        5650
+      ],
+      "facing": 250,
+      "formation": "column",
+      "state": "holding",
+      "men": 1695,
+      "morale": 80,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "mikaberidze",
+        "foord"
       ]
     },
     {
       "t": "1812-09-07T12:00",
       "pos": [
-        7050,
-        5560
+        6280,
+        5650
       ],
       "facing": 250,
       "formation": "column",
@@ -92879,14 +92882,15 @@
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     },
     {
       "t": "1812-09-07T12:30",
       "pos": [
-        7050,
-        5560
+        6280,
+        5650
       ],
       "facing": 250,
       "formation": "column",
@@ -92895,14 +92899,15 @@
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     },
     {
       "t": "1812-09-07T13:00",
       "pos": [
-        7050,
-        5560
+        6280,
+        5650
       ],
       "facing": 250,
       "formation": "column",
@@ -92911,14 +92916,15 @@
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     },
     {
       "t": "1812-09-07T13:30",
       "pos": [
-        7050,
-        5560
+        6280,
+        5650
       ],
       "facing": 250,
       "formation": "column",
@@ -92927,14 +92933,15 @@
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     },
     {
       "t": "1812-09-07T14:00",
       "pos": [
-        7050,
-        5560
+        6280,
+        5650
       ],
       "facing": 250,
       "formation": "column",
@@ -92943,7 +92950,8 @@
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     }
   ],
@@ -93161,7 +93169,8 @@
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     },
     {
@@ -93177,43 +93186,12 @@
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     },
     {
-      "t": "1812-09-07T09:30",
-      "pos": [
-        7282.5,
-        2428.4
-      ],
-      "facing": 178.4,
-      "formation": "column",
-      "state": "marching",
-      "men": 1705,
-      "morale": 80,
-      "confidence": "estimated",
-      "sourceRefs": [
-        "mikaberidze"
-      ]
-    },
-    {
-      "t": "1812-09-07T10:00",
-      "pos": [
-        7298.7,
-        2941.1
-      ],
-      "facing": 179.7,
-      "formation": "column",
-      "state": "marching",
-      "men": 1705,
-      "morale": 80,
-      "confidence": "estimated",
-      "sourceRefs": [
-        "mikaberidze"
-      ]
-    },
-    {
-      "t": "1812-09-07T10:21",
+      "t": "1812-09-07T09:39",
       "pos": [
         7310,
         3300
@@ -93225,123 +93203,29 @@
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     },
     {
-      "t": "1812-09-07T10:30",
-      "pos": [
-        7308.2,
-        3456.2
-      ],
-      "facing": 180.7,
-      "formation": "column",
-      "state": "marching",
-      "men": 1705,
-      "morale": 80,
-      "confidence": "estimated",
-      "sourceRefs": [
-        "mikaberidze"
-      ]
-    },
-    {
-      "t": "1812-09-07T10:59",
-      "pos": [
-        7302.2,
-        3959.5
-      ],
-      "facing": 180.7,
-      "formation": "column",
-      "state": "marching",
-      "men": 1705,
-      "morale": 80,
-      "confidence": "estimated",
-      "sourceRefs": [
-        "mikaberidze"
-      ]
-    },
-    {
-      "t": "1812-09-07T11:00",
-      "pos": [
-        7302.2,
-        3959.5
-      ],
-      "facing": 180.7,
-      "formation": "column",
-      "state": "marching",
-      "men": 1705,
-      "morale": 80,
-      "confidence": "estimated",
-      "sourceRefs": [
-        "mikaberidze"
-      ]
-    },
-    {
-      "t": "1812-09-07T11:03",
-      "pos": [
-        7302.2,
-        3959.5
-      ],
-      "facing": 180.7,
-      "formation": "column",
-      "state": "marching",
-      "men": 1705,
-      "morale": 80,
-      "confidence": "estimated",
-      "sourceRefs": [
-        "mikaberidze"
-      ]
-    },
-    {
-      "t": "1812-09-07T11:04",
-      "pos": [
-        7302.2,
-        3959.5
-      ],
-      "facing": 180.7,
-      "formation": "column",
-      "state": "marching",
-      "men": 1705,
-      "morale": 80,
-      "confidence": "estimated",
-      "sourceRefs": [
-        "mikaberidze"
-      ]
-    },
-    {
-      "t": "1812-09-07T11:06",
-      "pos": [
-        7300.6,
-        4099.5
-      ],
-      "facing": 180.3,
-      "formation": "column",
-      "state": "marching",
-      "men": 1705,
-      "morale": 80,
-      "confidence": "estimated",
-      "sourceRefs": [
-        "mikaberidze"
-      ]
-    },
-    {
-      "t": "1812-09-07T11:08",
+      "t": "1812-09-07T09:51",
       "pos": [
         7300,
-        4200
+        4150
       ],
-      "facing": 233.1,
+      "facing": 225,
       "formation": "column",
       "state": "marching",
       "men": 1705,
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     },
     {
-      "t": "1812-09-07T11:12",
+      "t": "1812-09-07T09:55",
       "pos": [
         7100,
         4350
@@ -93353,62 +93237,151 @@
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     },
     {
-      "t": "1812-09-07T11:24",
+      "t": "1812-09-07T10:04",
       "pos": [
         7050,
         5000
       ],
-      "facing": 178.6,
+      "facing": 179.1,
       "formation": "column",
       "state": "marching",
       "men": 1705,
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     },
     {
-      "t": "1812-09-07T11:31",
+      "t": "1812-09-07T10:13",
       "pos": [
         7060,
-        5400
+        5650
       ],
-      "facing": 181.8,
+      "facing": 262.1,
       "formation": "column",
       "state": "marching",
       "men": 1705,
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     },
     {
-      "t": "1812-09-07T11:36",
+      "t": "1812-09-07T10:16",
       "pos": [
-        7050,
-        5720
+        6838.7,
+        5680.7
       ],
-      "facing": 181.8,
+      "facing": 262.1,
       "formation": "column",
       "state": "marching",
       "men": 1705,
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     },
     {
-      "t": "1812-09-07T11:37",
+      "t": "1812-09-07T10:17",
       "pos": [
-        7050,
-        5720
+        6838.7,
+        5680.7
+      ],
+      "facing": 262.1,
+      "formation": "column",
+      "state": "marching",
+      "men": 1705,
+      "morale": 80,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "mikaberidze",
+        "foord"
+      ]
+    },
+    {
+      "t": "1812-09-07T10:20",
+      "pos": [
+        6838.7,
+        5680.7
+      ],
+      "facing": 262.1,
+      "formation": "column",
+      "state": "marching",
+      "men": 1705,
+      "morale": 80,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "mikaberidze",
+        "foord"
+      ]
+    },
+    {
+      "t": "1812-09-07T10:21",
+      "pos": [
+        6838.7,
+        5680.7
+      ],
+      "facing": 267.5,
+      "formation": "column",
+      "state": "marching",
+      "men": 1705,
+      "morale": 80,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "mikaberidze",
+        "foord"
+      ]
+    },
+    {
+      "t": "1812-09-07T10:27",
+      "pos": [
+        6400,
+        5700
+      ],
+      "facing": 262.4,
+      "formation": "column",
+      "state": "marching",
+      "men": 1705,
+      "morale": 80,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "mikaberidze",
+        "foord"
+      ]
+    },
+    {
+      "t": "1812-09-07T10:31",
+      "pos": [
+        6100,
+        5740
+      ],
+      "facing": 262.4,
+      "formation": "column",
+      "state": "marching",
+      "men": 1705,
+      "morale": 80,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "mikaberidze",
+        "foord"
+      ]
+    },
+    {
+      "t": "1812-09-07T10:32",
+      "pos": [
+        6100,
+        5740
       ],
       "facing": 250,
       "formation": "column",
@@ -93417,14 +93390,49 @@
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
+      ]
+    },
+    {
+      "t": "1812-09-07T11:00",
+      "pos": [
+        6100,
+        5740
+      ],
+      "facing": 250,
+      "formation": "column",
+      "state": "holding",
+      "men": 1705,
+      "morale": 80,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "mikaberidze",
+        "foord"
+      ]
+    },
+    {
+      "t": "1812-09-07T11:30",
+      "pos": [
+        6100,
+        5740
+      ],
+      "facing": 250,
+      "formation": "column",
+      "state": "holding",
+      "men": 1705,
+      "morale": 80,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "mikaberidze",
+        "foord"
       ]
     },
     {
       "t": "1812-09-07T12:00",
       "pos": [
-        7050,
-        5720
+        6100,
+        5740
       ],
       "facing": 250,
       "formation": "column",
@@ -93433,14 +93441,15 @@
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     },
     {
       "t": "1812-09-07T12:30",
       "pos": [
-        7050,
-        5720
+        6100,
+        5740
       ],
       "facing": 250,
       "formation": "column",
@@ -93449,14 +93458,15 @@
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     },
     {
       "t": "1812-09-07T13:00",
       "pos": [
-        7050,
-        5720
+        6100,
+        5740
       ],
       "facing": 250,
       "formation": "column",
@@ -93465,14 +93475,15 @@
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     },
     {
       "t": "1812-09-07T13:30",
       "pos": [
-        7050,
-        5720
+        6100,
+        5740
       ],
       "facing": 250,
       "formation": "column",
@@ -93481,14 +93492,15 @@
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     },
     {
       "t": "1812-09-07T14:00",
       "pos": [
-        7050,
-        5720
+        6100,
+        5740
       ],
       "facing": 250,
       "formation": "column",
@@ -93497,7 +93509,8 @@
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     }
   ],
@@ -93732,7 +93745,8 @@
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     },
     {
@@ -93748,43 +93762,12 @@
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     },
     {
-      "t": "1812-09-07T09:30",
-      "pos": [
-        7282.6,
-        2568.1
-      ],
-      "facing": 178.1,
-      "formation": "column",
-      "state": "marching",
-      "men": 1705,
-      "morale": 80,
-      "confidence": "estimated",
-      "sourceRefs": [
-        "mikaberidze"
-      ]
-    },
-    {
-      "t": "1812-09-07T10:00",
-      "pos": [
-        7301.7,
-        3078.7
-      ],
-      "facing": 179.9,
-      "formation": "column",
-      "state": "marching",
-      "men": 1705,
-      "morale": 80,
-      "confidence": "estimated",
-      "sourceRefs": [
-        "mikaberidze"
-      ]
-    },
-    {
-      "t": "1812-09-07T10:13",
+      "t": "1812-09-07T09:37",
       "pos": [
         7310,
         3300
@@ -93796,91 +93779,29 @@
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     },
     {
-      "t": "1812-09-07T10:30",
-      "pos": [
-        7306.5,
-        3595.5
-      ],
-      "facing": 180.7,
-      "formation": "column",
-      "state": "marching",
-      "men": 1705,
-      "morale": 80,
-      "confidence": "estimated",
-      "sourceRefs": [
-        "mikaberidze"
-      ]
-    },
-    {
-      "t": "1812-09-07T10:59",
-      "pos": [
-        7300.6,
-        4099.5
-      ],
-      "facing": 180.7,
-      "formation": "column",
-      "state": "marching",
-      "men": 1705,
-      "morale": 80,
-      "confidence": "estimated",
-      "sourceRefs": [
-        "mikaberidze"
-      ]
-    },
-    {
-      "t": "1812-09-07T11:00",
-      "pos": [
-        7300.6,
-        4099.5
-      ],
-      "facing": 180.7,
-      "formation": "column",
-      "state": "marching",
-      "men": 1705,
-      "morale": 80,
-      "confidence": "estimated",
-      "sourceRefs": [
-        "mikaberidze"
-      ]
-    },
-    {
-      "t": "1812-09-07T11:01",
-      "pos": [
-        7300.6,
-        4099.5
-      ],
-      "facing": 180.3,
-      "formation": "column",
-      "state": "marching",
-      "men": 1705,
-      "morale": 80,
-      "confidence": "estimated",
-      "sourceRefs": [
-        "mikaberidze"
-      ]
-    },
-    {
-      "t": "1812-09-07T11:03",
+      "t": "1812-09-07T09:49",
       "pos": [
         7300,
-        4200
+        4150
       ],
-      "facing": 233.1,
+      "facing": 225,
       "formation": "column",
       "state": "marching",
       "men": 1705,
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     },
     {
-      "t": "1812-09-07T11:07",
+      "t": "1812-09-07T09:53",
       "pos": [
         7100,
         4350
@@ -93892,79 +93813,203 @@
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     },
     {
-      "t": "1812-09-07T11:18",
+      "t": "1812-09-07T10:02",
       "pos": [
         7050,
         5000
       ],
-      "facing": 178.6,
+      "facing": 179.1,
       "formation": "column",
       "state": "marching",
       "men": 1705,
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     },
     {
-      "t": "1812-09-07T11:25",
+      "t": "1812-09-07T10:11",
       "pos": [
         7060,
-        5400
+        5650
       ],
-      "facing": 181.2,
+      "facing": 262.1,
       "formation": "column",
       "state": "marching",
       "men": 1705,
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     },
     {
-      "t": "1812-09-07T11:33",
+      "t": "1812-09-07T10:16",
       "pos": [
-        7050,
-        5880
+        6700,
+        5700
       ],
-      "facing": 181.2,
+      "facing": 262.1,
       "formation": "column",
       "state": "marching",
       "men": 1705,
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     },
     {
-      "t": "1812-09-07T11:34",
+      "t": "1812-09-07T10:17",
       "pos": [
-        7050,
-        5880
+        6700,
+        5700
+      ],
+      "facing": 262.1,
+      "formation": "column",
+      "state": "marching",
+      "men": 1705,
+      "morale": 80,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "mikaberidze",
+        "foord"
+      ]
+    },
+    {
+      "t": "1812-09-07T10:18",
+      "pos": [
+        6700,
+        5700
+      ],
+      "facing": 262.1,
+      "formation": "column",
+      "state": "marching",
+      "men": 1705,
+      "morale": 80,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "mikaberidze",
+        "foord"
+      ]
+    },
+    {
+      "t": "1812-09-07T10:19",
+      "pos": [
+        6700,
+        5700
+      ],
+      "facing": 281.3,
+      "formation": "column",
+      "state": "marching",
+      "men": 1705,
+      "morale": 80,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "mikaberidze",
+        "foord"
+      ]
+    },
+    {
+      "t": "1812-09-07T10:24",
+      "pos": [
+        6400,
+        5640
+      ],
+      "facing": 284.9,
+      "formation": "column",
+      "state": "marching",
+      "men": 1705,
+      "morale": 80,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "mikaberidze",
+        "foord"
+      ]
+    },
+    {
+      "t": "1812-09-07T10:29",
+      "pos": [
+        6100,
+        5560
+      ],
+      "facing": 284.9,
+      "formation": "column",
+      "state": "marching",
+      "men": 1705,
+      "morale": 80,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "mikaberidze",
+        "foord"
+      ]
+    },
+    {
+      "t": "1812-09-07T10:30",
+      "pos": [
+        6100,
+        5560
       ],
       "facing": 250,
       "formation": "column",
       "state": "holding",
       "men": 1705,
       "morale": 80,
-      "note": "Eugen of Württemberg's 4th Division comes in behind the 2nd Army",
+      "note": "Eugen of Württemberg's 4th Division forms in reserve behind Semyonovskoye",
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
+      ]
+    },
+    {
+      "t": "1812-09-07T11:00",
+      "pos": [
+        6100,
+        5560
+      ],
+      "facing": 250,
+      "formation": "column",
+      "state": "holding",
+      "men": 1705,
+      "morale": 80,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "mikaberidze",
+        "foord"
+      ]
+    },
+    {
+      "t": "1812-09-07T11:30",
+      "pos": [
+        6100,
+        5560
+      ],
+      "facing": 250,
+      "formation": "column",
+      "state": "holding",
+      "men": 1705,
+      "morale": 80,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "mikaberidze",
+        "foord"
       ]
     },
     {
       "t": "1812-09-07T12:00",
       "pos": [
-        7050,
-        5880
+        6100,
+        5560
       ],
       "facing": 250,
       "formation": "column",
@@ -93973,14 +94018,15 @@
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     },
     {
       "t": "1812-09-07T12:30",
       "pos": [
-        7050,
-        5880
+        6100,
+        5560
       ],
       "facing": 250,
       "formation": "column",
@@ -93989,14 +94035,15 @@
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     },
     {
       "t": "1812-09-07T13:00",
       "pos": [
-        7050,
-        5880
+        6100,
+        5560
       ],
       "facing": 250,
       "formation": "column",
@@ -94005,14 +94052,15 @@
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     },
     {
       "t": "1812-09-07T13:30",
       "pos": [
-        7050,
-        5880
+        6100,
+        5560
       ],
       "facing": 250,
       "formation": "column",
@@ -94021,14 +94069,15 @@
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     },
     {
       "t": "1812-09-07T14:00",
       "pos": [
-        7050,
-        5880
+        6100,
+        5560
       ],
       "facing": 250,
       "formation": "column",
@@ -94037,7 +94086,8 @@
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     }
   ],
@@ -94488,72 +94538,88 @@
       ]
     },
     {
-      "t": "1812-09-07T09:30",
+      "t": "1812-09-07T09:27",
       "pos": [
         7180,
         1250
       ],
       "facing": 280,
       "formation": "column",
-      "state": "holding",
+      "state": "marching",
+      "men": 1705,
+      "morale": 80,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "mikaberidze"
+      ]
+    },
+    {
+      "t": "1812-09-07T09:28",
+      "pos": [
+        7180,
+        1250
+      ],
+      "facing": 157.4,
+      "formation": "column",
+      "state": "marching",
+      "men": 1705,
+      "morale": 80,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "mikaberidze"
+      ]
+    },
+    {
+      "t": "1812-09-07T09:34",
+      "pos": [
+        7280,
+        1490
+      ],
+      "facing": 157.4,
+      "formation": "column",
+      "state": "marching",
+      "men": 1705,
+      "morale": 80,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "mikaberidze"
+      ]
+    },
+    {
+      "t": "1812-09-07T09:35",
+      "pos": [
+        7280,
+        1490
+      ],
+      "facing": 180,
+      "formation": "column",
+      "state": "marching",
+      "men": 1705,
+      "morale": 80,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "mikaberidze"
+      ]
+    },
+    {
+      "t": "1812-09-07T09:36",
+      "pos": [
+        7280,
+        1490
+      ],
+      "facing": 180,
+      "formation": "column",
+      "state": "marching",
       "men": 1705,
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
         "mikaberidze",
-        "mikaberidze-ns"
+        "foord"
       ]
     },
     {
-      "t": "1812-09-07T10:00",
-      "pos": [
-        7180,
-        1250
-      ],
-      "facing": 280,
-      "formation": "column",
-      "state": "marching",
-      "men": 1705,
-      "morale": 80,
-      "confidence": "estimated",
-      "sourceRefs": [
-        "mikaberidze"
-      ]
-    },
-    {
-      "t": "1812-09-07T10:01",
-      "pos": [
-        7180,
-        1250
-      ],
-      "facing": 157.4,
-      "formation": "column",
-      "state": "marching",
-      "men": 1705,
-      "morale": 80,
-      "confidence": "estimated",
-      "sourceRefs": [
-        "mikaberidze"
-      ]
-    },
-    {
-      "t": "1812-09-07T10:07",
-      "pos": [
-        7280,
-        1490
-      ],
-      "facing": 157.4,
-      "formation": "column",
-      "state": "marching",
-      "men": 1705,
-      "morale": 80,
-      "confidence": "estimated",
-      "sourceRefs": [
-        "mikaberidze"
-      ]
-    },
-    {
-      "t": "1812-09-07T10:08",
+      "t": "1812-09-07T09:37",
       "pos": [
         7280,
         1490
@@ -94565,59 +94631,12 @@
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     },
     {
-      "t": "1812-09-07T10:10",
-      "pos": [
-        7280,
-        1490
-      ],
-      "facing": 180,
-      "formation": "column",
-      "state": "marching",
-      "men": 1705,
-      "morale": 80,
-      "confidence": "estimated",
-      "sourceRefs": [
-        "mikaberidze"
-      ]
-    },
-    {
-      "t": "1812-09-07T10:11",
-      "pos": [
-        7280,
-        1490
-      ],
-      "facing": 180,
-      "formation": "column",
-      "state": "marching",
-      "men": 1705,
-      "morale": 80,
-      "confidence": "estimated",
-      "sourceRefs": [
-        "mikaberidze"
-      ]
-    },
-    {
-      "t": "1812-09-07T10:30",
-      "pos": [
-        7280,
-        1920
-      ],
-      "facing": 179.1,
-      "formation": "column",
-      "state": "marching",
-      "men": 1705,
-      "morale": 80,
-      "confidence": "estimated",
-      "sourceRefs": [
-        "mikaberidze"
-      ]
-    },
-    {
-      "t": "1812-09-07T10:49",
+      "t": "1812-09-07T09:48",
       "pos": [
         7280,
         2350
@@ -94629,139 +94648,46 @@
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     },
     {
-      "t": "1812-09-07T10:59",
+      "t": "1812-09-07T10:01",
       "pos": [
-        7287.6,
-        2589.9
-      ],
-      "facing": 178.2,
-      "formation": "column",
-      "state": "marching",
-      "men": 1705,
-      "morale": 80,
-      "confidence": "estimated",
-      "sourceRefs": [
-        "mikaberidze"
-      ]
-    },
-    {
-      "t": "1812-09-07T11:00",
-      "pos": [
-        7287.6,
-        2589.9
-      ],
-      "facing": 178.2,
-      "formation": "column",
-      "state": "marching",
-      "men": 1705,
-      "morale": 80,
-      "confidence": "estimated",
-      "sourceRefs": [
-        "mikaberidze"
-      ]
-    },
-    {
-      "t": "1812-09-07T11:06",
-      "pos": [
-        7287.6,
-        2589.9
-      ],
-      "facing": 178.2,
-      "formation": "column",
-      "state": "marching",
-      "men": 1705,
-      "morale": 80,
-      "confidence": "estimated",
-      "sourceRefs": [
-        "mikaberidze"
-      ]
-    },
-    {
-      "t": "1812-09-07T11:07",
-      "pos": [
-        7287.6,
-        2589.9
-      ],
-      "facing": 178.2,
-      "formation": "column",
-      "state": "marching",
-      "men": 1705,
-      "morale": 80,
-      "confidence": "estimated",
-      "sourceRefs": [
-        "mikaberidze"
-      ]
-    },
-    {
-      "t": "1812-09-07T11:10",
-      "pos": [
-        7291.7,
-        2719.8
-      ],
-      "facing": 178.2,
-      "formation": "column",
-      "state": "marching",
-      "men": 1705,
-      "morale": 80,
-      "confidence": "estimated",
-      "sourceRefs": [
-        "mikaberidze"
-      ]
-    },
-    {
-      "t": "1812-09-07T11:12",
-      "pos": [
-        7296.1,
-        2859.7
-      ],
-      "facing": 179.5,
-      "formation": "column",
-      "state": "marching",
-      "men": 1705,
-      "morale": 80,
-      "confidence": "estimated",
-      "sourceRefs": [
-        "mikaberidze"
-      ]
-    },
-    {
-      "t": "1812-09-07T11:21",
-      "pos": [
-        7300,
+        7310,
         3300
       ],
-      "facing": 180,
+      "facing": 180.7,
       "formation": "column",
       "state": "marching",
       "men": 1705,
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     },
     {
-      "t": "1812-09-07T11:39",
+      "t": "1812-09-07T10:12",
       "pos": [
         7300,
-        4200
+        4150
       ],
-      "facing": 163.3,
+      "facing": 166.5,
       "formation": "column",
       "state": "marching",
       "men": 1705,
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     },
     {
-      "t": "1812-09-07T11:43",
+      "t": "1812-09-07T10:15",
       "pos": [
         7360,
         4400
@@ -94773,11 +94699,12 @@
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     },
     {
-      "t": "1812-09-07T12:05",
+      "t": "1812-09-07T10:29",
       "pos": [
         7360,
         5500
@@ -94789,11 +94716,12 @@
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     },
     {
-      "t": "1812-09-07T12:27",
+      "t": "1812-09-07T10:44",
       "pos": [
         7350,
         6600
@@ -94805,79 +94733,185 @@
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     },
     {
-      "t": "1812-09-07T12:34",
+      "t": "1812-09-07T10:47",
       "pos": [
-        7330,
-        6950
+        7336,
+        6844.2
       ],
-      "facing": 232.4,
+      "facing": 183.3,
       "formation": "column",
       "state": "marching",
       "men": 1705,
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     },
     {
-      "t": "1812-09-07T12:38",
+      "t": "1812-09-07T10:48",
       "pos": [
-        7200,
-        7050
+        7336,
+        6844.2
       ],
-      "facing": 199.3,
+      "facing": 183.3,
       "formation": "column",
       "state": "marching",
       "men": 1705,
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     },
     {
-      "t": "1812-09-07T12:42",
+      "t": "1812-09-07T10:49",
       "pos": [
-        7130,
-        7250
+        7336,
+        6844.2
       ],
-      "facing": 199.3,
+      "facing": 183.3,
       "formation": "column",
       "state": "marching",
       "men": 1705,
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     },
     {
-      "t": "1812-09-07T12:43",
+      "t": "1812-09-07T10:50",
       "pos": [
-        7130,
-        7250
+        7336,
+        6844.2
+      ],
+      "facing": 229.6,
+      "formation": "column",
+      "state": "marching",
+      "men": 1705,
+      "morale": 80,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "mikaberidze",
+        "foord"
+      ]
+    },
+    {
+      "t": "1812-09-07T10:57",
+      "pos": [
+        7000,
+        7130
+      ],
+      "facing": 229.6,
+      "formation": "column",
+      "state": "marching",
+      "men": 1705,
+      "morale": 80,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "mikaberidze",
+        "foord"
+      ]
+    },
+    {
+      "t": "1812-09-07T10:58",
+      "pos": [
+        7000,
+        7130
       ],
       "facing": 240,
       "formation": "column",
       "state": "holding",
       "men": 1705,
       "morale": 80,
-      "note": "Olsufiev's 17th Division reaches the Utitsa kurgan; Baggovut takes command of the left after Tuchkov's fall",
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
+      ]
+    },
+    {
+      "t": "1812-09-07T11:00",
+      "pos": [
+        7000,
+        7130
+      ],
+      "facing": 240,
+      "formation": "column",
+      "state": "holding",
+      "men": 1705,
+      "morale": 80,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "mikaberidze",
+        "foord"
+      ]
+    },
+    {
+      "t": "1812-09-07T11:30",
+      "pos": [
+        7000,
+        7130
+      ],
+      "facing": 240,
+      "formation": "column",
+      "state": "holding",
+      "men": 1705,
+      "morale": 80,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "mikaberidze",
+        "foord"
+      ]
+    },
+    {
+      "t": "1812-09-07T12:00",
+      "pos": [
+        7000,
+        7130
+      ],
+      "facing": 240,
+      "formation": "column",
+      "state": "holding",
+      "men": 1705,
+      "morale": 80,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "mikaberidze",
+        "foord"
+      ]
+    },
+    {
+      "t": "1812-09-07T12:30",
+      "pos": [
+        7000,
+        7130
+      ],
+      "facing": 240,
+      "formation": "column",
+      "state": "holding",
+      "men": 1705,
+      "morale": 80,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "mikaberidze",
+        "foord"
       ]
     },
     {
       "t": "1812-09-07T13:00",
       "pos": [
-        7130,
-        7250
+        7000,
+        7130
       ],
       "facing": 240,
       "formation": "column",
@@ -94886,14 +94920,15 @@
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     },
     {
       "t": "1812-09-07T13:30",
       "pos": [
-        7130,
-        7250
+        7000,
+        7130
       ],
       "facing": 240,
       "formation": "column",
@@ -94902,14 +94937,15 @@
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     },
     {
       "t": "1812-09-07T14:00",
       "pos": [
-        7130,
-        7250
+        7000,
+        7130
       ],
       "facing": 240,
       "formation": "column",
@@ -94918,7 +94954,8 @@
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     }
   ],
@@ -95060,72 +95097,88 @@
       ]
     },
     {
-      "t": "1812-09-07T09:30",
+      "t": "1812-09-07T09:27",
       "pos": [
         7180,
         1480
       ],
       "facing": 280,
       "formation": "column",
-      "state": "holding",
+      "state": "marching",
+      "men": 1705,
+      "morale": 80,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "mikaberidze"
+      ]
+    },
+    {
+      "t": "1812-09-07T09:28",
+      "pos": [
+        7180,
+        1480
+      ],
+      "facing": 144.5,
+      "formation": "column",
+      "state": "marching",
+      "men": 1705,
+      "morale": 80,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "mikaberidze"
+      ]
+    },
+    {
+      "t": "1812-09-07T09:33",
+      "pos": [
+        7280,
+        1620
+      ],
+      "facing": 144.5,
+      "formation": "column",
+      "state": "marching",
+      "men": 1705,
+      "morale": 80,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "mikaberidze"
+      ]
+    },
+    {
+      "t": "1812-09-07T09:34",
+      "pos": [
+        7280,
+        1620
+      ],
+      "facing": 180,
+      "formation": "column",
+      "state": "marching",
+      "men": 1705,
+      "morale": 80,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "mikaberidze"
+      ]
+    },
+    {
+      "t": "1812-09-07T09:36",
+      "pos": [
+        7280,
+        1620
+      ],
+      "facing": 180,
+      "formation": "column",
+      "state": "marching",
       "men": 1705,
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
         "mikaberidze",
-        "mikaberidze-ns"
+        "foord"
       ]
     },
     {
-      "t": "1812-09-07T10:00",
-      "pos": [
-        7180,
-        1480
-      ],
-      "facing": 280,
-      "formation": "column",
-      "state": "marching",
-      "men": 1705,
-      "morale": 80,
-      "confidence": "estimated",
-      "sourceRefs": [
-        "mikaberidze"
-      ]
-    },
-    {
-      "t": "1812-09-07T10:01",
-      "pos": [
-        7180,
-        1480
-      ],
-      "facing": 144.5,
-      "formation": "column",
-      "state": "marching",
-      "men": 1705,
-      "morale": 80,
-      "confidence": "estimated",
-      "sourceRefs": [
-        "mikaberidze"
-      ]
-    },
-    {
-      "t": "1812-09-07T10:06",
-      "pos": [
-        7280,
-        1620
-      ],
-      "facing": 144.5,
-      "formation": "column",
-      "state": "marching",
-      "men": 1705,
-      "morale": 80,
-      "confidence": "estimated",
-      "sourceRefs": [
-        "mikaberidze"
-      ]
-    },
-    {
-      "t": "1812-09-07T10:07",
+      "t": "1812-09-07T09:37",
       "pos": [
         7280,
         1620
@@ -95137,59 +95190,12 @@
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     },
     {
-      "t": "1812-09-07T10:10",
-      "pos": [
-        7280,
-        1620
-      ],
-      "facing": 180,
-      "formation": "column",
-      "state": "marching",
-      "men": 1705,
-      "morale": 80,
-      "confidence": "estimated",
-      "sourceRefs": [
-        "mikaberidze"
-      ]
-    },
-    {
-      "t": "1812-09-07T10:11",
-      "pos": [
-        7280,
-        1620
-      ],
-      "facing": 180,
-      "formation": "column",
-      "state": "marching",
-      "men": 1705,
-      "morale": 80,
-      "confidence": "estimated",
-      "sourceRefs": [
-        "mikaberidze"
-      ]
-    },
-    {
-      "t": "1812-09-07T10:30",
-      "pos": [
-        7280,
-        2053.4
-      ],
-      "facing": 178.9,
-      "formation": "column",
-      "state": "marching",
-      "men": 1705,
-      "morale": 80,
-      "confidence": "estimated",
-      "sourceRefs": [
-        "mikaberidze"
-      ]
-    },
-    {
-      "t": "1812-09-07T10:43",
+      "t": "1812-09-07T09:47",
       "pos": [
         7280,
         2350
@@ -95201,123 +95207,46 @@
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     },
     {
-      "t": "1812-09-07T10:59",
+      "t": "1812-09-07T09:59",
       "pos": [
-        7291.7,
-        2719.8
-      ],
-      "facing": 178.2,
-      "formation": "column",
-      "state": "marching",
-      "men": 1705,
-      "morale": 80,
-      "confidence": "estimated",
-      "sourceRefs": [
-        "mikaberidze"
-      ]
-    },
-    {
-      "t": "1812-09-07T11:00",
-      "pos": [
-        7291.7,
-        2719.8
-      ],
-      "facing": 178.2,
-      "formation": "column",
-      "state": "marching",
-      "men": 1705,
-      "morale": 80,
-      "confidence": "estimated",
-      "sourceRefs": [
-        "mikaberidze"
-      ]
-    },
-    {
-      "t": "1812-09-07T11:03",
-      "pos": [
-        7291.7,
-        2719.8
-      ],
-      "facing": 178.2,
-      "formation": "column",
-      "state": "marching",
-      "men": 1705,
-      "morale": 80,
-      "confidence": "estimated",
-      "sourceRefs": [
-        "mikaberidze"
-      ]
-    },
-    {
-      "t": "1812-09-07T11:04",
-      "pos": [
-        7291.7,
-        2719.8
-      ],
-      "facing": 178.2,
-      "formation": "column",
-      "state": "marching",
-      "men": 1705,
-      "morale": 80,
-      "confidence": "estimated",
-      "sourceRefs": [
-        "mikaberidze"
-      ]
-    },
-    {
-      "t": "1812-09-07T11:07",
-      "pos": [
-        7296.1,
-        2859.7
-      ],
-      "facing": 179.5,
-      "formation": "column",
-      "state": "marching",
-      "men": 1705,
-      "morale": 80,
-      "confidence": "estimated",
-      "sourceRefs": [
-        "mikaberidze"
-      ]
-    },
-    {
-      "t": "1812-09-07T11:16",
-      "pos": [
-        7300,
+        7310,
         3300
       ],
-      "facing": 180,
+      "facing": 180.7,
       "formation": "column",
       "state": "marching",
       "men": 1705,
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     },
     {
-      "t": "1812-09-07T11:34",
+      "t": "1812-09-07T10:10",
       "pos": [
         7300,
-        4200
+        4150
       ],
-      "facing": 163.3,
+      "facing": 166.5,
       "formation": "column",
       "state": "marching",
       "men": 1705,
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     },
     {
-      "t": "1812-09-07T11:38",
+      "t": "1812-09-07T10:13",
       "pos": [
         7360,
         4400
@@ -95329,11 +95258,12 @@
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     },
     {
-      "t": "1812-09-07T12:00",
+      "t": "1812-09-07T10:28",
       "pos": [
         7360,
         5500
@@ -95345,11 +95275,12 @@
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     },
     {
-      "t": "1812-09-07T12:22",
+      "t": "1812-09-07T10:42",
       "pos": [
         7350,
         6600
@@ -95361,14 +95292,38 @@
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     },
     {
-      "t": "1812-09-07T12:29",
+      "t": "1812-09-07T10:47",
       "pos": [
-        7330,
-        6950
+        7311,
+        6964.6
+      ],
+      "facing": 232.4,
+      "formation": "column",
+      "state": "marching",
+      "men": 1705,
+      "morale": 80,
+      "waypoints": [
+        [
+          7330,
+          6950
+        ]
+      ],
+      "confidence": "estimated",
+      "sourceRefs": [
+        "mikaberidze",
+        "foord"
+      ]
+    },
+    {
+      "t": "1812-09-07T10:48",
+      "pos": [
+        7311,
+        6964.6
       ],
       "facing": 232.4,
       "formation": "column",
@@ -95377,46 +95332,66 @@
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     },
     {
-      "t": "1812-09-07T12:33",
+      "t": "1812-09-07T10:49",
       "pos": [
-        7200,
-        7050
+        7311,
+        6964.6
       ],
-      "facing": 248.2,
+      "facing": 232.4,
       "formation": "column",
       "state": "marching",
       "men": 1705,
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     },
     {
-      "t": "1812-09-07T12:37",
+      "t": "1812-09-07T10:50",
       "pos": [
-        7000,
-        7130
+        7311,
+        6964.6
       ],
-      "facing": 248.2,
+      "facing": 212.4,
       "formation": "column",
       "state": "marching",
       "men": 1705,
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     },
     {
-      "t": "1812-09-07T12:38",
+      "t": "1812-09-07T10:55",
       "pos": [
-        7000,
-        7130
+        7130,
+        7250
+      ],
+      "facing": 212.4,
+      "formation": "column",
+      "state": "marching",
+      "men": 1705,
+      "morale": 80,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "mikaberidze",
+        "foord"
+      ]
+    },
+    {
+      "t": "1812-09-07T10:56",
+      "pos": [
+        7130,
+        7250
       ],
       "facing": 240,
       "formation": "column",
@@ -95425,14 +95400,83 @@
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
+      ]
+    },
+    {
+      "t": "1812-09-07T11:00",
+      "pos": [
+        7130,
+        7250
+      ],
+      "facing": 240,
+      "formation": "column",
+      "state": "holding",
+      "men": 1705,
+      "morale": 80,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "mikaberidze",
+        "foord"
+      ]
+    },
+    {
+      "t": "1812-09-07T11:30",
+      "pos": [
+        7130,
+        7250
+      ],
+      "facing": 240,
+      "formation": "column",
+      "state": "holding",
+      "men": 1705,
+      "morale": 80,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "mikaberidze",
+        "foord"
+      ]
+    },
+    {
+      "t": "1812-09-07T12:00",
+      "pos": [
+        7130,
+        7250
+      ],
+      "facing": 240,
+      "formation": "column",
+      "state": "holding",
+      "men": 1705,
+      "morale": 80,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "mikaberidze",
+        "foord"
+      ]
+    },
+    {
+      "t": "1812-09-07T12:30",
+      "pos": [
+        7130,
+        7250
+      ],
+      "facing": 240,
+      "formation": "column",
+      "state": "holding",
+      "men": 1705,
+      "morale": 80,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "mikaberidze",
+        "foord"
       ]
     },
     {
       "t": "1812-09-07T13:00",
       "pos": [
-        7000,
-        7130
+        7130,
+        7250
       ],
       "facing": 240,
       "formation": "column",
@@ -95441,14 +95485,15 @@
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     },
     {
       "t": "1812-09-07T13:30",
       "pos": [
-        7000,
-        7130
+        7130,
+        7250
       ],
       "facing": 240,
       "formation": "column",
@@ -95457,14 +95502,15 @@
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     },
     {
       "t": "1812-09-07T14:00",
       "pos": [
-        7000,
-        7130
+        7130,
+        7250
       ],
       "facing": 240,
       "formation": "column",
@@ -95473,7 +95519,8 @@
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     }
   ],
@@ -95615,24 +95662,7 @@
       ]
     },
     {
-      "t": "1812-09-07T09:30",
-      "pos": [
-        6900,
-        1360
-      ],
-      "facing": 280,
-      "formation": "open-order",
-      "state": "holding",
-      "men": 1705,
-      "morale": 80,
-      "confidence": "estimated",
-      "sourceRefs": [
-        "mikaberidze",
-        "mikaberidze-ns"
-      ]
-    },
-    {
-      "t": "1812-09-07T09:55",
+      "t": "1812-09-07T09:22",
       "pos": [
         6900,
         1360
@@ -95648,7 +95678,7 @@
       ]
     },
     {
-      "t": "1812-09-07T09:56",
+      "t": "1812-09-07T09:23",
       "pos": [
         6900,
         1360
@@ -95664,7 +95694,7 @@
       ]
     },
     {
-      "t": "1812-09-07T10:01",
+      "t": "1812-09-07T09:28",
       "pos": [
         6920,
         1780
@@ -95680,7 +95710,7 @@
       ]
     },
     {
-      "t": "1812-09-07T10:06",
+      "t": "1812-09-07T09:33",
       "pos": [
         7280,
         1760
@@ -95696,7 +95726,7 @@
       ]
     },
     {
-      "t": "1812-09-07T10:07",
+      "t": "1812-09-07T09:34",
       "pos": [
         7280,
         1760
@@ -95712,7 +95742,7 @@
       ]
     },
     {
-      "t": "1812-09-07T10:10",
+      "t": "1812-09-07T09:36",
       "pos": [
         7280,
         1760
@@ -95724,11 +95754,12 @@
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     },
     {
-      "t": "1812-09-07T10:11",
+      "t": "1812-09-07T09:37",
       "pos": [
         7280,
         1760
@@ -95740,11 +95771,12 @@
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     },
     {
-      "t": "1812-09-07T10:37",
+      "t": "1812-09-07T09:45",
       "pos": [
         7280,
         2350
@@ -95756,91 +95788,46 @@
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     },
     {
-      "t": "1812-09-07T10:59",
+      "t": "1812-09-07T09:57",
       "pos": [
-        7296.1,
-        2859.7
-      ],
-      "facing": 178.2,
-      "formation": "column",
-      "state": "marching",
-      "men": 1705,
-      "morale": 80,
-      "confidence": "estimated",
-      "sourceRefs": [
-        "mikaberidze"
-      ]
-    },
-    {
-      "t": "1812-09-07T11:00",
-      "pos": [
-        7296.1,
-        2859.7
-      ],
-      "facing": 178.2,
-      "formation": "column",
-      "state": "marching",
-      "men": 1705,
-      "morale": 80,
-      "confidence": "estimated",
-      "sourceRefs": [
-        "mikaberidze"
-      ]
-    },
-    {
-      "t": "1812-09-07T11:01",
-      "pos": [
-        7296.1,
-        2859.7
-      ],
-      "facing": 179.5,
-      "formation": "column",
-      "state": "marching",
-      "men": 1705,
-      "morale": 80,
-      "confidence": "estimated",
-      "sourceRefs": [
-        "mikaberidze"
-      ]
-    },
-    {
-      "t": "1812-09-07T11:10",
-      "pos": [
-        7300,
+        7310,
         3300
       ],
-      "facing": 180,
+      "facing": 180.7,
       "formation": "column",
       "state": "marching",
       "men": 1705,
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     },
     {
-      "t": "1812-09-07T11:28",
+      "t": "1812-09-07T10:08",
       "pos": [
         7300,
-        4200
+        4150
       ],
-      "facing": 163.3,
+      "facing": 166.5,
       "formation": "column",
       "state": "marching",
       "men": 1705,
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     },
     {
-      "t": "1812-09-07T11:32",
+      "t": "1812-09-07T10:12",
       "pos": [
         7360,
         4400
@@ -95852,11 +95839,12 @@
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     },
     {
-      "t": "1812-09-07T11:54",
+      "t": "1812-09-07T10:26",
       "pos": [
         7360,
         5500
@@ -95868,11 +95856,12 @@
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     },
     {
-      "t": "1812-09-07T12:16",
+      "t": "1812-09-07T10:40",
       "pos": [
         7350,
         6600
@@ -95884,11 +95873,12 @@
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     },
     {
-      "t": "1812-09-07T12:23",
+      "t": "1812-09-07T10:45",
       "pos": [
         7330,
         6950
@@ -95900,103 +95890,544 @@
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     },
     {
-      "t": "1812-09-07T12:26",
+      "t": "1812-09-07T10:47",
       "pos": [
         7200,
         7050
       ],
-      "facing": 219,
+      "facing": 232.4,
       "formation": "column",
       "state": "marching",
       "men": 1705,
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     },
     {
-      "t": "1812-09-07T12:36",
+      "t": "1812-09-07T10:48",
       "pos": [
-        6900,
-        7420
+        7200,
+        7050
       ],
-      "facing": 219,
+      "facing": 232.4,
       "formation": "column",
       "state": "marching",
       "men": 1705,
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     },
     {
-      "t": "1812-09-07T12:37",
+      "t": "1812-09-07T10:49",
       "pos": [
-        6900,
-        7420
+        7200,
+        7050
       ],
-      "facing": 240,
+      "facing": 232.4,
       "formation": "column",
+      "state": "marching",
+      "men": 1705,
+      "morale": 80,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "mikaberidze",
+        "foord"
+      ]
+    },
+    {
+      "t": "1812-09-07T10:50",
+      "pos": [
+        7200,
+        7050
+      ],
+      "facing": 198.9,
+      "formation": "column",
+      "state": "marching",
+      "men": 1705,
+      "morale": 80,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "mikaberidze",
+        "foord"
+      ]
+    },
+    {
+      "t": "1812-09-07T10:53",
+      "pos": [
+        7080,
+        7400
+      ],
+      "facing": 194,
+      "formation": "column",
+      "state": "marching",
+      "men": 1705,
+      "morale": 80,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "mikaberidze",
+        "foord"
+      ]
+    },
+    {
+      "t": "1812-09-07T10:55",
+      "pos": [
+        7010,
+        7680
+      ],
+      "facing": 194,
+      "formation": "column",
+      "state": "marching",
+      "men": 1705,
+      "morale": 80,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "mikaberidze",
+        "foord"
+      ]
+    },
+    {
+      "t": "1812-09-07T10:56",
+      "pos": [
+        7010,
+        7680
+      ],
+      "facing": 250,
+      "formation": "column",
+      "state": "holding",
+      "men": 1705,
+      "morale": 80,
+      "note": "Olsufiev's 17th Division reaches Tuchkov at Utitsa; its jäger go into the edge of the wood beside the kurgan",
+      "confidence": "estimated",
+      "sourceRefs": [
+        "mikaberidze",
+        "foord"
+      ]
+    },
+    {
+      "t": "1812-09-07T10:57",
+      "pos": [
+        7010,
+        7680
+      ],
+      "facing": 250,
+      "formation": "open-order",
       "state": "holding",
       "men": 1705,
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
+      ]
+    },
+    {
+      "t": "1812-09-07T10:58",
+      "pos": [
+        7010,
+        7680
+      ],
+      "facing": 194,
+      "formation": "open-order",
+      "state": "marching",
+      "men": 1705,
+      "morale": 80,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "mikaberidze",
+        "foord"
+      ]
+    },
+    {
+      "t": "1812-09-07T10:59",
+      "pos": [
+        6960,
+        7880
+      ],
+      "facing": 194,
+      "formation": "open-order",
+      "state": "marching",
+      "men": 1705,
+      "morale": 80,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "mikaberidze",
+        "foord"
+      ]
+    },
+    {
+      "t": "1812-09-07T11:00",
+      "pos": [
+        6960,
+        7880
+      ],
+      "facing": 250,
+      "formation": "open-order",
+      "state": "holding",
+      "men": 1705,
+      "morale": 80,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "mikaberidze",
+        "foord"
+      ]
+    },
+    {
+      "t": "1812-09-07T11:30",
+      "pos": [
+        6960,
+        7880
+      ],
+      "facing": 250,
+      "formation": "open-order",
+      "state": "holding",
+      "men": 1705,
+      "morale": 80,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "mikaberidze",
+        "foord"
+      ]
+    },
+    {
+      "t": "1812-09-07T11:37",
+      "pos": [
+        6960,
+        7880
+      ],
+      "facing": 250,
+      "formation": "open-order",
+      "state": "marching",
+      "men": 1705,
+      "morale": 80,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "mikaberidze",
+        "foord"
+      ]
+    },
+    {
+      "t": "1812-09-07T11:38",
+      "pos": [
+        6960,
+        7880
+      ],
+      "facing": 253.6,
+      "formation": "open-order",
+      "state": "marching",
+      "men": 1705,
+      "morale": 80,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "mikaberidze",
+        "foord"
+      ]
+    },
+    {
+      "t": "1812-09-07T11:39",
+      "pos": [
+        6790,
+        7930
+      ],
+      "facing": 253.6,
+      "formation": "open-order",
+      "state": "marching",
+      "men": 1705,
+      "morale": 80,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "mikaberidze",
+        "foord"
+      ]
+    },
+    {
+      "t": "1812-09-07T11:40",
+      "pos": [
+        6790,
+        7930
+      ],
+      "facing": 265,
+      "formation": "open-order",
+      "state": "engaged",
+      "men": 1705,
+      "morale": 80,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "mikaberidze",
+        "foord"
+      ]
+    },
+    {
+      "t": "1812-09-07T11:41",
+      "pos": [
+        6790,
+        7930
+      ],
+      "facing": 265,
+      "formation": "column",
+      "state": "engaged",
+      "men": 1705,
+      "morale": 80,
+      "note": "Olsufiev breaks out of the wood with the 30th and 48th Jäger",
+      "confidence": "estimated",
+      "sourceRefs": [
+        "mikaberidze",
+        "foord"
+      ]
+    },
+    {
+      "t": "1812-09-07T11:42",
+      "pos": [
+        6790,
+        7930
+      ],
+      "facing": 269,
+      "formation": "column",
+      "state": "marching",
+      "men": 1705,
+      "morale": 80,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "mikaberidze",
+        "foord"
+      ]
+    },
+    {
+      "t": "1812-09-07T11:43",
+      "pos": [
+        6500,
+        7935
+      ],
+      "facing": 269,
+      "formation": "column",
+      "state": "marching",
+      "men": 1705,
+      "morale": 80,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "mikaberidze",
+        "foord"
+      ]
+    },
+    {
+      "t": "1812-09-07T11:44",
+      "pos": [
+        6500,
+        7935
+      ],
+      "facing": 275,
+      "formation": "column",
+      "state": "engaged",
+      "men": 1705,
+      "morale": 80,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "mikaberidze",
+        "foord"
+      ]
+    },
+    {
+      "t": "1812-09-07T11:45",
+      "pos": [
+        6500,
+        7935
+      ],
+      "facing": 339.7,
+      "formation": "column",
+      "state": "melee",
+      "men": 1705,
+      "morale": 80,
+      "meleeWith": [
+        "fr-v-16div-1bde"
+      ],
+      "note": "The jäger charge the Poles in flank and rear",
+      "confidence": "reconstructed",
+      "sourceRefs": [
+        "mikaberidze",
+        "foord"
+      ]
+    },
+    {
+      "t": "1812-09-07T11:55",
+      "pos": [
+        6500,
+        7935
+      ],
+      "facing": 339.7,
+      "formation": "column",
+      "state": "melee",
+      "men": 1500,
+      "morale": 80,
+      "meleeWith": [
+        "fr-v-16div-1bde"
+      ],
+      "confidence": "estimated",
+      "sourceRefs": [
+        "mikaberidze",
+        "foord"
+      ]
+    },
+    {
+      "t": "1812-09-07T11:57",
+      "pos": [
+        6500,
+        7935
+      ],
+      "facing": 339.7,
+      "formation": "column",
+      "state": "engaged",
+      "men": 1500,
+      "morale": 80,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "mikaberidze",
+        "foord"
+      ]
+    },
+    {
+      "t": "1812-09-07T12:06",
+      "pos": [
+        6500,
+        7935
+      ],
+      "facing": 339.7,
+      "formation": "column",
+      "state": "marching",
+      "men": 1500,
+      "morale": 80,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "mikaberidze",
+        "foord"
+      ]
+    },
+    {
+      "t": "1812-09-07T12:07",
+      "pos": [
+        6500,
+        7935
+      ],
+      "facing": 262.1,
+      "formation": "column",
+      "state": "marching",
+      "men": 1500,
+      "morale": 80,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "mikaberidze",
+        "foord"
+      ]
+    },
+    {
+      "t": "1812-09-07T12:13",
+      "pos": [
+        6320,
+        7960
+      ],
+      "facing": 262.1,
+      "formation": "column",
+      "state": "marching",
+      "men": 1500,
+      "morale": 80,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "mikaberidze",
+        "foord"
+      ]
+    },
+    {
+      "t": "1812-09-07T12:14",
+      "pos": [
+        6320,
+        7960
+      ],
+      "facing": 235,
+      "formation": "open-order",
+      "state": "engaged",
+      "men": 1500,
+      "morale": 80,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "mikaberidze",
+        "foord"
+      ]
+    },
+    {
+      "t": "1812-09-07T12:30",
+      "pos": [
+        6320,
+        7960
+      ],
+      "facing": 235,
+      "formation": "open-order",
+      "state": "engaged",
+      "men": 1500,
+      "morale": 80,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "mikaberidze",
+        "foord"
       ]
     },
     {
       "t": "1812-09-07T13:00",
       "pos": [
-        6900,
-        7420
+        6320,
+        7960
       ],
-      "facing": 240,
-      "formation": "column",
-      "state": "holding",
-      "men": 1705,
+      "facing": 235,
+      "formation": "open-order",
+      "state": "engaged",
+      "men": 1500,
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     },
     {
       "t": "1812-09-07T13:30",
       "pos": [
-        6900,
-        7420
+        6320,
+        7960
       ],
-      "facing": 240,
-      "formation": "column",
-      "state": "holding",
-      "men": 1705,
+      "facing": 235,
+      "formation": "open-order",
+      "state": "engaged",
+      "men": 1500,
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     },
     {
       "t": "1812-09-07T14:00",
       "pos": [
-        6900,
-        7420
+        6320,
+        7960
       ],
-      "facing": 240,
-      "formation": "column",
-      "state": "holding",
-      "men": 1705,
+      "facing": 235,
+      "formation": "open-order",
+      "state": "engaged",
+      "men": 1500,
       "morale": 80,
       "confidence": "estimated",
       "sourceRefs": [
-        "mikaberidze"
+        "mikaberidze",
+        "foord"
       ]
     }
   ],
@@ -96987,7 +97418,7 @@
       "meleeWith": [
         "fr-v-16div-1bde"
       ],
-      "note": "Tuchkov is struck in the chest at the head of the Pavlovsk Grenadiers and carried off mortally wounded",
+      "note": "Tuchkov is struck in the chest at the head of the Pavlovsk Grenadiers and carried off mortally wounded; Baggovut takes command of the left",
       "confidence": "reconstructed",
       "sourceRefs": [
         "mikaberidze",
@@ -99254,7 +99685,7 @@
         6320,
         7960
       ],
-      "facing": 103.3,
+      "facing": 109.3,
       "formation": "column",
       "state": "wavering",
       "men": 1750,
@@ -99267,10 +99698,10 @@
     {
       "t": "1812-09-07T11:27",
       "pos": [
-        6700,
-        8050
+        6720,
+        8100
       ],
-      "facing": 103.3,
+      "facing": 109.3,
       "formation": "column",
       "state": "wavering",
       "men": 1750,
@@ -99283,8 +99714,8 @@
     {
       "t": "1812-09-07T11:28",
       "pos": [
-        6700,
-        8050
+        6720,
+        8100
       ],
       "facing": 250,
       "formation": "column",
@@ -99299,14 +99730,14 @@
     {
       "t": "1812-09-07T11:30",
       "pos": [
-        6700,
-        8050
+        6720,
+        8100
       ],
       "facing": 250,
       "formation": "column",
       "state": "wavering",
       "men": 1750,
-      "morale": 80,
+      "morale": 79,
       "confidence": "estimated",
       "sourceRefs": [
         "mikaberidze"
@@ -99315,14 +99746,14 @@
     {
       "t": "1812-09-07T12:00",
       "pos": [
-        6700,
-        8050
+        6720,
+        8100
       ],
       "facing": 250,
       "formation": "column",
       "state": "wavering",
       "men": 1750,
-      "morale": 80,
+      "morale": 57,
       "confidence": "estimated",
       "sourceRefs": [
         "mikaberidze"
@@ -99331,62 +99762,14 @@
     {
       "t": "1812-09-07T12:10",
       "pos": [
-        6700,
-        8050
+        6720,
+        8100
       ],
       "facing": 250,
       "formation": "column",
-      "state": "marching",
+      "state": "holding",
       "men": 1750,
-      "morale": 80,
-      "confidence": "estimated",
-      "sourceRefs": [
-        "mikaberidze"
-      ]
-    },
-    {
-      "t": "1812-09-07T12:11",
-      "pos": [
-        6700,
-        8050
-      ],
-      "facing": 283.3,
-      "formation": "column",
-      "state": "marching",
-      "men": 1750,
-      "morale": 80,
-      "confidence": "estimated",
-      "sourceRefs": [
-        "mikaberidze"
-      ]
-    },
-    {
-      "t": "1812-09-07T12:21",
-      "pos": [
-        6320,
-        7960
-      ],
-      "facing": 283.3,
-      "formation": "column",
-      "state": "marching",
-      "men": 1750,
-      "morale": 80,
-      "confidence": "estimated",
-      "sourceRefs": [
-        "mikaberidze"
-      ]
-    },
-    {
-      "t": "1812-09-07T12:22",
-      "pos": [
-        6320,
-        7960
-      ],
-      "facing": 235,
-      "formation": "open-order",
-      "state": "engaged",
-      "men": 1750,
-      "morale": 60,
+      "morale": 50,
       "confidence": "estimated",
       "sourceRefs": [
         "mikaberidze"
@@ -99395,14 +99778,14 @@
     {
       "t": "1812-09-07T12:30",
       "pos": [
-        6320,
-        7960
+        6720,
+        8100
       ],
-      "facing": 235,
-      "formation": "open-order",
-      "state": "engaged",
+      "facing": 250,
+      "formation": "column",
+      "state": "holding",
       "men": 1750,
-      "morale": 60,
+      "morale": 50,
       "confidence": "estimated",
       "sourceRefs": [
         "mikaberidze"
@@ -99411,14 +99794,14 @@
     {
       "t": "1812-09-07T13:00",
       "pos": [
-        6320,
-        7960
+        6720,
+        8100
       ],
-      "facing": 235,
-      "formation": "open-order",
-      "state": "engaged",
+      "facing": 250,
+      "formation": "column",
+      "state": "holding",
       "men": 1750,
-      "morale": 60,
+      "morale": 50,
       "confidence": "estimated",
       "sourceRefs": [
         "mikaberidze"
@@ -99427,14 +99810,14 @@
     {
       "t": "1812-09-07T13:30",
       "pos": [
-        6320,
-        7960
+        6720,
+        8100
       ],
-      "facing": 235,
-      "formation": "open-order",
-      "state": "engaged",
+      "facing": 250,
+      "formation": "column",
+      "state": "holding",
       "men": 1750,
-      "morale": 60,
+      "morale": 50,
       "confidence": "estimated",
       "sourceRefs": [
         "mikaberidze"
@@ -99443,14 +99826,14 @@
     {
       "t": "1812-09-07T14:00",
       "pos": [
-        6320,
-        7960
+        6720,
+        8100
       ],
-      "facing": 235,
-      "formation": "open-order",
-      "state": "engaged",
+      "facing": 250,
+      "formation": "column",
+      "state": "holding",
       "men": 1750,
-      "morale": 60,
+      "morale": 50,
       "confidence": "estimated",
       "sourceRefs": [
         "mikaberidze"
