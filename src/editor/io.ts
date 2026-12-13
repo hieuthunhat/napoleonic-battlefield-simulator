@@ -1,7 +1,7 @@
 /** Pure keyframe-editing helpers for the editor (no DOM). Tracks are never mutated in place. */
 import { parseLocalIso } from '../data/isoTime';
-import { BattleDataSchema, type BattleMeta, type Keyframe, type OobNode, type Tracks } from '../data/schema';
-import type { ValidationIssue } from '../data/validate';
+import { BattleDataSchema, type BattleData, type BattleMeta, type Keyframe, type OobNode, type Tracks } from '../data/schema';
+import { validateBattle, type ValidationIssue } from '../data/validate';
 import type { UnitSnapshot } from '../sim/snapshot';
 
 const MIN = 60_000;
@@ -50,7 +50,8 @@ export function deleteKeyframe(tracks: Tracks, unitId: string, t: string): Track
 
 /**
  * Copy the last keyframe before `t` (outside the replace window) to `t`, without its path (waypoints)
- * or note. Unchanged if there is none.
+ * or note. A keyframe already at `t` keeps its own time, waypoints (the path leading to it) and note;
+ * everything else is copied over it. Unchanged if there is no previous keyframe.
  */
 export function copyForward(tracks: Tracks, unitId: string, t: string): Tracks {
   const kfs = tracks[unitId];
@@ -58,8 +59,12 @@ export function copyForward(tracks: Tracks, unitId: string, t: string): Tracks {
   const ms = parseLocalIso(t);
   const prev = [...kfs].reverse().find((k) => parseLocalIso(k.t) < ms - REPLACE_WINDOW_MIN * MIN);
   if (!prev) return tracks;
+  const here = kfs[keyframeIndexAt(kfs, t)];
   const { waypoints: _w, note: _n, ...rest } = prev;
-  return upsertKeyframe(tracks, unitId, { ...rest, t, pos: [prev.pos[0], prev.pos[1]] });
+  const kf: Keyframe = { ...rest, t: here?.t ?? t, pos: [prev.pos[0], prev.pos[1]] };
+  if (here?.waypoints) kf.waypoints = here.waypoints;
+  if (here?.note) kf.note = here.note;
+  return upsertKeyframe(tracks, unitId, kf);
 }
 
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -155,6 +160,20 @@ export function schemaIssues(d: unknown): ValidationIssue[] {
     path: i.path.reduce<string>((acc, p) => (typeof p === 'number' ? `${acc}[${p}]` : acc ? `${acc}.${p}` : p), ''),
     message: i.message,
   }));
+}
+
+/**
+ * All issues for the editor's list: schema issues first; the semantic checks (which assume schema-valid
+ * data) only when there are none, and a crash in them becomes an issue so saving can always proceed.
+ */
+export function collectIssues(d: BattleData, semantic: (d: BattleData) => ValidationIssue[] = validateBattle): ValidationIssue[] {
+  const schema = schemaIssues(d);
+  if (schema.length) return schema;
+  try {
+    return semantic(d);
+  } catch (e) {
+    return [{ level: 'error', path: '', message: `validation failed: ${e instanceof Error ? e.message : String(e)}` }];
+  }
 }
 
 /** The on-disk format: 2-space indent and a trailing newline. */

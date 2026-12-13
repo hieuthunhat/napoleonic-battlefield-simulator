@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { BattleDataSchema, type BattleData, type Keyframe, type Tracks } from '../../src/data/schema';
 import { validateBattle } from '../../src/data/validate';
 import {
+  collectIssues,
   copyForward,
   defaultKeyframe,
   deleteKeyframe,
@@ -162,5 +163,34 @@ describe('helpers', () => {
     });
     expect(defaultKeyframe({ ...node, arm: 'artillery', sourceRefs: [] }, d.meta, T('11:40'), [0, 0]))
       .toMatchObject({ formation: 'battery', sourceRefs: ['s1'] });
+  });
+
+  it('copyForward onto an existing keyframe keeps its waypoints and note', () => {
+    const tracks: Tracks = {
+      u: [kf('11:00', 0, { state: 'engaged' }), kf('11:20', 20, { waypoints: [[5, 5]], note: 'keep me', state: 'marching' })],
+    };
+    const a = copyForward(tracks, 'u', T('11:20'));
+    expect(a.u).toHaveLength(2);
+    expect(a.u![1]).toEqual(kf('11:20', 0, { state: 'engaged', waypoints: [[5, 5]], note: 'keep me' }));
+    // the existing keyframe's exact time is kept too
+    const b = copyForward({ u: [kf('11:00', 0), kf('11:20:20', 20, { note: 'n' })] }, 'u', T('11:20'));
+    expect(b.u![1]!.t).toBe(T('11:20:20'));
+    expect(b.u![1]!.note).toBe('n');
+  });
+
+  it('collectIssues skips validateBattle on schema-invalid data instead of throwing', () => {
+    const d = data();
+    (d.tracks['bde-1']![0] as { t: string }).t = 'not a time'; // validateBattle would throw parsing it
+    let found: ReturnType<typeof collectIssues> = [];
+    expect(() => (found = collectIssues(d))).not.toThrow();
+    expect(found.map((i) => i.path)).toEqual(['tracks.bde-1[0].t']);
+    // schema-valid data gets the semantic checks
+    const e = data();
+    e.tracks['bde-1']![0]!.sourceRefs = ['nope'];
+    expect(collectIssues(e).map((i) => i.path)).toEqual(['tracks.bde-1[0].sourceRefs[0]']);
+    // a crash in the semantic checks becomes an issue, never an exception
+    expect(collectIssues(e, () => { throw new Error('boom'); })).toEqual([
+      { level: 'error', path: '', message: 'validation failed: boom' },
+    ]);
   });
 });

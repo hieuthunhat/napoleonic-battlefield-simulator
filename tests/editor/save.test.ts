@@ -4,12 +4,38 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { checkSaveRequest, parseSaveBody, writeBattleFile } from '../../vite-plugin-battle-save';
 
+const JSON_H = { 'content-type': 'application/json', host: 'localhost:5173' };
+
 describe('checkSaveRequest', () => {
   it('accepts POST /__save/<battle>/<allowed file>', () => {
     for (const file of ['tracks.json', 'events.json', 'oob.json', 'battle.json']) {
-      expect(checkSaveRequest('POST', `/__save/waterloo/${file}`)).toEqual({ ok: true, battle: 'waterloo', file });
+      expect(checkSaveRequest('POST', `/__save/waterloo/${file}`, JSON_H)).toEqual({ ok: true, battle: 'waterloo', file });
     }
-    expect(checkSaveRequest('POST', '/__save/test_2-b/tracks.json')).toEqual({ ok: true, battle: 'test_2-b', file: 'tracks.json' });
+    expect(checkSaveRequest('POST', '/__save/test_2-b/tracks.json', JSON_H)).toEqual({ ok: true, battle: 'test_2-b', file: 'tracks.json' });
+    // what the editor's fetch sends from the dev server itself
+    const same = { ...JSON_H, 'content-type': 'application/json; charset=utf-8', origin: 'http://localhost:5173', 'sec-fetch-site': 'same-origin' };
+    expect(checkSaveRequest('POST', '/__save/test/tracks.json', same).ok).toBe(true);
+  });
+
+  it('rejects requests without a JSON content type (no-cors simple POSTs)', () => {
+    const url = '/__save/test/tracks.json';
+    expect(checkSaveRequest('POST', url, { host: 'localhost:5173' })).toEqual({ ok: false, error: expect.stringMatching(/Content-Type/) });
+    expect(checkSaveRequest('POST', url, { ...JSON_H, 'content-type': 'text/plain;charset=UTF-8' }).ok).toBe(false);
+    expect(checkSaveRequest('POST', url, { ...JSON_H, 'content-type': 'application/x-www-form-urlencoded' }).ok).toBe(false);
+    expect(checkSaveRequest('POST', url, { ...JSON_H, 'content-type': 'multipart/form-data; boundary=x' }).ok).toBe(false);
+  });
+
+  it('rejects cross-site requests', () => {
+    expect(checkSaveRequest('POST', '/__save/test/tracks.json', { ...JSON_H, 'sec-fetch-site': 'cross-site' }))
+      .toEqual({ ok: false, error: 'cross-site request refused' });
+  });
+
+  it('rejects a foreign or malformed Origin', () => {
+    const url = '/__save/test/tracks.json';
+    for (const origin of ['https://evil.example', 'http://localhost:5174', 'http://localhost', 'null', '']) {
+      expect(checkSaveRequest('POST', url, { ...JSON_H, origin }).ok, origin).toBe(false);
+    }
+    expect(checkSaveRequest('POST', url, { ...JSON_H, origin: 'http://localhost:5173', host: undefined }).ok).toBe(false);
   });
 
   it('rejects other methods, battle ids, files and path tricks', () => {
@@ -35,7 +61,7 @@ describe('checkSaveRequest', () => {
       ['POST', '/x/__save/test/tracks.json'],
     ] as const;
     for (const [method, url] of bad) {
-      const r = checkSaveRequest(method, url);
+      const r = checkSaveRequest(method, url, JSON_H);
       expect(r.ok, `${method} ${url}`).toBe(false);
     }
   });

@@ -6,6 +6,10 @@
  * <battle> must match ^[a-z0-9_-]+$ and name an existing public/battles/<battle>/ directory; <file> is
  * one of SAVE_FILES. The body must parse as JSON; it is written pretty-printed (2 spaces, trailing
  * newline) via a temp file + rename. Anything else gets 400.
+ *
+ * Cross-site writes are refused: Content-Type must be application/json (a "simple" text/plain POST
+ * from another site skips the CORS preflight; JSON forces one, which Vite's CORS refuses), and a
+ * request with Sec-Fetch-Site: cross-site, or an Origin that is not this server's, is rejected.
  */
 import { existsSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import type { IncomingMessage, ServerResponse } from 'node:http';
@@ -21,9 +25,36 @@ const MAX_BYTES = 64 * 1024 * 1024;
 
 export type SaveCheck = { ok: true; battle: string; file: SaveFile } | { ok: false; error: string };
 
-/** Validate method and URL. Pure: no filesystem access. */
-export function checkSaveRequest(method: string | undefined, url: string | undefined): SaveCheck {
+export type SaveHeaders = Record<string, string | string[] | undefined>;
+
+const header = (h: SaveHeaders, name: string): string | undefined => {
+  const v = h[name];
+  return Array.isArray(v) ? v[0] : v;
+};
+
+/** Only same-origin requests: JSON content type, not cross-site, Origin (if any) = this server. */
+function checkOrigin(headers: SaveHeaders): string | null {
+  const type = header(headers, 'content-type')?.split(';')[0]!.trim().toLowerCase();
+  if (type !== 'application/json') return 'Content-Type must be application/json';
+  if (header(headers, 'sec-fetch-site') === 'cross-site') return 'cross-site request refused';
+  const origin = header(headers, 'origin');
+  if (origin !== undefined) {
+    let host: string | null = null;
+    try {
+      host = new URL(origin).host;
+    } catch {
+      host = null;
+    }
+    if (!host || host !== header(headers, 'host')) return `origin '${origin}' refused`;
+  }
+  return null;
+}
+
+/** Validate method, URL and headers (lower-case names, as in Node). Pure: no filesystem access. */
+export function checkSaveRequest(method: string | undefined, url: string | undefined, headers: SaveHeaders = {}): SaveCheck {
   if (method !== 'POST') return { ok: false, error: 'POST only' };
+  const bad = checkOrigin(headers);
+  if (bad) return { ok: false, error: bad };
   const m = url ? URL_RE.exec(url) : null;
   if (!m) return { ok: false, error: 'expected /__save/<battle>/<file>' };
   const [, battle, file] = m as unknown as [string, string, string];
@@ -90,7 +121,7 @@ export function battleSave(opts: { battlesDir?: string } = {}): Plugin {
       const battlesDir = opts.battlesDir ?? resolve(server.config.root, 'public', 'battles');
       server.middlewares.use((req, res, next) => {
         if (!req.url?.startsWith('/__save')) return next();
-        const check = checkSaveRequest(req.method, req.url);
+        const check = checkSaveRequest(req.method, req.url, req.headers);
         if (!check.ok) return reply(res, 400, { error: check.error });
         readBody(req).then(
           (body) => {

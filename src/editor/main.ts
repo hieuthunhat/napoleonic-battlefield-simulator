@@ -7,7 +7,7 @@
 import '../ui/style.css';
 import { Graphics } from 'pixi.js';
 import { TracksSchema, type BattleData, type Keyframe, type Tracks } from '../data/schema';
-import { validateBattle, type ValidationIssue } from '../data/validate';
+import type { ValidationIssue } from '../data/validate';
 import { lodAlphas } from '../render/blockModel';
 import { nearestUnit, pickUnit } from '../render/select';
 import { clockText, toMinutes } from '../sim/time';
@@ -15,6 +15,7 @@ import { showBattleSelect } from '../ui/battleSelect';
 import { h, isTypingTarget } from '../ui/dom';
 import { bootBattleView, type BattleView, type MapDrag } from '../view/battleView';
 import {
+  collectIssues,
   copyForward,
   defaultKeyframe,
   deleteKeyframe,
@@ -23,7 +24,6 @@ import {
   keyframeFromSnapshot,
   keyframeIndexAt,
   normDeg,
-  schemaIssues,
   toJsonText,
   upsertKeyframe,
   waypointInsertIndex,
@@ -190,8 +190,7 @@ async function bootEditor(mount: HTMLElement, root: string, battle: string): Pro
   }
 
   function validate(): void {
-    const found: ValidationIssue[] = [...schemaIssues(data), ...validateBattle(data)];
-    issues.update(found);
+    issues.update(collectIssues(data));
   }
 
   function pickIssue(issue: ValidationIssue): void {
@@ -224,7 +223,7 @@ async function bootEditor(mount: HTMLElement, root: string, battle: string): Pro
 
   async function save(): Promise<void> {
     flush();
-    validate();
+    validate(); // never throws (collectIssues), so a battle with errors still saves (R24)
     const errors = issues.errors;
     // Through the schema when valid, so keys come out in the canonical order (waypoints after morale…).
     const canon = TracksSchema.safeParse(data.tracks);
