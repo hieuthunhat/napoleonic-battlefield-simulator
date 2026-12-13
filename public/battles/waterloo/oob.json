@@ -1,1 +1,3948 @@
-[]
+[
+  {
+    "id": "fr-army",
+    "name": "Armée du Nord",
+    "commander": "Emperor Napoleon I",
+    "nation": "France",
+    "side": "fr",
+    "arm": "infantry",
+    "uniform": "fr-line",
+    "men": 71085,
+    "guns": 254,
+    "sourceRefs": [
+      "nafziger-815fbe",
+      "millar-ns",
+      "siborne"
+    ],
+    "children": [
+      {
+        "id": "fr-i-corps",
+        "name": "I Corps",
+        "commander": "GdD Drouet, Comte d'Erlon",
+        "nation": "France",
+        "side": "fr",
+        "arm": "infantry",
+        "uniform": "fr-line",
+        "men": 19445,
+        "guns": 46,
+        "sourceRefs": [
+          "nafziger-815fbe",
+          "millar-ns",
+          "siborne"
+        ],
+        "children": [
+          {
+            "id": "fr-i-1div",
+            "name": "1st Infantry Division",
+            "commander": "GdB Quiot (acting for Allix)",
+            "nation": "France",
+            "side": "fr",
+            "arm": "infantry",
+            "uniform": "fr-line",
+            "men": 4170,
+            "guns": 8,
+            "sourceRefs": [
+              "nafziger-815fbe",
+              "millar-ns"
+            ],
+            "children": [
+              {
+                "id": "fr-i-1div-1bde",
+                "name": "1st Brigade (54e, 55e Ligne)",
+                "commander": "Col. Charlet (acting)",
+                "nation": "France",
+                "side": "fr",
+                "arm": "infantry",
+                "uniform": "fr-line",
+                "men": 2110,
+                "sourceRefs": [
+                  "nafziger-815fbe",
+                  "millar-ns"
+                ]
+              },
+              {
+                "id": "fr-i-1div-2bde",
+                "name": "2nd Brigade (28e, 105e Ligne)",
+                "commander": "GdB Bourgeois",
+                "nation": "France",
+                "side": "fr",
+                "arm": "infantry",
+                "uniform": "fr-line",
+                "men": 1880,
+                "sourceRefs": [
+                  "nafziger-815fbe",
+                  "millar-ns"
+                ]
+              },
+              {
+                "id": "fr-i-1div-art",
+                "name": "20/6e Foot Artillery (Grand Battery)",
+                "commander": "Capt. Hamelin",
+                "nation": "France",
+                "side": "fr",
+                "arm": "artillery",
+                "uniform": "fr-artillery",
+                "men": 180,
+                "guns": 8,
+                "sourceRefs": [
+                  "millar-ns",
+                  "siborne"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "fr-i-2div",
+            "name": "2nd Infantry Division",
+            "commander": "GdD Donzelot",
+            "nation": "France",
+            "side": "fr",
+            "arm": "infantry",
+            "uniform": "fr-line",
+            "men": 5310,
+            "guns": 8,
+            "sourceRefs": [
+              "nafziger-815fbe",
+              "millar-ns"
+            ],
+            "children": [
+              {
+                "id": "fr-i-2div-1bde",
+                "name": "1st Brigade (13e Léger, 17e Ligne)",
+                "commander": "GdB Schmitz",
+                "nation": "France",
+                "side": "fr",
+                "arm": "infantry",
+                "uniform": "fr-line",
+                "men": 2930,
+                "sourceRefs": [
+                  "nafziger-815fbe",
+                  "millar-ns"
+                ]
+              },
+              {
+                "id": "fr-i-2div-2bde",
+                "name": "2nd Brigade (19e, 51e Ligne)",
+                "commander": "GdB Aulard",
+                "nation": "France",
+                "side": "fr",
+                "arm": "infantry",
+                "uniform": "fr-line",
+                "men": 2200,
+                "sourceRefs": [
+                  "nafziger-815fbe",
+                  "millar-ns"
+                ]
+              },
+              {
+                "id": "fr-i-2div-art",
+                "name": "10/6e Foot Artillery (Grand Battery)",
+                "commander": "Capt. Cantin",
+                "nation": "France",
+                "side": "fr",
+                "arm": "artillery",
+                "uniform": "fr-artillery",
+                "men": 180,
+                "guns": 8,
+                "sourceRefs": [
+                  "millar-ns",
+                  "siborne"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "fr-i-3div",
+            "name": "3rd Infantry Division",
+            "commander": "GdD Marcognet",
+            "nation": "France",
+            "side": "fr",
+            "arm": "infantry",
+            "uniform": "fr-line",
+            "men": 4090,
+            "guns": 8,
+            "sourceRefs": [
+              "nafziger-815fbe",
+              "millar-ns"
+            ],
+            "children": [
+              {
+                "id": "fr-i-3div-1bde",
+                "name": "1st Brigade (21e, 46e Ligne)",
+                "commander": "GdB Noguès",
+                "nation": "France",
+                "side": "fr",
+                "arm": "infantry",
+                "uniform": "fr-line",
+                "men": 1930,
+                "sourceRefs": [
+                  "nafziger-815fbe",
+                  "millar-ns"
+                ]
+              },
+              {
+                "id": "fr-i-3div-2bde",
+                "name": "2nd Brigade (25e, 45e Ligne)",
+                "commander": "GdB Grenier",
+                "nation": "France",
+                "side": "fr",
+                "arm": "infantry",
+                "uniform": "fr-line",
+                "men": 1980,
+                "sourceRefs": [
+                  "nafziger-815fbe",
+                  "millar-ns"
+                ]
+              },
+              {
+                "id": "fr-i-3div-art",
+                "name": "19/6e Foot Artillery (Grand Battery)",
+                "commander": "Capt. Emon",
+                "nation": "France",
+                "side": "fr",
+                "arm": "artillery",
+                "uniform": "fr-artillery",
+                "men": 180,
+                "guns": 8,
+                "sourceRefs": [
+                  "millar-ns",
+                  "siborne"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "fr-i-4div",
+            "name": "4th Infantry Division",
+            "commander": "GdD Durutte",
+            "nation": "France",
+            "side": "fr",
+            "arm": "infantry",
+            "uniform": "fr-line",
+            "men": 4040,
+            "guns": 8,
+            "sourceRefs": [
+              "nafziger-815fbe",
+              "millar-ns"
+            ],
+            "children": [
+              {
+                "id": "fr-i-4div-1bde",
+                "name": "1st Brigade (8e, 29e Ligne)",
+                "commander": "GdB Pégot",
+                "nation": "France",
+                "side": "fr",
+                "arm": "infantry",
+                "uniform": "fr-line",
+                "men": 2130,
+                "sourceRefs": [
+                  "nafziger-815fbe",
+                  "millar-ns"
+                ]
+              },
+              {
+                "id": "fr-i-4div-2bde",
+                "name": "2nd Brigade (85e, 95e Ligne)",
+                "commander": "GdB Brue",
+                "nation": "France",
+                "side": "fr",
+                "arm": "infantry",
+                "uniform": "fr-line",
+                "men": 1730,
+                "sourceRefs": [
+                  "nafziger-815fbe",
+                  "millar-ns"
+                ]
+              },
+              {
+                "id": "fr-i-4div-art",
+                "name": "9/6e Foot Artillery",
+                "commander": "Capt. Bourgeois",
+                "nation": "France",
+                "side": "fr",
+                "arm": "artillery",
+                "uniform": "fr-artillery",
+                "men": 180,
+                "guns": 8,
+                "sourceRefs": [
+                  "millar-ns",
+                  "siborne"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "fr-i-1cavdiv",
+            "name": "1st Cavalry Division",
+            "commander": "GdD Jacquinot",
+            "nation": "France",
+            "side": "fr",
+            "arm": "cavalry",
+            "uniform": "fr-light-cav",
+            "men": 1655,
+            "guns": 6,
+            "sourceRefs": [
+              "nafziger-815fbe",
+              "millar-ns"
+            ],
+            "children": [
+              {
+                "id": "fr-i-1cavdiv-1bde",
+                "name": "1st Brigade (7e Hussards, 3e Chasseurs à cheval)",
+                "commander": "GdB Bruno",
+                "nation": "France",
+                "side": "fr",
+                "arm": "cavalry",
+                "uniform": "fr-light-cav",
+                "men": 800,
+                "sourceRefs": [
+                  "nafziger-815fbe",
+                  "millar-ns"
+                ]
+              },
+              {
+                "id": "fr-i-1cavdiv-2bde",
+                "name": "2nd Brigade (3e, 4e Chevau-légers lanciers)",
+                "commander": "GdB Gobrecht",
+                "nation": "France",
+                "side": "fr",
+                "arm": "cavalry",
+                "uniform": "fr-line-lancer",
+                "men": 700,
+                "sourceRefs": [
+                  "nafziger-815fbe",
+                  "millar-ns"
+                ]
+              },
+              {
+                "id": "fr-i-1cavdiv-art",
+                "name": "2/1er Horse Artillery",
+                "commander": "Capt. Bourgeois II",
+                "nation": "France",
+                "side": "fr",
+                "arm": "artillery",
+                "uniform": "fr-artillery",
+                "men": 155,
+                "guns": 6,
+                "sourceRefs": [
+                  "millar-ns",
+                  "siborne"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "fr-i-art",
+            "name": "I Corps Reserve Artillery",
+            "commander": "GdB Desales",
+            "nation": "France",
+            "side": "fr",
+            "arm": "artillery",
+            "uniform": "fr-artillery",
+            "men": 180,
+            "guns": 8,
+            "sourceRefs": [
+              "millar-ns",
+              "siborne"
+            ],
+            "children": [
+              {
+                "id": "fr-i-art-12pdr",
+                "name": "11/6e Foot Artillery, 12-pdr (Grand Battery)",
+                "commander": "Capt. Charlet",
+                "nation": "France",
+                "side": "fr",
+                "arm": "artillery",
+                "uniform": "fr-artillery",
+                "men": 180,
+                "guns": 8,
+                "sourceRefs": [
+                  "millar-ns",
+                  "siborne"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fr-ii-corps",
+        "name": "II Corps",
+        "commander": "GdD Comte Reille",
+        "nation": "France",
+        "side": "fr",
+        "arm": "infantry",
+        "uniform": "fr-line",
+        "men": 15865,
+        "guns": 38,
+        "sourceRefs": [
+          "nafziger-815fbe",
+          "millar-ns",
+          "siborne"
+        ],
+        "children": [
+          {
+            "id": "fr-ii-5div",
+            "name": "5th Infantry Division",
+            "commander": "GdD Bachelu",
+            "nation": "France",
+            "side": "fr",
+            "arm": "infantry",
+            "uniform": "fr-line",
+            "men": 4230,
+            "guns": 8,
+            "sourceRefs": [
+              "nafziger-815fbe",
+              "millar-ns"
+            ],
+            "children": [
+              {
+                "id": "fr-ii-5div-1bde",
+                "name": "1st Brigade (2e Léger, 61e Ligne)",
+                "commander": "GdB Husson",
+                "nation": "France",
+                "side": "fr",
+                "arm": "infantry",
+                "uniform": "fr-line",
+                "men": 2450,
+                "sourceRefs": [
+                  "nafziger-815fbe",
+                  "millar-ns",
+                  "siborne"
+                ]
+              },
+              {
+                "id": "fr-ii-5div-2bde",
+                "name": "2nd Brigade (72e, 108e Ligne)",
+                "commander": "GdB Campi",
+                "nation": "France",
+                "side": "fr",
+                "arm": "infantry",
+                "uniform": "fr-line",
+                "men": 1600,
+                "sourceRefs": [
+                  "nafziger-815fbe",
+                  "millar-ns",
+                  "siborne"
+                ]
+              },
+              {
+                "id": "fr-ii-5div-art",
+                "name": "18/6e Foot Artillery",
+                "commander": "Capt. Deshaulles",
+                "nation": "France",
+                "side": "fr",
+                "arm": "artillery",
+                "uniform": "fr-artillery",
+                "men": 180,
+                "guns": 8,
+                "sourceRefs": [
+                  "millar-ns",
+                  "siborne"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "fr-ii-6div",
+            "name": "6th Infantry Division",
+            "commander": "Prince Jérôme Bonaparte (GdD Guilleminot second)",
+            "nation": "France",
+            "side": "fr",
+            "arm": "infantry",
+            "uniform": "fr-line",
+            "men": 5420,
+            "guns": 8,
+            "sourceRefs": [
+              "nafziger-815fbe",
+              "millar-ns"
+            ],
+            "children": [
+              {
+                "id": "fr-ii-6div-1bde",
+                "name": "1st Brigade (1er Léger, 3e Ligne)",
+                "commander": "GdB Bauduin",
+                "nation": "France",
+                "side": "fr",
+                "arm": "infantry",
+                "uniform": "fr-line",
+                "men": 2000,
+                "sourceRefs": [
+                  "nafziger-815fbe",
+                  "millar-ns",
+                  "siborne"
+                ],
+                "children": [
+                  {
+                    "id": "fr-ii-6div-1bde-1leg-1",
+                    "name": "I/1er Léger",
+                    "nation": "France",
+                    "side": "fr",
+                    "arm": "infantry",
+                    "uniform": "fr-line",
+                    "men": 340,
+                    "sourceRefs": [
+                      "nafziger-815fbe",
+                      "siborne"
+                    ]
+                  },
+                  {
+                    "id": "fr-ii-6div-1bde-1leg-2",
+                    "name": "II/1er Léger",
+                    "nation": "France",
+                    "side": "fr",
+                    "arm": "infantry",
+                    "uniform": "fr-line",
+                    "men": 340,
+                    "sourceRefs": [
+                      "nafziger-815fbe",
+                      "siborne"
+                    ]
+                  },
+                  {
+                    "id": "fr-ii-6div-1bde-1leg-3",
+                    "name": "III/1er Léger",
+                    "nation": "France",
+                    "side": "fr",
+                    "arm": "infantry",
+                    "uniform": "fr-line",
+                    "men": 340,
+                    "sourceRefs": [
+                      "nafziger-815fbe",
+                      "siborne"
+                    ]
+                  },
+                  {
+                    "id": "fr-ii-6div-1bde-3lig-1",
+                    "name": "I/3e Ligne",
+                    "nation": "France",
+                    "side": "fr",
+                    "arm": "infantry",
+                    "uniform": "fr-line",
+                    "men": 490,
+                    "sourceRefs": [
+                      "nafziger-815fbe",
+                      "siborne"
+                    ]
+                  },
+                  {
+                    "id": "fr-ii-6div-1bde-3lig-2",
+                    "name": "II/3e Ligne",
+                    "nation": "France",
+                    "side": "fr",
+                    "arm": "infantry",
+                    "uniform": "fr-line",
+                    "men": 490,
+                    "sourceRefs": [
+                      "nafziger-815fbe",
+                      "siborne"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "fr-ii-6div-2bde",
+                "name": "2nd Brigade (1er, 2e Ligne)",
+                "commander": "GdB Soye",
+                "nation": "France",
+                "side": "fr",
+                "arm": "infantry",
+                "uniform": "fr-line",
+                "men": 3240,
+                "sourceRefs": [
+                  "nafziger-815fbe",
+                  "millar-ns",
+                  "siborne"
+                ],
+                "children": [
+                  {
+                    "id": "fr-ii-6div-2bde-1lig-1",
+                    "name": "I/1er Ligne",
+                    "nation": "France",
+                    "side": "fr",
+                    "arm": "infantry",
+                    "uniform": "fr-line",
+                    "men": 540,
+                    "sourceRefs": [
+                      "nafziger-815fbe",
+                      "siborne"
+                    ]
+                  },
+                  {
+                    "id": "fr-ii-6div-2bde-1lig-2",
+                    "name": "II/1er Ligne",
+                    "nation": "France",
+                    "side": "fr",
+                    "arm": "infantry",
+                    "uniform": "fr-line",
+                    "men": 540,
+                    "sourceRefs": [
+                      "nafziger-815fbe",
+                      "siborne"
+                    ]
+                  },
+                  {
+                    "id": "fr-ii-6div-2bde-1lig-3",
+                    "name": "III/1er Ligne",
+                    "nation": "France",
+                    "side": "fr",
+                    "arm": "infantry",
+                    "uniform": "fr-line",
+                    "men": 540,
+                    "sourceRefs": [
+                      "nafziger-815fbe",
+                      "siborne"
+                    ]
+                  },
+                  {
+                    "id": "fr-ii-6div-2bde-2lig-1",
+                    "name": "I/2e Ligne",
+                    "nation": "France",
+                    "side": "fr",
+                    "arm": "infantry",
+                    "uniform": "fr-line",
+                    "men": 540,
+                    "sourceRefs": [
+                      "nafziger-815fbe",
+                      "siborne"
+                    ]
+                  },
+                  {
+                    "id": "fr-ii-6div-2bde-2lig-2",
+                    "name": "II/2e Ligne",
+                    "nation": "France",
+                    "side": "fr",
+                    "arm": "infantry",
+                    "uniform": "fr-line",
+                    "men": 540,
+                    "sourceRefs": [
+                      "nafziger-815fbe",
+                      "siborne"
+                    ]
+                  },
+                  {
+                    "id": "fr-ii-6div-2bde-2lig-3",
+                    "name": "III/2e Ligne",
+                    "nation": "France",
+                    "side": "fr",
+                    "arm": "infantry",
+                    "uniform": "fr-line",
+                    "men": 540,
+                    "sourceRefs": [
+                      "nafziger-815fbe",
+                      "siborne"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "fr-ii-6div-art",
+                "name": "2/2e Foot Artillery",
+                "commander": "Capt. Meunier",
+                "nation": "France",
+                "side": "fr",
+                "arm": "artillery",
+                "uniform": "fr-artillery",
+                "men": 180,
+                "guns": 8,
+                "sourceRefs": [
+                  "millar-ns",
+                  "siborne"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "fr-ii-9div",
+            "name": "9th Infantry Division",
+            "commander": "GdD Foy",
+            "nation": "France",
+            "side": "fr",
+            "arm": "infantry",
+            "uniform": "fr-line",
+            "men": 3980,
+            "guns": 8,
+            "sourceRefs": [
+              "nafziger-815fbe",
+              "millar-ns"
+            ],
+            "children": [
+              {
+                "id": "fr-ii-9div-1bde",
+                "name": "1st Brigade (92e, 93e Ligne)",
+                "commander": "GdB Gauthier",
+                "nation": "France",
+                "side": "fr",
+                "arm": "infantry",
+                "uniform": "fr-line",
+                "men": 1600,
+                "sourceRefs": [
+                  "nafziger-815fbe",
+                  "millar-ns",
+                  "siborne"
+                ],
+                "children": [
+                  {
+                    "id": "fr-ii-9div-1bde-92-1",
+                    "name": "I/92e Ligne",
+                    "nation": "France",
+                    "side": "fr",
+                    "arm": "infantry",
+                    "uniform": "fr-line",
+                    "men": 420,
+                    "sourceRefs": [
+                      "nafziger-815fbe",
+                      "siborne"
+                    ]
+                  },
+                  {
+                    "id": "fr-ii-9div-1bde-92-2",
+                    "name": "II/92e Ligne",
+                    "nation": "France",
+                    "side": "fr",
+                    "arm": "infantry",
+                    "uniform": "fr-line",
+                    "men": 420,
+                    "sourceRefs": [
+                      "nafziger-815fbe",
+                      "siborne"
+                    ]
+                  },
+                  {
+                    "id": "fr-ii-9div-1bde-93-1",
+                    "name": "I/93e Ligne",
+                    "nation": "France",
+                    "side": "fr",
+                    "arm": "infantry",
+                    "uniform": "fr-line",
+                    "men": 380,
+                    "sourceRefs": [
+                      "nafziger-815fbe",
+                      "siborne"
+                    ]
+                  },
+                  {
+                    "id": "fr-ii-9div-1bde-93-2",
+                    "name": "II/93e Ligne",
+                    "nation": "France",
+                    "side": "fr",
+                    "arm": "infantry",
+                    "uniform": "fr-line",
+                    "men": 380,
+                    "sourceRefs": [
+                      "nafziger-815fbe",
+                      "siborne"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "fr-ii-9div-2bde",
+                "name": "2nd Brigade (4e Léger, 100e Ligne)",
+                "commander": "GdB Jamin",
+                "nation": "France",
+                "side": "fr",
+                "arm": "infantry",
+                "uniform": "fr-line",
+                "men": 2200,
+                "sourceRefs": [
+                  "nafziger-815fbe",
+                  "millar-ns",
+                  "siborne"
+                ]
+              },
+              {
+                "id": "fr-ii-9div-art",
+                "name": "1/6e Foot Artillery",
+                "commander": "Capt. Tacon",
+                "nation": "France",
+                "side": "fr",
+                "arm": "artillery",
+                "uniform": "fr-artillery",
+                "men": 180,
+                "guns": 8,
+                "sourceRefs": [
+                  "millar-ns",
+                  "siborne"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "fr-ii-2cavdiv",
+            "name": "2nd Cavalry Division",
+            "commander": "GdD Piré",
+            "nation": "France",
+            "side": "fr",
+            "arm": "cavalry",
+            "uniform": "fr-light-cav",
+            "men": 2055,
+            "guns": 6,
+            "sourceRefs": [
+              "nafziger-815fbe",
+              "millar-ns"
+            ],
+            "children": [
+              {
+                "id": "fr-ii-2cavdiv-1bde",
+                "name": "1st Brigade (1er, 6e Chasseurs à cheval)",
+                "commander": "GdB Hubert",
+                "nation": "France",
+                "side": "fr",
+                "arm": "cavalry",
+                "uniform": "fr-light-cav",
+                "men": 1050,
+                "sourceRefs": [
+                  "nafziger-815fbe",
+                  "millar-ns",
+                  "siborne"
+                ]
+              },
+              {
+                "id": "fr-ii-2cavdiv-2bde",
+                "name": "2nd Brigade (5e, 6e Chevau-légers lanciers)",
+                "commander": "GdB Wathiez",
+                "nation": "France",
+                "side": "fr",
+                "arm": "cavalry",
+                "uniform": "fr-line-lancer",
+                "men": 850,
+                "sourceRefs": [
+                  "nafziger-815fbe",
+                  "millar-ns",
+                  "siborne"
+                ]
+              },
+              {
+                "id": "fr-ii-2cavdiv-art",
+                "name": "2/4e Horse Artillery",
+                "commander": "Capt. Gronnier",
+                "nation": "France",
+                "side": "fr",
+                "arm": "artillery",
+                "uniform": "fr-artillery",
+                "men": 155,
+                "guns": 6,
+                "sourceRefs": [
+                  "millar-ns",
+                  "siborne"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "fr-ii-art",
+            "name": "II Corps Reserve Artillery",
+            "commander": "GdB Pelletier",
+            "nation": "France",
+            "side": "fr",
+            "arm": "artillery",
+            "uniform": "fr-artillery",
+            "men": 180,
+            "guns": 8,
+            "sourceRefs": [
+              "millar-ns",
+              "siborne"
+            ],
+            "children": [
+              {
+                "id": "fr-ii-art-12pdr",
+                "name": "7/2e Foot Artillery, 12-pdr (Grand Battery)",
+                "commander": "Capt. Gayat",
+                "nation": "France",
+                "side": "fr",
+                "arm": "artillery",
+                "uniform": "fr-artillery",
+                "men": 180,
+                "guns": 8,
+                "sourceRefs": [
+                  "millar-ns",
+                  "siborne"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fr-vi-corps",
+        "name": "VI Corps",
+        "commander": "GdD Mouton, Comte de Lobau",
+        "nation": "France",
+        "side": "fr",
+        "arm": "infantry",
+        "uniform": "fr-line",
+        "men": 6855,
+        "guns": 30,
+        "sourceRefs": [
+          "nafziger-815fbe",
+          "millar-ns",
+          "siborne"
+        ],
+        "children": [
+          {
+            "id": "fr-vi-19div",
+            "name": "19th Infantry Division",
+            "commander": "GdD Simmer",
+            "nation": "France",
+            "side": "fr",
+            "arm": "infantry",
+            "uniform": "fr-line",
+            "men": 4090,
+            "guns": 8,
+            "sourceRefs": [
+              "nafziger-815fbe",
+              "millar-ns"
+            ],
+            "children": [
+              {
+                "id": "fr-vi-19div-1bde",
+                "name": "1st Brigade (5e, 11e Ligne)",
+                "commander": "GdB Bellair",
+                "nation": "France",
+                "side": "fr",
+                "arm": "infantry",
+                "uniform": "fr-line",
+                "men": 2150,
+                "sourceRefs": [
+                  "nafziger-815fbe",
+                  "millar-ns"
+                ]
+              },
+              {
+                "id": "fr-vi-19div-2bde",
+                "name": "2nd Brigade (27e, 84e Ligne)",
+                "commander": "GdB Thevenet",
+                "nation": "France",
+                "side": "fr",
+                "arm": "infantry",
+                "uniform": "fr-line",
+                "men": 1760,
+                "sourceRefs": [
+                  "nafziger-815fbe",
+                  "millar-ns"
+                ]
+              },
+              {
+                "id": "fr-vi-19div-art",
+                "name": "1/8e Foot Artillery",
+                "commander": "Capt. Parisot",
+                "nation": "France",
+                "side": "fr",
+                "arm": "artillery",
+                "uniform": "fr-artillery",
+                "men": 180,
+                "guns": 8,
+                "sourceRefs": [
+                  "millar-ns",
+                  "siborne"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "fr-vi-20div",
+            "name": "20th Infantry Division",
+            "commander": "GdD Jeanin",
+            "nation": "France",
+            "side": "fr",
+            "arm": "infantry",
+            "uniform": "fr-line",
+            "men": 2430,
+            "guns": 8,
+            "sourceRefs": [
+              "nafziger-815fbe",
+              "millar-ns"
+            ],
+            "children": [
+              {
+                "id": "fr-vi-20div-1bde",
+                "name": "1st Brigade (5e Léger, 10e Ligne)",
+                "commander": "GdB Bony",
+                "nation": "France",
+                "side": "fr",
+                "arm": "infantry",
+                "uniform": "fr-line",
+                "men": 1510,
+                "sourceRefs": [
+                  "nafziger-815fbe",
+                  "millar-ns"
+                ]
+              },
+              {
+                "id": "fr-vi-20div-2bde",
+                "name": "2nd Brigade (107e Ligne)",
+                "commander": "GdB Tromelin",
+                "nation": "France",
+                "side": "fr",
+                "arm": "infantry",
+                "uniform": "fr-line",
+                "men": 740,
+                "sourceRefs": [
+                  "nafziger-815fbe",
+                  "millar-ns",
+                  "wp-waterloo-oob"
+                ]
+              },
+              {
+                "id": "fr-vi-20div-art",
+                "name": "2/8e Foot Artillery",
+                "commander": "Capt. Paquet",
+                "nation": "France",
+                "side": "fr",
+                "arm": "artillery",
+                "uniform": "fr-artillery",
+                "men": 180,
+                "guns": 8,
+                "sourceRefs": [
+                  "millar-ns",
+                  "siborne"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "fr-vi-art",
+            "name": "VI Corps Reserve Artillery",
+            "commander": "GdD Noury",
+            "nation": "France",
+            "side": "fr",
+            "arm": "artillery",
+            "uniform": "fr-artillery",
+            "men": 335,
+            "guns": 14,
+            "sourceRefs": [
+              "millar-ns",
+              "siborne"
+            ],
+            "children": [
+              {
+                "id": "fr-vi-art-12pdr",
+                "name": "4/8e Foot Artillery, 12-pdr (Grand Battery)",
+                "commander": "Capt. Chaudon",
+                "nation": "France",
+                "side": "fr",
+                "arm": "artillery",
+                "uniform": "fr-artillery",
+                "men": 180,
+                "guns": 8,
+                "sourceRefs": [
+                  "millar-ns",
+                  "siborne"
+                ]
+              },
+              {
+                "id": "fr-vi-art-horse",
+                "name": "Guard Auxiliary Horse Battery (attached)",
+                "nation": "France",
+                "side": "fr",
+                "arm": "artillery",
+                "uniform": "fr-artillery",
+                "men": 155,
+                "guns": 6,
+                "sourceRefs": [
+                  "millar-ns",
+                  "siborne"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fr-3cavdiv",
+        "name": "3rd Cavalry Division (detached from III Corps)",
+        "commander": "GdD Domon",
+        "nation": "France",
+        "side": "fr",
+        "arm": "cavalry",
+        "uniform": "fr-light-cav",
+        "men": 1265,
+        "guns": 6,
+        "sourceRefs": [
+          "nafziger-815fbe",
+          "millar-ns"
+        ],
+        "children": [
+          {
+            "id": "fr-3cavdiv-1bde",
+            "name": "1st Brigade (4e, 9e Chasseurs à cheval)",
+            "commander": "GdB Dommanget",
+            "nation": "France",
+            "side": "fr",
+            "arm": "cavalry",
+            "uniform": "fr-light-cav",
+            "men": 740,
+            "sourceRefs": [
+              "nafziger-815fbe",
+              "millar-ns"
+            ]
+          },
+          {
+            "id": "fr-3cavdiv-2bde",
+            "name": "2nd Brigade (12e Chasseurs à cheval)",
+            "commander": "GdB Vinot",
+            "nation": "France",
+            "side": "fr",
+            "arm": "cavalry",
+            "uniform": "fr-light-cav",
+            "men": 370,
+            "sourceRefs": [
+              "nafziger-815fbe",
+              "millar-ns"
+            ]
+          },
+          {
+            "id": "fr-3cavdiv-art",
+            "name": "4/2e Horse Artillery",
+            "commander": "Capt. Dumont",
+            "nation": "France",
+            "side": "fr",
+            "arm": "artillery",
+            "uniform": "fr-artillery",
+            "men": 155,
+            "guns": 6,
+            "sourceRefs": [
+              "millar-ns",
+              "siborne"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fr-5cavdiv",
+        "name": "5th Cavalry Division (detached from I Cavalry Corps)",
+        "commander": "GdD Subervie",
+        "nation": "France",
+        "side": "fr",
+        "arm": "cavalry",
+        "uniform": "fr-light-cav",
+        "men": 1365,
+        "guns": 6,
+        "sourceRefs": [
+          "nafziger-815fbe",
+          "millar-ns"
+        ],
+        "children": [
+          {
+            "id": "fr-5cavdiv-1bde",
+            "name": "1st Brigade (1er, 2e Chevau-légers lanciers)",
+            "commander": "GdB Colbert",
+            "nation": "France",
+            "side": "fr",
+            "arm": "cavalry",
+            "uniform": "fr-line-lancer",
+            "men": 840,
+            "sourceRefs": [
+              "nafziger-815fbe",
+              "millar-ns"
+            ]
+          },
+          {
+            "id": "fr-5cavdiv-2bde",
+            "name": "2nd Brigade (11e Chasseurs à cheval)",
+            "commander": "GdB Merlin",
+            "nation": "France",
+            "side": "fr",
+            "arm": "cavalry",
+            "uniform": "fr-light-cav",
+            "men": 370,
+            "sourceRefs": [
+              "nafziger-815fbe",
+              "millar-ns"
+            ]
+          },
+          {
+            "id": "fr-5cavdiv-art",
+            "name": "3/1er Horse Artillery",
+            "commander": "Capt. Duchemin",
+            "nation": "France",
+            "side": "fr",
+            "arm": "artillery",
+            "uniform": "fr-artillery",
+            "men": 155,
+            "guns": 6,
+            "sourceRefs": [
+              "millar-ns",
+              "siborne"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fr-iiicav-corps",
+        "name": "III Cavalry Corps",
+        "commander": "GdD Kellermann, Comte de Valmy",
+        "nation": "France",
+        "side": "fr",
+        "arm": "cavalry",
+        "uniform": "fr-cuirassier",
+        "men": 3580,
+        "guns": 12,
+        "sourceRefs": [
+          "nafziger-815fbe",
+          "millar-ns",
+          "siborne"
+        ],
+        "children": [
+          {
+            "id": "fr-iiicav-11div",
+            "name": "11th Cavalry Division",
+            "commander": "GdD L'Héritier",
+            "nation": "France",
+            "side": "fr",
+            "arm": "cavalry",
+            "uniform": "fr-dragoon",
+            "men": 1805,
+            "guns": 6,
+            "sourceRefs": [
+              "nafziger-815fbe",
+              "millar-ns"
+            ],
+            "children": [
+              {
+                "id": "fr-iiicav-11div-1bde",
+                "name": "1st Brigade (2e, 7e Dragons)",
+                "commander": "GdB Picquet",
+                "nation": "France",
+                "side": "fr",
+                "arm": "cavalry",
+                "uniform": "fr-dragoon",
+                "men": 1100,
+                "sourceRefs": [
+                  "nafziger-815fbe",
+                  "millar-ns"
+                ]
+              },
+              {
+                "id": "fr-iiicav-11div-2bde",
+                "name": "2nd Brigade (8e, 11e Cuirassiers)",
+                "commander": "GdB Guiton",
+                "nation": "France",
+                "side": "fr",
+                "arm": "cavalry",
+                "uniform": "fr-cuirassier",
+                "men": 550,
+                "sourceRefs": [
+                  "nafziger-815fbe",
+                  "millar-ns",
+                  "siborne"
+                ]
+              },
+              {
+                "id": "fr-iiicav-11div-art",
+                "name": "3/2e Horse Artillery",
+                "commander": "Capt. Marcillac",
+                "nation": "France",
+                "side": "fr",
+                "arm": "artillery",
+                "uniform": "fr-artillery",
+                "men": 155,
+                "guns": 6,
+                "sourceRefs": [
+                  "millar-ns",
+                  "siborne"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "fr-iiicav-12div",
+            "name": "12th Cavalry Division",
+            "commander": "GdD Roussel d'Hurbal",
+            "nation": "France",
+            "side": "fr",
+            "arm": "cavalry",
+            "uniform": "fr-cuirassier",
+            "men": 1775,
+            "guns": 6,
+            "sourceRefs": [
+              "nafziger-815fbe",
+              "millar-ns"
+            ],
+            "children": [
+              {
+                "id": "fr-iiicav-12div-1bde",
+                "name": "1st Brigade (1er, 2e Carabiniers)",
+                "commander": "GdB Blanchard",
+                "nation": "France",
+                "side": "fr",
+                "arm": "cavalry",
+                "uniform": "fr-cuirassier",
+                "men": 840,
+                "sourceRefs": [
+                  "nafziger-815fbe",
+                  "millar-ns"
+                ]
+              },
+              {
+                "id": "fr-iiicav-12div-2bde",
+                "name": "2nd Brigade (2e, 3e Cuirassiers)",
+                "commander": "GdB Donop",
+                "nation": "France",
+                "side": "fr",
+                "arm": "cavalry",
+                "uniform": "fr-cuirassier",
+                "men": 780,
+                "sourceRefs": [
+                  "nafziger-815fbe",
+                  "millar-ns"
+                ]
+              },
+              {
+                "id": "fr-iiicav-12div-art",
+                "name": "2/2e Horse Artillery",
+                "commander": "Capt. Lebeau",
+                "nation": "France",
+                "side": "fr",
+                "arm": "artillery",
+                "uniform": "fr-artillery",
+                "men": 155,
+                "guns": 6,
+                "sourceRefs": [
+                  "millar-ns",
+                  "siborne"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fr-ivcav-corps",
+        "name": "IV Cavalry Corps",
+        "commander": "GdD Comte Milhaud",
+        "nation": "France",
+        "side": "fr",
+        "arm": "cavalry",
+        "uniform": "fr-cuirassier",
+        "men": 3260,
+        "guns": 12,
+        "sourceRefs": [
+          "nafziger-815fbe",
+          "millar-ns",
+          "siborne"
+        ],
+        "children": [
+          {
+            "id": "fr-ivcav-13div",
+            "name": "13th Cavalry Division",
+            "commander": "GdD Watier",
+            "nation": "France",
+            "side": "fr",
+            "arm": "cavalry",
+            "uniform": "fr-cuirassier",
+            "men": 1335,
+            "guns": 6,
+            "sourceRefs": [
+              "nafziger-815fbe",
+              "millar-ns"
+            ],
+            "children": [
+              {
+                "id": "fr-ivcav-13div-1bde",
+                "name": "1st Brigade (1er, 4e Cuirassiers)",
+                "commander": "GdB Dubois",
+                "nation": "France",
+                "side": "fr",
+                "arm": "cavalry",
+                "uniform": "fr-cuirassier",
+                "men": 760,
+                "sourceRefs": [
+                  "nafziger-815fbe",
+                  "millar-ns"
+                ]
+              },
+              {
+                "id": "fr-ivcav-13div-2bde",
+                "name": "2nd Brigade (7e, 12e Cuirassiers)",
+                "commander": "GdB Travers",
+                "nation": "France",
+                "side": "fr",
+                "arm": "cavalry",
+                "uniform": "fr-cuirassier",
+                "men": 420,
+                "sourceRefs": [
+                  "nafziger-815fbe",
+                  "millar-ns"
+                ]
+              },
+              {
+                "id": "fr-ivcav-13div-art",
+                "name": "5/1er Horse Artillery",
+                "commander": "Capt. Duchet",
+                "nation": "France",
+                "side": "fr",
+                "arm": "artillery",
+                "uniform": "fr-artillery",
+                "men": 155,
+                "guns": 6,
+                "sourceRefs": [
+                  "millar-ns",
+                  "siborne"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "fr-ivcav-14div",
+            "name": "14th Cavalry Division",
+            "commander": "GdD Delort",
+            "nation": "France",
+            "side": "fr",
+            "arm": "cavalry",
+            "uniform": "fr-cuirassier",
+            "men": 1925,
+            "guns": 6,
+            "sourceRefs": [
+              "nafziger-815fbe",
+              "millar-ns"
+            ],
+            "children": [
+              {
+                "id": "fr-ivcav-14div-1bde",
+                "name": "1st Brigade (5e, 10e Cuirassiers)",
+                "commander": "GdB Farine",
+                "nation": "France",
+                "side": "fr",
+                "arm": "cavalry",
+                "uniform": "fr-cuirassier",
+                "men": 890,
+                "sourceRefs": [
+                  "nafziger-815fbe",
+                  "millar-ns"
+                ]
+              },
+              {
+                "id": "fr-ivcav-14div-2bde",
+                "name": "2nd Brigade (6e, 9e Cuirassiers)",
+                "commander": "GdB Vial",
+                "nation": "France",
+                "side": "fr",
+                "arm": "cavalry",
+                "uniform": "fr-cuirassier",
+                "men": 880,
+                "sourceRefs": [
+                  "nafziger-815fbe",
+                  "millar-ns"
+                ]
+              },
+              {
+                "id": "fr-ivcav-14div-art",
+                "name": "4/3e Horse Artillery",
+                "commander": "Capt. Legay",
+                "nation": "France",
+                "side": "fr",
+                "arm": "artillery",
+                "uniform": "fr-artillery",
+                "men": 155,
+                "guns": 6,
+                "sourceRefs": [
+                  "millar-ns",
+                  "siborne"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fr-guard",
+        "name": "Imperial Guard",
+        "commander": "GdD Drouot (acting for Mortier)",
+        "nation": "France",
+        "side": "fr",
+        "arm": "infantry",
+        "uniform": "fr-guard",
+        "men": 19450,
+        "guns": 104,
+        "sourceRefs": [
+          "nafziger-815fbe",
+          "millar-ns",
+          "siborne"
+        ],
+        "children": [
+          {
+            "id": "fr-guard-gren",
+            "name": "Grenadier Division",
+            "commander": "GdD Friant",
+            "nation": "France",
+            "side": "fr",
+            "arm": "infantry",
+            "uniform": "fr-guard",
+            "men": 4310,
+            "guns": 16,
+            "sourceRefs": [
+              "nafziger-815fbe",
+              "millar-ns"
+            ],
+            "children": [
+              {
+                "id": "fr-guard-gren-1",
+                "name": "1er Grenadiers à pied (2 bns, Old Guard)",
+                "commander": "GdB Petit",
+                "nation": "France",
+                "side": "fr",
+                "arm": "infantry",
+                "uniform": "fr-guard",
+                "men": 1040,
+                "sourceRefs": [
+                  "nafziger-815fbe",
+                  "millar-ns"
+                ]
+              },
+              {
+                "id": "fr-guard-gren-2",
+                "name": "2e Grenadiers à pied (2 bns, Old Guard)",
+                "commander": "GdB Christiani",
+                "nation": "France",
+                "side": "fr",
+                "arm": "infantry",
+                "uniform": "fr-guard",
+                "men": 1100,
+                "sourceRefs": [
+                  "nafziger-815fbe",
+                  "millar-ns"
+                ]
+              },
+              {
+                "id": "fr-guard-gren-3",
+                "name": "3e Grenadiers à pied (Middle Guard)",
+                "commander": "GdB Poret de Morvan",
+                "nation": "France",
+                "side": "fr",
+                "arm": "infantry",
+                "uniform": "fr-guard",
+                "men": 1180,
+                "sourceRefs": [
+                  "nafziger-815fbe",
+                  "millar-ns"
+                ],
+                "children": [
+                  {
+                    "id": "fr-guard-gren-3-1",
+                    "name": "I/3e Grenadiers à pied",
+                    "nation": "France",
+                    "side": "fr",
+                    "arm": "infantry",
+                    "uniform": "fr-guard",
+                    "men": 590,
+                    "sourceRefs": [
+                      "nafziger-815fbe",
+                      "millar-ns"
+                    ]
+                  },
+                  {
+                    "id": "fr-guard-gren-3-2",
+                    "name": "II/3e Grenadiers à pied",
+                    "nation": "France",
+                    "side": "fr",
+                    "arm": "infantry",
+                    "uniform": "fr-guard",
+                    "men": 590,
+                    "sourceRefs": [
+                      "nafziger-815fbe",
+                      "millar-ns"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "fr-guard-gren-4",
+                "name": "4e Grenadiers à pied (1 bn, Middle Guard)",
+                "commander": "GdB Harlet",
+                "nation": "France",
+                "side": "fr",
+                "arm": "infantry",
+                "uniform": "fr-guard",
+                "men": 530,
+                "sourceRefs": [
+                  "nafziger-815fbe",
+                  "millar-ns"
+                ]
+              },
+              {
+                "id": "fr-guard-gren-art1",
+                "name": "5th Old Guard Foot Artillery Company",
+                "commander": "Capt. Resigny",
+                "nation": "France",
+                "side": "fr",
+                "arm": "artillery",
+                "uniform": "fr-artillery",
+                "men": 230,
+                "guns": 8,
+                "sourceRefs": [
+                  "millar-ns",
+                  "siborne"
+                ]
+              },
+              {
+                "id": "fr-guard-gren-art2",
+                "name": "6th Auxiliary Foot Artillery Company",
+                "commander": "Capt. Autric",
+                "nation": "France",
+                "side": "fr",
+                "arm": "artillery",
+                "uniform": "fr-artillery",
+                "men": 230,
+                "guns": 8,
+                "sourceRefs": [
+                  "millar-ns",
+                  "siborne"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "fr-guard-chass",
+            "name": "Chasseur Division",
+            "commander": "GdD Morand",
+            "nation": "France",
+            "side": "fr",
+            "arm": "infantry",
+            "uniform": "fr-guard",
+            "men": 4960,
+            "guns": 16,
+            "sourceRefs": [
+              "nafziger-815fbe",
+              "millar-ns"
+            ],
+            "children": [
+              {
+                "id": "fr-guard-chass-1",
+                "name": "1er Chasseurs à pied (2 bns, Old Guard)",
+                "commander": "GdB Cambronne",
+                "nation": "France",
+                "side": "fr",
+                "arm": "infantry",
+                "uniform": "fr-guard",
+                "men": 1310,
+                "sourceRefs": [
+                  "nafziger-815fbe",
+                  "millar-ns"
+                ]
+              },
+              {
+                "id": "fr-guard-chass-2",
+                "name": "2e Chasseurs à pied (2 bns, Old Guard)",
+                "commander": "GdB Pelet",
+                "nation": "France",
+                "side": "fr",
+                "arm": "infantry",
+                "uniform": "fr-guard",
+                "men": 1060,
+                "sourceRefs": [
+                  "nafziger-815fbe",
+                  "millar-ns"
+                ]
+              },
+              {
+                "id": "fr-guard-chass-3",
+                "name": "3e Chasseurs à pied (Middle Guard)",
+                "commander": "Col. Mallet",
+                "nation": "France",
+                "side": "fr",
+                "arm": "infantry",
+                "uniform": "fr-guard",
+                "men": 1060,
+                "sourceRefs": [
+                  "nafziger-815fbe",
+                  "millar-ns"
+                ],
+                "children": [
+                  {
+                    "id": "fr-guard-chass-3-1",
+                    "name": "I/3e Chasseurs à pied",
+                    "nation": "France",
+                    "side": "fr",
+                    "arm": "infantry",
+                    "uniform": "fr-guard",
+                    "men": 530,
+                    "sourceRefs": [
+                      "nafziger-815fbe",
+                      "millar-ns"
+                    ]
+                  },
+                  {
+                    "id": "fr-guard-chass-3-2",
+                    "name": "II/3e Chasseurs à pied",
+                    "nation": "France",
+                    "side": "fr",
+                    "arm": "infantry",
+                    "uniform": "fr-guard",
+                    "men": 530,
+                    "sourceRefs": [
+                      "nafziger-815fbe",
+                      "millar-ns"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "fr-guard-chass-4",
+                "name": "4e Chasseurs à pied (Middle Guard)",
+                "commander": "GdB Henrion",
+                "nation": "France",
+                "side": "fr",
+                "arm": "infantry",
+                "uniform": "fr-guard",
+                "men": 1070,
+                "sourceRefs": [
+                  "nafziger-815fbe",
+                  "millar-ns"
+                ],
+                "children": [
+                  {
+                    "id": "fr-guard-chass-4-1",
+                    "name": "I/4e Chasseurs à pied",
+                    "nation": "France",
+                    "side": "fr",
+                    "arm": "infantry",
+                    "uniform": "fr-guard",
+                    "men": 540,
+                    "sourceRefs": [
+                      "nafziger-815fbe"
+                    ]
+                  },
+                  {
+                    "id": "fr-guard-chass-4-2",
+                    "name": "II/4e Chasseurs à pied",
+                    "nation": "France",
+                    "side": "fr",
+                    "arm": "infantry",
+                    "uniform": "fr-guard",
+                    "men": 530,
+                    "sourceRefs": [
+                      "nafziger-815fbe"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "fr-guard-chass-art1",
+                "name": "6th Old Guard Foot Artillery Company",
+                "commander": "Capt. Jacques",
+                "nation": "France",
+                "side": "fr",
+                "arm": "artillery",
+                "uniform": "fr-artillery",
+                "men": 230,
+                "guns": 8,
+                "sourceRefs": [
+                  "millar-ns",
+                  "siborne"
+                ]
+              },
+              {
+                "id": "fr-guard-chass-art2",
+                "name": "Auxiliary Foot Artillery Company",
+                "commander": "Capt. Bernard",
+                "nation": "France",
+                "side": "fr",
+                "arm": "artillery",
+                "uniform": "fr-artillery",
+                "men": 230,
+                "guns": 8,
+                "sourceRefs": [
+                  "millar-ns",
+                  "siborne"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "fr-guard-yg",
+            "name": "Young Guard Division",
+            "commander": "GdD Duhesme (GdD Barrois)",
+            "nation": "France",
+            "side": "fr",
+            "arm": "infantry",
+            "uniform": "fr-guard",
+            "men": 4760,
+            "guns": 16,
+            "sourceRefs": [
+              "nafziger-815fbe",
+              "millar-ns"
+            ],
+            "children": [
+              {
+                "id": "fr-guard-yg-1bde",
+                "name": "1st Brigade (1er Tirailleurs, 1er Voltigeurs)",
+                "commander": "GdB Chartrand",
+                "nation": "France",
+                "side": "fr",
+                "arm": "infantry",
+                "uniform": "fr-guard",
+                "men": 2330,
+                "sourceRefs": [
+                  "nafziger-815fbe",
+                  "millar-ns"
+                ]
+              },
+              {
+                "id": "fr-guard-yg-2bde",
+                "name": "2nd Brigade (3e Tirailleurs, 3e Voltigeurs)",
+                "commander": "GdB Guye",
+                "nation": "France",
+                "side": "fr",
+                "arm": "infantry",
+                "uniform": "fr-guard",
+                "men": 1970,
+                "sourceRefs": [
+                  "nafziger-815fbe",
+                  "millar-ns"
+                ]
+              },
+              {
+                "id": "fr-guard-yg-art1",
+                "name": "7th Auxiliary Foot Artillery Company",
+                "nation": "France",
+                "side": "fr",
+                "arm": "artillery",
+                "uniform": "fr-artillery",
+                "men": 230,
+                "guns": 8,
+                "sourceRefs": [
+                  "millar-ns",
+                  "siborne"
+                ]
+              },
+              {
+                "id": "fr-guard-yg-art2",
+                "name": "8th Auxiliary Foot Artillery Company",
+                "commander": "Capt. Charbonnier",
+                "nation": "France",
+                "side": "fr",
+                "arm": "artillery",
+                "uniform": "fr-artillery",
+                "men": 230,
+                "guns": 8,
+                "sourceRefs": [
+                  "millar-ns",
+                  "siborne"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "fr-guard-lcav",
+            "name": "Guard Light Cavalry Division",
+            "commander": "GdD Lefebvre-Desnoëttes",
+            "nation": "France",
+            "side": "fr",
+            "arm": "cavalry",
+            "uniform": "fr-light-cav",
+            "men": 2480,
+            "guns": 12,
+            "sourceRefs": [
+              "nafziger-815fbe",
+              "millar-ns"
+            ],
+            "children": [
+              {
+                "id": "fr-guard-lcav-chass",
+                "name": "Chasseurs à cheval de la Garde",
+                "commander": "GdB Lallemand",
+                "nation": "France",
+                "side": "fr",
+                "arm": "cavalry",
+                "uniform": "fr-light-cav",
+                "men": 1200,
+                "sourceRefs": [
+                  "nafziger-815fbe",
+                  "millar-ns"
+                ]
+              },
+              {
+                "id": "fr-guard-lcav-lanc",
+                "name": "Chevau-légers lanciers de la Garde (Red Lancers + Polish sqn)",
+                "commander": "GdD Colbert",
+                "nation": "France",
+                "side": "fr",
+                "arm": "cavalry",
+                "uniform": "fr-lancer",
+                "men": 880,
+                "sourceRefs": [
+                  "nafziger-815fbe",
+                  "millar-ns"
+                ]
+              },
+              {
+                "id": "fr-guard-lcav-art1",
+                "name": "1st Old Guard Horse Artillery Company",
+                "commander": "Capt. Favier",
+                "nation": "France",
+                "side": "fr",
+                "arm": "artillery",
+                "uniform": "fr-artillery",
+                "men": 200,
+                "guns": 6,
+                "sourceRefs": [
+                  "millar-ns",
+                  "siborne"
+                ]
+              },
+              {
+                "id": "fr-guard-lcav-art2",
+                "name": "2nd Old Guard Horse Artillery Company",
+                "commander": "Capt. Nasse",
+                "nation": "France",
+                "side": "fr",
+                "arm": "artillery",
+                "uniform": "fr-artillery",
+                "men": 200,
+                "guns": 6,
+                "sourceRefs": [
+                  "millar-ns",
+                  "siborne"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "fr-guard-hcav",
+            "name": "Guard Heavy Cavalry Division",
+            "commander": "GdD Guyot",
+            "nation": "France",
+            "side": "fr",
+            "arm": "cavalry",
+            "uniform": "fr-guard-cav",
+            "men": 2020,
+            "guns": 12,
+            "sourceRefs": [
+              "nafziger-815fbe",
+              "millar-ns"
+            ],
+            "children": [
+              {
+                "id": "fr-guard-hcav-gren",
+                "name": "Grenadiers à cheval de la Garde",
+                "commander": "GdB Jamin de Bermuy",
+                "nation": "France",
+                "side": "fr",
+                "arm": "cavalry",
+                "uniform": "fr-guard-cav",
+                "men": 800,
+                "sourceRefs": [
+                  "nafziger-815fbe",
+                  "millar-ns"
+                ]
+              },
+              {
+                "id": "fr-guard-hcav-drag",
+                "name": "Dragons de l'Impératrice",
+                "commander": "Col. Hoffmayer",
+                "nation": "France",
+                "side": "fr",
+                "arm": "cavalry",
+                "uniform": "fr-dragoon",
+                "men": 820,
+                "sourceRefs": [
+                  "nafziger-815fbe",
+                  "millar-ns"
+                ]
+              },
+              {
+                "id": "fr-guard-hcav-art1",
+                "name": "3rd Old Guard Horse Artillery Company",
+                "commander": "Capt. Branville",
+                "nation": "France",
+                "side": "fr",
+                "arm": "artillery",
+                "uniform": "fr-artillery",
+                "men": 200,
+                "guns": 6,
+                "sourceRefs": [
+                  "millar-ns",
+                  "siborne"
+                ]
+              },
+              {
+                "id": "fr-guard-hcav-art2",
+                "name": "4th Old Guard Horse Artillery Company",
+                "commander": "Capt. Barbarin",
+                "nation": "France",
+                "side": "fr",
+                "arm": "artillery",
+                "uniform": "fr-artillery",
+                "men": 200,
+                "guns": 6,
+                "sourceRefs": [
+                  "millar-ns",
+                  "siborne"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "fr-guard-art",
+            "name": "Guard Reserve Artillery (12-pdr)",
+            "commander": "GdD Desvaux de Saint-Maurice",
+            "nation": "France",
+            "side": "fr",
+            "arm": "artillery",
+            "uniform": "fr-artillery",
+            "men": 920,
+            "guns": 32,
+            "sourceRefs": [
+              "millar-ns",
+              "siborne"
+            ],
+            "children": [
+              {
+                "id": "fr-guard-art-12pdr1",
+                "name": "1st Old Guard Foot Artillery Company, 12-pdr",
+                "commander": "Capt. Marion",
+                "nation": "France",
+                "side": "fr",
+                "arm": "artillery",
+                "uniform": "fr-artillery",
+                "men": 230,
+                "guns": 8,
+                "sourceRefs": [
+                  "millar-ns",
+                  "siborne"
+                ]
+              },
+              {
+                "id": "fr-guard-art-12pdr2",
+                "name": "2nd Old Guard Foot Artillery Company, 12-pdr",
+                "commander": "Capt. Radet",
+                "nation": "France",
+                "side": "fr",
+                "arm": "artillery",
+                "uniform": "fr-artillery",
+                "men": 230,
+                "guns": 8,
+                "sourceRefs": [
+                  "millar-ns",
+                  "siborne"
+                ]
+              },
+              {
+                "id": "fr-guard-art-12pdr3",
+                "name": "3rd Old Guard Foot Artillery Company, 12-pdr",
+                "commander": "Capt. Tessier",
+                "nation": "France",
+                "side": "fr",
+                "arm": "artillery",
+                "uniform": "fr-artillery",
+                "men": 230,
+                "guns": 8,
+                "sourceRefs": [
+                  "millar-ns",
+                  "siborne"
+                ]
+              },
+              {
+                "id": "fr-guard-art-12pdr4",
+                "name": "4th Old Guard Foot Artillery Company, 12-pdr",
+                "commander": "Capt. Gaubert",
+                "nation": "France",
+                "side": "fr",
+                "arm": "artillery",
+                "uniform": "fr-artillery",
+                "men": 230,
+                "guns": 8,
+                "sourceRefs": [
+                  "millar-ns",
+                  "siborne"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "al-army",
+    "name": "Anglo-Allied Army",
+    "commander": "Field Marshal the Duke of Wellington",
+    "nation": "Anglo-Allied",
+    "side": "al",
+    "arm": "infantry",
+    "uniform": "br-line",
+    "men": 70865,
+    "guns": 156,
+    "sourceRefs": [
+      "nafziger-815fbf",
+      "siborne"
+    ],
+    "children": [
+      {
+        "id": "al-i-corps",
+        "name": "I Corps",
+        "commander": "General the Prince of Orange",
+        "nation": "Anglo-Allied",
+        "side": "al",
+        "arm": "infantry",
+        "uniform": "br-line",
+        "men": 26110,
+        "guns": 48,
+        "sourceRefs": [
+          "nafziger-815fbf",
+          "siborne"
+        ],
+        "children": [
+          {
+            "id": "br-1div",
+            "name": "1st (Guards) Division",
+            "commander": "Maj-Gen Cooke",
+            "nation": "Britain",
+            "side": "al",
+            "arm": "infantry",
+            "uniform": "br-line",
+            "men": 4255,
+            "guns": 12,
+            "sourceRefs": [
+              "nafziger-815fbf",
+              "siborne"
+            ],
+            "children": [
+              {
+                "id": "br-1div-1bde",
+                "name": "1st British (Guards) Brigade",
+                "commander": "Maj-Gen Maitland",
+                "nation": "Britain",
+                "side": "al",
+                "arm": "infantry",
+                "uniform": "br-line",
+                "men": 1620,
+                "sourceRefs": [
+                  "nafziger-815fbf",
+                  "siborne"
+                ],
+                "children": [
+                  {
+                    "id": "br-1div-1bde-1gds-2",
+                    "name": "2nd Bn, 1st Foot Guards",
+                    "commander": "Lt-Col Askew",
+                    "nation": "Britain",
+                    "side": "al",
+                    "arm": "infantry",
+                    "uniform": "br-line",
+                    "men": 690,
+                    "sourceRefs": [
+                      "nafziger-815fbf",
+                      "siborne"
+                    ]
+                  },
+                  {
+                    "id": "br-1div-1bde-1gds-3",
+                    "name": "3rd Bn, 1st Foot Guards",
+                    "commander": "Lt-Col Stuart",
+                    "nation": "Britain",
+                    "side": "al",
+                    "arm": "infantry",
+                    "uniform": "br-line",
+                    "men": 760,
+                    "sourceRefs": [
+                      "nafziger-815fbf",
+                      "siborne"
+                    ]
+                  },
+                  {
+                    "id": "br-1div-1bde-ltcoys",
+                    "name": "Light companies, 1st Foot Guards (Hougoumont orchard)",
+                    "commander": "Lt-Col Lord Saltoun",
+                    "nation": "Britain",
+                    "side": "al",
+                    "arm": "infantry",
+                    "uniform": "br-line",
+                    "men": 170,
+                    "sourceRefs": [
+                      "nafziger-815fbf",
+                      "siborne"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "br-1div-2bde",
+                "name": "2nd British (Guards) Brigade",
+                "commander": "Maj-Gen Sir John Byng",
+                "nation": "Britain",
+                "side": "al",
+                "arm": "infantry",
+                "uniform": "br-line",
+                "men": 2110,
+                "sourceRefs": [
+                  "nafziger-815fbf",
+                  "siborne"
+                ],
+                "children": [
+                  {
+                    "id": "br-1div-2bde-coldstream-2",
+                    "name": "2nd Bn, Coldstream Guards",
+                    "commander": "Col. Woodford",
+                    "nation": "Britain",
+                    "side": "al",
+                    "arm": "infantry",
+                    "uniform": "br-line",
+                    "men": 950,
+                    "sourceRefs": [
+                      "nafziger-815fbf",
+                      "siborne"
+                    ]
+                  },
+                  {
+                    "id": "br-1div-2bde-3gds-2",
+                    "name": "2nd Bn, 3rd Foot Guards",
+                    "commander": "Col. Francis Hepburn",
+                    "nation": "Britain",
+                    "side": "al",
+                    "arm": "infantry",
+                    "uniform": "br-line",
+                    "men": 960,
+                    "sourceRefs": [
+                      "nafziger-815fbf",
+                      "siborne"
+                    ]
+                  },
+                  {
+                    "id": "br-1div-2bde-ltcoys",
+                    "name": "Light companies, Coldstream & 3rd Guards (Hougoumont garrison)",
+                    "commander": "Lt-Col Macdonell",
+                    "nation": "Britain",
+                    "side": "al",
+                    "arm": "infantry",
+                    "uniform": "br-line",
+                    "men": 200,
+                    "sourceRefs": [
+                      "nafziger-815fbf",
+                      "siborne"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "br-1div-art-sandham",
+                "name": "Sandham's Foot Battery RA",
+                "commander": "Capt. Sandham",
+                "nation": "Britain",
+                "side": "al",
+                "arm": "artillery",
+                "uniform": "br-artillery",
+                "men": 355,
+                "guns": 6,
+                "sourceRefs": [
+                  "nafziger-815fbf",
+                  "siborne"
+                ]
+              },
+              {
+                "id": "br-1div-art-kuhlmann",
+                "name": "Kuhlmann's Horse Battery KGL",
+                "commander": "Capt. Kuhlmann",
+                "nation": "King's German Legion",
+                "side": "al",
+                "arm": "artillery",
+                "uniform": "br-artillery",
+                "men": 170,
+                "guns": 6,
+                "sourceRefs": [
+                  "nafziger-815fbf",
+                  "siborne"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "br-3div",
+            "name": "3rd Division",
+            "commander": "Lt-Gen Sir Charles Alten",
+            "nation": "Britain",
+            "side": "al",
+            "arm": "infantry",
+            "uniform": "br-line",
+            "men": 7835,
+            "guns": 12,
+            "sourceRefs": [
+              "nafziger-815fbf",
+              "siborne"
+            ],
+            "children": [
+              {
+                "id": "br-3div-5bde",
+                "name": "5th British Brigade (2/30th, 33rd, 2/69th, 2/73rd)",
+                "commander": "Maj-Gen Sir Colin Halkett",
+                "nation": "Britain",
+                "side": "al",
+                "arm": "infantry",
+                "uniform": "br-line",
+                "men": 2240,
+                "sourceRefs": [
+                  "nafziger-815fbf",
+                  "siborne"
+                ]
+              },
+              {
+                "id": "br-3div-2kglbde",
+                "name": "2nd KGL Brigade",
+                "commander": "Col. von Ompteda",
+                "nation": "King's German Legion",
+                "side": "al",
+                "arm": "infantry",
+                "uniform": "kgl",
+                "men": 1830,
+                "sourceRefs": [
+                  "nafziger-815fbf",
+                  "siborne"
+                ],
+                "children": [
+                  {
+                    "id": "br-3div-2kglbde-1lt",
+                    "name": "1st Light Bn KGL",
+                    "commander": "Lt-Col von dem Bussche",
+                    "nation": "King's German Legion",
+                    "side": "al",
+                    "arm": "infantry",
+                    "uniform": "kgl-light",
+                    "men": 300,
+                    "sourceRefs": [
+                      "nafziger-815fbf",
+                      "siborne"
+                    ]
+                  },
+                  {
+                    "id": "br-3div-2kglbde-1lt-det",
+                    "name": "1st Light Bn KGL, companies sent to La Haye Sainte",
+                    "nation": "King's German Legion",
+                    "side": "al",
+                    "arm": "infantry",
+                    "uniform": "kgl-light",
+                    "men": 150,
+                    "sourceRefs": [
+                      "nafziger-815fbf",
+                      "siborne",
+                      "wp-waterloo-oob"
+                    ]
+                  },
+                  {
+                    "id": "br-3div-2kglbde-2lt",
+                    "name": "2nd Light Bn KGL (La Haye Sainte garrison)",
+                    "commander": "Maj. Baring",
+                    "nation": "King's German Legion",
+                    "side": "al",
+                    "arm": "infantry",
+                    "uniform": "kgl-light",
+                    "men": 400,
+                    "sourceRefs": [
+                      "nafziger-815fbf",
+                      "siborne"
+                    ]
+                  },
+                  {
+                    "id": "br-3div-2kglbde-5line",
+                    "name": "5th Line Bn KGL",
+                    "commander": "Lt-Col von Linsingen",
+                    "nation": "King's German Legion",
+                    "side": "al",
+                    "arm": "infantry",
+                    "uniform": "kgl",
+                    "men": 390,
+                    "sourceRefs": [
+                      "nafziger-815fbf",
+                      "siborne"
+                    ]
+                  },
+                  {
+                    "id": "br-3div-2kglbde-5line-ltcoy",
+                    "name": "5th Line Bn KGL, light company (to La Haye Sainte)",
+                    "commander": "Capt. von Wurmb",
+                    "nation": "King's German Legion",
+                    "side": "al",
+                    "arm": "infantry",
+                    "uniform": "kgl",
+                    "men": 80,
+                    "sourceRefs": [
+                      "nafziger-815fbf",
+                      "siborne",
+                      "wp-waterloo-oob"
+                    ]
+                  },
+                  {
+                    "id": "br-3div-2kglbde-8line",
+                    "name": "8th Line Bn KGL",
+                    "commander": "Lt-Col von Schröder",
+                    "nation": "King's German Legion",
+                    "side": "al",
+                    "arm": "infantry",
+                    "uniform": "kgl",
+                    "men": 510,
+                    "sourceRefs": [
+                      "nafziger-815fbf",
+                      "siborne"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "br-3div-1hanbde",
+                "name": "1st Hanoverian Brigade",
+                "commander": "Maj-Gen Count Kielmansegge",
+                "nation": "Hanover",
+                "side": "al",
+                "arm": "infantry",
+                "uniform": "kgl",
+                "men": 3190,
+                "sourceRefs": [
+                  "nafziger-815fbf",
+                  "siborne"
+                ],
+                "children": [
+                  {
+                    "id": "br-3div-1hanbde-main",
+                    "name": "Field Bns Bremen, Verden, York, Lüneburg, Grubenhagen; Feldjäger (less detachments)",
+                    "commander": "Maj-Gen Kielmansegge",
+                    "nation": "Hanover",
+                    "side": "al",
+                    "arm": "infantry",
+                    "uniform": "kgl",
+                    "men": 2890,
+                    "sourceRefs": [
+                      "nafziger-815fbf",
+                      "siborne"
+                    ]
+                  },
+                  {
+                    "id": "br-3div-1hanbde-hougoumont",
+                    "name": "Hougoumont detachment (Feldjäger coy; light coys Lüneburg & Grubenhagen)",
+                    "nation": "Hanover",
+                    "side": "al",
+                    "arm": "infantry",
+                    "uniform": "kgl",
+                    "men": 300,
+                    "sourceRefs": [
+                      "nafziger-815fbf",
+                      "siborne"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "br-3div-art-lloyd",
+                "name": "Lloyd's Foot Battery RA",
+                "commander": "Maj. Lloyd",
+                "nation": "Britain",
+                "side": "al",
+                "arm": "artillery",
+                "uniform": "br-artillery",
+                "men": 350,
+                "guns": 6,
+                "sourceRefs": [
+                  "nafziger-815fbf",
+                  "siborne"
+                ]
+              },
+              {
+                "id": "br-3div-art-cleeves",
+                "name": "Cleeves' Foot Battery KGL",
+                "commander": "Capt. Cleeves",
+                "nation": "King's German Legion",
+                "side": "al",
+                "arm": "artillery",
+                "uniform": "br-artillery",
+                "men": 225,
+                "guns": 6,
+                "sourceRefs": [
+                  "nafziger-815fbf",
+                  "siborne"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "nl-2div",
+            "name": "2nd Netherlands Division",
+            "commander": "Lt-Gen de Perponcher-Sedlnitzky",
+            "nation": "Netherlands",
+            "side": "al",
+            "arm": "infantry",
+            "uniform": "nl",
+            "men": 6830,
+            "guns": 8,
+            "sourceRefs": [
+              "nafziger-815fbf",
+              "siborne"
+            ],
+            "children": [
+              {
+                "id": "nl-2div-1bde",
+                "name": "1st Brigade (7th Line, 27th Jägers, 5th/7th/8th Militia)",
+                "commander": "Maj-Gen van Bylandt",
+                "nation": "Netherlands",
+                "side": "al",
+                "arm": "infantry",
+                "uniform": "nl",
+                "men": 2500,
+                "sourceRefs": [
+                  "nafziger-815fbf",
+                  "siborne"
+                ]
+              },
+              {
+                "id": "nl-2div-2bde",
+                "name": "2nd Brigade (Nassau)",
+                "commander": "Col. Prince Bernhard of Saxe-Weimar",
+                "nation": "Netherlands",
+                "side": "al",
+                "arm": "infantry",
+                "uniform": "nassau",
+                "men": 4110,
+                "sourceRefs": [
+                  "nafziger-815fbf",
+                  "siborne"
+                ],
+                "children": [
+                  {
+                    "id": "nl-2div-2bde-nassau2-1",
+                    "name": "1st Bn, 2nd Nassau Regt (Hougoumont)",
+                    "commander": "Capt. Büsgen",
+                    "nation": "Nassau",
+                    "side": "al",
+                    "arm": "infantry",
+                    "uniform": "nassau",
+                    "men": 860,
+                    "sourceRefs": [
+                      "nafziger-815fbf",
+                      "siborne"
+                    ]
+                  },
+                  {
+                    "id": "nl-2div-2bde-nassau2-2",
+                    "name": "2nd Bn, 2nd Nassau Regt",
+                    "commander": "Maj. von Normann",
+                    "nation": "Nassau",
+                    "side": "al",
+                    "arm": "infantry",
+                    "uniform": "nassau",
+                    "men": 820,
+                    "sourceRefs": [
+                      "nafziger-815fbf",
+                      "siborne"
+                    ]
+                  },
+                  {
+                    "id": "nl-2div-2bde-nassau2-3",
+                    "name": "3rd Bn, 2nd Nassau Regt",
+                    "commander": "Maj. Hechmann",
+                    "nation": "Nassau",
+                    "side": "al",
+                    "arm": "infantry",
+                    "uniform": "nassau",
+                    "men": 840,
+                    "sourceRefs": [
+                      "nafziger-815fbf",
+                      "siborne"
+                    ]
+                  },
+                  {
+                    "id": "nl-2div-2bde-oranjenassau-1",
+                    "name": "1st Bn, Orange-Nassau Regt (28th)",
+                    "commander": "Lt-Col von Dressel",
+                    "nation": "Nassau",
+                    "side": "al",
+                    "arm": "infantry",
+                    "uniform": "nassau",
+                    "men": 830,
+                    "sourceRefs": [
+                      "nafziger-815fbf",
+                      "siborne"
+                    ]
+                  },
+                  {
+                    "id": "nl-2div-2bde-oranjenassau-2",
+                    "name": "2nd Bn, Orange-Nassau Regt (28th)",
+                    "commander": "Maj. Schleyer",
+                    "nation": "Nassau",
+                    "side": "al",
+                    "arm": "infantry",
+                    "uniform": "nassau",
+                    "men": 640,
+                    "sourceRefs": [
+                      "nafziger-815fbf",
+                      "siborne"
+                    ]
+                  },
+                  {
+                    "id": "nl-2div-2bde-jager",
+                    "name": "Nassau Volunteer Jäger Company",
+                    "commander": "Capt. Bergmann",
+                    "nation": "Nassau",
+                    "side": "al",
+                    "arm": "infantry",
+                    "uniform": "nassau",
+                    "men": 120,
+                    "sourceRefs": [
+                      "nafziger-815fbf",
+                      "siborne"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "nl-2div-art-bijleveld",
+                "name": "Bijleveld's Horse Battery",
+                "commander": "Capt. van Bijleveld",
+                "nation": "Netherlands",
+                "side": "al",
+                "arm": "artillery",
+                "uniform": "nl",
+                "men": 220,
+                "guns": 8,
+                "sourceRefs": [
+                  "nafziger-815fbf",
+                  "siborne"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "nl-3div",
+            "name": "3rd Netherlands Division",
+            "commander": "Lt-Gen Baron Chassé",
+            "nation": "Netherlands",
+            "side": "al",
+            "arm": "infantry",
+            "uniform": "nl",
+            "men": 7190,
+            "guns": 16,
+            "sourceRefs": [
+              "nafziger-815fbf",
+              "siborne"
+            ],
+            "children": [
+              {
+                "id": "nl-3div-1bde",
+                "name": "1st Brigade (2nd Line, 35th Jägers, 4th/6th/17th/19th Militia)",
+                "commander": "Col. Detmers",
+                "nation": "Netherlands",
+                "side": "al",
+                "arm": "infantry",
+                "uniform": "nl",
+                "men": 3090,
+                "sourceRefs": [
+                  "nafziger-815fbf",
+                  "siborne"
+                ]
+              },
+              {
+                "id": "nl-3div-2bde",
+                "name": "2nd Brigade (3rd/12th/13th Line, 36th Jägers, 3rd/10th Militia)",
+                "commander": "Maj-Gen d'Aubremé",
+                "nation": "Netherlands",
+                "side": "al",
+                "arm": "infantry",
+                "uniform": "nl",
+                "men": 3620,
+                "sourceRefs": [
+                  "nafziger-815fbf",
+                  "siborne"
+                ]
+              },
+              {
+                "id": "nl-3div-art-krahmer",
+                "name": "Krahmer de Bichin's Horse Battery",
+                "commander": "Capt. Krahmer de Bichin",
+                "nation": "Netherlands",
+                "side": "al",
+                "arm": "artillery",
+                "uniform": "nl",
+                "men": 270,
+                "guns": 8,
+                "sourceRefs": [
+                  "nafziger-815fbf",
+                  "siborne"
+                ]
+              },
+              {
+                "id": "nl-3div-art-lux",
+                "name": "Lux's Foot Battery",
+                "commander": "Capt. Lux",
+                "nation": "Netherlands",
+                "side": "al",
+                "arm": "artillery",
+                "uniform": "nl",
+                "men": 210,
+                "guns": 8,
+                "sourceRefs": [
+                  "nafziger-815fbf",
+                  "siborne"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "al-ii-corps",
+        "name": "II Corps (elements present)",
+        "commander": "Lt-Gen Lord Hill",
+        "nation": "Anglo-Allied",
+        "side": "al",
+        "arm": "infantry",
+        "uniform": "br-line",
+        "men": 10165,
+        "guns": 18,
+        "sourceRefs": [
+          "nafziger-815fbf",
+          "siborne"
+        ],
+        "children": [
+          {
+            "id": "br-2div",
+            "name": "2nd Division",
+            "commander": "Lt-Gen Sir Henry Clinton",
+            "nation": "Britain",
+            "side": "al",
+            "arm": "infantry",
+            "uniform": "br-line",
+            "men": 7945,
+            "guns": 12,
+            "sourceRefs": [
+              "nafziger-815fbf",
+              "siborne"
+            ],
+            "children": [
+              {
+                "id": "br-2div-3bde",
+                "name": "3rd British Brigade (1/52nd, 1/71st, 2/95th, 3/95th 2 coys)",
+                "commander": "Maj-Gen Adam",
+                "nation": "Britain",
+                "side": "al",
+                "arm": "infantry",
+                "uniform": "br-line",
+                "men": 2940,
+                "sourceRefs": [
+                  "nafziger-815fbf",
+                  "siborne"
+                ]
+              },
+              {
+                "id": "br-2div-1kglbde",
+                "name": "1st KGL Brigade (1st-4th Line Bns KGL)",
+                "commander": "Col. du Plat",
+                "nation": "King's German Legion",
+                "side": "al",
+                "arm": "infantry",
+                "uniform": "kgl",
+                "men": 2010,
+                "sourceRefs": [
+                  "nafziger-815fbf",
+                  "siborne"
+                ]
+              },
+              {
+                "id": "br-2div-3hanbde",
+                "name": "3rd Hanoverian Brigade (Landwehr Bns Bremervörde, Osnabrück, Quakenbrück, Salzgitter)",
+                "commander": "Col. Hew Halkett",
+                "nation": "Hanover",
+                "side": "al",
+                "arm": "infantry",
+                "uniform": "kgl",
+                "men": 2450,
+                "sourceRefs": [
+                  "nafziger-815fbf",
+                  "siborne"
+                ]
+              },
+              {
+                "id": "br-2div-art-bolton",
+                "name": "Bolton's Foot Battery RA",
+                "commander": "Capt. Bolton",
+                "nation": "Britain",
+                "side": "al",
+                "arm": "artillery",
+                "uniform": "br-artillery",
+                "men": 375,
+                "guns": 6,
+                "sourceRefs": [
+                  "nafziger-815fbf",
+                  "siborne"
+                ]
+              },
+              {
+                "id": "br-2div-art-sympher",
+                "name": "Sympher's Horse Battery KGL",
+                "commander": "Maj. Sympher",
+                "nation": "King's German Legion",
+                "side": "al",
+                "arm": "artillery",
+                "uniform": "br-artillery",
+                "men": 170,
+                "guns": 6,
+                "sourceRefs": [
+                  "nafziger-815fbf",
+                  "siborne"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "br-4div",
+            "name": "4th Division (elements present)",
+            "commander": "Col. Mitchell (Colville and the rest of the division at Hal)",
+            "nation": "Britain",
+            "side": "al",
+            "arm": "infantry",
+            "uniform": "br-line",
+            "men": 2220,
+            "guns": 6,
+            "sourceRefs": [
+              "nafziger-815fbf",
+              "siborne"
+            ],
+            "children": [
+              {
+                "id": "br-4div-4bde",
+                "name": "4th British Brigade (3/14th, 1/23rd, 1/51st)",
+                "commander": "Col. Mitchell",
+                "nation": "Britain",
+                "side": "al",
+                "arm": "infantry",
+                "uniform": "br-line",
+                "men": 1990,
+                "sourceRefs": [
+                  "nafziger-815fbf",
+                  "siborne"
+                ]
+              },
+              {
+                "id": "br-4div-art-rettberg",
+                "name": "Rettberg's Hanoverian Foot Battery",
+                "commander": "Capt. von Rettberg",
+                "nation": "Hanover",
+                "side": "al",
+                "arm": "artillery",
+                "uniform": "br-artillery",
+                "men": 230,
+                "guns": 6,
+                "sourceRefs": [
+                  "nafziger-815fbf",
+                  "siborne"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "al-reserve",
+        "name": "Reserve",
+        "commander": "Field Marshal the Duke of Wellington",
+        "nation": "Anglo-Allied",
+        "side": "al",
+        "arm": "infantry",
+        "uniform": "br-line",
+        "men": 21060,
+        "guns": 46,
+        "sourceRefs": [
+          "nafziger-815fbf",
+          "siborne"
+        ],
+        "children": [
+          {
+            "id": "br-5div",
+            "name": "5th Division",
+            "commander": "Lt-Gen Sir Thomas Picton",
+            "nation": "Britain",
+            "side": "al",
+            "arm": "infantry",
+            "uniform": "br-line",
+            "men": 6690,
+            "guns": 12,
+            "sourceRefs": [
+              "nafziger-815fbf",
+              "siborne"
+            ],
+            "children": [
+              {
+                "id": "br-5div-8bde",
+                "name": "8th British Brigade (1/28th, 1/32nd, 1/79th, 1/95th)",
+                "commander": "Maj-Gen Sir James Kempt",
+                "nation": "Britain",
+                "side": "al",
+                "arm": "infantry",
+                "uniform": "br-line",
+                "men": 1910,
+                "sourceRefs": [
+                  "nafziger-815fbf",
+                  "siborne"
+                ]
+              },
+              {
+                "id": "br-5div-9bde",
+                "name": "9th British Brigade (3/1st, 1/42nd, 2/44th, 1/92nd)",
+                "commander": "Maj-Gen Sir Denis Pack",
+                "nation": "Britain",
+                "side": "al",
+                "arm": "infantry",
+                "uniform": "br-line",
+                "men": 1680,
+                "sourceRefs": [
+                  "nafziger-815fbf",
+                  "siborne"
+                ]
+              },
+              {
+                "id": "br-5div-5hanbde",
+                "name": "5th Hanoverian Brigade (Landwehr Bns Hameln, Hildesheim, Peine, Gifhorn)",
+                "commander": "Col. von Vincke",
+                "nation": "Hanover",
+                "side": "al",
+                "arm": "infantry",
+                "uniform": "kgl",
+                "men": 2510,
+                "sourceRefs": [
+                  "nafziger-815fbf",
+                  "siborne"
+                ]
+              },
+              {
+                "id": "br-5div-art-rogers",
+                "name": "Rogers' Foot Battery RA",
+                "commander": "Capt. Rogers",
+                "nation": "Britain",
+                "side": "al",
+                "arm": "artillery",
+                "uniform": "br-artillery",
+                "men": 355,
+                "guns": 6,
+                "sourceRefs": [
+                  "nafziger-815fbf",
+                  "siborne"
+                ]
+              },
+              {
+                "id": "br-5div-art-braun",
+                "name": "Braun's Hanoverian Foot Battery",
+                "commander": "Capt. Braun",
+                "nation": "Hanover",
+                "side": "al",
+                "arm": "artillery",
+                "uniform": "br-artillery",
+                "men": 235,
+                "guns": 6,
+                "sourceRefs": [
+                  "nafziger-815fbf",
+                  "siborne"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "br-6div",
+            "name": "6th Division",
+            "commander": "Maj-Gen Sir John Lambert (Cole absent)",
+            "nation": "Britain",
+            "side": "al",
+            "arm": "infantry",
+            "uniform": "br-line",
+            "men": 5210,
+            "guns": 6,
+            "sourceRefs": [
+              "nafziger-815fbf",
+              "siborne"
+            ],
+            "children": [
+              {
+                "id": "br-6div-10bde",
+                "name": "10th British Brigade (1/4th, 1/27th, 1/40th)",
+                "commander": "Maj-Gen Sir John Lambert",
+                "nation": "Britain",
+                "side": "al",
+                "arm": "infantry",
+                "uniform": "br-line",
+                "men": 2280,
+                "sourceRefs": [
+                  "nafziger-815fbf",
+                  "siborne"
+                ]
+              },
+              {
+                "id": "br-6div-4hanbde",
+                "name": "4th Hanoverian Brigade (Landwehr Bns Verden, Lüneburg, Osterode, Münden)",
+                "commander": "Col. Best",
+                "nation": "Hanover",
+                "side": "al",
+                "arm": "infantry",
+                "uniform": "kgl",
+                "men": 2580,
+                "sourceRefs": [
+                  "nafziger-815fbf",
+                  "siborne"
+                ]
+              },
+              {
+                "id": "br-6div-art-sinclair",
+                "name": "Sinclair's Foot Battery RA",
+                "commander": "Capt. Sinclair",
+                "nation": "Britain",
+                "side": "al",
+                "arm": "artillery",
+                "uniform": "br-artillery",
+                "men": 350,
+                "guns": 6,
+                "sourceRefs": [
+                  "nafziger-815fbf",
+                  "siborne"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "bw-corps",
+            "name": "Brunswick Corps",
+            "commander": "Col. Olfermann (Duke of Brunswick killed 16 June)",
+            "nation": "Brunswick",
+            "side": "al",
+            "arm": "infantry",
+            "uniform": "brunswick",
+            "men": 5980,
+            "guns": 16,
+            "sourceRefs": [
+              "nafziger-815fbf",
+              "siborne"
+            ],
+            "children": [
+              {
+                "id": "bw-advgd",
+                "name": "Advance Guard Battalion",
+                "commander": "Maj. von Rauschenplatt",
+                "nation": "Brunswick",
+                "side": "al",
+                "arm": "infantry",
+                "uniform": "brunswick",
+                "men": 570,
+                "sourceRefs": [
+                  "nafziger-815fbf",
+                  "siborne"
+                ]
+              },
+              {
+                "id": "bw-1bde",
+                "name": "Light Brigade (Leib Bn, 1st-3rd Light Bns)",
+                "commander": "Lt-Col von Buttlar",
+                "nation": "Brunswick",
+                "side": "al",
+                "arm": "infantry",
+                "uniform": "brunswick",
+                "men": 2400,
+                "sourceRefs": [
+                  "nafziger-815fbf",
+                  "siborne"
+                ]
+              },
+              {
+                "id": "bw-2bde",
+                "name": "Line Brigade (1st-3rd Line Bns)",
+                "commander": "Lt-Col von Specht",
+                "nation": "Brunswick",
+                "side": "al",
+                "arm": "infantry",
+                "uniform": "brunswick",
+                "men": 1700,
+                "sourceRefs": [
+                  "nafziger-815fbf",
+                  "siborne"
+                ]
+              },
+              {
+                "id": "bw-cav",
+                "name": "Brunswick Cavalry (2nd Hussars, Uhlan sqn)",
+                "commander": "Maj. von Cramm",
+                "nation": "Brunswick",
+                "side": "al",
+                "arm": "cavalry",
+                "uniform": "brunswick",
+                "men": 800,
+                "sourceRefs": [
+                  "nafziger-815fbf",
+                  "siborne"
+                ]
+              },
+              {
+                "id": "bw-art-heinemann",
+                "name": "Heinemann's Horse Battery",
+                "commander": "Capt. von Heinemann",
+                "nation": "Brunswick",
+                "side": "al",
+                "arm": "artillery",
+                "uniform": "brunswick",
+                "men": 290,
+                "guns": 8,
+                "sourceRefs": [
+                  "nafziger-815fbf",
+                  "siborne"
+                ]
+              },
+              {
+                "id": "bw-art-moll",
+                "name": "Moll's Foot Battery",
+                "commander": "Maj. Moll",
+                "nation": "Brunswick",
+                "side": "al",
+                "arm": "artillery",
+                "uniform": "brunswick",
+                "men": 220,
+                "guns": 8,
+                "sourceRefs": [
+                  "nafziger-815fbf",
+                  "siborne"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "na-bde",
+            "name": "Nassau Contingent (1st Nassau Regt)",
+            "commander": "Gen-Maj. von Kruse",
+            "nation": "Nassau",
+            "side": "al",
+            "arm": "infantry",
+            "uniform": "nassau",
+            "men": 2880,
+            "sourceRefs": [
+              "wp-waterloo-oob",
+              "siborne"
+            ],
+            "children": [
+              {
+                "id": "na-bde-1",
+                "name": "1st Bn, 1st Nassau Regt",
+                "commander": "Maj. von Weyhers",
+                "nation": "Nassau",
+                "side": "al",
+                "arm": "infantry",
+                "uniform": "nassau",
+                "men": 950,
+                "sourceRefs": [
+                  "wp-waterloo-oob",
+                  "siborne"
+                ]
+              },
+              {
+                "id": "na-bde-2",
+                "name": "2nd Bn, 1st Nassau Regt",
+                "commander": "Maj. von Nauendorf",
+                "nation": "Nassau",
+                "side": "al",
+                "arm": "infantry",
+                "uniform": "nassau",
+                "men": 980,
+                "sourceRefs": [
+                  "wp-waterloo-oob",
+                  "siborne"
+                ]
+              },
+              {
+                "id": "na-bde-3",
+                "name": "3rd (Landwehr) Bn, 1st Nassau Regt",
+                "commander": "Maj. von Preen",
+                "nation": "Nassau",
+                "side": "al",
+                "arm": "infantry",
+                "uniform": "nassau",
+                "men": 950,
+                "sourceRefs": [
+                  "wp-waterloo-oob",
+                  "siborne"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "al-reserve-art",
+            "name": "Reserve Artillery",
+            "commander": "Maj. Drummond",
+            "nation": "Britain",
+            "side": "al",
+            "arm": "artillery",
+            "uniform": "br-artillery",
+            "men": 300,
+            "guns": 12,
+            "sourceRefs": [
+              "nafziger-815fbf",
+              "siborne"
+            ],
+            "children": [
+              {
+                "id": "al-reserve-art-ross",
+                "name": "Ross's Troop RHA",
+                "commander": "Lt-Col Sir Hew Ross",
+                "nation": "Britain",
+                "side": "al",
+                "arm": "artillery",
+                "uniform": "br-artillery",
+                "men": 180,
+                "guns": 6,
+                "sourceRefs": [
+                  "nafziger-815fbf",
+                  "siborne"
+                ]
+              },
+              {
+                "id": "al-reserve-art-beane",
+                "name": "Beane's Troop RHA",
+                "commander": "Maj. Beane",
+                "nation": "Britain",
+                "side": "al",
+                "arm": "artillery",
+                "uniform": "br-artillery",
+                "men": 120,
+                "guns": 6,
+                "sourceRefs": [
+                  "nafziger-815fbf",
+                  "siborne"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "al-cav-corps",
+        "name": "Cavalry",
+        "commander": "Lt-Gen the Earl of Uxbridge",
+        "nation": "Anglo-Allied",
+        "side": "al",
+        "arm": "cavalry",
+        "uniform": "br-heavy-cav",
+        "men": 13530,
+        "guns": 44,
+        "sourceRefs": [
+          "nafziger-815fbf",
+          "siborne"
+        ],
+        "children": [
+          {
+            "id": "br-cav-1bde",
+            "name": "1st (Household) Brigade (1st & 2nd Life Guards, Royal Horse Guards, 1st Dragoon Guards)",
+            "commander": "Maj-Gen Lord Edward Somerset",
+            "nation": "Britain",
+            "side": "al",
+            "arm": "cavalry",
+            "uniform": "br-heavy-cav",
+            "men": 1330,
+            "sourceRefs": [
+              "nafziger-815fbf",
+              "siborne"
+            ]
+          },
+          {
+            "id": "br-cav-2bde",
+            "name": "2nd (Union) Brigade (Royals, Scots Greys, Inniskillings)",
+            "commander": "Maj-Gen Sir William Ponsonby",
+            "nation": "Britain",
+            "side": "al",
+            "arm": "cavalry",
+            "uniform": "br-heavy-cav",
+            "men": 1320,
+            "sourceRefs": [
+              "nafziger-815fbf",
+              "siborne"
+            ]
+          },
+          {
+            "id": "br-cav-3bde",
+            "name": "3rd Brigade (23rd LD, 1st & 2nd LD KGL)",
+            "commander": "Maj-Gen Sir William Dörnberg",
+            "nation": "Britain",
+            "side": "al",
+            "arm": "cavalry",
+            "uniform": "br-light-cav",
+            "men": 1360,
+            "sourceRefs": [
+              "nafziger-815fbf",
+              "siborne"
+            ]
+          },
+          {
+            "id": "br-cav-4bde",
+            "name": "4th Brigade (11th, 12th, 16th LD)",
+            "commander": "Maj-Gen Sir John Vandeleur",
+            "nation": "Britain",
+            "side": "al",
+            "arm": "cavalry",
+            "uniform": "br-light-cav",
+            "men": 1290,
+            "sourceRefs": [
+              "nafziger-815fbf",
+              "siborne"
+            ]
+          },
+          {
+            "id": "br-cav-5bde",
+            "name": "5th Brigade (7th & 15th Hussars, 13th LD attached)",
+            "commander": "Maj-Gen Sir Colquhoun Grant",
+            "nation": "Britain",
+            "side": "al",
+            "arm": "cavalry",
+            "uniform": "br-light-cav",
+            "men": 1220,
+            "sourceRefs": [
+              "nafziger-815fbf",
+              "siborne",
+              "wp-waterloo-oob"
+            ]
+          },
+          {
+            "id": "br-cav-6bde",
+            "name": "6th Brigade (10th & 18th Hussars, 1st Hussars KGL)",
+            "commander": "Maj-Gen Sir Hussey Vivian",
+            "nation": "Britain",
+            "side": "al",
+            "arm": "cavalry",
+            "uniform": "br-light-cav",
+            "men": 1380,
+            "sourceRefs": [
+              "nafziger-815fbf",
+              "siborne"
+            ]
+          },
+          {
+            "id": "br-cav-7bde",
+            "name": "7th Brigade (3rd Hussars KGL)",
+            "commander": "Col. von Arentsschildt",
+            "nation": "King's German Legion",
+            "side": "al",
+            "arm": "cavalry",
+            "uniform": "br-light-cav",
+            "men": 690,
+            "sourceRefs": [
+              "nafziger-815fbf",
+              "siborne",
+              "wp-waterloo-oob"
+            ]
+          },
+          {
+            "id": "br-cav-1hanbde",
+            "name": "Hanoverian Cavalry Brigade (Duke of Cumberland's Hussars only)",
+            "commander": "Lt-Col von Hake",
+            "nation": "Hanover",
+            "side": "al",
+            "arm": "cavalry",
+            "uniform": "br-light-cav",
+            "men": 490,
+            "sourceRefs": [
+              "nafziger-815fbf",
+              "siborne"
+            ]
+          },
+          {
+            "id": "nl-cavdiv",
+            "name": "Netherlands Cavalry Division",
+            "commander": "Lt-Gen Baron de Collaert",
+            "nation": "Netherlands",
+            "side": "al",
+            "arm": "cavalry",
+            "uniform": "nl",
+            "men": 3400,
+            "guns": 8,
+            "sourceRefs": [
+              "nafziger-815fbf",
+              "siborne"
+            ],
+            "children": [
+              {
+                "id": "nl-cavdiv-hvbde",
+                "name": "Heavy Brigade (1st, 2nd, 3rd Carabiniers)",
+                "commander": "Maj-Gen Trip van Zoudtlandt",
+                "nation": "Netherlands",
+                "side": "al",
+                "arm": "cavalry",
+                "uniform": "nl",
+                "men": 1240,
+                "sourceRefs": [
+                  "nafziger-815fbf",
+                  "siborne"
+                ]
+              },
+              {
+                "id": "nl-cavdiv-1ltbde",
+                "name": "1st Light Brigade (4th Light Dragoons, 8th Hussars)",
+                "commander": "Maj-Gen de Ghigny",
+                "nation": "Netherlands",
+                "side": "al",
+                "arm": "cavalry",
+                "uniform": "nl",
+                "men": 1090,
+                "sourceRefs": [
+                  "nafziger-815fbf",
+                  "siborne"
+                ]
+              },
+              {
+                "id": "nl-cavdiv-2ltbde",
+                "name": "2nd Light Brigade (5th Light Dragoons, 6th Hussars)",
+                "commander": "Maj-Gen van Merlen",
+                "nation": "Netherlands",
+                "side": "al",
+                "arm": "cavalry",
+                "uniform": "nl",
+                "men": 830,
+                "sourceRefs": [
+                  "nafziger-815fbf",
+                  "siborne"
+                ]
+              },
+              {
+                "id": "nl-cavdiv-art-petter",
+                "name": "Petter's half Horse Battery",
+                "commander": "Capt. Petter",
+                "nation": "Netherlands",
+                "side": "al",
+                "arm": "artillery",
+                "uniform": "nl",
+                "men": 120,
+                "guns": 4,
+                "sourceRefs": [
+                  "nafziger-815fbf",
+                  "siborne"
+                ]
+              },
+              {
+                "id": "nl-cavdiv-art-gey",
+                "name": "Gey van Pittius' half Horse Battery",
+                "commander": "Capt. Gey van Pittius",
+                "nation": "Netherlands",
+                "side": "al",
+                "arm": "artillery",
+                "uniform": "nl",
+                "men": 120,
+                "guns": 4,
+                "sourceRefs": [
+                  "nafziger-815fbf",
+                  "siborne"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "al-cav-art",
+            "name": "Horse Artillery attached to the Cavalry",
+            "commander": "Lt-Col Sir Augustus Frazer",
+            "nation": "Britain",
+            "side": "al",
+            "arm": "artillery",
+            "uniform": "br-artillery",
+            "men": 1050,
+            "guns": 36,
+            "sourceRefs": [
+              "nafziger-815fbf",
+              "siborne"
+            ],
+            "children": [
+              {
+                "id": "al-cav-art-bull",
+                "name": "Bull's Troop RHA (howitzers)",
+                "commander": "Maj. Bull",
+                "nation": "Britain",
+                "side": "al",
+                "arm": "artillery",
+                "uniform": "br-artillery",
+                "men": 160,
+                "guns": 6,
+                "sourceRefs": [
+                  "nafziger-815fbf",
+                  "siborne"
+                ]
+              },
+              {
+                "id": "al-cav-art-webbersmith",
+                "name": "Webber-Smith's Troop RHA",
+                "commander": "Lt-Col Webber-Smith",
+                "nation": "Britain",
+                "side": "al",
+                "arm": "artillery",
+                "uniform": "br-artillery",
+                "men": 170,
+                "guns": 6,
+                "sourceRefs": [
+                  "nafziger-815fbf",
+                  "siborne"
+                ]
+              },
+              {
+                "id": "al-cav-art-gardiner",
+                "name": "Gardiner's Troop RHA",
+                "commander": "Lt-Col Sir Robert Gardiner",
+                "nation": "Britain",
+                "side": "al",
+                "arm": "artillery",
+                "uniform": "br-artillery",
+                "men": 170,
+                "guns": 6,
+                "sourceRefs": [
+                  "nafziger-815fbf",
+                  "siborne"
+                ]
+              },
+              {
+                "id": "al-cav-art-whinyates",
+                "name": "Whinyates' Troop RHA (rockets)",
+                "commander": "Capt. Whinyates",
+                "nation": "Britain",
+                "side": "al",
+                "arm": "artillery",
+                "uniform": "br-artillery",
+                "men": 190,
+                "guns": 6,
+                "sourceRefs": [
+                  "nafziger-815fbf",
+                  "siborne"
+                ]
+              },
+              {
+                "id": "al-cav-art-ramsay",
+                "name": "Ramsay's Troop RHA",
+                "commander": "Maj. Ramsay",
+                "nation": "Britain",
+                "side": "al",
+                "arm": "artillery",
+                "uniform": "br-artillery",
+                "men": 180,
+                "guns": 6,
+                "sourceRefs": [
+                  "nafziger-815fbf",
+                  "siborne"
+                ]
+              },
+              {
+                "id": "al-cav-art-mercer",
+                "name": "Mercer's Troop RHA",
+                "commander": "Capt. Mercer",
+                "nation": "Britain",
+                "side": "al",
+                "arm": "artillery",
+                "uniform": "br-artillery",
+                "men": 180,
+                "guns": 6,
+                "sourceRefs": [
+                  "nafziger-815fbf",
+                  "siborne"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pr-army",
+    "name": "Army of the Lower Rhine",
+    "commander": "Field Marshal Prince Blücher von Wahlstatt",
+    "nation": "Prussia",
+    "side": "pr",
+    "arm": "infantry",
+    "uniform": "pr",
+    "men": 48105,
+    "guns": 128,
+    "sourceRefs": [
+      "siborne",
+      "nafziger-815fbf"
+    ],
+    "children": [
+      {
+        "id": "pr-iv-corps",
+        "name": "IV Corps",
+        "commander": "General Count Bülow von Dennewitz",
+        "nation": "Prussia",
+        "side": "pr",
+        "arm": "infantry",
+        "uniform": "pr",
+        "men": 30330,
+        "guns": 88,
+        "sourceRefs": [
+          "siborne",
+          "nafziger-815fbf"
+        ],
+        "children": [
+          {
+            "id": "pr-iv-13bde",
+            "name": "13th Brigade (10th IR, 2nd & 3rd Neumark Landwehr)",
+            "commander": "Lt-Gen von Hake",
+            "nation": "Prussia",
+            "side": "pr",
+            "arm": "infantry",
+            "uniform": "pr",
+            "men": 6390,
+            "sourceRefs": [
+              "siborne",
+              "nafziger-815fbf"
+            ]
+          },
+          {
+            "id": "pr-iv-14bde",
+            "name": "14th Brigade (11th IR, 1st & 2nd Pomeranian Landwehr)",
+            "commander": "Maj-Gen von Ryssel",
+            "nation": "Prussia",
+            "side": "pr",
+            "arm": "infantry",
+            "uniform": "pr",
+            "men": 6950,
+            "sourceRefs": [
+              "siborne",
+              "nafziger-815fbf"
+            ]
+          },
+          {
+            "id": "pr-iv-15bde",
+            "name": "15th Brigade (18th IR, 3rd & 4th Silesian Landwehr)",
+            "commander": "Maj-Gen von Losthin",
+            "nation": "Prussia",
+            "side": "pr",
+            "arm": "infantry",
+            "uniform": "pr",
+            "men": 5880,
+            "sourceRefs": [
+              "siborne",
+              "nafziger-815fbf"
+            ]
+          },
+          {
+            "id": "pr-iv-16bde",
+            "name": "16th Brigade (15th IR, 1st & 2nd Silesian Landwehr)",
+            "commander": "Col. von Hiller",
+            "nation": "Prussia",
+            "side": "pr",
+            "arm": "infantry",
+            "uniform": "pr",
+            "men": 6160,
+            "sourceRefs": [
+              "siborne",
+              "nafziger-815fbf"
+            ]
+          },
+          {
+            "id": "pr-iv-cav",
+            "name": "IV Corps Reserve Cavalry",
+            "commander": "Maj-Gen Prince William of Prussia",
+            "nation": "Prussia",
+            "side": "pr",
+            "arm": "cavalry",
+            "uniform": "pr",
+            "men": 3080,
+            "sourceRefs": [
+              "siborne",
+              "nafziger-815fbf"
+            ],
+            "children": [
+              {
+                "id": "pr-iv-cav-sydow",
+                "name": "Sydow's Brigade",
+                "commander": "Lt-Col von Sydow",
+                "nation": "Prussia",
+                "side": "pr",
+                "arm": "cavalry",
+                "uniform": "pr",
+                "men": 790,
+                "sourceRefs": [
+                  "siborne",
+                  "nafziger-815fbf"
+                ]
+              },
+              {
+                "id": "pr-iv-cav-schwerin",
+                "name": "Schwerin's Brigade",
+                "commander": "Col. Count Schwerin",
+                "nation": "Prussia",
+                "side": "pr",
+                "arm": "cavalry",
+                "uniform": "pr",
+                "men": 1430,
+                "sourceRefs": [
+                  "siborne",
+                  "nafziger-815fbf"
+                ]
+              },
+              {
+                "id": "pr-iv-cav-watzdorff",
+                "name": "Watzdorff's Brigade",
+                "commander": "Lt-Col von Watzdorff",
+                "nation": "Prussia",
+                "side": "pr",
+                "arm": "cavalry",
+                "uniform": "pr",
+                "men": 860,
+                "sourceRefs": [
+                  "siborne",
+                  "nafziger-815fbf"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "pr-iv-art",
+            "name": "IV Corps Artillery",
+            "commander": "Lt-Col von Bardeleben",
+            "nation": "Prussia",
+            "side": "pr",
+            "arm": "artillery",
+            "uniform": "pr",
+            "men": 1870,
+            "guns": 88,
+            "sourceRefs": [
+              "siborne",
+              "nafziger-815fbf"
+            ],
+            "children": [
+              {
+                "id": "pr-iv-art-12pdr",
+                "name": "12-pdr Foot Batteries Nos. 3, 5, 13",
+                "nation": "Prussia",
+                "side": "pr",
+                "arm": "artillery",
+                "uniform": "pr",
+                "men": 510,
+                "guns": 24,
+                "sourceRefs": [
+                  "siborne",
+                  "nafziger-815fbf"
+                ]
+              },
+              {
+                "id": "pr-iv-art-6pdr",
+                "name": "6-pdr Foot Batteries Nos. 2, 11, 13, 14, 21",
+                "nation": "Prussia",
+                "side": "pr",
+                "arm": "artillery",
+                "uniform": "pr",
+                "men": 850,
+                "guns": 40,
+                "sourceRefs": [
+                  "siborne",
+                  "nafziger-815fbf"
+                ]
+              },
+              {
+                "id": "pr-iv-art-horse",
+                "name": "Horse Batteries Nos. 1, 11, 12",
+                "nation": "Prussia",
+                "side": "pr",
+                "arm": "artillery",
+                "uniform": "pr",
+                "men": 510,
+                "guns": 24,
+                "sourceRefs": [
+                  "siborne",
+                  "nafziger-815fbf"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "pr-ii-corps",
+        "name": "II Corps (elements engaged)",
+        "commander": "Maj-Gen von Pirch I",
+        "nation": "Prussia",
+        "side": "pr",
+        "arm": "infantry",
+        "uniform": "pr",
+        "men": 9790,
+        "guns": 16,
+        "sourceRefs": [
+          "siborne",
+          "nafziger-815fbk"
+        ],
+        "children": [
+          {
+            "id": "pr-ii-5bde",
+            "name": "5th Brigade (2nd & 25th IR, 5th Westphalian Landwehr)",
+            "commander": "Maj-Gen von Tippelskirch",
+            "nation": "Prussia",
+            "side": "pr",
+            "arm": "infantry",
+            "uniform": "pr",
+            "men": 5000,
+            "sourceRefs": [
+              "siborne",
+              "nafziger-815fbk"
+            ]
+          },
+          {
+            "id": "pr-ii-6bde",
+            "name": "6th Brigade (9th & 26th IR, 1st Elbe Landwehr)",
+            "commander": "Maj-Gen von Krafft",
+            "nation": "Prussia",
+            "side": "pr",
+            "arm": "infantry",
+            "uniform": "pr",
+            "men": 4500,
+            "sourceRefs": [
+              "siborne",
+              "nafziger-815fbk"
+            ]
+          },
+          {
+            "id": "pr-ii-art",
+            "name": "II Corps Artillery (brigade batteries)",
+            "nation": "Prussia",
+            "side": "pr",
+            "arm": "artillery",
+            "uniform": "pr",
+            "men": 290,
+            "guns": 16,
+            "sourceRefs": [
+              "siborne",
+              "nafziger-815fbk"
+            ],
+            "children": [
+              {
+                "id": "pr-ii-art-5bde",
+                "name": "6-pdr Foot Battery No. 10 (5th Brigade)",
+                "nation": "Prussia",
+                "side": "pr",
+                "arm": "artillery",
+                "uniform": "pr",
+                "men": 145,
+                "guns": 8,
+                "sourceRefs": [
+                  "siborne",
+                  "nafziger-815fbk"
+                ]
+              },
+              {
+                "id": "pr-ii-art-6bde",
+                "name": "6-pdr Foot Battery No. 5 (6th Brigade)",
+                "nation": "Prussia",
+                "side": "pr",
+                "arm": "artillery",
+                "uniform": "pr",
+                "men": 145,
+                "guns": 8,
+                "sourceRefs": [
+                  "siborne",
+                  "nafziger-815fbk"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "pr-i-corps",
+        "name": "I Corps (elements engaged)",
+        "commander": "Lt-Gen von Zieten",
+        "nation": "Prussia",
+        "side": "pr",
+        "arm": "infantry",
+        "uniform": "pr",
+        "men": 7985,
+        "guns": 24,
+        "sourceRefs": [
+          "siborne",
+          "nafziger-815fbk"
+        ],
+        "children": [
+          {
+            "id": "pr-i-1bde",
+            "name": "1st Brigade (12th & 24th IR, 1st Westphalian Landwehr)",
+            "commander": "Maj-Gen von Steinmetz",
+            "nation": "Prussia",
+            "side": "pr",
+            "arm": "infantry",
+            "uniform": "pr",
+            "men": 6000,
+            "sourceRefs": [
+              "siborne",
+              "nafziger-815fbk"
+            ]
+          },
+          {
+            "id": "pr-i-cav",
+            "name": "I Corps Reserve Cavalry",
+            "commander": "Lt-Gen von Röder",
+            "nation": "Prussia",
+            "side": "pr",
+            "arm": "cavalry",
+            "uniform": "pr",
+            "men": 1730,
+            "sourceRefs": [
+              "siborne",
+              "nafziger-815fbk"
+            ],
+            "children": [
+              {
+                "id": "pr-i-cav-treskow",
+                "name": "Treskow's Brigade (5th & 2nd Dragoons, Brandenburg Uhlans)",
+                "commander": "Maj-Gen von Treskow",
+                "nation": "Prussia",
+                "side": "pr",
+                "arm": "cavalry",
+                "uniform": "pr",
+                "men": 650,
+                "sourceRefs": [
+                  "siborne",
+                  "nafziger-815fbk"
+                ]
+              },
+              {
+                "id": "pr-i-cav-lutzow",
+                "name": "Lützow's Brigade (6th Uhlans, Kurmark & Westphalian Landwehr cavalry, 1st Silesian Hussars)",
+                "nation": "Prussia",
+                "side": "pr",
+                "arm": "cavalry",
+                "uniform": "pr",
+                "men": 1080,
+                "sourceRefs": [
+                  "siborne",
+                  "nafziger-815fbk"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "pr-i-art",
+            "name": "I Corps Artillery (elements)",
+            "nation": "Prussia",
+            "side": "pr",
+            "arm": "artillery",
+            "uniform": "pr",
+            "men": 255,
+            "guns": 24,
+            "sourceRefs": [
+              "siborne",
+              "nafziger-815fbk"
+            ],
+            "children": [
+              {
+                "id": "pr-i-art-1bde",
+                "name": "6-pdr Foot Battery No. 7 (1st Brigade)",
+                "nation": "Prussia",
+                "side": "pr",
+                "arm": "artillery",
+                "uniform": "pr",
+                "men": 85,
+                "guns": 8,
+                "sourceRefs": [
+                  "siborne",
+                  "nafziger-815fbk"
+                ]
+              },
+              {
+                "id": "pr-i-art-horse",
+                "name": "Horse Batteries (2)",
+                "nation": "Prussia",
+                "side": "pr",
+                "arm": "artillery",
+                "uniform": "pr",
+                "men": 170,
+                "guns": 16,
+                "sourceRefs": [
+                  "siborne",
+                  "nafziger-815fbk"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

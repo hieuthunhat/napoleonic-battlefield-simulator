@@ -29,7 +29,8 @@
     },
     {
       "id": "siborne",
-      "citation": "William Siborne, History of the War in France and Belgium in 1815, 2 vols. and atlas of plans, London: T. & W. Boone, 1844; and Siborne's Large Model of the battlefield (1838), National Army Museum, London."
+      "citation": "William Siborne, History of the War in France and Belgium in 1815, 2 vols. and atlas of plans, London: T. & W. Boone, 1844; 3rd ed. 1848, reprinted as The Waterloo Campaign, 1815, 5th ed., ed. Edward Arber, Westminster: Archibald Constable, 1900 (Appendices VI, VIII and IX, effective strength of the three armies; strength tables of the Anglo-Allied and French armies at Waterloo); and Siborne's Large Model of the battlefield (1838), National Army Museum, London.",
+      "url": "https://www.gutenberg.org/ebooks/58268"
     },
     {
       "id": "adkin",
@@ -48,6 +49,31 @@
       "id": "osm",
       "citation": "OpenStreetMap contributors, map data © OpenStreetMap contributors, available under the Open Database Licence (ODbL), extract of 14 December 2026 (positions of surviving farms, roads and streams).",
       "url": "https://www.openstreetmap.org/copyright"
+    },
+    {
+      "id": "nafziger-815fbe",
+      "citation": "George F. Nafziger, French Order of Battle at Waterloo, The Army of the North, 18 June 1815, Nafziger Collection of Napoleonic Orders of Battle, file 815FBE, U.S. Army Combined Arms Research Library, Fort Leavenworth; online at The Napoleon Series.",
+      "url": "https://www.napoleon-series.org/nafzigger/815FBE.pdf"
+    },
+    {
+      "id": "nafziger-815fbf",
+      "citation": "George F. Nafziger, Allied Order of Battle at Waterloo, 18 June 1815 (Anglo-Netherlands and Prussian armies; British strengths after Gurwood, The Dispatches of Field Marshal the Duke of Wellington), Nafziger Collection of Napoleonic Orders of Battle, file 815FBF, U.S. Army Combined Arms Research Library; online at The Napoleon Series.",
+      "url": "https://www.napoleon-series.org/nafzigger/815FBF.pdf"
+    },
+    {
+      "id": "nafziger-815fbk",
+      "citation": "George F. Nafziger, Prussian Forces, Battle of Ligny, 16 June 1815 (brigade batteries of I and II Corps), Nafziger Collection of Napoleonic Orders of Battle, file 815FBK, U.S. Army Combined Arms Research Library; online at The Napoleon Series.",
+      "url": "https://www.napoleon-series.org/nafzigger/815FBK.pdf"
+    },
+    {
+      "id": "millar-ns",
+      "citation": "Stephen Millar, French Order-of-Battle at Waterloo: 18 June 1815 (Introduction, The Imperial Guard, The Infantry, The Cavalry; battery-by-battery list, 254 guns), The Napoleon Series, June 2004.",
+      "url": "https://www.napoleon-series.org/military-info/battles/waterloo/c_waterloooob.html"
+    },
+    {
+      "id": "wp-waterloo-oob",
+      "citation": "Wikipedia contributors, Waterloo campaign order of battle, revision 1385489091 of 13 November 2026 (per-unit campaign returns: Nassau contingent strengths; detachments to La Haye Sainte; 13th Light Dragoons attached to Grant's brigade).",
+      "url": "https://en.wikipedia.org/w/index.php?title=Waterloo_campaign_order_of_battle&oldid=1385489091"
     }
   ]
 }
