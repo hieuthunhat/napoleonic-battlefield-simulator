@@ -6,7 +6,7 @@ import type { BattleMeta, OobNode } from '../../src/data/schema';
 import { validateBattle } from '../../src/data/validate';
 import { TrackSource } from '../../src/sim/track';
 import { ESTIMATED, splitPath, TrackBuilder } from '../../tools/data/lib/builder';
-import { sanityCheck } from '../../tools/data/lib/check';
+import { sanityCheck, type SharedMeleeExemption } from '../../tools/data/lib/check';
 import { Geo } from '../../tools/data/lib/geo';
 import { BATTLE_DIR, loadInputs } from '../../tools/data/waterloo/common';
 import { checkGenerated, generate } from '../../tools/data/waterloo/generate';
@@ -184,7 +184,59 @@ describe('sanityCheck', () => {
   };
   it('flags friends on top of each other, unless both are in melee with a common enemy', () => {
     expect(overlapping(false).some((i) => i.kind === 'friendly-overlap')).toBe(true);
-    expect(overlapping(true).filter((i) => i.kind === 'friendly-overlap')).toEqual([]);
+    const exempted: SharedMeleeExemption[] = [];
+    const b = new TrackBuilder(meta, oob);
+    b.kf('a1', '11:00', { pos: [0, 0], facing: 0, formation: 'line', state: 'holding', src: SRC });
+    b.kf('a2', '11:00', { pos: [10, 0], facing: 0, formation: 'line', state: 'holding', src: SRC });
+    b.kf('b', '11:00', { pos: [0, -40], facing: 180, formation: 'line', state: 'holding', src: SRC });
+    b.kf('a1', '11:10', { meleeWith: ['b'] });
+    b.kf('a2', '11:10', { meleeWith: ['b'] });
+    b.kf('b', '11:10', { meleeWith: ['a1', 'a2'] });
+    expect(sanityCheck(b.data(), noObstacles, 10, 10, 1, { exempted }).filter((i) => i.kind === 'friendly-overlap')).toEqual([]);
+    expect(exempted.map((e) => [e.a, e.b, e.enemy].sort())).toEqual([['a1', 'a2', 'b']]);
+  });
+
+  const oob3: OobNode[] = [...oob, { id: 'c', name: 'C', side: 'al', nation: 'Britain', uniform: 'br-line', arm: 'infantry', men: 500, sourceRefs: SRC }];
+  it('still flags friends in melee with different enemies', () => {
+    const b = new TrackBuilder(meta, oob3);
+    b.kf('a1', '11:00', { pos: [0, 0], facing: 0, formation: 'line', state: 'holding', src: SRC });
+    b.kf('a2', '11:00', { pos: [10, 0], facing: 0, formation: 'line', state: 'holding', src: SRC });
+    b.kf('b', '11:00', { pos: [0, -40], facing: 180, formation: 'line', state: 'holding', src: SRC });
+    b.kf('c', '11:00', { pos: [10, -40], facing: 180, formation: 'line', state: 'holding', src: SRC });
+    b.kf('a1', '11:10', { meleeWith: ['b'] });
+    b.kf('a2', '11:10', { meleeWith: ['c'] });
+    b.kf('b', '11:10', { meleeWith: ['a1'] });
+    b.kf('c', '11:10', { meleeWith: ['a2'] });
+    const issues = sanityCheck(b.data(), noObstacles, 10, 10, 1);
+    expect(issues.some((i) => i.kind === 'friendly-overlap' && [i.a, i.b].sort().join() === 'a1,a2')).toBe(true);
+  });
+
+  it('still flags friends sharing an enemy that is out of reach of them', () => {
+    const b = new TrackBuilder(meta, oob);
+    b.kf('a1', '11:00', { pos: [0, 0], facing: 0, formation: 'line', state: 'holding', src: SRC });
+    b.kf('a2', '11:00', { pos: [10, 0], facing: 0, formation: 'line', state: 'holding', src: SRC });
+    // 'b' stands formed 600 m off (not reciprocal: a data error validate would catch, but the check must not hide it)
+    b.kf('b', '11:00', { pos: [0, -600], facing: 180, formation: 'line', state: 'holding', src: SRC });
+    b.kf('a1', '11:10', { meleeWith: ['b'] });
+    b.kf('a2', '11:10', { meleeWith: ['b'] });
+    const issues = sanityCheck(b.data(), noObstacles, 10, 10, 1);
+    expect(issues.some((i) => i.kind === 'friendly-overlap' && [i.a, i.b].sort().join() === 'a1,a2')).toBe(true);
+  });
+
+  it('samples sub-minute only while cavalry is active, and only for pairs with that cavalry', () => {
+    const oobCav: OobNode[] = [
+      ...oob,
+      { id: 'k', name: 'K', side: 'al', nation: 'Britain', uniform: 'br-line', arm: 'cavalry', men: 500, sourceRefs: SRC },
+    ];
+    const b = new TrackBuilder(meta, oobCav);
+    // the cavalry passes through 'a1' between two whole-minute samples
+    b.kf('a1', '11:00', { pos: [0, 0], facing: 0, formation: 'line', state: 'holding', src: SRC });
+    b.kf('k', '11:00', { pos: [-400, 0], facing: 90, formation: 'column', state: 'marching', src: SRC });
+    b.kf('k', '11:01', { pos: [400, 0], src: SRC });
+    const coarse = sanityCheck(b.data(), noObstacles, 0, 1, 1, { cavalryStepM: 1 });
+    const fine = sanityCheck(b.data(), noObstacles, 0, 1, 1);
+    expect(coarse.filter((i) => i.kind === 'enemy-overlap')).toEqual([]);
+    expect(fine.some((i) => i.kind === 'enemy-overlap')).toBe(true);
   });
 });
 

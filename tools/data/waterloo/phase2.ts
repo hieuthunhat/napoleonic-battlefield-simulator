@@ -90,8 +90,8 @@ export function phase2(w: Waterloo): void {
   // Durutte's right against Papelotte
   b.kf(DUR_R, '13:55', { pos: [4010, 1840], facing: 20, state: 'engaged', confidence: REC, src: sib, note: "Durutte's right brigade thrown out against Papelotte, La Haie and Smohain" });
   // Quiot against La Haye Sainte, west of the chaussée
-  b.kf(QUIOT, '13:45', { pos: [2495, 2210], facing: 350, waypoints: [[2500, 2420]], confidence: REC, src: sib });
-  b.kf(QUIOT, '13:51', { pos: [2482, 2075], facing: 355, state: 'engaged', confidence: REC, src: sib, note: "Quiot's brigade attacks the orchard of La Haye Sainte in two columns (one on the orchard, one on the buildings)" });
+  b.kf(QUIOT, '13:45', { pos: [2492, 2170], facing: 350, state: 'engaged', waypoints: [[2500, 2420]], confidence: REC, src: sib, note: 'At the orchard hedge: skirmishing with the KGL companies in the orchard' });
+  b.kf(QUIOT, '13:52', { pos: [2482, 2075], facing: 355, state: 'engaged', confidence: REC, src: sib, note: "Quiot's brigade attacks the orchard of La Haye Sainte in two columns (one on the orchard, one on the buildings)" });
   // Bachelu moves up to the height by the chaussée, between La Belle Alliance and La Haye Sainte
   b.kf(BACH1, '13:36', { pos: [2425, 3050], facing: 350, formation: 'column', state: 'marching', confidence: ESTIMATED, src: sib });
   b.kf(BACH1, '13:50', { pos: [2420, 2420], facing: 350, state: 'holding', waypoints: [[2440, 2900]], confidence: REC, src: sib, note: "Bachelu moved forward to the height cut by the chaussée's hollow way, in reserve to the attack" });
@@ -105,10 +105,11 @@ export function phase2(w: Waterloo): void {
   }
 
   // ---------------------------------------------------------------- La Haye Sainte (13:35-14:10)
-  b.hold(BARING, '13:35', { src: sib });
-  b.kf(BARING, '13:36', { pos: [2480, 2050], facing: 180, formation: 'open-order', state: 'engaged', confidence: REC, src: sib, note: 'Three companies in the orchard, the rest in the buildings and garden' });
-  b.hold(BARING, '13:46', { src: sib });
-  b.kf(BARING, '13:47', { pos: w.g.at('lhs-yard'), facing: 180, formation: 'garrison', state: 'engaged', men: 375, confidence: REC, src: sib, note: 'Baring falls back on the barn and buildings' });
+  // Baring's three orchard companies are not a separate leaf: the battalion stays drawn in the farm (garrison)
+  // and the orchard fight is carried by its state, men and notes
+  b.hold(BARING, '13:44', { src: sib });
+  b.kf(BARING, '13:45', { state: 'engaged', confidence: REC, src: sib, note: 'Three companies in the orchard, the rest in the buildings and garden, engage the head of Quiot\'s column' });
+  b.kf(BARING, '13:52', { men: 375, confidence: REC, src: sib, note: 'Outflanked, the orchard companies fall back on the barn and buildings' });
   b.kf(BARING, '14:30', { men: 365, confidence: ESTIMATED, src: sib, note: 'Reoccupies the farm, reinforced by two companies of the 1st Light (Siborne)' });
   b.hold(KGL_DET, '13:35', { state: 'marching', formation: 'column', src: sib });
   b.kf(KGL_DET, '13:41', { pos: [2425, 1935], facing: 190, formation: 'open-order', state: 'engaged', waypoints: [[2362, 1655], [2362, 1770]], confidence: REC, src: sib, note: 'Two companies of the 1st Light (Wynecken, Goeden) extended on the right of the farm' });
@@ -142,20 +143,21 @@ export function phase2(w: Waterloo): void {
   b.hold(HOUSEHOLD, '13:55', { src: sib });
   b.kf(HOUSEHOLD, '13:56', { formation: 'column', state: 'marching', confidence: REC, src: sib, note: 'Uxbridge leads the Household Brigade forward through the intervals of Alten\'s squares' });
   b.kf(HOUSEHOLD, '13:58', { pos: [2215, 1770], facing: 150, waypoints: [[2200, 1640]], confidence: REC, src: sib });
-  melee(HOUSEHOLD, '13:59', [2300, 1820], [DUBOIS, TRAVERS], { confidence: DOC, note: 'The two lines dash into each other on the brow of the ridge' });
-  melee(DUBOIS, '13:59', [2360, 1865], [HOUSEHOLD], { confidence: DOC });
-  melee(TRAVERS, '13:59', [2460, 1860], [HOUSEHOLD], { confidence: DOC, note: "Part of the line falls into the hollow way by the crossroads and is pursued by the 2nd Life Guards" });
-  melee(HOUSEHOLD, '14:03', [2335, 1905], [DUBOIS, TRAVERS], { men: 1240 });
+  melee(HOUSEHOLD, '13:58:30', [2300, 1820], [DUBOIS, TRAVERS], { confidence: DOC, note: 'The two lines dash into each other on the brow of the ridge' });
+  melee(DUBOIS, '13:58:30', [2360, 1865], [HOUSEHOLD], { confidence: DOC });
+  melee(TRAVERS, '13:58:30', [2460, 1860], [HOUSEHOLD], { confidence: DOC, note: "Part of the line falls into the hollow way by the crossroads and is pursued by the 2nd Life Guards" });
+  melee(HOUSEHOLD, '14:03', [2335, 1905], [DUBOIS, TRAVERS], { men: 1170 });
   melee(DUBOIS, '14:03', [2370, 1965], [HOUSEHOLD], { men: 650 });
   melee(TRAVERS, '14:03', [2420, 1990], [HOUSEHOLD], { men: 370 });
   // the cuirassiers are driven off the ridge and down past the farm; the Life Guards press their rear
-  melee(HOUSEHOLD, '14:07', [2320, 2110], [DUBOIS, TRAVERS], { men: 1160, note: 'Pressing the rear of the cuirassiers down the slope west of La Haye Sainte' });
+  melee(HOUSEHOLD, '14:07', [2320, 2110], [DUBOIS, TRAVERS], { men: 1040, note: 'Pressing the rear of the cuirassiers down the slope west of La Haye Sainte' });
   melee(DUBOIS, '14:07', [2290, 2230], [HOUSEHOLD], { men: 600, state: 'melee' });
   melee(TRAVERS, '14:07', [2370, 2200], [HOUSEHOLD], { men: 340 });
-  b.kf(HOUSEHOLD, '14:09', { pos: [2320, 2100], facing: 180, state: 'wavering', men: 1130, morale: 55, confidence: REC, src: sib, note: "Fire from Bachelu's light troops on the banks; no support at hand: the brigade is drawn off, the Blues covering" });
+  b.kf(HOUSEHOLD, '14:09', { pos: [2320, 2100], facing: 180, state: 'wavering', men: 980, morale: 55, confidence: REC, src: sib, note: "Fire from Bachelu's light troops on the banks; no support at hand: the brigade is drawn off, the Blues covering" });
   b.kf(HOUSEHOLD, '14:11', { facing: 0, formation: 'column', state: 'rallying', confidence: REC, src: sib });
-  b.kf(HOUSEHOLD, '14:20', { pos: [2210, 1760], facing: 330, state: 'rallying', men: 1050, waypoints: [[2345, 1960], [2345, 1800]], confidence: REC, src: sib });
-  b.kf(HOUSEHOLD, '14:28', { pos: [2250, 1500], facing: 180, formation: 'line', state: 'rallying', men: 1000, waypoints: [[2200, 1640]], confidence: REC, src: sib, note: 'Re-forms on the right of the chaussée, in rear of Alten' });
+  b.kf(HOUSEHOLD, '14:20', { pos: [2210, 1760], facing: 0, state: 'rallying', men: 920, waypoints: [[2345, 1960], [2345, 1800]], confidence: REC, src: sib });
+  b.kf(HOUSEHOLD, '14:27', { pos: [2246, 1525], facing: 0, men: 890, waypoints: [[2200, 1640]], confidence: REC, src: sib });
+  b.kf(HOUSEHOLD, '14:28', { pos: [2250, 1500], facing: 180, formation: 'line', state: 'rallying', men: 880, confidence: REC, src: sib, note: 'Re-forms on the right of the chaussée, in rear of Alten' });
   b.kf(HOUSEHOLD, '14:50', { state: 'holding', morale: 60, confidence: ESTIMATED, src: sib });
   for (const [id, pos, men] of [[DUBOIS, [2200, 2480], 560], [TRAVERS, [2300, 2600], 320]] as [string, Vec, number][]) {
     b.kf(id, '14:09', { state: 'routed', facing: 200, confidence: REC, src: sib });
@@ -167,16 +169,29 @@ export function phase2(w: Waterloo): void {
   // ---------------------------------------------------------------- the Allied left before the shock
   // Bijleveld's and Rogers' guns are withdrawn as the columns come on; Bylandt fires and breaks
   b.hold(BIJLEVELD, '13:42', { state: 'marching', src: sib });
-  b.kf(BIJLEVELD, '13:48', { pos: [3200, 1330], facing: 170, state: 'wavering', men: 190, morale: 35, waypoints: [[2838, 1630], [2838, 1380]], confidence: REC, src: sib, note: "Swept away by Bylandt's retreat; the gunners join the flight" });
+  b.kf(BIJLEVELD, '13:43', { pos: [2850, 1630], facing: 170, confidence: ESTIMATED, src: sib });
+  b.kf(BIJLEVELD, '13:43:30', { facing: 90, confidence: ESTIMATED, src: sib });
+  b.kf(BIJLEVELD, '13:45', { pos: [2850, 1300], facing: 90, confidence: ESTIMATED, src: sib });
+  b.kf(BIJLEVELD, '13:48', { pos: [3200, 1300], facing: 90, state: 'wavering', men: 190, morale: 35, confidence: REC, src: sib, note: "Swept away by Bylandt's retreat; the gunners join the flight" });
+  b.kf(BIJLEVELD, '13:48:30', { facing: 170, confidence: ESTIMATED, src: sib });
   b.kf(BIJLEVELD, '14:20', { state: 'holding', morale: 45, confidence: ESTIMATED, src: sib });
   b.hold(ROGERS, '13:37', { state: 'marching', src: sib });
-  b.kf(ROGERS, '13:42', { pos: [2720, 1470], facing: 170, state: 'holding', waypoints: [[2832, 1668], [2832, 1470]], confidence: ESTIMATED, src: sib, note: 'Withdrawn behind the infantry as the columns close (estimated)' });
-  b.hold(ROGERS, '14:34', { src: sib });
-  b.kf(ROGERS, '14:42', { pos: [2660, 1668], facing: 170, state: 'engaged', waypoints: [[2832, 1470], [2832, 1668]], confidence: ESTIMATED, src: sib });
+  b.kf(ROGERS, '13:39', { pos: [2832, 1655], facing: 170, confidence: ESTIMATED, src: sib });
+  b.kf(ROGERS, '13:39:30', { facing: 90, confidence: ESTIMATED, src: sib });
+  b.kf(ROGERS, '13:41', { pos: [2832, 1470], facing: 90, confidence: ESTIMATED, src: sib });
+  b.kf(ROGERS, '13:42', { pos: [2720, 1470], facing: 90, state: 'holding', confidence: ESTIMATED, src: sib, note: 'Withdrawn behind the infantry as the columns close (estimated)' });
+  b.kf(ROGERS, '13:42:30', { facing: 170, confidence: ESTIMATED, src: sib });
+  b.hold(ROGERS, '14:33', { src: sib });
+  b.kf(ROGERS, '14:34', { pos: [2760, 1470], facing: 170, state: 'marching', confidence: ESTIMATED, src: sib });
+  b.kf(ROGERS, '14:34:30', { facing: 90, confidence: ESTIMATED, src: sib });
+  b.kf(ROGERS, '14:38', { pos: [2832, 1668], facing: 90, waypoints: [[2832, 1470]], confidence: ESTIMATED, src: sib });
+  b.kf(ROGERS, '14:38:30', { facing: 170, confidence: ESTIMATED, src: sib });
+  b.kf(ROGERS, '14:42', { pos: [2660, 1668], facing: 170, state: 'engaged', confidence: ESTIMATED, src: sib, note: 'Back in its position in front of Kempt (estimated)' });
   b.hold(BYLANDT, '13:46', { src: sib });
   b.kf(BYLANDT, '13:47', { state: 'engaged', men: 2400, confidence: REC, src: sib, note: 'Opens fire, with little effect, as the skirmishers come on' });
   b.kf(BYLANDT, '13:49', { state: 'wavering', men: 2360, morale: 30, confidence: REC, src: sib });
-  b.kf(BYLANDT, '13:50', { pos: [2838, 1695], facing: 0, formation: 'column', state: 'routed', men: 2300, morale: 15, confidence: DOC, src: sib, note: "Siborne: a hurried retreat, collective and simultaneous, through the British line and over the ridge. (Modern research, e.g. de Wit, puts the brigade behind the hedge by now and its retreat as less general.)" });
+  b.hold(BYLANDT, '13:49:45', { src: sib });
+  b.kf(BYLANDT, '13:50', { pos: [2838, 1695], facing: 0, formation: 'column', state: 'routed', men: 2300, morale: 15, confidence: REC, src: sib, note: "Siborne: a hurried retreat, collective and simultaneous, through the British line and over the ridge. (Modern research, e.g. de Wit, puts the brigade behind the hedge by now and its retreat as less general.)" });
   b.kf(BYLANDT, '13:53', { pos: [2838, 1380], facing: 0, men: 2150, confidence: REC, src: sib });
   b.kf(BYLANDT, '13:55', { pos: [3050, 1250], facing: 60, men: 1900, waypoints: [[2860, 1310]], confidence: REC, src: sib });
   b.kf(BYLANDT, '13:58', { facing: 180, state: 'rallying', men: 1850, morale: 20, confidence: REC, src: sib, note: 'Behind the main ridge; kept there as a reserve for the rest of the day' });
@@ -206,11 +221,12 @@ export function phase2(w: Waterloo): void {
   // ---------------------------------------------------------------- the Union Brigade
   // through the interval between Kempt and Pack, then into the columns
   b.hold(UNION, '13:53', { src: sib });
-  b.kf(UNION, '13:54', { facing: 90, formation: 'column', state: 'marching', confidence: REC, src: sib, note: 'Ponsonby wheels his brigade into the interval on Kempt\'s left' });
+  b.kf(UNION, '13:54', { formation: 'column', state: 'marching', confidence: REC, src: sib, note: 'Ponsonby wheels his brigade into the interval on Kempt\'s left' });
+  b.kf(UNION, '13:55', { pos: [2720, 1295], facing: 90, confidence: REC, src: sib });
   b.kf(UNION, '13:56', { pos: [2838, 1300], facing: 180, confidence: REC, src: sib });
-  b.kf(UNION, '13:58', { pos: [2838, 1555], facing: 180, state: 'engaged', confidence: REC, src: sib });
-  melee(UNION, '13:59', [2842, 1655], [DONZ1, MARC_LEAD, BOURGEOIS], { confidence: DOC, note: 'The Union Brigade charges: Royals on the right, Inniskillings in the centre, Greys on the left' });
-  melee(DONZ1, '13:59', [2845, 1725], [UNION], { confidence: DOC });
+  b.kf(UNION, '13:58', { pos: [2838, 1530], facing: 180, state: 'engaged', confidence: REC, src: sib });
+  melee(UNION, '13:58:15', [2842, 1655], [DONZ1, MARC_LEAD, BOURGEOIS], { confidence: DOC, note: 'The Union Brigade charges: Royals on the right, Inniskillings in the centre, Greys on the left' });
+  melee(DONZ1, '13:58:15', [2845, 1725], [UNION], { confidence: DOC });
   melee(MARC_LEAD, '13:59', [3010, 1635], [PACK, UNION], { confidence: DOC });
   melee(BOURGEOIS, '14:00', [2640, 1740], [KEMPT, UNION], { men: 1500, confidence: DOC, note: 'Eagle of the 105e taken by Capt. Clark and Cpl Stiles of the Royals' });
   melee(UNION, '14:02', [2870, 1740], [DONZ1, MARC_LEAD, BOURGEOIS], { men: 1290 });
@@ -221,7 +237,7 @@ export function phase2(w: Waterloo): void {
   // the Greys and Inniskillings on into the supporting columns
   melee(UNION, '14:05', [2960, 1850], [MARC_SUP, DONZ2, MARC_LEAD, DONZ1], { men: 1240 });
   melee(MARC_SUP, '14:05', [3160, 1900], [UNION], { confidence: DOC, note: 'The supporting column sinks under the charge: hundreds surrender' });
-  melee(DONZ2, '14:05', [2890, 1990], [UNION], { confidence: REC });
+  melee(DONZ2, '14:05', [2800, 2000], [UNION], { confidence: REC });
   melee(MARC_LEAD, '14:05', [3060, 1820], [UNION], { men: 1150, state: 'melee' });
   melee(DONZ1, '14:05', [2960, 1930], [UNION], { men: 2050 });
   melee(UNION, '14:08', [3080, 1990], [MARC_SUP, DONZ2, MARC_LEAD, DONZ1], { men: 1200 });
@@ -233,8 +249,8 @@ export function phase2(w: Waterloo): void {
   melee(UNION, '14:10', [3300, 2090], [MARC_SUP], { men: 1170 });
   melee(MARC_SUP, '14:10', [3330, 2110], [UNION], { men: 1350 });
   b.kf(UNION, '14:11', { pos: [3380, 2140], facing: 160, state: 'engaged', men: 1150, confidence: REC, src: sib, note: 'No support at hand: Uxbridge sounds the rally in vain' });
-  melee(UNION, '14:12', [3440, 2195], GUNS_HIT, { men: 1130, confidence: DOC, note: 'The Greys and many of the Royals and Inniskillings dash in among the batteries and ride along the line of guns, sabring gunners and horses' });
-  for (const id of GUNS_HIT) melee(id, '14:12', b.last(id)!.pos as Vec, [UNION], { confidence: REC, src: sa, note: id === GUNS_HIT[0] ? 'Which batteries were overrun is not recorded; these two stand where the Greys struck' : undefined });
+  melee(UNION, '14:11:30', [3440, 2195], GUNS_HIT, { men: 1130, confidence: DOC, note: 'The Greys and many of the Royals and Inniskillings dash in among the batteries and ride along the line of guns, sabring gunners and horses' });
+  for (const id of GUNS_HIT) melee(id, '14:11:30', b.last(id)!.pos as Vec, [UNION], { confidence: REC, src: sa, note: id === GUNS_HIT[0] ? 'Which batteries were overrun is not recorded; these two stand where the Greys struck' : undefined });
   melee(UNION, '14:16', [3450, 2190], GUNS_HIT, { men: 1080 });
   for (const id of GUNS_HIT) {
     melee(id, '14:16', b.last(id)!.pos as Vec, [UNION], { men: 110, morale: 30 });
@@ -250,7 +266,7 @@ export function phase2(w: Waterloo): void {
   melee(FARINE, '14:17', [3510, 2140], [UNION], { confidence: REC, src: sa });
   melee(UNION, '14:17', [3440, 2165], [FARINE], { men: 1020, src: sa, note: 'Horses blown, the brigade falls back' });
   b.hold(LANCERS, '14:06', { src: sib });
-  b.kf(LANCERS, '14:07', { facing: 270, formation: 'column', state: 'marching', confidence: ESTIMATED, src: sib });
+  b.kf(LANCERS, '14:07', { formation: 'column', state: 'marching', confidence: ESTIMATED, src: sib });
   b.kf(LANCERS, '14:17', { pos: [3780, 1990], facing: 285, waypoints: [[4220, 2290], [4180, 2100]], confidence: REC, src: sib, note: "Jacquinot's lancers move down obliquely from the French right" });
   melee(LANCERS, '14:19', [3460, 2080], [UNION], { confidence: DOC });
   melee(UNION, '14:19', [3380, 2110], [LANCERS, FARINE], { men: 960 });
@@ -276,8 +292,8 @@ export function phase2(w: Waterloo): void {
   b.hold(VANDELEUR, '14:08', { state: 'marching', src: sib });
   b.kf(VANDELEUR, '14:15', { pos: [3530, 1650], facing: 200, waypoints: [[3530, 1420]], confidence: REC, src: sib, note: "Vandeleur comes forward in open column of divisions past Best's brigade" });
   b.kf(VANDELEUR, '14:18', { pos: [3410, 1720], facing: 240, state: 'engaged', confidence: REC, src: sib });
-  melee(VANDELEUR, '14:19', [3300, 1790], [DUR_L], { confidence: DOC, note: 'The 12th Light Dragoons charge through the last intact column (Durutte) and onto the lancers\' flank' });
-  melee(DUR_L, '14:19', [3270, 1805], [VANDELEUR], { confidence: DOC });
+  melee(VANDELEUR, '14:18:15', [3300, 1790], [DUR_L], { confidence: DOC, note: 'The 12th Light Dragoons charge through the last intact column (Durutte) and onto the lancers\' flank' });
+  melee(DUR_L, '14:18:15', [3270, 1805], [VANDELEUR], { confidence: DOC });
   melee(VANDELEUR, '14:21', [3270, 1830], [DUR_L], { men: 1230 });
   melee(DUR_L, '14:21', [3280, 1850], [VANDELEUR], { men: 1750 });
   melee(VANDELEUR, '14:22', [3210, 1900], [LANCERS], { men: 1220, note: 'The 16th, with Vandeleur at their head, charge the lancers in front; Lt-Col Frederick Ponsonby falls' });
@@ -294,19 +310,21 @@ export function phase2(w: Waterloo): void {
   // [id, routed from, interval, time at the interval, re-forming slot, men re-formed]
   const back: [string, string, number, string, Vec, number][] = [
     [BOURGEOIS, '14:02', 0, '14:12', behindGb(GB_GAPS[0]!, 150), 1000],
-    [DONZ2, '14:09', 0, '14:20', behindGb(GB_GAPS[1]!, 262), 1600],
-    [DONZ1, '14:09', 1, '14:15', behindGb(GB_GAPS[1]!, 140), 1700],
-    [MARC_LEAD, '14:09', 1, '14:23', behindGb(GB_GAPS[2]!, 140), 900],
+    // first through an interval goes to the rear slot behind it, the second to the front slot
+    [DONZ1, '14:09', 1, '14:15', behindGb(GB_GAPS[1]!, 262), 1700],
+    [DONZ2, '14:09', 1, '14:24', behindGb(GB_GAPS[1]!, 140), 1600],
+    [MARC_LEAD, '14:09', 2, '14:23', behindGb(GB_GAPS[2]!, 140), 900],
     [MARC_SUP, '14:11', 2, '14:16', behindGb(GB_GAPS[2]!, 255), 1200],
     [DUR_L, '14:23', 3, '14:31', behindGb(GB_GAPS[3]!, 150), 1500],
   ];
   for (const [id, t0, gi, t1, slot, men] of back) {
     const m1 = b.minutes(t1);
     if (b.last(id)!.state !== 'routed') b.kf(id, t0, { facing: 165, formation: 'column', state: 'routed', morale: 10, confidence: REC, src: sib, note: id === BOURGEOIS ? undefined : 'Broken; streaming back across the valley, leaving many prisoners' });
-    b.kfAt(id, m1 - 2, { pos: gap(gi, -150), facing: 170, state: 'rallying', confidence: REC, src: sib });
+    b.kfAt(id, m1 - 4, { pos: gap(gi, -220), facing: 170, state: 'rallying', confidence: REC, src: sib });
     b.kfAt(id, m1, { pos: gap(gi, -60), facing: 170, confidence: ESTIMATED, src: sib });
     b.kfAt(id, m1 + 3, { pos: gap(gi, 60), facing: 175, confidence: ESTIMATED, src: sib });
-    b.kfAt(id, m1 + 9, { pos: slot, facing: 350, men, morale: 25, confidence: REC, src: sib, note: id === DONZ1 ? 'The retiring crowds disappear behind the foremost ridge to collect and re-form' : undefined });
+    b.kfAt(id, m1 + 6, { pos: gap(gi, 130), facing: 175, confidence: ESTIMATED, src: sib });
+    b.kfAt(id, m1 + 10, { pos: slot, facing: 350, men, morale: 25, confidence: REC, src: sib, note: id === DONZ1 ? 'The retiring crowds disappear behind the foremost ridge to collect and re-form' : undefined });
     b.hold(id, '14:55', { state: 'holding', morale: 35, src: sib });
   }
   // Quiot gives up the orchard as the attack collapses
@@ -337,7 +355,7 @@ function events(w: Waterloo): void {
   const sib = src('siborne');
   const sa = src('sibAdkin');
   b.event('13:35', "D'Erlon's four divisions advance through the intervals of the Grand Battery, more than 16,000 men in heavy columns, to shouts of \"Vive l'Empereur!\". Bachelu's division moves up to the height by the chaussée in reserve.", ['fr-i-corps', 'fr-ii-5div'], 'documented', sib);
-  b.event('13:45', "Quiot's brigade attacks the orchard of La Haye Sainte; after a stiff fight Major Baring falls back on the buildings.", [QUIOT, BARING], 'documented', sib);
+  b.event('13:45', "Quiot's brigade attacks the orchard of La Haye Sainte; after a stiff fight (to about 13:52) Major Baring's orchard companies fall back on the buildings.", [QUIOT, BARING], 'documented', sib);
   b.event('13:50', "Bylandt's Dutch-Belgian brigade, deployed on the exterior slope, fires a ragged volley and breaks, streaming back through the British line and over the ridge (Siborne; modern research has the brigade already behind the hedge and the flight less general).", [BYLANDT, BIJLEVELD], 'documented', sib);
   b.event('13:54', "Dubois' and Travers' cuirassiers ride down the KGL skirmishers and the Lüneburg battalion sent to reinforce La Haye Sainte; Lt-Col Klencke is wounded and the battalion all but destroyed.", [DUBOIS, TRAVERS, KGL_DET, KIELMANSEGGE], 'documented', sib);
   b.event('13:58', "Picton launches Kempt's brigade at the hedge: a volley into the deploying column, then the bayonet charge. Sir Thomas Picton is shot through the head and killed.", [KEMPT, BOURGEOIS], 'documented', sib);
@@ -353,6 +371,6 @@ function events(w: Waterloo): void {
   b.event('14:22', "Major-General Sir William Ponsonby, his horse stuck in a ploughed field, is caught and killed by the lancers.", [UNION, LANCERS], 'documented', sib);
   b.event('14:19', "Vandeleur's light dragoons come down to cover the retreat: the 12th charge through Durutte's column and into the lancers' flank, the 16th charge them in front. Lt-Col Frederick Ponsonby is left for dead.", [VANDELEUR, DUR_L, LANCERS], 'documented', sib);
   b.event('14:20', "Lambert's brigade comes up in column behind the Fifth Division, left of the chaussée.", [LAMBERT], 'documented', sib);
-  b.event('14:40', "The attack has failed: about 3,000 prisoners and two eagles taken, thirty to forty guns out of action. The Union Brigade has lost about half its strength. The British cavalry re-forms on the ridge; Pack and Best close up on Kempt.", [UNION, HOUSEHOLD, VANDELEUR, PACK, 'br-6div-4hanbde', KEMPT], 'documented', sib);
+  b.event('14:40', "The attack has failed: about 3,000 prisoners and two eagles taken; Siborne has thirty to forty guns put out of action, of which only the two batteries struck are shown in melee here. The Union Brigade has lost about half its strength. The British cavalry re-forms on the ridge; Pack and Best close up on Kempt.", [UNION, HOUSEHOLD, VANDELEUR, PACK, 'br-6div-4hanbde', KEMPT], 'documented', sib);
   b.event('14:45', "D'Erlon's broken divisions re-form behind the Grand Battery.", ['fr-i-corps'], 'documented', sib);
 }

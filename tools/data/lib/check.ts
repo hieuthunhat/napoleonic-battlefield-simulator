@@ -8,12 +8,20 @@ import { MEN_PER_FIGURE } from './layout';
 
 /** Half a file: a box round a unit's figures, so one-rank lines still have an inside. */
 const BOX_MARGIN = 3;
+/** Friends sharing a melee enemy are exempt only if each has a figure within this distance of one of its figures. */
+export const SHARED_MELEE_RANGE = 100;
+/** Sub-step (battle-minutes) used over any interval in which cavalry is moving, engaged or in melee. */
+export const CAVALRY_STEP_MIN = 0.25;
+/** Cavalry states that make an interval worth sampling finely (surging waves, charges, pursuits). */
+const CAV_ACTIVE = new Set(['marching', 'engaged', 'melee', 'wavering', 'routed', 'rallying']);
 
 interface Box {
   id: string;
   side: string;
   rx: number; ry: number; fx: number; fy: number;
   umin: number; umax: number; vmin: number; vmax: number;
+  /** world-space bounds of the figures (plus margin), for a cheap reject */
+  x0: number; y0: number; x1: number; y1: number;
 }
 
 function inPoly(pts: [number, number][], x: number, y: number): boolean {
@@ -24,6 +32,22 @@ function inPoly(pts: [number, number][], x: number, y: number): boolean {
     if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
   }
   return inside;
+}
+
+/** A friendly pair let off by the shared-melee exemption (for --verbose logging). */
+export interface SharedMeleeExemption {
+  a: string;
+  b: string;
+  enemy: string;
+  first: string;
+  samples: number;
+}
+
+export interface SanityOptions {
+  /** finer step over intervals with active cavalry (default CAVALRY_STEP_MIN; set equal to stepM to disable) */
+  cavalryStepM?: number;
+  /** collects friendly pairs exempted because they fight a common enemy close by */
+  exempted?: SharedMeleeExemption[];
 }
 
 export interface SanityIssue {
@@ -41,10 +65,16 @@ export interface SanityIssue {
  * leaf's oriented box (friendly or enemy) and figures inside buildings or walls. Exempt, as in the renderer's
  * resolveOverlap: the two sides of a melee pair (`meleeWith`, either direction, a parent standing for its
  * leaves). Also exempt: two friendly leaves in melee with a common enemy at that moment (intermixed in the
- * same melee) — the renderer never separates friends, so this only relaxes the data check.
- * Samples every `stepM` battle-minutes over [fromM, toM].
+ * same melee) — but only when both have figures within SHARED_MELEE_RANGE of that enemy's figures; the
+ * renderer never separates friends, so this only relaxes the data check.
+ * Samples every `stepM` battle-minutes over [fromM, toM]. Over any step interval in which some cavalry leaf is
+ * on the move or fighting at either end, it also samples every `cavalryStepM`; those extra samples look only at
+ * pairs involving such a cavalry leaf (and its obstacle hits): charges and waves surge between keyframes.
  */
-export function sanityCheck(data: BattleData, obstacles: Obstacles, fromM: number, toM: number, stepM = 5): SanityIssue[] {
+export function sanityCheck(
+  data: BattleData, obstacles: Obstacles, fromM: number, toM: number, stepM = 5, opts: SanityOptions = {},
+): SanityIssue[] {
+  const fine = opts.cavalryStepM ?? CAVALRY_STEP_MIN;
   const flat = flattenOob(data.oob);
   const leaves = [...flat].filter(([, e]) => !e.node.children?.length).map(([id, e]) => [id, e.node] as [string, OobNode]);
   const src = new TrackSource(data);
@@ -64,7 +94,32 @@ export function sanityCheck(data: BattleData, obstacles: Obstacles, fromM: numbe
     return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)] as const;
   });
 
+  const cavalry = leaves.filter(([, n]) => n.arm === 'cavalry').map(([id]) => id);
+  const activeCav = (m: number): Set<string> => {
+    const at = src.at(m);
+    return new Set(cavalry.filter((id) => {
+      const s = at.get(id);
+      return !!s && CAV_ACTIVE.has(s.state);
+    }));
+  };
+  /** sample times; `only` = the cavalry leaves a sub-step sample is restricted to */
+  const times: { m: number; only?: Set<string> }[] = [];
   for (let m = fromM; m <= toM + 1e-9; m += stepM) {
+    times.push({ m });
+    const next = m + stepM;
+    if (fine < stepM && next <= toM + 1e-9) {
+      const only = new Set([...activeCav(m), ...activeCav(next)]);
+      if (only.size) for (let k = 1; k * fine < stepM - 1e-9; k++) times.push({ m: m + k * fine, only });
+    }
+  }
+  const exempt = new Map<string, SharedMeleeExemption>();
+  const near = (fa: Figure[], fb: Figure[]): boolean => {
+    const r2 = SHARED_MELEE_RANGE * SHARED_MELEE_RANGE;
+    for (const p of fa) for (const q of fb) if ((p.x - q.x) ** 2 + (p.y - q.y) ** 2 <= r2) return true;
+    return false;
+  };
+
+  for (const { m, only } of times) {
     const snaps = src.at(m);
     const figsBy = new Map<string, Figure[]>();
     const melee = new Set<string>();
@@ -103,8 +158,11 @@ export function sanityCheck(data: BattleData, obstacles: Obstacles, fromM: numbe
         id, side: flat.get(id)!.node.side,
         rx: Math.cos(a), ry: Math.sin(a), fx: Math.sin(a), fy: -Math.cos(a),
         umin: Infinity, umax: -Infinity, vmin: Infinity, vmax: -Infinity,
+        x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity,
       };
       for (const f of figs) {
+        b.x0 = Math.min(b.x0, f.x - BOX_MARGIN); b.x1 = Math.max(b.x1, f.x + BOX_MARGIN);
+        b.y0 = Math.min(b.y0, f.y - BOX_MARGIN); b.y1 = Math.max(b.y1, f.y + BOX_MARGIN);
         const u = f.x * b.rx + f.y * b.ry;
         const v = f.x * b.fx + f.y * b.fy;
         b.umin = Math.min(b.umin, u); b.umax = Math.max(b.umax, u);
@@ -113,23 +171,39 @@ export function sanityCheck(data: BattleData, obstacles: Obstacles, fromM: numbe
       b.umin -= BOX_MARGIN; b.umax += BOX_MARGIN; b.vmin -= BOX_MARGIN; b.vmax += BOX_MARGIN;
       boxes.push(b);
     }
+    const boxById = new Map(boxes.map((b) => [b.id, b]));
     for (const [id, figs] of figsBy) {
       const side = flat.get(id)!.node.side;
       const garrison = snaps.get(id)!.formation === 'garrison';
       let inObst = 0;
-      for (const f of figs) {
+      if (!only || only.has(id)) for (const f of figs) {
         for (let i = 0; i < polys.length; i++) {
           const bb = polyBox[i]!;
           if (f.x < bb[0] || f.x > bb[2] || f.y < bb[1] || f.y > bb[3]) continue;
           if (inPoly(polys[i]!, f.x, f.y)) { inObst++; break; }
         }
       }
-      if (inObst >= (garrison ? 4 : 2)) note('obstacle', id, garrison ? 'garrison' : undefined, m, inObst);
+      if (inObst >= (garrison ? 4 : 2) && (!only || only.has(id))) note('obstacle', id, garrison ? 'garrison' : undefined, m, inObst);
       const myFoes = foes.get(id);
+      const mine = boxById.get(id)!;
       for (const b of boxes) {
+        if (b.x0 > mine.x1 || b.x1 < mine.x0 || b.y0 > mine.y1 || b.y1 < mine.y0) continue;
+        if (only && !only.has(id) && !only.has(b.id)) continue;
         if (b.id === id || melee.has(meleeKey(id, b.id))) continue;
-        // friends fighting the same enemy are intermixed in that melee: not an overlap
-        if (b.side === side && myFoes && [...myFoes].some((f) => foes.get(b.id)?.has(f))) continue;
+        // friends fighting the same enemy, both close to it, are intermixed in that melee: not an overlap
+        if (b.side === side && myFoes) {
+          const other = figsBy.get(b.id)!;
+          const shared = [...myFoes].find((f) => foes.get(b.id)?.has(f) && figsBy.has(f) && near(figs, figsBy.get(f)!) && near(other, figsBy.get(f)!));
+          if (shared) {
+            if (opts.exempted) {
+              const key = [id, b.id].sort().join('|') + '|' + shared;
+              const e = exempt.get(key);
+              if (e) e.samples++;
+              else exempt.set(key, { a: id, b: b.id, enemy: shared, first: clockText(data.meta, m), samples: 1 });
+            }
+            continue;
+          }
+        }
         let c = 0;
         for (const f of figs) {
           const u = f.x * b.rx + f.y * b.ry;
@@ -140,5 +214,6 @@ export function sanityCheck(data: BattleData, obstacles: Obstacles, fromM: numbe
       }
     }
   }
+  if (opts.exempted) opts.exempted.push(...exempt.values());
   return [...issues.values()];
 }

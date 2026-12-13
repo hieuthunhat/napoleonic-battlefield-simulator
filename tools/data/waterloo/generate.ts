@@ -15,7 +15,7 @@ import { pathToFileURL } from 'node:url';
 import type { BattleEvent, Tracks } from '../../../src/data/schema';
 import { flattenOob } from '../../../src/data/validate';
 import { TrackSource } from '../../../src/sim/track';
-import { sanityCheck, type SanityIssue } from '../lib/check';
+import { CAVALRY_STEP_MIN, sanityCheck, type SanityIssue, type SharedMeleeExemption } from '../lib/check';
 import { BATTLE_DIR, loadInputs, Waterloo, type Inputs } from './common';
 import { phase1, PHASE1_ROLLUPS } from './phase1';
 import { phase2 } from './phase2';
@@ -36,17 +36,21 @@ export function generate(inp: Inputs = loadInputs()): { tracks: Tracks; events: 
 
 const toJsonText = (v: unknown): string => `${JSON.stringify(v, null, 2)}\n`;
 
-/** Sanity-check sampling step (battle-minutes): every minute, so short pass-throughs are caught. */
+/**
+ * Sanity-check sampling step (battle-minutes): every minute, so short pass-throughs are caught, and every
+ * CAVALRY_STEP_MIN over any minute in which cavalry is moving or fighting (sub-minute surges into a box).
+ */
 export const CHECK_STEP_MIN = 1;
 
 /** Overlap / obstacle issues over the phases written so far (empty when clean). */
-export function checkGenerated(inp: Inputs, out: ReturnType<typeof generate>): SanityIssue[] {
+export function checkGenerated(inp: Inputs, out: ReturnType<typeof generate>, exempted?: SharedMeleeExemption[]): SanityIssue[] {
   const end = out.w.b.minutes(PHASES[PHASES.length - 1]!.end);
-  return sanityCheck({ meta: inp.meta, oob: inp.oob, tracks: out.tracks, events: out.events }, inp.obstacles, 0, end, CHECK_STEP_MIN);
+  return sanityCheck({ meta: inp.meta, oob: inp.oob, tracks: out.tracks, events: out.events }, inp.obstacles, 0, end, CHECK_STEP_MIN, { exempted });
 }
 
 function main(): void {
   const checkOnly = process.argv.includes('--check');
+  const verbose = process.argv.includes('--verbose');
   const inp = loadInputs();
   const out = generate(inp);
   const { tracks, events, w } = out;
@@ -62,11 +66,15 @@ function main(): void {
   console.log(`not on the map yet: ${off.length} leaves${off.length ? ` (${off.join(', ')})` : ''}`);
 
   let failed = false;
-  const issues = checkGenerated(inp, out);
+  const exempted: SharedMeleeExemption[] = [];
+  const issues = checkGenerated(inp, out, exempted);
+  if (verbose) {
+    for (const e of exempted) console.log(`shared-melee exempt: ${e.a} / ${e.b} (both on ${e.enemy}) from ${e.first}, ${e.samples} samples`);
+  }
   for (const i of issues.sort((a, b) => a.kind.localeCompare(b.kind) || a.a.localeCompare(b.a))) {
     console.log(`${i.kind}: ${i.a}${i.b ? ` / ${i.b}` : ''} from ${i.first}, ${i.samples} samples, up to ${i.worst} figures`);
   }
-  console.log(`sanity (every ${CHECK_STEP_MIN} min): ${issues.length} issues`);
+  console.log(`sanity (every ${CHECK_STEP_MIN} min, ${CAVALRY_STEP_MIN} min with cavalry active): ${issues.length} issues, ${exempted.length} shared-melee exemptions${verbose ? '' : ' (--verbose lists them)'}`);
   if (issues.length) failed = true;
 
   const files: [string, string][] = [['tracks.json', toJsonText(tracks)], ['events.json', toJsonText(events)]];
