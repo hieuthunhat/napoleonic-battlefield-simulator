@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { parseLocalIso } from './isoTime';
 
 export const ARMS = ['infantry', 'cavalry', 'artillery'] as const;
 export const CONFIDENCES = ['documented', 'reconstructed', 'estimated'] as const;
@@ -25,6 +26,22 @@ export type Confidence = z.infer<typeof ConfidenceSchema>;
 export type UnitState = z.infer<typeof UnitStateSchema>;
 export type Formation = z.infer<typeof FormationSchema>;
 
+const ISO_LOCAL_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?$/;
+
+/** Timezone-naive ISO local date-time, e.g. "1815-06-18T11:00". */
+export const IsoLocalSchema = z.string().refine(
+  (v) => {
+    if (!ISO_LOCAL_RE.test(v)) return false;
+    try {
+      parseLocalIso(v);
+      return true;
+    } catch {
+      return false;
+    }
+  },
+  { message: 'Expected ISO local date-time like 1815-06-18T11:00' },
+);
+
 const Vec2 = z.tuple([z.number(), z.number()]);
 
 export const SourceSchema = z.object({
@@ -40,10 +57,10 @@ export const BattleMetaSchema = z.object({
   date: z.string(),
   belligerents: z.array(z.object({ id: z.string().min(1), name: z.string(), colour: z.string() })),
   /** ISO local time */
-  start: z.string(),
-  end: z.string(),
+  start: IsoLocalSchema,
+  end: IsoLocalSchema,
   /** Active periods; nights are gaps between segments. */
-  segments: z.array(z.object({ start: z.string(), end: z.string() })).min(1),
+  segments: z.array(z.object({ start: IsoLocalSchema, end: IsoLocalSchema })).min(1),
   extent: z.object({
     widthM: z.number().positive(),
     heightM: z.number().positive(),
@@ -87,7 +104,7 @@ export const OobNodeSchema: z.ZodType<OobNode> = z.lazy(() =>
 
 export const KeyframeSchema = z
   .object({
-    t: z.string(),
+    t: IsoLocalSchema,
     pos: Vec2,
     /** degrees, 0 = north, clockwise */
     facing: z.number(),
@@ -117,7 +134,7 @@ export const TracksSchema = z.record(z.string(), z.array(KeyframeSchema));
 export type Tracks = z.infer<typeof TracksSchema>;
 
 export const EventSchema = z.object({
-  t: z.string(),
+  t: IsoLocalSchema,
   text: z.string(),
   units: z.array(z.string()),
   confidence: ConfidenceSchema,

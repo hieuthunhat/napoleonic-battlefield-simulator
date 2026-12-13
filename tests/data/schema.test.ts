@@ -35,3 +35,22 @@ describe('BattleDataSchema', () => {
     expect(BattleDataSchema.safeParse(d).success).toBe(false);
   });
 });
+
+describe('ISO time validation', () => {
+  it('rejects a malformed keyframe t with its path', () => {
+    const d = minimal();
+    d.tracks['bde-1'][0].t = '11:0';
+    const r = BattleDataSchema.safeParse(d);
+    expect(r.success).toBe(false);
+    if (!r.success) expect(r.error.issues.some((i) => i.path.join('.') === 'tracks.bde-1.0.t')).toBe(true);
+  });
+
+  it('rejects a malformed meta.start and event t', () => {
+    const d = minimal();
+    d.meta.start = 'yesterday';
+    d.events[0].t = '1815-13-45T99:00';
+    const paths = (BattleDataSchema.safeParse(d) as any).error.issues.map((i: any) => i.path.join('.'));
+    expect(paths).toContain('meta.start');
+    expect(paths).toContain('events.0.t');
+  });
+});

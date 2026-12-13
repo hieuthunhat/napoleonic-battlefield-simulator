@@ -43,7 +43,20 @@ function segmentIndex(d: BattleData, ms: number): number {
   return d.meta.segments.findIndex((s) => ms >= parseLocalIso(s.start) && ms <= parseLocalIso(s.end));
 }
 
+function checkDuplicateIds(oob: OobNode[], issues: Issues): void {
+  const seen = new Set<string>();
+  const walk = (nodes: OobNode[]) => {
+    for (const n of nodes) {
+      if (seen.has(n.id)) err(issues, `oob.${n.id}`, `duplicate OOB id '${n.id}'`);
+      seen.add(n.id);
+      if (n.children) walk(n.children);
+    }
+  };
+  walk(oob);
+}
+
 function checkOob(d: BattleData, issues: Issues): void {
+  checkDuplicateIds(d.oob, issues);
   for (const [id, { node }] of flattenOob(d.oob)) {
     const sum = (node.children ?? []).reduce((a, c) => a + c.men, 0);
     if (node.children?.length && sum > node.men * CHILD_SUM_TOLERANCE) {

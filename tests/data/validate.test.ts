@@ -88,3 +88,11 @@ describe('flattenOob', () => {
     expect(m.get('bde-1')).toMatchObject({ parentId: 'army-fr', depth: 1 });
   });
 });
+
+describe('duplicate OOB ids', () => {
+  it('error: duplicate id', () => {
+    const d = base();
+    d.oob[0].children!.push({ ...d.oob[0].children![0] });
+    expect(msgs(d, 'error').some((i) => /duplicate/.test(i.message))).toBe(true);
+  });
+});
