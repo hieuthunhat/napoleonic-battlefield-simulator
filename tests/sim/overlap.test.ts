@@ -62,15 +62,38 @@ describe('resolveOverlap', () => {
   });
 
   it('boxes are oriented in the unit frame, not world axis-aligned', () => {
-    // Line facing east (90deg), width along y. A world AABB of a diagonal line would be huge;
-    // here the line is axis-aligned in its own frame, so a point 20 m off to the side is outside.
+    // Diagonal line facing 45 deg (forward = NE, right = SE), 60 m wide along its right axis.
+    const k = Math.SQRT1_2;
     const line: Figure[] = [];
-    for (let i = 0; i < 10; i++) line.push(fig('ln', i, 500, 500 + i * 7.5));
-    const u = new Map<string, UnitInfo>([['ln', info('B', 'infantry', 90)], ['cav', info('A', 'cavalry', 0)]]);
-    const probe = fig('cav', 0, 530, 520);
-    const out = resolveOverlap([...line, probe], u, none, new Set());
-    const c = out.find((f) => f.unitId === 'cav')!;
-    expect([c.x, c.y]).toEqual([530, 520]);
+    for (let i = 0; i <= 8; i++) line.push(fig('ln', i, 500 + i * 7.5 * k, 500 + i * 7.5 * k));
+    const u = new Map<string, UnitInfo>([['ln', info('B', 'infantry', Math.PI / 4)], ['cav', info('A', 'cavalry', 0)]]);
+    // (540,500) lies inside the world AABB of the line but ~28 m off the oriented box.
+    const outside = fig('cav', 0, 540, 500);
+    // (521,521) lies on the line axis, inside the oriented box.
+    const inside = fig('cav', 1, 521, 521);
+    const out = resolveOverlap([...line, outside, inside], u, none, new Set());
+    const o = out.find((f) => f.unitId === 'cav' && f.idx === 0)!;
+    const i = out.find((f) => f.unitId === 'cav' && f.idx === 1)!;
+    expect([o.x, o.y]).toEqual([540, 500]);
+    expect([i.x, i.y]).not.toEqual([521, 521]);
+    expect(i.x).toBeCloseTo(521, 6);
+    expect(i.y).toBeGreaterThan(521);
+  });
+
+  it('infantry is not pushed out of an enemy cavalry box', () => {
+    const cavUnit = block('cav', 100, 100, 6);
+    const inf = [fig('sq', 0, 120, 110)];
+    const u = new Map<string, UnitInfo>([['sq', info('B', 'infantry', 0)], ['cav', info('A', 'cavalry', 0)]]);
+    const out = resolveOverlap([...cavUnit, ...inf], u, none, new Set());
+    const f = out.find((q) => q.unitId === 'sq')!;
+    expect([f.x, f.y]).toEqual([120, 110]);
+  });
+
+  it('equal-rank infantry versus infantry is pushed out of the enemy box', () => {
+    const u = new Map<string, UnitInfo>([['sq', info('B', 'infantry', 0)], ['inf', info('A', 'infantry', 0)]]);
+    const out = resolveOverlap([...square, fig('inf', 0, 120, 110)], u, none, new Set());
+    const f = out.find((q) => q.unitId === 'inf')!;
+    expect(inBox(f, 95, 95, 142.5, 142.5)).toBe(false);
   });
 
   it('melee pair leaves figures mixed', () => {
@@ -149,7 +172,6 @@ describe('resolveOverlap', () => {
       resolveOverlap(figs, us, obs, melee);
       best = Math.min(best, performance.now() - t0);
     }
-    console.log(`overlap best of 5: ${best.toFixed(2)} ms`);
     expect(figs.length).toBe(8000);
     expect(best).toBeLessThan(8);
   });
