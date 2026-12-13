@@ -44,6 +44,36 @@
       "id": "osm",
       "citation": "OpenStreetMap contributors, map data © OpenStreetMap contributors, available under the Open Database Licence (ODbL), extract of 14 December 2026 (villages, the Kolocha and its tributaries, the Smolensk roads, woods, the reconstructed flèches and Shevardino redoubt, the railway for dem-fix).",
       "url": "https://www.openstreetmap.org/copyright"
+    },
+    {
+      "id": "mikaberidze-ns",
+      "citation": "Alexander Mikaberidze, The Battle of Borodino: Order of Battle of the Russian Army, The Napoleon Series, June 2007 (corps, division, brigade and regiment commanders; battalion, squadron and gun counts; army and corps totals: 1st Western Army 82,400 men and 438 guns, 2nd Western Army 41,000 men and 186 guns, excluding opolchenie; Moscow opolchenie 21,694 men and the Vereya and Volokolamsk militia 946; Smolensk opolchenie 12,530, of whom up to 2,000 were left near Mozhaisk).",
+      "url": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html"
+    },
+    {
+      "id": "mikaberidze-vovsi-ns",
+      "citation": "Alexander Mikaberidze and Eman Vovsi, The Battle of Borodino: Order of Battle of the Allied Army (the Grande Armée), The Napoleon Series, June 2007, updated July 2007 (commanders, battalion, squadron and gun counts; corps totals: Imperial Guard 19,000 men and 109 guns, I Corps ~35,000-37,000 and 156 guns, III Corps ~12,000-15,000 and 75 guns, IV Corps ~24,000 and 88 guns, V Corps ~10,000 and 50 guns, VIII Corps ~8,900 and 30 guns; documented strengths of the I and III Corps light cavalry brigades, the Italian Royal Guard and the IV Corps light cavalry).",
+      "url": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB2.html"
+    },
+    {
+      "id": "nafziger-812ica",
+      "citation": "George F. Nafziger, French Grande Armée at the Battle of Borodino, 7 September 1812, Nafziger Collection of Napoleonic Orders of Battle, file 812ICA, U.S. Army Combined Arms Research Library, Fort Leavenworth; online at The Napoleon Series (battalion and squadron counts, batteries, units detached from the main body).",
+      "url": "https://www.napoleon-series.org/nafzigger/812ICA.pdf"
+    },
+    {
+      "id": "nafziger-812icb",
+      "citation": "George F. Nafziger, Russian Order of Battle for Borodino, 5-7 September 1812 (after Larionov, Inve, Chandler and Duffy), Nafziger Collection of Napoleonic Orders of Battle, file 812ICB, U.S. Army Combined Arms Research Library, Fort Leavenworth; online at The Napoleon Series (battery composition and posts in the 2nd Western Army artillery reserve).",
+      "url": "https://www.napoleon-series.org/nafzigger/812ICB.pdf"
+    },
+    {
+      "id": "napoleonistyka-oob",
+      "citation": "Napoleonistyka, Order of Battle: Borodino 1812 (French and Russian battalion and battery counts; the 61e Ligne's losses at Shevardino), archived by the Internet Archive on 16 September 2026.",
+      "url": "https://web.archive.org/web/20260916153520/http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm"
+    },
+    {
+      "id": "wp-borodino",
+      "citation": "Wikipedia contributors, Battle of Borodino, revision 1385796157 of 15 November 2026, section Opposing forces (Russians 155,200 men and about 637 guns after Mikaberidze 2007, p. 52; about 33,000 militia; French 128,000 men and 587 guns after Riehn 1990, p. 479; Imperial Guard 18,500 men and 109 guns, uncommitted).",
+      "url": "https://en.wikipedia.org/w/index.php?title=Battle_of_Borodino&oldid=1385796157"
     }
   ]
 }
