@@ -1,1 +1,245 @@
-[]
+[
+  {
+    "t": "1812-09-07T05:30",
+    "text": "Dawn on 7 September, with mist in the valleys. Napoleon stands by the Shevardino redoubt; Kutuzov is at Gorki. The Russian line runs from Maslovo by the Kolocha past Gorki to the Kurgan battery, Semyonovskoye and the flèches, then through the Utitsa wood to Tuchkov's III Corps by the Utitsa kurgan.",
+    "units": [
+      "fr-army",
+      "ru-army"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "mikaberidze"
+    ]
+  },
+  {
+    "t": "1812-09-07T05:30",
+    "text": "Poniatowski's V Corps sets off from Yelnya along the Old Smolensk road to turn the Russian left at Utitsa; the forest road slows it badly.",
+    "units": [
+      "fr-v-corps"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "mikaberidze"
+    ]
+  },
+  {
+    "t": "1812-09-07T06:00",
+    "text": "The great batteries before Shevardino open on the flèches, some 100 guns of the Guard, I and III Corps. At 1,200 to 1,300 metres most rounds fall short and the batteries are later pushed forward.",
+    "units": [
+      "fr-iii-art",
+      "fr-guard-art-foot",
+      "fr-i-art",
+      "fr-guard-art-horse"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "mikaberidze"
+    ]
+  },
+  {
+    "t": "1812-09-07T06:00",
+    "text": "Delzons' division attacks Borodino out of the fog: the 106e Ligne leads, with the 92e in support and Huard's brigade on the left. The village is held by the Life Guard Jäger.",
+    "units": [
+      "fr-106e-1",
+      "fr-106e-2",
+      "fr-iv-13div-2bde-92e",
+      "fr-iv-13div-1bde",
+      "ru-lg-jager-1",
+      "ru-lg-jager-2"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "mikaberidze",
+      "labaume"
+    ]
+  },
+  {
+    "t": "1812-09-07T06:00",
+    "text": "Davout's first attack on the flèches: Compans' division advances along the edge of the Utitsa wood towards the southern flèche, Dessaix's division through the wood on its right.",
+    "units": [
+      "fr-57e-1",
+      "fr-57e-2",
+      "fr-57e-3",
+      "fr-57e-4",
+      "fr-57e-5",
+      "fr-85e-1"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "mikaberidze"
+    ]
+  },
+  {
+    "t": "1812-09-07T06:14",
+    "text": "Attacked from two sides in the fog, the Life Guard Jäger are driven out of Borodino with heavy loss and fall back on the Kolocha bridge.",
+    "units": [
+      "ru-lg-jager-1",
+      "ru-lg-jager-2",
+      "fr-106e-1",
+      "fr-106e-2"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "mikaberidze",
+      "labaume"
+    ]
+  },
+  {
+    "t": "1812-09-07T06:29",
+    "text": "The rear of the Jäger turns at the bridge and fights hand to hand with the 106e before crossing.",
+    "units": [
+      "ru-lg-jager-2",
+      "fr-106e-2"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "mikaberidze",
+      "labaume"
+    ]
+  },
+  {
+    "t": "1812-09-07T06:30",
+    "text": "Compans deploys his leading regiment out of the wood under canister from the flèches and is wounded.",
+    "units": [
+      "fr-57e-1"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "mikaberidze"
+    ]
+  },
+  {
+    "t": "1812-09-07T06:37",
+    "text": "Carried away by its success, the 106e crosses the Kolocha bridge in pursuit towards Gorki.",
+    "units": [
+      "fr-106e-1",
+      "fr-106e-2"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "mikaberidze",
+      "labaume"
+    ]
+  },
+  {
+    "t": "1812-09-07T06:38",
+    "text": "The 57e storms the southern flèche. Davout's horse is killed under him and the marshal is badly bruised. Vorontsov's grenadiers and the gunners fight hand to hand and throw the French out.",
+    "units": [
+      "fr-57e-1",
+      "fr-57e-2",
+      "fr-57e-3",
+      "ru-cg-12-1",
+      "ru-2wa-art-26",
+      "ru-cg-12-2"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "mikaberidze"
+    ]
+  },
+  {
+    "t": "1812-09-07T06:48",
+    "text": "The 1st Jäger and Vuich's 19th and 40th Jäger counter-attack the 106e on the Gorki bank and drive it back over the bridge with the bayonet. General Plauzonne is killed rallying his men; the 92e comes up to save the remnant.",
+    "units": [
+      "fr-106e-1",
+      "fr-106e-2",
+      "ru-iv-11div-3bde",
+      "ru-vi-24div-3bde",
+      "fr-iv-13div-2bde-92e"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "mikaberidze",
+      "labaume"
+    ]
+  },
+  {
+    "t": "1812-09-07T07:00",
+    "text": "Napoleon sends Ney's III Corps in on Davout's left. The great batteries are pushed forward to within effective range of the flèches.",
+    "units": [
+      "fr-iii-10div-1bde",
+      "fr-iii-10div-2bde",
+      "fr-iii-10div-3bde",
+      "fr-iii-art",
+      "fr-guard-art-foot",
+      "fr-i-art",
+      "fr-guard-art-horse"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "mikaberidze"
+    ]
+  },
+  {
+    "t": "1812-09-07T07:00",
+    "text": "Morand's division crosses the Kolocha below Borodino by the bridges Eugène had thrown over it, and forms opposite the Kurgan battery.",
+    "units": [
+      "fr-i-1div-1bde",
+      "fr-i-1div-2bde"
+    ],
+    "confidence": "estimated",
+    "sourceRefs": [
+      "mikaberidze"
+    ]
+  },
+  {
+    "t": "1812-09-07T07:06",
+    "text": "The sailors of the Guard Equipage burn the Borodino bridge. The French hold the village; the jäger line the right bank of the Kolocha.",
+    "units": [
+      "ru-iv-11div-3bde",
+      "ru-vi-24div-3bde"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "mikaberidze",
+      "labaume"
+    ]
+  },
+  {
+    "t": "1812-09-07T07:36",
+    "text": "Second attack: Ledru's division of Ney's corps takes the northern flèche while Compans' second line, the 61e with the 25e behind it, carries the southern one. Dessaix and then Rapp, who has taken over Compans' division, are wounded in these attacks.",
+    "units": [
+      "fr-iii-10div-3bde",
+      "fr-iii-10div-2bde",
+      "fr-61e-1",
+      "fr-61e-2",
+      "fr-61e-3"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "mikaberidze"
+    ]
+  },
+  {
+    "t": "1812-09-07T07:50",
+    "text": "Bagration throws in Neverovsky's 27th Division. In a bayonet counter-attack it retakes both flèches; the French are driven back towards the wood and the Kamenka.",
+    "units": [
+      "ru-odessa-1",
+      "ru-odessa-3",
+      "ru-vilna-1",
+      "ru-vilna-3",
+      "fr-iii-10div-3bde",
+      "fr-iii-10div-2bde",
+      "fr-61e-1",
+      "fr-61e-2",
+      "fr-61e-3"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "mikaberidze"
+    ]
+  },
+  {
+    "t": "1812-09-07T07:52",
+    "text": "The head of Poniatowski's corps emerges from the forest before Utitsa, where Shakhovsky's jäger cover Tuchkov's III Corps on the kurgan.",
+    "units": [
+      "fr-v-cav-20bde",
+      "fr-v-16div-1bde",
+      "ru-iii-3div-3bde"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "mikaberidze"
+    ]
+  }
+]

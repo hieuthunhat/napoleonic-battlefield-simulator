@@ -11,7 +11,8 @@
     "bake": "tsx tools/terrain/bake.ts",
     "fixture": "tsx tools/fixtures/makeTestBattle.ts",
     "gen:waterloo": "tsx tools/data/waterloo/generate.ts",
-    "gen:austerlitz": "tsx tools/data/austerlitz/generate.ts"
+    "gen:austerlitz": "tsx tools/data/austerlitz/generate.ts",
+    "gen:borodino": "tsx tools/data/borodino/generate.ts"
   },
   "dependencies": {
     "pixi.js": "^8.23.0",

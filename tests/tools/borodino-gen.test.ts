@@ -1,0 +1,94 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { flattenOob, validateBattle } from '../../src/data/validate';
+import { BATTLE_DIR, borodinoGeo, loadInputs } from '../../tools/data/borodino/common';
+import { checkGenerated, generate } from '../../tools/data/borodino/generate';
+import { battleProjection } from '../../tools/terrain/projection';
+
+const inp = loadInputs();
+
+describe('Borodino projection', () => {
+  it('matches the bake: village polygons projected by the generator land on the baked places', () => {
+    const fc = JSON.parse(readFileSync(join(BATTLE_DIR, 'features.geojson'), 'utf8')) as {
+      features: { properties: { name?: string }; geometry: { type: string; coordinates: number[][][] } }[];
+    };
+    const proj = battleProjection(inp.meta.extent);
+    let checked = 0;
+    for (const name of ['Borodino', 'Gorki', 'Semyonovskoye']) {
+      const f = fc.features.find((x) => x.properties.name === name && x.geometry.type === 'Polygon');
+      const place = inp.places.find((p) => p.name === name);
+      if (!f || !place) continue;
+      const pts = f.geometry.coordinates.flat().map(([lon, lat]) => proj.project([lon!, lat!]));
+      const xs = pts.map((p) => p[0]);
+      const ys = pts.map((p) => p[1]);
+      expect((Math.min(...xs) + Math.max(...xs)) / 2).toBeCloseTo(place.x, 6);
+      expect((Math.min(...ys) + Math.max(...ys)) / 2).toBeCloseTo(place.y, 6);
+      checked++;
+    }
+    expect(checked).toBeGreaterThan(0);
+  });
+
+  it('puts the earthworks where the battlefield has them', () => {
+    const g = borodinoGeo(inp);
+    const [rx, ry] = g.at('raevsky');
+    const [fx, fy] = g.at('fleche-n');
+    // the Raevsky redoubt is about 1.5 km north of the flèches, the flèches west of Semyonovskoye
+    expect(fy - ry).toBeGreaterThan(1200);
+    expect(fy - ry).toBeLessThan(1800);
+    expect(Math.abs(fx - rx)).toBeLessThan(300);
+    const sem = inp.places.find((p) => p.name === 'Semyonovskoye')!;
+    expect(fx).toBeLessThan(sem.x);
+  });
+});
+
+describe('Borodino generator', () => {
+  const one = generate(inp);
+
+  it('is deterministic', () => {
+    const two = generate(loadInputs());
+    expect(JSON.stringify(two.tracks)).toBe(JSON.stringify(one.tracks));
+    expect(JSON.stringify(two.events)).toBe(JSON.stringify(one.events));
+  });
+
+  it('validates with no errors and no gap warnings', () => {
+    const issues = validateBattle({ meta: inp.meta, oob: inp.oob, tracks: one.tracks, events: one.events });
+    expect(issues.filter((i) => i.level === 'error')).toEqual([]);
+    expect(issues.filter((i) => i.message.includes('gap'))).toEqual([]);
+  });
+
+  it('matches the committed output (tracks.json and events.json, byte for byte)', () => {
+    const text = (v: unknown) => `${JSON.stringify(v, null, 2)}\n`;
+    expect(readFileSync(join(BATTLE_DIR, 'tracks.json'), 'utf8')).toBe(text(one.tracks));
+    expect(readFileSync(join(BATTLE_DIR, 'events.json'), 'utf8')).toBe(text(one.events));
+  });
+
+  it('has no overlap or obstacle issues at 1-minute sampling', () => {
+    expect(checkGenerated(inp, one)).toEqual([]);
+  });
+
+  it('puts every leaf on the map from the start', () => {
+    const tracked = new Set(Object.keys(one.tracks));
+    const flat = flattenOob(inp.oob);
+    const missing = [...flat.values()]
+      .filter((e) => !e.node.children?.length)
+      .filter((e) => {
+        for (let id: string | null | undefined = e.node.id; id; id = flat.get(id)?.parentId) if (tracked.has(id)) return false;
+        return true;
+      })
+      .map((e) => e.node.id);
+    expect(missing).toEqual([]);
+  });
+
+  it('has the key events of 05:30-08:00 with melee on both sides', () => {
+    const text = one.events.map((e) => e.text).join('\n');
+    for (const s of ['great batteries', 'Borodino', 'Plauzonne', 'bridge', 'Compans', 'Neverovsky', 'Poniatowski', 'Utitsa', 'Morand']) {
+      expect(text).toContain(s);
+    }
+    const melee = (id: string) => one.tracks[id]!.some((k) => k.state === 'melee' && (k.meleeWith?.length ?? 0) > 0);
+    // the bridge at Borodino, the counter-attack on the Gorki bank, both flèche assaults, Neverovsky's counter-attack
+    for (const id of ['fr-106e-2', 'ru-lg-jager-2', 'fr-106e-1', 'ru-iv-11div-3bde', 'fr-57e-1', 'ru-cg-12-1', 'fr-iii-10div-3bde', 'ru-cg-7-1', 'ru-odessa-1', 'ru-vilna-1']) {
+      expect(melee(id), id).toBe(true);
+    }
+  });
+});
