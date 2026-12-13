@@ -92,6 +92,21 @@ export class TrackSource implements SnapshotSource {
     return this.tracks.get(unitId)?.kfs;
   }
 
+  /**
+   * Minutes at which the unit's men curve (piecewise linear, constant after the last) changes slope:
+   * the keyframes of the unit itself or, for inherited children, of the nearest tracked ancestor.
+   * Undefined if the unit never has a snapshot. The unit is present from the first breakpoint on.
+   */
+  menBreakpoints(unitId: string): number[] | undefined {
+    let id: string | null | undefined = unitId;
+    while (id) {
+      const tr = this.tracks.get(id);
+      if (tr) return tr.kfs.map((e) => e.m);
+      id = this.parent.get(id);
+    }
+    return undefined;
+  }
+
   /** Interpolated men for a unit, including inherited children; 0 if absent. */
   menAt(unitId: string, m: number): number {
     const tr = this.tracks.get(unitId);
