@@ -65,6 +65,19 @@ describe('UnitCard', () => {
     expect(text).not.toContain('Destroyed');
   });
 
+  it('a tracked parent shows the sum of its leaves, not its own track men', () => {
+    const card = mkCard();
+    const snaps = new Map([
+      ['army', snap({ id: 'army', men: 590 })],
+      ['u', snap({ men: 420 })],
+    ]);
+    card.update('army', 400, snaps);
+    expect(card.el.textContent).toContain('420 / 600');
+    expect(card.el.textContent).not.toContain('590');
+    card.update('army', 400, new Map([['army', snap({ id: 'army', men: 590 })], ['u', snap({ men: 0 })]]));
+    expect(card.el.textContent).toContain('Destroyed');
+  });
+
   it('shows a prompt when nothing is selected', () => {
     const card = mkCard();
     card.update(null, 0, new Map());

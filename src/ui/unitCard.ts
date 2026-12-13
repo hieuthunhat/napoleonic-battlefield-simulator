@@ -122,15 +122,29 @@ export class UnitCard {
       return out + '<i>Not on the field</i>';
     }
 
-    if (s.men <= 0) out += `<div class="destroyed">Destroyed</div>`;
+    // A tracked parent: its strength is what its subordinate units have left (their own tracks may have
+    // lost more men than the parent's track says).
+    let menNow = s.men;
+    if (n.children?.length) {
+      let sum = 0, any = false;
+      for (const l of this.leaves.get(id) ?? []) {
+        const ls = snaps.get(l);
+        if (ls) {
+          sum += ls.men;
+          any = true;
+        }
+      }
+      if (any) menNow = sum;
+    }
+    if (menNow <= 0) out += `<div class="destroyed">Destroyed</div>`;
     else {
       out +=
         `<div>Formation: <b>${s.state === 'surrendered' ? '—' : esc(FORMNAME[s.formation])}</b></div>` +
         `<div>State: <b style="color:${esc(STCOL[s.state])}">${esc(stateName(s.state))}</b></div>`;
     }
-    const men = Math.round(s.men);
+    const men = Math.round(menNow);
     out += `<div>Men: ${fmtInt(men)} / ${fmtInt(n.men)}</div>${bar(n.men > 0 ? (men / n.men) * 100 : 0, '#b22')}`;
-    if (s.men > 0) {
+    if (menNow > 0) {
       const mor = s.morale;
       out += `<div>Morale</div>${bar(mor, mor > 60 ? '#3a8f3a' : mor > 30 ? '#e0a020' : '#c03030')}`;
     }
