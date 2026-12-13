@@ -540,17 +540,54 @@ for (const v of VILLAGES) {
       source: `${OSM}: forest ${type} ${id}, clipped to the map; the hill woods are old forest, their 1805 edges not checked against the Kataster`,
     }, polyGeom([r])));
   }
-  // Vineyards on the slopes between Sokolnitz and Augezd (Duffy: the vineyards above Telnitz and Sokolnitz).
-  const vin = MAIN.filter((e) => e.type === 'way' && e.tags?.landuse === 'vineyard' && e.geometry).filter((e) => {
-    const c = centroid(geomLL(e.geometry!).map(toM)); const ll = toLL(c); return ll[1] < 49.125 && ll[1] > 49.095 && ll[0] > 16.715 && ll[0] < 16.77;
-  });
-  for (const e of vin) {
-    const r = geomLL(e.geometry!).map(toM);
-    if (Math.abs(ringArea(r)) < 100000) continue; // the narrow modern row parcels are left out
+  // Vineyards (drawn as orchard). The 1805 vineyards lay on the slopes east of the Goldbach above
+  // Telnitz and Sokolnitz (Duffy, Austerlitz 1805; Goetz, 1805: Austerlitz): Legrand's 3e Ligne held
+  // the Telnitz vineyards on the knoll east of the village. OSM has only small modern row parcels
+  // there, so the blocks are traced by hand on the Copernicus slope, outside the Goldbach meadows.
+  // Staré Vinohrady ('old vineyards') is left bare: no source used here puts 1805 vineyards on the summit.
+  const VINE_LL: [string, string, LL[], string][] = [
+    ['telnitz-vineyards-knoll', 'Telnitz vineyards', [
+      [16.7218, 49.1000], [16.7240, 49.0993], [16.7268, 49.0995], [16.7288, 49.1005], [16.7292, 49.1025],
+      [16.7282, 49.1042], [16.7262, 49.1050], [16.7238, 49.1048], [16.7222, 49.1038], [16.7215, 49.1020],
+    ], 'the knoll east of Telnitz (≈207 m, 16.722–16.729 E, 49.099–49.105 N, Copernicus GLO-30), where the 3e Ligne held the vineyards (Duffy; Goetz); outline traced on the slope above the 200 m line; small OSM vineyard parcels survive at its south foot (ways 336913149, 1516994376)'],
+    ['telnitz-vineyards-northeast', '', [
+      [16.7232, 49.1058], [16.7262, 49.1056], [16.7292, 49.1062], [16.7305, 49.1080], [16.7300, 49.1100],
+      [16.7280, 49.1108], [16.7250, 49.1106], [16.7232, 49.1095], [16.7226, 49.1075],
+    ], 'the slope north-east of Telnitz between the Goldbach and the rise towards Augezd (16.723–16.731 E, 49.106–49.111 N); vineyards above Telnitz (Duffy; Goetz); extent estimated from the slope'],
+  ];
+  for (const [id, name, ring, where] of VINE_LL) {
     add({
-      kind: 'orchard', id: `vineyard-${e.id}`, confidence: 'low',
-      source: `${OSM}: vineyard way ${e.id}; vineyards on the slopes above Telnitz and Sokolnitz in 1805 (Duffy; Goetz), modern parcel outline`,
-    }, polyGeom([dpRing(r, 1)]));
+      kind: 'orchard', id, ...(name ? { name } : {}), confidence: 'low',
+      source: `Vineyard block on ${where}`,
+    }, polyGeomLL([ring]));
+  }
+  const vinOf = (id: number): OsmEl | undefined => MAIN.find((e) => e.type === 'way' && e.id === id && e.tags?.landuse === 'vineyard' && e.geometry);
+  // Sokolnitz: the small OSM row parcels on the slope north-east of the village, merged into one block (convex hull).
+  {
+    const ids = [1058609345, 1058609346, 1058609347, 1058609348, 1058609349];
+    const pts: Pt[] = ids.flatMap((id) => { const e = vinOf(id); return e ? geomLL(e.geometry!).map(toM) : []; });
+    if (pts.length >= 3) {
+      const P = [...pts].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+      const cross = (o: Pt, a: Pt, b: Pt): number => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+      const lo: Pt[] = [], hi: Pt[] = [];
+      for (const p of P) { while (lo.length >= 2 && cross(lo[lo.length - 2], lo[lo.length - 1], p) <= 0) lo.pop(); lo.push(p); }
+      for (const p of [...P].reverse()) { while (hi.length >= 2 && cross(hi[hi.length - 2], hi[hi.length - 1], p) <= 0) hi.pop(); hi.push(p); }
+      const hull = [...lo.slice(0, -1), ...hi.slice(0, -1)];
+      add({
+        kind: 'orchard', id: 'sokolnitz-vineyards', confidence: 'low',
+        source: `${OSM}: vineyard ways ${ids.join(', ')} merged into one block, on the slope north-east of Sokolnitz (16.735–16.741 E, 49.118–49.120 N); vineyards above Sokolnitz (Duffy; Goetz), 1805 extent not checked against the Kataster`,
+      }, polyGeom([dpRing(hull, 1)]));
+    }
+  }
+  // North of Augezd: one large modern OSM parcel (way 91567349) on the slope below Stará hora.
+  {
+    const e = vinOf(91567349);
+    if (e) {
+      add({
+        kind: 'orchard', id: 'vineyard-91567349', confidence: 'low',
+        source: `${OSM}: vineyard way 91567349, north of Augezd on the slope below Stará hora (16.753–16.765 E, 49.114–49.119 N); modern parcel outline, its 1805 extent not established`,
+      }, polyGeom([dpRing(geomLL(e.geometry!).map(toM), 1)]));
+    }
   }
 }
 
