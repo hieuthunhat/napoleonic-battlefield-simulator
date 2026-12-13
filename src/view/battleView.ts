@@ -9,7 +9,7 @@ import { stressBattle, stressTarget } from '../data/stress';
 import { createApp, type Layers } from '../render/app';
 import { buildAtlas } from '../render/atlas';
 import { lodAlphas } from '../render/blockModel';
-import { Camera } from '../render/camera';
+import { Camera, wheelZoomFactor } from '../render/camera';
 import { Overlays } from '../render/overlays';
 import { Scene } from '../render/scene';
 import { pickUnit, UnitIndex } from '../render/select';
@@ -206,7 +206,7 @@ export async function bootBattleView(mount: HTMLElement, root: string, battle: s
   canvas.addEventListener('wheel', (e) => {
     e.preventDefault();
     const [x, y] = local(e);
-    cam.zoomAt(x, y, e.deltaY < 0 ? 1 / 1.15 : 1.15);
+    cam.zoomAt(x, y, wheelZoomFactor(e.deltaY, e.deltaMode));
   }, { passive: false });
   let drag: { x: number; y: number; x0: number; y0: number; moved: boolean; custom: MapDrag | null } | null = null;
   canvas.addEventListener('pointerdown', (e) => {

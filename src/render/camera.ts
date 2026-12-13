@@ -1,6 +1,24 @@
 /** Max zoom-in, metres per screen pixel. */
 export const MIN_MPP = 1.25;
 
+/** One mouse-wheel notch (~100 px of deltaY) zooms by this factor. */
+export const WHEEL_NOTCH_FACTOR = 1.15;
+const NOTCH_PX = 100;
+const LINE_PX = NOTCH_PX / 3; // Firefox reports a notch as 3 lines
+const PAGE_PX = 800;
+
+/**
+ * Zoom factor for a wheel event: exp(k * deltaY in px), with deltaY normalised for deltaMode (lines,
+ * pages) and clamped to one notch, so a mouse notch is ~x1.15 and a trackpad's stream of small deltas
+ * zooms smoothly. > 1 zooms out (deltaY > 0).
+ */
+export function wheelZoomFactor(deltaY: number, deltaMode = 0): number {
+  const px = deltaY * (deltaMode === 1 ? LINE_PX : deltaMode === 2 ? PAGE_PX : 1);
+  if (!Number.isFinite(px)) return 1;
+  const c = Math.max(-NOTCH_PX, Math.min(NOTCH_PX, px));
+  return Math.exp((c / NOTCH_PX) * Math.log(WHEEL_NOTCH_FACTOR));
+}
+
 export type BBox = [number, number, number, number];
 
 /** Pure 2D camera (no Pixi). World in metres, x east, y south; (x, y) is the view centre. */

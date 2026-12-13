@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { Camera } from '../../src/render/camera';
+import { Camera, wheelZoomFactor } from '../../src/render/camera';
 
 const mk = () => new Camera(800, 600, 4000, 3000); // fit = 5 m/px
 
@@ -94,5 +94,26 @@ describe('Camera', () => {
     expect(c.metresPerPixel).toBeCloseTo(1.25);
     const [sx, sy] = c.worldToScreen(200, 150);
     expect([sx, sy]).toEqual([400, 300]);
+  });
+});
+
+describe('wheelZoomFactor', () => {
+  it('one mouse notch is x1.15 in pixels, lines or pages', () => {
+    expect(wheelZoomFactor(100, 0)).toBeCloseTo(1.15);
+    expect(wheelZoomFactor(-100, 0)).toBeCloseTo(1 / 1.15);
+    expect(wheelZoomFactor(3, 1)).toBeCloseTo(1.15); // Firefox: 3 lines per notch
+    expect(wheelZoomFactor(1, 2)).toBeCloseTo(1.15); // a page is clamped to one notch
+    expect(wheelZoomFactor(1000, 0)).toBeCloseTo(1.15); // clamped
+  });
+  it('small trackpad deltas zoom proportionally and compose', () => {
+    expect(wheelZoomFactor(0)).toBe(1);
+    const f = wheelZoomFactor(4);
+    expect(f).toBeGreaterThan(1);
+    expect(f).toBeLessThan(1.01);
+    let acc = 1;
+    for (let i = 0; i < 25; i++) acc *= wheelZoomFactor(4); // 25 x 4 px = one notch
+    expect(acc).toBeCloseTo(1.15, 6);
+    expect(wheelZoomFactor(-4) * wheelZoomFactor(4)).toBeCloseTo(1, 12);
+    expect(wheelZoomFactor(Number.NaN)).toBe(1);
   });
 });
