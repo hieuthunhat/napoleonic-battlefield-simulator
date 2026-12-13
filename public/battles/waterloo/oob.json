@@ -1569,6 +1569,34 @@
                 "sourceRefs": [
                   "nafziger-815fbe",
                   "millar-ns"
+                ],
+                "children": [
+                  {
+                    "id": "fr-guard-gren-1-1",
+                    "name": "I/1er Grenadiers à pied",
+                    "nation": "France",
+                    "side": "fr",
+                    "arm": "infantry",
+                    "uniform": "fr-guard",
+                    "men": 520,
+                    "sourceRefs": [
+                      "nafziger-815fbe",
+                      "millar-ns"
+                    ]
+                  },
+                  {
+                    "id": "fr-guard-gren-1-2",
+                    "name": "II/1er Grenadiers à pied",
+                    "nation": "France",
+                    "side": "fr",
+                    "arm": "infantry",
+                    "uniform": "fr-guard",
+                    "men": 520,
+                    "sourceRefs": [
+                      "nafziger-815fbe",
+                      "millar-ns"
+                    ]
+                  }
                 ]
               },
               {
@@ -1583,6 +1611,34 @@
                 "sourceRefs": [
                   "nafziger-815fbe",
                   "millar-ns"
+                ],
+                "children": [
+                  {
+                    "id": "fr-guard-gren-2-1",
+                    "name": "I/2e Grenadiers à pied",
+                    "nation": "France",
+                    "side": "fr",
+                    "arm": "infantry",
+                    "uniform": "fr-guard",
+                    "men": 560,
+                    "sourceRefs": [
+                      "nafziger-815fbe",
+                      "millar-ns"
+                    ]
+                  },
+                  {
+                    "id": "fr-guard-gren-2-2",
+                    "name": "II/2e Grenadiers à pied",
+                    "nation": "France",
+                    "side": "fr",
+                    "arm": "infantry",
+                    "uniform": "fr-guard",
+                    "men": 540,
+                    "sourceRefs": [
+                      "nafziger-815fbe",
+                      "millar-ns"
+                    ]
+                  }
                 ]
               },
               {
@@ -1700,6 +1756,34 @@
                 "sourceRefs": [
                   "nafziger-815fbe",
                   "millar-ns"
+                ],
+                "children": [
+                  {
+                    "id": "fr-guard-chass-1-1",
+                    "name": "I/1er Chasseurs à pied",
+                    "nation": "France",
+                    "side": "fr",
+                    "arm": "infantry",
+                    "uniform": "fr-guard",
+                    "men": 660,
+                    "sourceRefs": [
+                      "nafziger-815fbe",
+                      "millar-ns"
+                    ]
+                  },
+                  {
+                    "id": "fr-guard-chass-1-2",
+                    "name": "II/1er Chasseurs à pied",
+                    "nation": "France",
+                    "side": "fr",
+                    "arm": "infantry",
+                    "uniform": "fr-guard",
+                    "men": 650,
+                    "sourceRefs": [
+                      "nafziger-815fbe",
+                      "millar-ns"
+                    ]
+                  }
                 ]
               },
               {
@@ -1714,6 +1798,34 @@
                 "sourceRefs": [
                   "nafziger-815fbe",
                   "millar-ns"
+                ],
+                "children": [
+                  {
+                    "id": "fr-guard-chass-2-1",
+                    "name": "I/2e Chasseurs à pied",
+                    "nation": "France",
+                    "side": "fr",
+                    "arm": "infantry",
+                    "uniform": "fr-guard",
+                    "men": 540,
+                    "sourceRefs": [
+                      "nafziger-815fbe",
+                      "millar-ns"
+                    ]
+                  },
+                  {
+                    "id": "fr-guard-chass-2-2",
+                    "name": "II/2e Chasseurs à pied",
+                    "nation": "France",
+                    "side": "fr",
+                    "arm": "infantry",
+                    "uniform": "fr-guard",
+                    "men": 520,
+                    "sourceRefs": [
+                      "nafziger-815fbe",
+                      "millar-ns"
+                    ]
+                  }
                 ]
               },
               {
