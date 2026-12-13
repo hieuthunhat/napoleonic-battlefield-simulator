@@ -178,3 +178,28 @@ export function collectIssues(d: BattleData, semantic: (d: BattleData) => Valida
 
 /** The on-disk format: 2-space indent and a trailing newline. */
 export const toJsonText = (v: unknown): string => `${JSON.stringify(v, null, 2)}\n`;
+
+/**
+ * Dirty flag that survives edits made while a save is in flight: `beginSave()` snapshots the edit
+ * counter and `saved(token)` clears the flag only if no edit happened since.
+ */
+export class DirtyTracker {
+  private edits = 0;
+  private clean = 0;
+
+  get dirty(): boolean {
+    return this.edits !== this.clean;
+  }
+
+  mark(): void {
+    this.edits++;
+  }
+
+  beginSave(): number {
+    return this.edits;
+  }
+
+  saved(token: number): void {
+    this.clean = token;
+  }
+}

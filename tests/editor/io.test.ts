@@ -5,6 +5,7 @@ import {
   collectIssues,
   copyForward,
   defaultKeyframe,
+  DirtyTracker,
   deleteKeyframe,
   keyframeFromSnapshot,
   normDeg,
@@ -192,5 +193,23 @@ describe('helpers', () => {
     expect(collectIssues(e, () => { throw new Error('boom'); })).toEqual([
       { level: 'error', path: '', message: 'validation failed: boom' },
     ]);
+  });
+});
+
+describe('DirtyTracker (save keeps edits made during the request)', () => {
+  it('clears only when nothing changed since the save began', () => {
+    const d = new DirtyTracker();
+    expect(d.dirty).toBe(false);
+    d.mark();
+    const t1 = d.beginSave();
+    d.saved(t1);
+    expect(d.dirty).toBe(false);
+    d.mark();
+    const t2 = d.beginSave();
+    d.mark(); // edit while the POST is in flight
+    d.saved(t2);
+    expect(d.dirty).toBe(true);
+    d.saved(d.beginSave());
+    expect(d.dirty).toBe(false);
   });
 });

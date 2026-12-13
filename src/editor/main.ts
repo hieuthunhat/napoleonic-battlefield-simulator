@@ -18,6 +18,7 @@ import {
   collectIssues,
   copyForward,
   defaultKeyframe,
+  DirtyTracker,
   deleteKeyframe,
   isoAtMinutes,
   issueTarget,
@@ -74,7 +75,7 @@ async function bootEditor(mount: HTMLElement, root: string, battle: string): Pro
   });
 
   let data: BattleData = view.data;
-  let dirty = false;
+  const dirt = new DirtyTracker();
   let pendingRebuild = false;
   let validateTimer = 0;
   const overlay = new Graphics();
@@ -101,7 +102,7 @@ async function bootEditor(mount: HTMLElement, root: string, battle: string): Pro
   function commit(tracks: Tracks): void {
     if (tracks === data.tracks) return;
     data = { ...data, tracks };
-    dirty = true;
+    dirt.mark();
     if (!pendingRebuild) {
       pendingRebuild = true;
       requestAnimationFrame(flush);
@@ -210,8 +211,8 @@ async function bootEditor(mount: HTMLElement, root: string, battle: string): Pro
 
   // ---------- save ----------
   function showDirty(): void {
-    document.title = `${dirty ? '• ' : ''}${meta.name} · Keyframe editor`;
-    saveBtn.classList.toggle('dirty', dirty);
+    document.title = `${dirt.dirty ? '• ' : ''}${meta.name} · Keyframe editor`;
+    saveBtn.classList.toggle('dirty', dirt.dirty);
   }
 
   let statusTimer = 0;
@@ -228,6 +229,7 @@ async function bootEditor(mount: HTMLElement, root: string, battle: string): Pro
     // Through the schema when valid, so keys come out in the canonical order (waypoints after morale…).
     const canon = TracksSchema.safeParse(data.tracks);
     const body = toJsonText(canon.success ? canon.data : data.tracks);
+    const token = dirt.beginSave();
     try {
       const res = await fetch(`${root}/__save/${encodeURIComponent(battle)}/tracks.json`, {
         method: 'POST',
@@ -241,7 +243,7 @@ async function bootEditor(mount: HTMLElement, root: string, battle: string): Pro
     } catch (e) {
       return setStatus(`Save failed: ${(e as Error).message}`, true);
     }
-    dirty = false;
+    dirt.saved(token); // edits made during the request keep the editor dirty
     showDirty();
     const time = new Date().toLocaleTimeString('en-GB');
     if (errors) setStatus(`Saved tracks.json at ${time}, with ${errors} validation error${errors === 1 ? '' : 's'}: see the list.`, true);
@@ -249,7 +251,7 @@ async function bootEditor(mount: HTMLElement, root: string, battle: string): Pro
   }
   saveBtn.addEventListener('click', () => void save());
   window.addEventListener('beforeunload', (e) => {
-    if (dirty) e.preventDefault();
+    if (dirt.dirty) e.preventDefault();
   });
 
   // ---------- keyboard ----------
