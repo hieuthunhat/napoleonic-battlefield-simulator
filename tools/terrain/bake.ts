@@ -77,17 +77,32 @@ function asRect(ring: Pt[]): [number, number, number, number] | null {
   return x0 < x1 && y0 < y1 ? [x0, y0, x1, y1] : null;
 }
 
-/** One quad per segment, `width` metres wide, centred on the line. */
-function bufferLine(pts: Pt[], width: number): [number, number][][] {
+/** Octagon circumscribing a disc of radius r at (x, y): fills the wedge at a polyline bend. */
+const joinPoly = (x: number, y: number, r: number): [number, number][] => {
+  const R = r / Math.cos(Math.PI / 8);
+  return Array.from({ length: 8 }, (_, k) => {
+    const a = (k * Math.PI) / 4 + Math.PI / 8;
+    return [x + Math.cos(a) * R, y + Math.sin(a) * R] as [number, number];
+  });
+};
+
+/**
+ * One quad per segment, `width` metres wide, centred on the line, plus a join octagon at each
+ * interior vertex (every vertex when `closed`) so bends leave no unblocked wedge.
+ */
+function bufferLine(pts: Pt[], width: number, closed = false): [number, number][][] {
   const out: [number, number][][] = [];
   const hw = width / 2;
-  for (let s = 0; s + 1 < pts.length; s++) {
-    const [ax, ay] = pts[s], [bx, by] = pts[s + 1];
+  const line = closed ? [...pts, pts[0]] : pts;
+  for (let s = 0; s + 1 < line.length; s++) {
+    const [ax, ay] = line[s], [bx, by] = line[s + 1];
     const len = Math.hypot(bx - ax, by - ay);
     if (len === 0) continue;
     const nx = (-(by - ay) / len) * hw, ny = ((bx - ax) / len) * hw;
     out.push([[ax + nx, ay + ny], [bx + nx, by + ny], [bx - nx, by - ny], [ax - nx, ay - ny]]);
   }
+  const joins = closed ? pts : pts.slice(1, -1);
+  for (const [x, y] of joins) out.push(joinPoly(x, y, hw));
   return out;
 }
 
@@ -107,8 +122,8 @@ export function featuresToObstacles(features: MetreFeature[]): Obstacles {
       }
     } else if (f.kind === 'walled-farm' || f.kind === 'wall') {
       for (const part of f.parts) {
-        const line = f.geom === 'polygon' ? [...openRing(part), openRing(part)[0]] : part;
-        ob.polys.push(...bufferLine(line, WALL_THICK_M));
+        if (f.geom === 'polygon') ob.polys.push(...bufferLine(openRing(part), WALL_THICK_M, true));
+        else ob.polys.push(...bufferLine(part, WALL_THICK_M));
       }
     } else if (f.kind === 'river') {
       for (const part of f.parts) ob.polys.push(...bufferLine(part, num(f.props.widthM, RIVER_WIDTH_M)));

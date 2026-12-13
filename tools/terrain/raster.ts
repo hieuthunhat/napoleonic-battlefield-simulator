@@ -185,7 +185,8 @@ const SLOPE_UNIT_M = 6.5;
 
 /**
  * The prototype's band formula, verbatim: floor(2 + h*2.6 + light*55 + dither), clamped to the palette.
- * `h` is normalised height, `light` the normalised drop towards the NE neighbour.
+ * `h` is normalised height, `light` the normalised rise towards the NE neighbour
+ * (prototype: light = height(x+1, y-1) - h).
  */
 export function bandIndex(h: number, light: number, x: number, y: number): number {
   const i = Math.floor(2 + h * 2.6 + light * 55 + (hash2(x, y) - 0.5) * 0.9);
@@ -193,8 +194,9 @@ export function bandIndex(h: number, light: number, x: number, y: number): numbe
 }
 
 /**
- * Paint elevation bands + hillshade. Light comes from the NE (top-right): slopes falling
- * towards the NE are lit. Heights are normalised over the map's own relief.
+ * Paint elevation bands + hillshade, prototype direction: a pixel whose NE neighbour is higher
+ * gets lighter, so SW-facing slopes are lit and NE-facing slopes are darker.
+ * Heights are normalised over the map's own relief.
  */
 export function paintBands(r: Raster, elev: Float32Array, w: number, h: number): void {
   let mn = Infinity, mx = -Infinity;
@@ -204,7 +206,7 @@ export function paintBands(r: Raster, elev: Float32Array, w: number, h: number):
     for (let x = 0; x < w; x++) {
       const e = elev[y * w + x];
       const ne = elev[Math.max(0, y - 1) * w + Math.min(w - 1, x + 1)];
-      set(r, x, y, C.grass[bandIndex((e - mn) * scale, (e - ne) / SLOPE_UNIT_M, x, y)]);
+      set(r, x, y, C.grass[bandIndex((e - mn) * scale, (ne - e) / SLOPE_UNIT_M, x, y)]);
     }
   }
 }

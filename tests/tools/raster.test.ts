@@ -32,7 +32,7 @@ const brightness = (r: Raster, x: number, y: number): number => {
 };
 
 describe('terrain raster', () => {
-  it('hillshade: NE-facing slope lighter than SW-facing', () => {
+  it('hillshade (prototype direction): NE-facing slope darker than SW-facing', () => {
     // A ridge along the NW–SE diagonal (x = y). Pixels with x > y slope down towards the NE,
     // pixels with x < y slope down towards the SW. Equal heights on both sides by symmetry.
     const e = dem((x, y) => 120 - Math.abs(x - y) * 0.4);
@@ -46,7 +46,7 @@ describe('terrain raster', () => {
       }
     }
     expect(nNe).toBe(nSw);
-    expect(ne / nNe).toBeGreaterThan(sw / nSw);
+    expect(ne / nNe).toBeLessThan(sw / nSw);
   });
 
   it('band index stays within the palette length', () => {

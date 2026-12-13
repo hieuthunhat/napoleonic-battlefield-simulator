@@ -92,6 +92,8 @@ export const UNIFORMS: Record<string, Uniform> = {
     flag: BR_FLAG, side: 'Allied',
   },
   kgl: { coat: '#c2241f', facing: '#1b2f6e', pants: '#4f5560', hat: '#151515', flag: ['#f2f2f2', '#26472e', '#e3c34a'], side: 'Allied' },
+  /** KGL light battalions (e.g. 2nd Light Bn at La Haye Sainte): rifle green, prototype `kgl`. */
+  'kgl-light': { coat: '#26472e', facing: '#151515', pants: '#3a3a3a', hat: '#151515', flag: ['#f2f2f2', '#26472e', '#e3c34a'], side: 'Allied' },
   brunswick: { coat: '#1c1c1c', facing: '#6aa0d0', pants: '#2a2a2a', hat: '#0a0a0a', flag: ['#1c1c1c', '#e3c34a', '#1c1c1c'], side: 'Allied' },
   nl: { coat: '#34467a', facing: '#e07a1a', pants: '#e0e0e0', hat: '#151515', horse: '#3a2614', flag: ['#d23a2a', '#f2f2f2', '#2b4fa8'], side: 'Allied' },
   nassau: { coat: '#2f4a2a', facing: '#e3c34a', pants: '#2f4a2a', hat: '#151515', flag: ['#e07a1a', '#1b2f6e', '#e07a1a'], side: 'Allied' },

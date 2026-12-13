@@ -46,10 +46,27 @@ describe('obstacles', () => {
     expect(hit(50, 157)).toBe(false); // 10 m wide
     expect(hit(130, 135)).toBe(true); // second river segment
   });
-  it('woods, hedges, streams, marsh, fields, roads are passable', () => {
-    expect(ob.rects.length + ob.polys.length).toBeLessThan(12);
-    const hit = (x: number, y: number): boolean => ob.rects.some(([a, b, c, d]) => x > a && x < c && y > b && y < d);
-    expect(hit(120, 20)).toBe(false);
+  it('woods, hedges, streams, marsh, fields, roads, orchards, dem-fixes are passable', () => {
+    const passable = feats.filter((f) => !['building', 'walled-farm', 'wall', 'river'].includes(f.kind));
+    passable.push({ kind: 'orchard', geom: 'polygon', parts: [[[0, 0], [20, 0], [20, 20], [0, 20]]], props: {} });
+    expect(passable.length).toBe(8);
+    expect(featuresToObstacles(passable)).toEqual({ rects: [], polys: [] });
+    // Full list: 1 rect (axis-aligned building); polys = 1 rotated building + walled farm
+    // (4 wall quads + 4 corner joins) + 1 wall quad + river (2 quads + 1 bend join) = 13.
+    expect(ob.rects.length).toBe(1);
+    expect(ob.polys.length).toBe(13);
+  });
+  it('river bends have no unblocked wedge on the outside of the bend', () => {
+    // Bend at (100,150): east, then up towards (160,120). Outside of the bend is to the south-east.
+    const inPoly = (p: [number, number][], x: number, y: number): boolean => {
+      let ins = false;
+      for (let i = 0, j = p.length - 1; i < p.length; j = i++) {
+        const [xi, yi] = p[i], [xj, yj] = p[j];
+        if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) ins = !ins;
+      }
+      return ins;
+    };
+    expect(ob.polys.some((p) => inPoly(p, 101, 154.5))).toBe(true);
   });
 });
 
