@@ -16,7 +16,7 @@
  * - Dokhturov collects the rest of the 1st column on the plain between Telnitz and the pond. Kienmayer goes
  *   over the dike first with the Hessen-Homburg hussars to hold the heights beyond. The Austrian cavalry
  *   (O'Reilly, the Szekler hussars, Cossacks) covers the infantry; two French dragoon regiments come up from
- *   the Sokolnitz side and turn off to the heights by Augezd. About two o'clock (Stutterheim) Vandamme comes
+ *   the Sokolnitz side and turn off to the heights by Augezd. Then ("about two o'clock", Stutterheim) Vandamme comes
  *   on to finish it: the Russians go back onto the hill between Telnitz and Mönitz, a regiment under Löwis
  *   holds the ditches of Telnitz, the Guard's light artillery comes down to the edge of the pond and fires
  *   into O'Reilly's, and the infantry files over the narrow dike between the ponds, two men abreast. At
@@ -28,9 +28,14 @@
  *   bottom of the heights between Pratzen and Krzenowitz until night. Bernadotte advances to the heights
  *   the Guard has left and halts.
  *
- * Narrative and sequence: Stutterheim (1807). French movements, the units and the clock times: Duffy (1977) and
- * Goetz (2005). Stutterheim gives "about two o'clock" for Vandamme's advance on Telnitz and "about four o'clock"
- * for the passage of the dike; the times in between are estimated. The ice: Stutterheim has many fugitives
+ * Narrative and sequence: Stutterheim (1807). French movements and the units: Duffy (1977) and Goetz (2005).
+ * Stutterheim gives "about two o'clock" for Vandamme's advance on Telnitz (Augezd has fallen by then) and "about
+ * four o'clock" for the passage of the dike. Phase 3 has Vandamme fighting the Russian Guard on the Staré
+ * Vinohrady until 13:30, so he comes down on Augezd at 14:18-14:28 at the soonest and advances on Telnitz at
+ * 14:40: some 30-40 minutes after Stutterheim, which the 14:18 and 14:40 events say (marked 'reconstructed').
+ * The Telnitz sequence (Dokhturov collecting the column, Kienmayer over the dike about 14:30, the stand-off with
+ * the dragoons at 14:27) is timed to fit; the dike passage is kept at about four. Other times in between are
+ * estimated. The ice: Stutterheim has many fugitives
  * perish in the pond; the guns breaking through the ice is Napoleon's bulletin story, much exaggerated (when the
  * ponds were drained Duffy has only a handful of bodies found) and is marked 'reconstructed'.
  *
@@ -290,11 +295,11 @@ function wheelSouth(w: Austerlitz): void {
   // Vandamme's division (Candras, Ferey's 28e and II/4e, the guns) from the Staré Vinohrady to the heights
   // above Augezd; Schiner's 24e Léger and the I/4e, broken by the Russian Guard, rally on the heights
   const vNote = "Napoleon turns Vandamme's division south from the Staré Vinohrady towards the heights above Augezd, on the line of retreat of the Allied left";
-  const vRoad: Vec[] = [[6950, 8400], [6750, 9300], [6300, 10150]];
-  go(w, CANDRAS, '13:50', '14:42', [...vRoad, [5800, 10750]], { pos: [5500, 10950], facing: 215, state: 'holding', formation: 'line', note: vNote }, DG, { formation: 'column' });
-  go(w, L28, '13:52', '14:44', [[7150, 8400], [6950, 9350], [6500, 10200]], { pos: [5900, 11000], facing: 215, state: 'holding', formation: 'column' }, DG);
-  go(w, L4_2, '13:56', '14:46', [[7000, 8450], [6850, 9400], [6550, 10400]], { pos: [6250, 11100], facing: 225, state: 'holding', formation: 'column' }, DG);
-  go(w, V_ART, '13:54', '14:48', [[6800, 8350], [6600, 9400], [6150, 10200]], { pos: [5850, 10650], facing: 215, state: 'engaged', confidence: ESTIMATED }, DG);
+  const vRoad: Vec[] = [[6950, 8400], [6600, 9200], [6150, 10100]];
+  go(w, CANDRAS, '13:31', '14:17', [...vRoad, [5850, 10800]], { pos: [5550, 11000], facing: 215, state: 'holding', formation: 'line', note: vNote }, DG, { formation: 'column' });
+  go(w, L28, '13:32', '14:20', [[7150, 8400], [6950, 9350], [6500, 10200]], { pos: [5900, 11000], facing: 215, state: 'holding', formation: 'column' }, DG);
+  go(w, L4_2, '13:33', '14:21', [[7000, 8450], [6850, 9400], [6550, 10400]], { pos: [6250, 11100], facing: 225, state: 'holding', formation: 'column' }, DG);
+  go(w, V_ART, '13:32', '14:18', [[6800, 8350], [6600, 9400], [6150, 10200]], { pos: [5850, 10650], facing: 215, state: 'engaged', confidence: ESTIMATED }, DG);
   b.kf(SCHINER, '14:00', { state: 'holding', morale: 50, src: DG });
   b.kf(L4_1, '14:00', { state: 'holding', morale: 40, src: DG, note: 'The I/4e, which has lost its eagle, rallies and stays on the heights (estimated)' });
 
@@ -392,41 +397,41 @@ function augezd(w: Austerlitz): void {
   b.kf(C2_ART, '14:20', { state: 'surrendered', morale: 0, confidence: ESTIMATED, src: STUT, note: gunsNote });
   b.kf(C3_ART, '14:20', { state: 'surrendered', morale: 0, confidence: ESTIMATED, src: STUT });
 
-  // 14:05 Buxhöwden turns the 1st column back towards Augezd "by the same route he had advanced"
+  // 13:40 Buxhöwden turns the 1st column back towards Augezd "by the same route he had advanced"
   const bNote = "Informed too late of the attack on the centre, Buxhöwden turns the 1st column back towards Augezd by the road it came, to move to its support";
   const east: Vec[] = [[5000, 11380], [5500, 11250], [6500, 11380], [7800, 11200], [9000, 10600]];
-  goAt(w, DENISOV, '14:05', 95, east, { pos: [10350, 9900], facing: 250, state: 'holding', formation: 'column', note: 'With a few battalions Buxhöwden gets through Augezd and rejoins the army near Austerlitz' }, STUT);
-  goAt(w, C1_PION, '14:06', 68, east, { pos: [10050, 10050], facing: 250, state: 'holding', formation: 'column' }, STUT);
-  goAt(w, KIEV, '14:08', 68, east, { pos: [9750, 10200], facing: 250, state: 'holding', formation: 'column', men: 1080, note: bNote }, STUT);
-  go(w, MOSCOW, '14:12', '14:32', [[5000, 11380]], { pos: [5300, 11530], facing: 30, state: 'holding', formation: 'column' }, STUT);
-  go(w, VYATKA, '14:15', '14:30', [], { pos: [4900, 11440], facing: 30, state: 'holding', formation: 'column' }, STUT);
-  b.kf(C1_ART, '14:30', { state: 'surrendered', morale: 0, men: 800, confidence: ESTIMATED, src: STUT, note: 'The 1st column loses its artillery about Augezd (Stutterheim); the guns halted above the village are taken as Vandamme comes down' });
+  goAt(w, DENISOV, '13:40', 95, east, { pos: [10350, 9900], facing: 250, state: 'holding', formation: 'column', note: 'With a few battalions Buxhöwden gets through Augezd and rejoins the army near Austerlitz' }, STUT);
+  goAt(w, C1_PION, '13:41', 68, east, { pos: [10050, 10050], facing: 250, state: 'holding', formation: 'column' }, STUT);
+  goAt(w, KIEV, '13:43', 68, east, { pos: [9750, 10200], facing: 250, state: 'holding', formation: 'column', men: 1080, note: bNote }, STUT);
+  go(w, MOSCOW, '13:50', '14:10', [[5000, 11380]], { pos: [5300, 11530], facing: 30, state: 'holding', formation: 'column' }, STUT);
+  go(w, VYATKA, '13:55', '14:10', [], { pos: [4900, 11440], facing: 30, state: 'holding', formation: 'column' }, STUT);
+  b.kf(C1_ART, '14:20', { state: 'surrendered', morale: 0, men: 800, confidence: ESTIMATED, src: STUT, note: 'The 1st column loses its artillery about Augezd (Stutterheim); the guns halted above the village are taken as Vandamme comes down' });
 
-  // 14:44-14:52 "the French rushed like a torrent down upon the village"
+  // 14:18-14:25 "the French rushed like a torrent down upon the village"
   const tNote = 'As soon as the column arrives in Augezd the French rush like a torrent down on the village; a sharp fire of musketry, of short duration';
-  for (const id of [MOSCOW, VYATKA, RYAZAN, FANAG]) b.kf(id, '14:44', { state: 'engaged', src: STUT });
-  go(w, CANDRAS, '14:44', '14:51', [], { pos: [5150, 11230], facing: 210, state: 'engaged', formation: 'line', men: 2780, note: tNote }, STUT);
-  go(w, L28, '14:45', '14:52', [], { pos: [5700, 11420], facing: 200, state: 'engaged', formation: 'column', men: 1520 }, STUT);
-  go(w, L4_2, '14:46', '14:53', [], { pos: [6150, 11700], facing: 250, state: 'engaged', formation: 'column', men: 790 }, STUT);
-  b.kf(V_ART, '14:46', { facing: 225, src: DG });
-  b.kf(IV_ART, '15:06', { state: 'engaged', src: DG, note: 'The French guns ply the fugitives on the pond' });
+  for (const id of [MOSCOW, VYATKA, RYAZAN, FANAG]) b.kf(id, '14:18', { state: 'engaged', src: STUT });
+  go(w, CANDRAS, '14:18', '14:25', [], { pos: [5320, 11330], facing: 215, state: 'engaged', formation: 'line', men: 2780, note: tNote }, STUT);
+  go(w, L28, '14:20', '14:27', [], { pos: [5700, 11420], facing: 200, state: 'engaged', formation: 'column', men: 1520 }, STUT);
+  go(w, L4_2, '14:21', '14:28', [], { pos: [6150, 11700], facing: 250, state: 'engaged', formation: 'column', men: 790 }, STUT);
+  b.kf(V_ART, '14:21', { facing: 225, src: DG });
+  b.kf(IV_ART, '15:04', { state: 'engaged', src: DG, note: 'The French guns ply the fugitives on the pond' });
 
-  // 14:54 the village is taken: 4,000 prisoners
+  // 14:28 the village is taken: 4,000 prisoners
   const pNote = 'Some confusion takes place and 4,000 men are taken prisoners in or about Augezd, with their artillery';
-  b.kf(VYATKA, '14:54', { state: 'surrendered', morale: 0, men: 1850, src: STUT, note: pNote });
-  b.kf(RYAZAN, '14:54', { state: 'surrendered', morale: 0, men: 1200, src: STUT });
-  b.kf(MOSCOW, '14:56', { state: 'routed', men: 900, morale: 10, src: STUT });
-  b.kf(FANAG, '14:47', { state: 'routed', men: 950, morale: 10, src: STUT });
+  b.kf(VYATKA, '14:28', { state: 'surrendered', morale: 0, men: 1850, src: STUT, note: pNote });
+  b.kf(RYAZAN, '14:28', { state: 'surrendered', morale: 0, men: 1200, src: STUT });
+  b.kf(MOSCOW, '14:30', { state: 'routed', men: 900, morale: 10, src: STUT });
+  b.kf(FANAG, '14:21', { state: 'routed', men: 950, morale: 10, src: STUT });
   // the fugitives over the ice and through Satschan
   const iNote = 'Many of the fugitives take to the pond, which is frozen over, but not enough to prevent many from perishing in it; the French guns ply them as they go, and they pass through Satschan';
   const fan: Vec[] = [[5750, 11950], ...ICE_ROUTE.slice(0, -1)];
-  go(w, FANAG, '14:47', '15:31', fan.slice(1), { pos: [3700, 15350], facing: 330, state: 'rallying', men: 820, morale: 20, note: iNote }, STUT, { state: 'routed' });
+  go(w, FANAG, '14:21', '15:05', fan.slice(1), { pos: [3700, 15350], facing: 330, state: 'rallying', men: 820, morale: 20, note: iNote }, STUT, { state: 'routed' });
   const mos: Vec[] = [[5300, 11530], [5500, 11900], ...ICE_ROUTE.slice(1, -1), [4300, 15250]];
-  go(w, MOSCOW, '14:56', '15:46', mos.slice(1, -1), { pos: mos[mos.length - 1]!, facing: 330, state: 'rallying', men: 780, morale: 20 }, STUT, { state: 'routed' });
+  go(w, MOSCOW, '14:30', '15:20', mos.slice(1, -1), { pos: mos[mos.length - 1]!, facing: 330, state: 'rallying', men: 780, morale: 20 }, STUT, { state: 'routed' });
 
-  // 15:00 the village held; the French re-form for the advance on Telnitz
-  for (const id of [CANDRAS, L28, L4_2]) b.kf(id, '15:00', { state: 'holding', src: DG });
-  b.kf(V_ART, '15:00', { facing: 215, src: DG });
+  // 14:34 the village held; the French re-form for the advance on Telnitz
+  for (const id of [CANDRAS, L28, L4_2]) b.kf(id, '14:34', { state: 'holding', src: DG });
+  b.kf(V_ART, '14:34', { facing: 215, src: DG });
   b.kf(V_ART, '15:40', { state: 'holding', src: DG });
   b.kf(IV_ART, '15:40', { state: 'holding', src: DG });
 }
@@ -447,16 +452,16 @@ const SPACING = 120;
 function telnitz(w: Austerlitz): void {
   const { b } = w;
 
-  // 14:05-14:34 the Austrian cavalry comes back past the north of Telnitz onto the plain to cover the flank
+  // 13:40-14:11 the Austrian cavalry comes back past the north of Telnitz onto the plain to cover the flank
   const cNote = "To protect the flank of the Russian infantry the Szekler hussars and O'Reilly's light horse, with two Cossack regiments, advance onto the plain between the foot of the heights and Telnitz and Sokolnitz";
   const north: Vec[] = [[2000, 11750], [2400, 11600], [2750, 11450]];
-  go(w, OREILLY, '14:05', '14:30', north, { pos: [3500, 11300], facing: 15, state: 'holding', formation: 'line', note: cNote }, STUT, { formation: 'column' });
-  go(w, SZHUSS, '14:08', '14:36', [[1750, 11950], ...north, [3300, 11480]], { pos: [3950, 11430], facing: 20, state: 'holding', formation: 'line' }, STUT, { formation: 'column' });
-  go(w, KCOSS, '14:10', '14:30', [], { pos: [4250, 11700], facing: 30, state: 'holding', formation: 'line' }, STUT);
+  go(w, OREILLY, '13:40', '14:05', north, { pos: [3500, 11300], facing: 15, state: 'holding', formation: 'line', note: cNote }, STUT, { formation: 'column' });
+  go(w, SZHUSS, '13:43', '14:11', [[1750, 11950], ...north, [3300, 11480]], { pos: [3950, 11430], facing: 20, state: 'holding', formation: 'line' }, STUT, { formation: 'column' });
+  go(w, KCOSS, '13:45', '14:05', [], { pos: [4250, 11700], facing: 30, state: 'holding', formation: 'line' }, STUT);
   // Degenfeld's horse battery goes to the hill behind Telnitz first
-  go(w, K_ART, '14:30', '14:56', [[2400, 11650], [2000, 11750], [1750, 12050], [1700, 12350]], { pos: [1580, 12950], facing: 45, state: 'holding', confidence: ESTIMATED }, STUT);
+  go(w, K_ART, '14:05', '14:31', [[2400, 11650], [2000, 11750], [1750, 12050], [1700, 12350]], { pos: [1580, 12950], facing: 45, state: 'holding', confidence: ESTIMATED }, STUT);
 
-  // 14:30-15:08 Dokhturov collects the rest of the 1st column on the plain between Telnitz and the pond, in
+  // 14:05-14:35 Dokhturov collects the rest of the 1st column on the plain between Telnitz and the pond, in
   // one row: Urusov's regiments, the Grenzer, the 7th Jäger, Langeron's remnant
   const dNote = "The centre and rear of the 1st column fall back under Dokhturov on the plain between Telnitz and the pond; collected, but not in good order";
   const ROW_Y = 12330;
@@ -464,51 +469,53 @@ function telnitz(w: Austerlitz): void {
   const rowOrder = [SZ2, PERM, YAR, KURSK, VLAD, BRYANSK, C2_PION, SZ1, J7_1, K_PION, BROD, ISAYEV];
   const spot = (id: string): Vec => [rowX(rowOrder.indexOf(id)), ROW_Y];
   const inRow: KfIn = { facing: 45, state: 'holding', formation: 'column', morale: 40 };
-  b.kf(J7_1, '14:30', { state: 'holding', morale: 40, src: STUT });
-  go(w, SZ1, '14:30', '14:36', [], { pos: spot(SZ1), ...inRow } as Arrive, STUT);
-  go(w, K_PION, '14:30', '14:36', [], { pos: spot(K_PION), ...inRow } as Arrive, STUT);
-  go(w, J7_1, '14:38', '14:46', [], { pos: spot(J7_1), ...inRow } as Arrive, STUT);
-  go(w, BROD, '14:38', '14:46', [], { pos: spot(BROD), ...inRow } as Arrive, STUT);
-  go(w, YAR, '15:00', '15:08', [], { pos: spot(YAR), ...inRow, note: dNote } as Arrive, STUT, { formation: 'column' });
-  go(w, VLAD, '15:00', '15:08', [], { pos: spot(VLAD), ...inRow } as Arrive, STUT, { formation: 'column' });
-  go(w, BRYANSK, '15:00', '15:08', [], { pos: spot(BRYANSK), ...inRow } as Arrive, STUT, { formation: 'column' });
+  b.kf(J7_1, '14:05', { state: 'holding', morale: 40, src: STUT });
+  go(w, SZ1, '14:05', '14:11', [], { pos: spot(SZ1), ...inRow } as Arrive, STUT);
+  go(w, K_PION, '14:05', '14:11', [], { pos: spot(K_PION), ...inRow } as Arrive, STUT);
+  go(w, J7_1, '14:13', '14:21', [], { pos: spot(J7_1), ...inRow } as Arrive, STUT);
+  go(w, BROD, '14:13', '14:21', [], { pos: spot(BROD), ...inRow } as Arrive, STUT);
+  go(w, YAR, '14:25', '14:33', [], { pos: spot(YAR), ...inRow, note: dNote } as Arrive, STUT, { formation: 'column' });
+  go(w, VLAD, '14:25', '14:33', [], { pos: spot(VLAD), ...inRow } as Arrive, STUT, { formation: 'column' });
+  go(w, BRYANSK, '14:25', '14:33', [], { pos: spot(BRYANSK), ...inRow } as Arrive, STUT, { formation: 'column' });
   // Langeron's remnant (Perm, Kursk) and the 2nd column's Cossacks and pioneers come back from Sokolnitz
   const lNote = "Langeron gets away from Sokolnitz with the relics of the 2nd column; what still holds together falls back on the 1st column";
-  go(w, PERM, '14:32', '14:58', [[2950, 11350], [2640, 11700], [2640, 12150]], { pos: spot(PERM), ...inRow, state: 'rallying', men: 1300, morale: 25, note: lNote } as Arrive, STUT, { state: 'routed' });
-  go(w, KURSK, '14:36', '15:00', [[3150, 11300], [2975, 11650], [2975, 12150]], { pos: spot(KURSK), ...inRow, state: 'rallying', men: 1200, morale: 25 } as Arrive, STUT, { state: 'routed' });
-  go(w, C2_PION, '14:36', '15:04', [[4150, 11200], [3480, 11650]], { pos: spot(C2_PION), ...inRow } as Arrive, STUT);
-  go(w, ISAYEV, '14:30', '14:54', [[4550, 11500], [4450, 12050]], { pos: spot(ISAYEV), ...inRow } as Arrive, STUT);
+  go(w, PERM, '13:57', '14:23', [[2950, 11350], [2640, 11700], [2640, 12150]], { pos: spot(PERM), ...inRow, state: 'rallying', men: 1300, morale: 25, note: lNote } as Arrive, STUT, { state: 'routed' });
+  go(w, KURSK, '14:01', '14:25', [[3150, 11300], [2975, 11650], [2975, 12150]], { pos: spot(KURSK), ...inRow, state: 'rallying', men: 1200, morale: 25 } as Arrive, STUT, { state: 'routed' });
+  go(w, C2_PION, '14:01', '14:29', [[4150, 11200], [3480, 11650]], { pos: spot(C2_PION), ...inRow } as Arrive, STUT);
+  go(w, ISAYEV, '13:55', '14:19', [[4550, 11500], [4450, 12050]], { pos: spot(ISAYEV), ...inRow } as Arrive, STUT);
   // Löwis's New Ingermanland lines the ditches on the north-east side of Telnitz; the Grenzer leave the village
   const ingNote = 'To give the rest of the column time to file off, a regiment of Russian infantry under Major-General Löwis is posted behind the ditches of Telnitz, where it is attacked but defends itself with resolution';
-  go(w, NEWING, '14:46', '15:04', [[2900, 11750]], { pos: [2400, 11900], facing: 45, state: 'holding', formation: 'line', morale: 45 }, STUT, { formation: 'column' });
-  b.kf(NEWING, '15:13', { state: 'engaged', src: STUT, note: ingNote });
-  go(w, SZ2, '15:02', '15:10', [[2290, 12140], [2460, 12110], [2600, 12050], [2700, 12200]], { pos: spot(SZ2), ...inRow } as Arrive, STUT, { formation: 'column' });
+  go(w, NEWING, '14:11', '14:29', [[2900, 11750]], { pos: [2400, 11900], facing: 45, state: 'holding', formation: 'line', morale: 45 }, STUT, { formation: 'column' });
+  b.kf(NEWING, '14:40', { state: 'engaged', src: STUT, note: ingNote });
+  go(w, SZ2, '14:27', '14:35', [[2290, 12140], [2460, 12110], [2600, 12050], [2700, 12200]], { pos: spot(SZ2), ...inRow } as Arrive, STUT, { formation: 'column' });
 
-  // 14:36-15:06 Kienmayer goes over the dike with the Hessen-Homburg hussars to hold the heights beyond
+  // 13:55-14:45 Kienmayer goes over the dike (about 14:30) with the Hessen-Homburg hussars to hold the heights beyond
   const nNote = 'Kienmayer, with the Hessen-Homburg hussars, is sent over the dike in advance to secure the retreat, and posts himself on the heights between Satschan and Ottnitz';
-  goAt(w, NOSTITZ, '14:20', 110, [[4000, 12150], [3900, 12560], ...subPath(DIKE_ROUTE, project(DIKE_ROUTE, [3900, 12560]), polyLength(DIKE_ROUTE.slice(0, 13))).slice(1), [3300, 14950]], { pos: [4500, 14900], facing: 330, state: 'holding', formation: 'line', note: nNote }, STUT, { formation: 'column' });
+  goAt(w, NOSTITZ, '13:55', 110, [[4000, 12150], [3900, 12560], ...subPath(DIKE_ROUTE, project(DIKE_ROUTE, [3900, 12560]), polyLength(DIKE_ROUTE.slice(0, 13))).slice(1), [3300, 14950]], { pos: [4500, 14900], facing: 330, state: 'holding', formation: 'line', note: nNote }, STUT, { formation: 'column' });
 
-  // 14:56-15:06 the Austrian cavalry advances against two French dragoon regiments coming from Sokolnitz,
+  // 14:21-14:31 the Austrian cavalry advances against two French dragoon regiments coming from Sokolnitz,
   // which turn off by their left onto the height by Augezd (see dragoons)
   const aNote = "The Szekler hussars and O'Reilly's light horse advance to the attack of two French dragoon regiments coming from Sokolnitz; seeing the Russian infantry supported, the dragoons go off by their left";
-  go(w, OREILLY, '14:56', '15:02', [], { pos: [3650, 11150], facing: 25, state: 'engaged', formation: 'line', note: aNote }, STUT);
-  go(w, SZHUSS, '14:56', '15:02', [], { pos: [4100, 11230], facing: 25, state: 'engaged', formation: 'line' }, STUT);
+  go(w, OREILLY, '14:21', '14:27', [], { pos: [3650, 11150], facing: 25, state: 'engaged', formation: 'line', note: aNote }, STUT);
+  go(w, SZHUSS, '14:21', '14:27', [], { pos: [4100, 11230], facing: 25, state: 'engaged', formation: 'line' }, STUT);
 
-  // 15:06-15:40 the cavalry goes back to cover the hill behind Telnitz
-  const cover: [string, Vec, string][] = [[OREILLY, [1700, 12600], '15:06'], [SZHUSS, [1380, 12700], '15:09'], [KCOSS, [1150, 12900], '15:12']];
+  // 14:31-15:05 the cavalry goes back to cover the hill behind Telnitz
+  const cover: [string, Vec, string][] = [[OREILLY, [1700, 12600], '14:31'], [SZHUSS, [1380, 12700], '14:34'], [KCOSS, [1150, 12900], '14:37']];
   for (const [id, p, t] of cover) {
     const end: Vec[] = id === KCOSS ? [[1500, 12300], [1250, 12500]] : [[1700, 12350]];
     goAt(w, id, t, 110, [[3000, 11400], [2400, 11600], [2000, 11750], [1750, 12050], ...end], { pos: p, facing: 45, state: 'holding', formation: 'line' }, STUT, { formation: 'column' });
   }
-  b.kf(K_ART, '15:20', { state: 'engaged', src: STUT, note: 'Colonel Degenfeld posts his light artillery so well that it damps the fire of the French guns' });
+  b.kf(K_ART, '14:50', { state: 'engaged', src: STUT, note: 'Colonel Degenfeld posts his light artillery so well that it damps the fire of the French guns' });
 
-  // 15:10-16:10 the column of route: onto the road, halt with the head at the dike, then over it
-  const hillNote = "About two o'clock (Stutterheim) Vandamme advances to complete the defeat: the Russian infantry retires onto the hill between Telnitz and Mönitz, whose right is on the pond, still under the protection of the Austrian cavalry";
+  // 14:15-16:10 the column of route: onto the road, halt with the head at the dike (about 15:10), then over it from 15:46
+  const hillNote = "Vandamme advances to complete the defeat (about two o'clock by Stutterheim, 14:40 here): the Russian infantry retires onto the hill between Telnitz and Mönitz, whose right is on the pond, still under the protection of the Austrian cavalry";
   const queue = [...rowOrder, NEWING];
-  const enter0 = b.minutes('14:50'); // when the head of the column would pass the east end of the road
+  const enter0 = b.minutes('14:15'); // when the head of the column would pass the east end of the road
   const gap = SPACING / SPEED;
   const halt = Math.ceil(enter0 + DIKE_S / SPEED);
-  const goM = halt + 2;
+  // the column waits on the hill, under the cavalry and Degenfeld's guns, while it files over the dike two men
+  // abreast; the passage is shown as one move ending "about four o'clock, as it grows dark" (Stutterheim)
+  const goM = b.minutes('15:46');
   const tailS = DIKE_S - (queue.length - 1) * SPACING;
   const move = EDGE_S + 250 - tailS; // all move the same distance: the tail ends beyond the map edge
   queue.forEach((id, i) => {
@@ -558,17 +565,17 @@ function telnitz(w: Austerlitz): void {
 
 // the two French dragoon regiments: shown as Boyé's brigade of Beaumont's division (identification estimated)
 function dragoons(w: Austerlitz): void {
-  goAt(w, BOYE, '13:52', 115, [[3900, 4400], [4300, 6000], [4400, 7600], [4700, 8800], [4700, 10400]], { pos: [4500, 10950], facing: 215, state: 'holding', formation: 'column', confidence: ESTIMATED, note: "Two French dragoon regiments come up from the Sokolnitz side (Stutterheim); shown as Boyé's brigade of Beaumont's division, sent south with Vandamme (estimated)" }, STUT);
-  go(w, BOYE, '15:00', '15:04', [], { pos: [4380, 11080], facing: 215, state: 'holding', formation: 'line' }, STUT);
-  go(w, BOYE, '15:06', '15:16', [[4500, 10900]], { pos: [4620, 10960], facing: 240, state: 'holding', formation: 'line', note: 'Seeing the Russian infantry supported, the dragoons go off by their left to the height near Augezd and post themselves at the head of Vandamme\'s division' }, STUT);
+  goAt(w, BOYE, '13:31', 190, [[3850, 3900], [4100, 4400], [4300, 6000], [4400, 7600], [4500, 8800], [4450, 9900]], { pos: [4500, 10950], facing: 215, state: 'holding', formation: 'column', confidence: ESTIMATED, note: "Two French dragoon regiments come up from the Sokolnitz side (Stutterheim); shown as Boyé's brigade of Beaumont's division, sent south with Vandamme (estimated)" }, STUT, { formation: 'column' });
+  go(w, BOYE, '14:21', '14:25', [], { pos: [4380, 11080], facing: 215, state: 'holding', formation: 'line' }, STUT);
+  go(w, BOYE, '14:31', '14:41', [[4500, 10900]], { pos: [4620, 10960], facing: 240, state: 'holding', formation: 'line', note: 'Seeing the Russian infantry supported, the dragoons go off by their left to the height near Augezd and post themselves at the head of Vandamme\'s division' }, STUT);
 }
 
-// 15:10-16:40 Vandamme from Augezd along the north shore to the plain and the hill; Legrand retakes Telnitz
+// 14:40-16:40 Vandamme from Augezd along the north shore to the plain and the hill; Legrand retakes Telnitz
 function frenchFollow(w: Austerlitz): void {
   const { b } = w;
-  go(w, CANDRAS, '15:10', '15:52', [[4500, 11280], [3900, 11750]], { pos: [3350, 12150], facing: 250, state: 'engaged', formation: 'line', note: 'Vandamme comes on along the pond towards Telnitz' }, DG, { formation: 'column' });
-  go(w, L28, '15:12', '15:56', [[5850, 11800], [5600, 12250], [4700, 12300]], { pos: [3700, 12380], facing: 250, state: 'engaged', formation: 'column' }, DG);
-  b.kf(L4_2, '15:14', { state: 'holding', src: DG, note: 'The II/4e stays at Augezd with the prisoners (estimated)' });
+  go(w, CANDRAS, '14:40', '15:20', [[4500, 11280], [4000, 11700]], { pos: [3600, 12100], facing: 250, state: 'engaged', formation: 'line', note: 'Vandamme comes on along the pond towards Telnitz' }, DG, { formation: 'column' });
+  go(w, L28, '14:42', '15:26', [[5850, 11800], [5600, 12250], [4700, 12300]], { pos: [3850, 12420], facing: 250, state: 'engaged', formation: 'column' }, DG);
+  b.kf(L4_2, '14:44', { state: 'holding', src: DG, note: 'The II/4e stays at Augezd with the prisoners (estimated)' });
   // 16:28-16:44 onto the hill the Austrian cavalry has left; the French halt at the dike
   const hill = 'The French occupy the hill as soon as the Austrian cavalry quits it, and fire on the column with their artillery until it is out of reach. They halt at the dike';
   go(w, CANDRAS, '16:12', '16:34', [[2500, 12400], [2150, 12520], [1900, 12750]], { pos: [1700, 13050], facing: 175, state: 'engaged', formation: 'line', note: hill }, STUT, { formation: 'column' });
@@ -577,9 +584,9 @@ function frenchFollow(w: Austerlitz): void {
 
   // Legrand's 3e Ligne retakes Telnitz from the west once Löwis has gone
   const tNote = "The French take Telnitz, with many stragglers; the 3e Ligne, which lost the village in the morning, comes back into it from the Goldbach (estimated)";
-  go(w, L3_1, '15:40', '15:56', [[1450, 11550], [2000, 11800], [2260, 11920]], { pos: w.g.at('telnitz-square'), facing: 140, state: 'holding', formation: 'garrison', confidence: ESTIMATED, note: tNote }, STUT, { formation: 'column' });
-  go(w, L3_2, '15:42', '15:58', [[1350, 11750]], { pos: [1500, 11950], facing: 140, state: 'holding', formation: 'line', confidence: ESTIMATED }, STUT, { formation: 'column' });
-  go(w, TIR_PO, '15:44', '16:00', [], { pos: [1900, 12250], facing: 150, state: 'engaged', formation: 'open-order', confidence: ESTIMATED }, STUT);
+  go(w, L3_1, '15:10', '15:26', [[1450, 11550], [2000, 11800], [2260, 11920]], { pos: w.g.at('telnitz-square'), facing: 140, state: 'holding', formation: 'garrison', confidence: ESTIMATED, note: tNote }, STUT, { formation: 'column' });
+  go(w, L3_2, '15:12', '15:28', [[1350, 11750]], { pos: [1500, 11950], facing: 140, state: 'holding', formation: 'line', confidence: ESTIMATED }, STUT, { formation: 'column' });
+  go(w, TIR_PO, '15:14', '15:30', [], { pos: [1900, 12250], facing: 150, state: 'engaged', formation: 'open-order', confidence: ESTIMATED }, STUT);
   b.kf(TIR_PO, '16:30', { state: 'holding', src: STUT });
   b.kf(HEUDELET, '15:20', { state: 'holding', confidence: ESTIMATED, src: DG });
 }
@@ -675,20 +682,20 @@ function north(w: Austerlitz): void {
 
 function events(w: Austerlitz): void {
   const { b } = w;
-  b.event('13:50', "Napoleon turns the right wing of his army south against the Allied left, which still stands in Sokolnitz and before Telnitz. Vandamme wheels from the Staré Vinohrady towards the heights above Augezd; Saint-Hilaire comes down the Pratzeberg on Sokolnitz; the Guard and Oudinot's grenadiers follow. \"The French troops of the right wing were turning their backs upon Austerlitz to attack the remains of the left of the allies\" (Stutterheim). Clock time after Duffy.", [CANDRAS, L28, L14, L36_1, VARE], 'reconstructed', SD);
+  b.event('13:31', "Napoleon turns the right wing of his army south against the Allied left, which still stands in Sokolnitz and before Telnitz. Vandamme wheels from the Staré Vinohrady towards the heights above Augezd; Saint-Hilaire comes down the Pratzeberg on Sokolnitz; the Guard and Oudinot's grenadiers follow. \"The French troops of the right wing were turning their backs upon Austerlitz to attack the remains of the left of the allies\" (Stutterheim). Clock time estimated: Vandamme is shown leaving the Staré Vinohrady as soon as the fight with the Russian Guard is over, so as to reach Augezd near Stutterheim's time (see 14:18).", [CANDRAS, L28, L14, L36_1, VARE], 'reconstructed', SD);
   b.event('14:00', "The Allied centre goes back past Krzenowitz towards Austerlitz: the Russian Guard leaves the heights behind Blasowitz and the 4th column follows. Prince John Liechtenstein's cavalry holds the bottom of the heights between Pratzen and Krzenowitz until night. Bernadotte comes up to the heights the Guard has left and halts.", [LEIBGREN, SEMEN, BERG, CARAMELLI], 'documented', STUT);
   b.event('14:00', "Prince Bagration, after long holding at Posoritz, retires along the Olmütz road on the heights of Rausnitz, covered by Uvarov's cavalry; the road to Wischau, on which the army's baggage stands, is left uncovered. Lannes follows as far as Posoritz.", [ENGEL, KAM2, UVAROV], 'documented', STUT);
-  b.event('14:05', "Informed too late of the French attack on the centre, Buxhöwden turns the 1st column back towards Augezd by the road it came. With a few battalions he gets through the village and rejoins the army near Austerlitz.", ['ru-col1', DENISOV, KIEV], 'documented', STUT);
+  b.event('13:40', "Informed too late of the French attack on the centre, Buxhöwden turns the 1st column back towards Augezd by the road it came. With a few battalions he gets through the village and rejoins the army near Austerlitz.", ['ru-col1', DENISOV, KIEV], 'documented', STUT);
   b.event('14:34', "Saint-Hilaire's division, come down from the Pratzeberg, takes Przhebishevsky's 3rd column in the rear on the slope above Sokolnitz, while Friant, Merle's 26e Léger and Levasseur's brigade press the village and the castle from the west and the north. Positions and times after Duffy and Goetz.", [GALICIA, L14, LEVASSEUR, LOCHET], 'reconstructed', DG);
-  b.event('14:32', "Langeron gets away from Sokolnitz with the relics of his 2nd column, which fall back in disorder on Augezd and the 1st column.", [PERM, KURSK], 'documented', STUT);
-  b.event('14:44', "Vandamme's division rushes like a torrent down on Augezd as the 1st column reaches it. A sharp fire of musketry, of short duration, and the village is taken: 4,000 men are made prisoners in or about Augezd and lose their artillery.", [CANDRAS, L28, VYATKA, MOSCOW, RYAZAN], 'documented', STUT);
-  b.event('14:56', "Many of the fugitives from Augezd take to the pond, which is frozen over but not enough to prevent many from perishing in it; the French guns ply them as they cross, and they get away through Satschan. Napoleon's bulletin made it thousands drowned and whole batteries going through the ice under French fire; the story is much exaggerated: when the ponds were drained, Duffy notes, only a handful of bodies were found, with some 150 horses. The guns firing on the ice are shown; the scale of the disaster is not.", [MOSCOW, IV_ART], 'reconstructed', SD);
-  b.event('14:48', "Dokhturov collects the centre and rear of the 1st column on the plain between Telnitz and the pond; the only way left is the narrow dike between the ponds, two men abreast. Kienmayer goes over it first with the Hessen-Homburg hussars and posts himself on the heights between Satschan and Ottnitz to keep it open.", [YAR, VLAD, BRYANSK, NOSTITZ], 'documented', STUT);
-  b.event('15:02', "The Szekler hussars and O'Reilly's light horse advance on two French dragoon regiments coming from the Sokolnitz side; seeing the Russian infantry supported, the dragoons go off by their left to the height near Augezd, at the head of Vandamme's division. No contact is recorded. The dragoons are shown as Boyé's brigade (identification estimated).", [OREILLY, SZHUSS, BOYE], 'documented', STUT);
+  b.event('13:57', "Langeron gets away from Sokolnitz with the relics of his 2nd column, which fall back in disorder on Augezd and the 1st column.", [PERM, KURSK], 'documented', STUT);
+  b.event('14:18', "Vandamme's division rushes like a torrent down on Augezd as the 1st column reaches it. A sharp fire of musketry, of short duration, and the village is taken: 4,000 men are made prisoners in or about Augezd and lose their artillery. Sources disagree on the clock: Stutterheim has Augezd fall before the advance on Telnitz, which he puts at about two o'clock, so somewhat before 14:00. Shown at 14:18-14:28, the soonest Vandamme can come down here from the Staré Vinohrady, where he fights the Russian Guard until about 13:30 (estimated).", [CANDRAS, L28, VYATKA, MOSCOW, RYAZAN], 'reconstructed', STUT);
+  b.event('14:30', "Many of the fugitives from Augezd take to the pond, which is frozen over but not enough to prevent many from perishing in it; the French guns ply them as they cross, and they get away through Satschan. Napoleon's bulletin made it thousands drowned and whole batteries going through the ice under French fire; the story is much exaggerated: when the ponds were drained, Duffy notes, only a handful of bodies were found, with some 150 horses. The guns firing on the ice are shown; the scale of the disaster is not.", [MOSCOW, V_ART], 'reconstructed', SD);
+  b.event('14:13', "Dokhturov collects the centre and rear of the 1st column on the plain between Telnitz and the pond; the only way left is the narrow dike between the ponds, two men abreast. Kienmayer goes over it first with the Hessen-Homburg hussars and posts himself on the heights between Satschan and Ottnitz to keep it open.", [YAR, VLAD, BRYANSK, NOSTITZ], 'documented', STUT);
+  b.event('14:27', "The Szekler hussars and O'Reilly's light horse advance on two French dragoon regiments coming from the Sokolnitz side; seeing the Russian infantry supported, the dragoons go off by their left to the height near Augezd, at the head of Vandamme's division. No contact is recorded. The dragoons are shown as Boyé's brigade (identification estimated).", [OREILLY, SZHUSS, BOYE], 'documented', STUT);
   b.event('15:15', "Surrounded in and beyond Sokolnitz, the Russians surrender: Lieutenant-General Przhebishevsky is taken in the valley of Sokolnitz with 6,000 men of the 2nd and 3rd columns, which lose the whole of their artillery. Clock time estimated.", [GALICIA, BUTYRSK, NARVA, J8, VYBORG, J7_3], 'documented', STUT);
-  b.event('15:13', "About two o'clock by Stutterheim's account, Vandamme comes on to complete the defeat. The Russian infantry retires onto the hill between Telnitz and Mönitz, its right on the pond, under the protection of the Austrian cavalry; a regiment under Löwis holds the ditches of Telnitz to let the rest file off.", [NEWING], 'documented', STUT);
+  b.event('14:40', "Vandamme comes on to complete the defeat. The Russian infantry retires onto the hill between Telnitz and Mönitz, its right on the pond, under the protection of the Austrian cavalry; a regiment under Löwis holds the ditches of Telnitz to let the rest file off. Stutterheim gives about two o'clock; shown at 14:40, after the later fall of Augezd here (see 14:18). The passage of the dike, which he puts at about four, is kept at that time.", [NEWING], 'reconstructed', STUT);
   b.event('15:50', "The light artillery of the Guard, brought down to the edge of the pond, fires into the flank of O'Reilly's light horse and destroys a great part of it; Colonel Degenfeld's Austrian horse battery answers it. The colonel of the Szekler hussars is badly wounded.", [OREILLY, SZHUSS], 'documented', STUT);
-  b.event('15:56', "The French take Telnitz, in which a great many Russian stragglers are made prisoners. The 3e Ligne, which lost the village in the morning, is shown coming back into it (estimated).", [L3_1], 'documented', STUT);
+  b.event('15:26', "The French take Telnitz, in which a great many Russian stragglers are made prisoners. The 3e Ligne, which lost the village in the morning, is shown coming back into it (estimated).", [L3_1], 'documented', STUT);
   b.event('16:25', "It grows dark. The dike, the only way left to the wreck of the 1st column, is passed at last, the Austrian cavalry last of all; beyond it the two Austrian generals re-form, in front of Neuhof, a corps of at least 8,000 men. The retreat goes on through the night by Boschowitz, in heavy rain.", [NEWING, OREILLY], 'documented', STUT);
   b.event('16:34', "The French occupy the hill as soon as the Austrian cavalry leaves it and fire on the column until it is out of reach; they halt at the dike. The Austrian cavalry forms the rear guard and is not pursued.", [CANDRAS, FG_ART], 'documented', STUT);
 }

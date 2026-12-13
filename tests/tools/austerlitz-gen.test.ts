@@ -245,17 +245,23 @@ describe('Austerlitz generator', () => {
   it('has the key events of 13:30-17:00', () => {
     const has = (t: string, units: string[], words: RegExp) =>
       one.events.some((e) => e.t === `1805-12-02T${t}` && units.every((u) => e.units.includes(u)) && words.test(e.text));
-    expect(has('13:50', ['fr-iv-vandamme-3bde', 'fr-iv-28lig'], /south/)).toBe(true);
+    expect(has('13:31', ['fr-iv-vandamme-3bde', 'fr-iv-28lig'], /south/)).toBe(true);
     expect(has('14:00', ['ru-bag-engelhardt', 'ru-col5-uvarov'], /Rausnitz/)).toBe(true);
-    expect(has('14:44', ['ru-col1-vyatka', 'ru-col1-moscow'], /4,000/)).toBe(true);
-    expect(has('14:56', ['ru-col1-moscow', 'fr-iv-art'], /exaggerated/)).toBe(true);
-    expect(has('15:02', ['au-kien-stutterheim', 'au-kien-mliechtenstein'], /dragoon/)).toBe(true);
+    expect(has('14:18', ['ru-col1-vyatka', 'ru-col1-moscow'], /4,000/)).toBe(true);
+    expect(has('14:30', ['ru-col1-moscow', 'fr-iv-vandamme-art'], /exaggerated/)).toBe(true);
+    expect(has('14:27', ['au-kien-stutterheim', 'au-kien-mliechtenstein'], /dragoon/)).toBe(true);
     expect(has('15:15', ['ru-col3-galicia'], /6,000/)).toBe(true);
-    expect(has('15:13', ['ru-col1-newing'], /Löwis/)).toBe(true);
+    expect(has('14:40', ['ru-col1-newing'], /Löwis/)).toBe(true);
     expect(has('15:50', ['au-kien-stutterheim'], /Degenfeld/)).toBe(true);
     expect(has('16:25', ['au-kien-stutterheim'], /8,000/)).toBe(true);
     expect(has('16:34', ['fr-guard-art'], /halt at the dike/)).toBe(true);
-    const ice = one.events.find((e) => e.t === '1805-12-02T14:56')!;
+    // Augezd and the advance on Telnitz run later than Stutterheim's "about two o'clock": both events say so
+    for (const t of ['14:18', '14:40']) {
+      const e = one.events.find((x) => x.t === `1805-12-02T${t}` && /Stutterheim/.test(x.text))!;
+      expect(e.confidence, t).toBe('reconstructed');
+      expect(e.text, t).toMatch(/about two o'clock/);
+    }
+    const ice = one.events.find((e) => e.t === '1805-12-02T14:30')!;
     expect(ice.confidence).toBe('reconstructed');
   });
 
