@@ -145,8 +145,8 @@ describe('Austerlitz generator', () => {
     expect(has('10:52', ['ru-col4', 'au-col4'], /loses the heights/)).toBe(true);
   });
 
-  it('gives every unit named in a phase 2 or phase 3 event a keyframe at that moment', () => {
-    for (const e of one.events.filter((x) => x.t > '1805-12-02T09:00' && x.t <= '1805-12-02T13:30')) {
+  it('gives every unit named in a phase 2, 3 or 4 event a keyframe at that moment', () => {
+    for (const e of one.events.filter((x) => x.t > '1805-12-02T09:00' && x.t <= '1805-12-02T17:00')) {
       for (const u of e.units) {
         const kfs = one.tracks[u];
         if (!kfs) continue; // divisions and corps have no track of their own
@@ -194,12 +194,12 @@ describe('Austerlitz generator', () => {
     expect(has('13:29', ['ru-guard', 'ru-guard-lghussar'], /heights/)).toBe(true);
   });
 
-  it('keeps cavalry at least 10 m from enemy infantry and guns it is not in melee with (11:00-13:30)', () => {
+  it('keeps cavalry at least 10 m from enemy infantry and guns it is not in melee with (11:00-17:00)', () => {
     const data = { meta: inp.meta, oob: inp.oob, tracks: one.tracks, events: one.events };
     const src = new TrackSource(data);
     const leaves = [...one.w.b.nodes].filter(([, e]) => !e.node.children?.length);
     const close: string[] = [];
-    for (let m = 240; m <= 390; m += 1) {
+    for (let m = 240; m <= 600; m += 1) {
       const snaps = src.at(m);
       const figs = new Map<string, { x: number; y: number }[]>();
       for (const [id, e] of leaves) {
@@ -240,6 +240,50 @@ describe('Austerlitz generator', () => {
     // Saint-Hilaire on the Pratzeberg, Kamensky gone down the slope south of it
     expect(at('13:00').get('fr-iv-14lig')!.pos[1]).toBeGreaterThan(8900);
     expect(at('13:00').get('ru-col2-ryazan')!.pos[1]).toBeGreaterThan(9700);
+  });
+
+  it('has the key events of 13:30-17:00', () => {
+    const has = (t: string, units: string[], words: RegExp) =>
+      one.events.some((e) => e.t === `1805-12-02T${t}` && units.every((u) => e.units.includes(u)) && words.test(e.text));
+    expect(has('13:50', ['fr-iv-vandamme-3bde', 'fr-iv-28lig'], /south/)).toBe(true);
+    expect(has('14:00', ['ru-bag-engelhardt', 'ru-col5-uvarov'], /Rausnitz/)).toBe(true);
+    expect(has('14:44', ['ru-col1-vyatka', 'ru-col1-moscow'], /4,000/)).toBe(true);
+    expect(has('14:56', ['ru-col1-moscow', 'fr-iv-art'], /exaggerated/)).toBe(true);
+    expect(has('15:02', ['au-kien-stutterheim', 'au-kien-mliechtenstein'], /dragoon/)).toBe(true);
+    expect(has('15:15', ['ru-col3-galicia'], /6,000/)).toBe(true);
+    expect(has('15:13', ['ru-col1-newing'], /Löwis/)).toBe(true);
+    expect(has('15:50', ['au-kien-stutterheim'], /Degenfeld/)).toBe(true);
+    expect(has('16:25', ['au-kien-stutterheim'], /8,000/)).toBe(true);
+    expect(has('16:34', ['fr-guard-art'], /halt at the dike/)).toBe(true);
+    const ice = one.events.find((e) => e.t === '1805-12-02T14:56')!;
+    expect(ice.confidence).toBe('reconstructed');
+  });
+
+  it('ends the Allied left as Stutterheim has it: prisoners at Sokolnitz and Augezd, the rest over the dike, the French halted at it', () => {
+    const src = new TrackSource({ meta: inp.meta, oob: inp.oob, tracks: one.tracks, events: one.events });
+    const at = (hhmm: string) => src.at(one.w.b.minutes(hhmm));
+    for (const id of ['ru-col3-galicia', 'ru-col3-butyrsk', 'ru-col3-narva', 'ru-col2-8jag', 'ru-col2-vyborg']) {
+      expect(at('15:16').get(id)!.state, id).toBe('surrendered');
+    }
+    for (const id of ['ru-col1-vyatka', 'ru-col2-ryazan']) expect(at('14:55').get(id)!.state, id).toBe('surrendered');
+    const end = at('17:00');
+    // the 1st column's infantry is over the dike (south of its north end), the rear guard on it
+    for (const id of ['ru-col1-yaroslavl', 'ru-col1-vladimir', 'ru-col1-bryansk', 'ru-col1-newing', 'ru-col2-perm', 'au-kien-szekler2']) {
+      expect(end.get(id)!.pos[1], id).toBeGreaterThan(14300);
+    }
+    for (const id of ['au-kien-stutterheim', 'au-kien-mliechtenstein', 'ru-kien-cossacks']) {
+      const p = end.get(id)!.pos;
+      expect(p[1], id).toBeGreaterThan(13900);
+      expect(Math.abs(p[0] - 2150), id).toBeLessThan(40);
+    }
+    // no French unit beyond the dike
+    for (const [id, e] of one.w.b.nodes) {
+      if (e.node.side !== 'fr' || e.node.children?.length) continue;
+      const s = end.get(id);
+      if (s) expect(s.pos[1], id).toBeLessThan(13500);
+    }
+    // Bagration east of Posoritz on the Olmütz road
+    for (const id of ['ru-bag-engelhardt', 'ru-bag-kamensky', 'ru-bag-dolgorukov']) expect(end.get(id)!.pos[0], id).toBeGreaterThan(10500);
   });
 
   it('holds Telnitz as the story says: French at 07:00, Allied at 08:45, French again at 09:00', () => {

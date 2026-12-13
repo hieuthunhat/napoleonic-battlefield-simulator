@@ -20,12 +20,14 @@ import { BATTLE_DIR, loadInputs, Austerlitz, type Inputs } from './common';
 import { phase1, PHASE1_ROLLUPS } from './phase1';
 import { phase2 } from './phase2';
 import { phase3 } from './phase3';
+import { phase4 } from './phase4';
 
 /** Phase scripts in order, with the end of the time span each covers. */
 export const PHASES = [
   { name: 'phase 1', end: '09:00', run: phase1, rollUps: PHASE1_ROLLUPS },
   { name: 'phase 2', end: '11:00', run: phase2, rollUps: [] as string[] },
   { name: 'phase 3', end: '13:30', run: phase3, rollUps: [] as string[] },
+  { name: 'phase 4', end: '17:00', run: phase4, rollUps: [] as string[] },
 ];
 
 export function generate(inp: Inputs = loadInputs()): { tracks: Tracks; events: BattleEvent[]; w: Austerlitz } {

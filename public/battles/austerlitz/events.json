@@ -761,5 +761,217 @@
     "sourceRefs": [
       "stutterheim"
     ]
+  },
+  {
+    "t": "1805-12-02T13:50",
+    "text": "Napoleon turns the right wing of his army south against the Allied left, which still stands in Sokolnitz and before Telnitz. Vandamme wheels from the Staré Vinohrady towards the heights above Augezd; Saint-Hilaire comes down the Pratzeberg on Sokolnitz; the Guard and Oudinot's grenadiers follow. \"The French troops of the right wing were turning their backs upon Austerlitz to attack the remains of the left of the allies\" (Stutterheim). Clock time after Duffy.",
+    "units": [
+      "fr-iv-vandamme-3bde",
+      "fr-iv-28lig",
+      "fr-iv-14lig",
+      "fr-iv-36lig-1",
+      "fr-iv-sthilaire-3bde"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "stutterheim",
+      "duffy"
+    ]
+  },
+  {
+    "t": "1805-12-02T14:00",
+    "text": "The Allied centre goes back past Krzenowitz towards Austerlitz: the Russian Guard leaves the heights behind Blasowitz and the 4th column follows. Prince John Liechtenstein's cavalry holds the bottom of the heights between Pratzen and Krzenowitz until night. Bernadotte comes up to the heights the Guard has left and halts.",
+    "units": [
+      "ru-guard-leibgren",
+      "ru-guard-semen",
+      "ru-col4-1bde",
+      "au-col5-caramelli"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "stutterheim"
+    ]
+  },
+  {
+    "t": "1805-12-02T14:00",
+    "text": "Prince Bagration, after long holding at Posoritz, retires along the Olmütz road on the heights of Rausnitz, covered by Uvarov's cavalry; the road to Wischau, on which the army's baggage stands, is left uncovered. Lannes follows as far as Posoritz.",
+    "units": [
+      "ru-bag-engelhardt",
+      "ru-bag-kamensky",
+      "ru-col5-uvarov"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "stutterheim"
+    ]
+  },
+  {
+    "t": "1805-12-02T14:05",
+    "text": "Informed too late of the French attack on the centre, Buxhöwden turns the 1st column back towards Augezd by the road it came. With a few battalions he gets through the village and rejoins the army near Austerlitz.",
+    "units": [
+      "ru-col1",
+      "ru-col1-denisov",
+      "ru-col1-kiev"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "stutterheim"
+    ]
+  },
+  {
+    "t": "1805-12-02T14:32",
+    "text": "Langeron gets away from Sokolnitz with the relics of his 2nd column, which fall back in disorder on Augezd and the 1st column.",
+    "units": [
+      "ru-col2-perm",
+      "ru-col2-kursk"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "stutterheim"
+    ]
+  },
+  {
+    "t": "1805-12-02T14:34",
+    "text": "Saint-Hilaire's division, come down from the Pratzeberg, takes Przhebishevsky's 3rd column in the rear on the slope above Sokolnitz, while Friant, Merle's 26e Léger and Levasseur's brigade press the village and the castle from the west and the north. Positions and times after Duffy and Goetz.",
+    "units": [
+      "ru-col3-galicia",
+      "fr-iv-14lig",
+      "fr-iv-legrand-3bde",
+      "fr-iii-friant-2bde"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "duffy",
+      "goetz"
+    ]
+  },
+  {
+    "t": "1805-12-02T14:44",
+    "text": "Vandamme's division rushes like a torrent down on Augezd as the 1st column reaches it. A sharp fire of musketry, of short duration, and the village is taken: 4,000 men are made prisoners in or about Augezd and lose their artillery.",
+    "units": [
+      "fr-iv-vandamme-3bde",
+      "fr-iv-28lig",
+      "ru-col1-vyatka",
+      "ru-col1-moscow",
+      "ru-col2-ryazan"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "stutterheim"
+    ]
+  },
+  {
+    "t": "1805-12-02T14:48",
+    "text": "Dokhturov collects the centre and rear of the 1st column on the plain between Telnitz and the pond; the only way left is the narrow dike between the ponds, two men abreast. Kienmayer goes over it first with the Hessen-Homburg hussars and posts himself on the heights between Satschan and Ottnitz to keep it open.",
+    "units": [
+      "ru-col1-yaroslavl",
+      "ru-col1-vladimir",
+      "ru-col1-bryansk",
+      "au-kien-nostitz"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "stutterheim"
+    ]
+  },
+  {
+    "t": "1805-12-02T14:56",
+    "text": "Many of the fugitives from Augezd take to the pond, which is frozen over but not enough to prevent many from perishing in it; the French guns ply them as they cross, and they get away through Satschan. Napoleon's bulletin made it thousands drowned and whole batteries going through the ice under French fire; the story is much exaggerated: when the ponds were drained, Duffy notes, only a handful of bodies were found, with some 150 horses. The guns firing on the ice are shown; the scale of the disaster is not.",
+    "units": [
+      "ru-col1-moscow",
+      "fr-iv-art"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "stutterheim",
+      "duffy"
+    ]
+  },
+  {
+    "t": "1805-12-02T15:02",
+    "text": "The Szekler hussars and O'Reilly's light horse advance on two French dragoon regiments coming from the Sokolnitz side; seeing the Russian infantry supported, the dragoons go off by their left to the height near Augezd, at the head of Vandamme's division. No contact is recorded. The dragoons are shown as Boyé's brigade (identification estimated).",
+    "units": [
+      "au-kien-stutterheim",
+      "au-kien-mliechtenstein",
+      "fr-cav-beaumont-1bde"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "stutterheim"
+    ]
+  },
+  {
+    "t": "1805-12-02T15:13",
+    "text": "About two o'clock by Stutterheim's account, Vandamme comes on to complete the defeat. The Russian infantry retires onto the hill between Telnitz and Mönitz, its right on the pond, under the protection of the Austrian cavalry; a regiment under Löwis holds the ditches of Telnitz to let the rest file off.",
+    "units": [
+      "ru-col1-newing"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "stutterheim"
+    ]
+  },
+  {
+    "t": "1805-12-02T15:15",
+    "text": "Surrounded in and beyond Sokolnitz, the Russians surrender: Lieutenant-General Przhebishevsky is taken in the valley of Sokolnitz with 6,000 men of the 2nd and 3rd columns, which lose the whole of their artillery. Clock time estimated.",
+    "units": [
+      "ru-col3-galicia",
+      "ru-col3-butyrsk",
+      "ru-col3-narva",
+      "ru-col2-8jag",
+      "ru-col2-vyborg",
+      "ru-col3-7jag"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "stutterheim"
+    ]
+  },
+  {
+    "t": "1805-12-02T15:50",
+    "text": "The light artillery of the Guard, brought down to the edge of the pond, fires into the flank of O'Reilly's light horse and destroys a great part of it; Colonel Degenfeld's Austrian horse battery answers it. The colonel of the Szekler hussars is badly wounded.",
+    "units": [
+      "au-kien-stutterheim",
+      "au-kien-mliechtenstein"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "stutterheim"
+    ]
+  },
+  {
+    "t": "1805-12-02T15:56",
+    "text": "The French take Telnitz, in which a great many Russian stragglers are made prisoners. The 3e Ligne, which lost the village in the morning, is shown coming back into it (estimated).",
+    "units": [
+      "fr-iv-3lig-1"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "stutterheim"
+    ]
+  },
+  {
+    "t": "1805-12-02T16:25",
+    "text": "It grows dark. The dike, the only way left to the wreck of the 1st column, is passed at last, the Austrian cavalry last of all; beyond it the two Austrian generals re-form, in front of Neuhof, a corps of at least 8,000 men. The retreat goes on through the night by Boschowitz, in heavy rain.",
+    "units": [
+      "ru-col1-newing",
+      "au-kien-stutterheim"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "stutterheim"
+    ]
+  },
+  {
+    "t": "1805-12-02T16:34",
+    "text": "The French occupy the hill as soon as the Austrian cavalry leaves it and fire on the column until it is out of reach; they halt at the dike. The Austrian cavalry forms the rear guard and is not pursued.",
+    "units": [
+      "fr-iv-vandamme-3bde",
+      "fr-guard-art"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "stutterheim"
+    ]
   }
 ]
