@@ -1,0 +1,77 @@
+import { Container } from 'pixi.js';
+import { describe, expect, it } from 'vitest';
+import type { OobNode } from '../../src/data/schema';
+import type { Figure } from '../../src/sim/figures';
+import type { UnitSnapshot } from '../../src/sim/snapshot';
+import { Camera } from '../../src/render/camera';
+import { Fx, POOL_MAX } from '../../src/render/fx';
+
+const node = (id: string, arm: string, extra: object = {}) => ({ id, arm, side: 'a', ...extra }) as unknown as OobNode;
+const snap = (id: string, state: string, formation = 'line'): UnitSnapshot =>
+  ({ id, pos: [100, 100], facing: 0, formation, state, men: 500, moving: false, heading: 0, meleeWith: [] }) as unknown as UnitSnapshot;
+const figs = (id: string, n: number): Figure[] =>
+  Array.from({ length: n }, (_, i) => ({ unitId: id, idx: i, x: 100 + i, y: 100, pose: 'stand', frame: 0 }) as unknown as Figure);
+
+function mk(nodes: OobNode[], rng = () => 0) {
+  return new Fx(new Container(), new Map(nodes.map((n) => [n.id, n])), rng);
+}
+
+describe('Fx', () => {
+  it('paused (dt=0) spawns nothing', () => {
+    const fx = mk([node('i', 'infantry')]);
+    fx.step(0, new Map([['i', snap('i', 'engaged')]]), figs('i', 200));
+    expect(fx.count).toBe(0);
+  });
+
+  it('spawns smoke for engaged infantry, none for holding', () => {
+    const fx = mk([node('i', 'infantry')]);
+    fx.step(1, new Map([['i', snap('i', 'holding')]]), figs('i', 200));
+    expect(fx.count).toBe(0);
+    fx.step(1, new Map([['i', snap('i', 'engaged')]]), figs('i', 200));
+    expect(fx.count).toBeGreaterThan(0);
+  });
+
+  it('artillery fires per gun', () => {
+    const fx = mk([node('a', 'artillery', { guns: 4 })]);
+    fx.step(1, new Map([['a', snap('a', 'engaged', 'battery')]]), figs('a', 8));
+    expect(fx.count).toBeGreaterThanOrEqual(4);
+  });
+
+  it('pool never exceeds 4000', () => {
+    const fx = mk([node('a', 'artillery', { guns: 1000 }), node('i', 'infantry')]);
+    const s = new Map([['a', snap('a', 'engaged')], ['i', snap('i', 'engaged')]]);
+    const f = [...figs('a', 10), ...figs('i', 20000)];
+    for (let k = 0; k < 5; k++) {
+      fx.step(0.5, s, f);
+      expect(fx.count).toBeLessThanOrEqual(POOL_MAX);
+    }
+    expect(POOL_MAX).toBe(4000);
+    expect(fx.count).toBe(POOL_MAX);
+  });
+
+  it('clear empties', () => {
+    const fx = mk([node('i', 'infantry')]);
+    fx.step(1, new Map([['i', snap('i', 'engaged')]]), figs('i', 200));
+    expect(fx.count).toBeGreaterThan(0);
+    fx.clear();
+    expect(fx.count).toBe(0);
+  });
+
+  it('particles age out and drift east/north with the wind', () => {
+    const fx = mk([node('i', 'infantry')]);
+    fx.step(1, new Map([['i', snap('i', 'engaged')]]), figs('i', 200));
+    const p = fx.sample()!;
+    fx.step(0.5, new Map(), []);
+    const q = fx.sample()!;
+    expect(q.x - p.x).toBeGreaterThan(0);
+    expect(q.y - p.y).toBeLessThan(0);
+    fx.step(20, new Map(), []);
+    expect(fx.count).toBe(0);
+  });
+
+  it('draws without error', () => {
+    const fx = mk([node('i', 'infantry')]);
+    fx.step(1, new Map([['i', snap('i', 'engaged')]]), figs('i', 200));
+    fx.draw(new Camera(800, 600, 4000, 3000));
+  });
+});

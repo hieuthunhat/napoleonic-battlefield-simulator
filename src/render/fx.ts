@@ -1,0 +1,215 @@
+import { Container, Graphics } from 'pixi.js';
+import type { OobNode } from '../data/schema';
+import type { Figure } from '../sim/figures';
+import { gunPositions } from '../sim/formation';
+import type { UnitSnapshot } from '../sim/snapshot';
+import type { Camera } from './camera';
+
+/** Hard cap on live particles; new ones are dropped when full. */
+export const POOL_MAX = 4000;
+/** Wind drift, metres per battle-minute (x east, y south, so negative y is north). */
+const WIND_X = 3.5;
+const WIND_Y = -1;
+/** Prototype radii are in pixels; ~2.5 m per pixel at the finest zoom. */
+const M_PER_PX = 2.5;
+/** Cull margin, metres. */
+const CULL = 40;
+
+// Spawn rates, per figure per battle-minute (artillery: per gun).
+const RATE_INF = 0.13;
+const RATE_INF_COLUMN = 0.04;
+const RATE_GUN = 0.9;
+const RATE_CAV_ENGAGED = 0.12;
+const RATE_DUST_INF = 0.05;
+const RATE_DUST_CAV = 0.12;
+
+const SMOKE_GUN = 0xf0f0f0;
+const SMOKE_INF = 0xececec;
+const DUST_CAV = 0xcdb98a;
+const DUST_MARCH = 0xd2bf92;
+const FLASH = 0xfff3a0;
+const FLASH_LIFE = 0.03;
+
+export interface FxSample {
+  x: number;
+  y: number;
+  age: number;
+  life: number;
+}
+
+/**
+ * Smoke, dust and muzzle-flash particles in world metres. Struct-of-arrays pool, one Graphics.
+ * Particles live in battle-minutes, so they follow the playback clock and freeze while paused.
+ */
+export class Fx {
+  private g = new Graphics();
+  private n = 0;
+  private x = new Float32Array(POOL_MAX);
+  private y = new Float32Array(POOL_MAX);
+  private vx = new Float32Array(POOL_MAX);
+  private vy = new Float32Array(POOL_MAX);
+  private r0 = new Float32Array(POOL_MAX);
+  private r1 = new Float32Array(POOL_MAX);
+  private life = new Float32Array(POOL_MAX);
+  private age = new Float32Array(POOL_MAX);
+  private alpha0 = new Float32Array(POOL_MAX);
+  private col = new Uint32Array(POOL_MAX);
+  /** 1 = flash square, 0 = round puff */
+  private flash = new Uint8Array(POOL_MAX);
+
+  constructor(
+    container: Container,
+    private nodes: ReadonlyMap<string, OobNode>,
+    private rng: () => number = Math.random,
+  ) {
+    container.addChild(this.g);
+  }
+
+  get count(): number {
+    return this.n;
+  }
+
+  set alpha(a: number) {
+    this.g.alpha = a;
+    this.g.visible = a > 0;
+  }
+
+  clear(): void {
+    this.n = 0;
+    this.g.clear();
+  }
+
+  /** First live particle, for tests. */
+  sample(): FxSample | undefined {
+    return this.n ? { x: this.x[0], y: this.y[0], age: this.age[0], life: this.life[0] } : undefined;
+  }
+
+  /** Advance the particles, then spawn new ones. dtMinutes <= 0 (paused) does nothing. */
+  step(dtMinutes: number, snaps: ReadonlyMap<string, UnitSnapshot>, figs: readonly Figure[]): void {
+    if (!(dtMinutes > 0)) return;
+    this.advance(dtMinutes);
+    this.spawn(dtMinutes, snaps, figs);
+  }
+
+  private advance(dt: number): void {
+    for (let i = 0; i < this.n; ) {
+      this.age[i] += dt;
+      if (this.age[i] >= this.life[i]) {
+        this.remove(i);
+        continue;
+      }
+      this.x[i] += this.vx[i] * dt;
+      this.y[i] += this.vy[i] * dt;
+      i++;
+    }
+  }
+
+  private remove(i: number): void {
+    const l = --this.n;
+    if (i === l) return;
+    this.x[i] = this.x[l]; this.y[i] = this.y[l];
+    this.vx[i] = this.vx[l]; this.vy[i] = this.vy[l];
+    this.r0[i] = this.r0[l]; this.r1[i] = this.r1[l];
+    this.life[i] = this.life[l]; this.age[i] = this.age[l];
+    this.alpha0[i] = this.alpha0[l]; this.col[i] = this.col[l]; this.flash[i] = this.flash[l];
+  }
+
+  private add(x: number, y: number, r0: number, r1: number, life: number, col: number, a: number, flash: boolean): void {
+    const i = this.n;
+    if (i >= POOL_MAX) return;
+    this.n++;
+    this.x[i] = x; this.y[i] = y;
+    this.vx[i] = flash ? 0 : WIND_X + (this.rng() - 0.5) * 1.2;
+    this.vy[i] = flash ? 0 : WIND_Y + (this.rng() - 0.5) * 0.8;
+    this.r0[i] = r0 * M_PER_PX; this.r1[i] = r1 * M_PER_PX;
+    this.life[i] = life; this.age[i] = 0;
+    this.alpha0[i] = a; this.col[i] = col; this.flash[i] = flash ? 1 : 0;
+  }
+
+  /** Number of events from an expected count `n` (fractional part by chance). */
+  private events(n: number): number {
+    let k = 0;
+    while (n > 0) {
+      if (this.rng() < n) k++;
+      n -= 1;
+    }
+    return k;
+  }
+
+  private spawn(dt: number, snaps: ReadonlyMap<string, UnitSnapshot>, figs: readonly Figure[]): void {
+    let id = '';
+    let snap: UnitSnapshot | undefined;
+    let arm: string | undefined;
+    let fx = 0, fy = 0; // forward unit vector
+    let skip = true;
+    let first = 0; // start of this unit's figures (figures are grouped by unit)
+    for (let i = 0; i <= figs.length; i++) {
+      const f = figs[i];
+      if (i === figs.length || f.unitId !== id) {
+        if (snap && arm === 'artillery' && !skip) this.fireGuns(dt, snap, figs, first, i);
+        if (i === figs.length) break;
+        id = f.unitId;
+        first = i;
+        snap = snaps.get(id);
+        arm = this.nodes.get(id)?.arm;
+        skip = !snap || !arm;
+        if (snap) { fx = Math.sin(snap.facing); fy = -Math.cos(snap.facing); }
+      }
+      if (skip || !snap || arm === 'artillery') continue;
+      const st = snap.state;
+      const engaged = st === 'engaged' || st === 'melee' || (st === 'wavering' && arm !== 'cavalry');
+      if (engaged) {
+        if (arm === 'cavalry') {
+          for (let k = this.events(dt * RATE_CAV_ENGAGED); k > 0; k--) {
+            this.add(f.x + fx * 4, f.y + fy * 4, 1, 3, 1.2, DUST_CAV, 0.45, false);
+            this.add(f.x, f.y, 1, 1, FLASH_LIFE, FLASH, 1, true);
+          }
+        } else {
+          const rate = (snap.formation === 'column' ? RATE_INF_COLUMN : RATE_INF) * (st === 'wavering' ? 0.5 : 1);
+          for (let k = this.events(dt * rate); k > 0; k--) {
+            const x = f.x + fx * 3, y = f.y + fy * 3;
+            this.add(x, y, 1, 4, 3.5, SMOKE_INF, 0.55, false);
+            this.add(x, y, 1, 1, FLASH_LIFE, FLASH, 1, true);
+          }
+        }
+      } else if (st === 'marching' || st === 'routed') {
+        const rate = arm === 'cavalry' ? RATE_DUST_CAV : RATE_DUST_INF;
+        for (let k = this.events(dt * rate); k > 0; k--) this.add(f.x - fx * 3, f.y - fy * 3, 1, 2, 1.2, DUST_MARCH, 0.4, false);
+      }
+    }
+  }
+
+  private fireGuns(dt: number, s: UnitSnapshot, figs: readonly Figure[], from: number, to: number): void {
+    if (s.state !== 'engaged' && s.state !== 'melee' && s.state !== 'wavering') return;
+    const node = this.nodes.get(s.id);
+    const guns = node?.guns ?? Math.max(1, Math.ceil((to - from) / 2));
+    const rx = Math.cos(s.facing), ry = Math.sin(s.facing);
+    const fx = Math.sin(s.facing), fy = -Math.cos(s.facing);
+    for (const [lx] of gunPositions(guns)) {
+      if (this.rng() >= dt * RATE_GUN) continue;
+      const x = s.pos[0] + rx * lx + fx * 10, y = s.pos[1] + ry * lx + fy * 10;
+      this.add(x, y, 2, 7, 5, SMOKE_GUN, 0.7, false);
+      this.add(x, y, 3, 3, FLASH_LIFE, FLASH, 1, true);
+    }
+  }
+
+  draw(cam: Camera): void {
+    const g = this.g;
+    g.clear();
+    if (this.n === 0) return;
+    const [x0, y0] = cam.screenToWorld(0, 0);
+    const [x1, y1] = cam.screenToWorld(cam.viewW, cam.viewH);
+    for (let i = 0; i < this.n; i++) {
+      const x = this.x[i], y = this.y[i];
+      if (x < x0 - CULL || x > x1 + CULL || y < y0 - CULL || y > y1 + CULL) continue;
+      const k = this.age[i] / this.life[i];
+      const a = this.alpha0[i] * (1 - k);
+      if (this.flash[i]) {
+        const r = this.r0[i];
+        g.rect(x - r / 2, y - r / 2, r, r).fill({ color: this.col[i], alpha: a });
+      } else {
+        g.circle(x, y, this.r0[i] + (this.r1[i] - this.r0[i]) * k).fill({ color: this.col[i], alpha: a });
+      }
+    }
+  }
+}

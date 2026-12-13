@@ -13,6 +13,7 @@ import { BlockLayer } from './blockLayer';
 import { blockGroups, lodAlphas } from './blockModel';
 import type { Camera } from './camera';
 import { FigureLayer } from './figureLayer';
+import { Fx } from './fx';
 
 /** Figures are placed for leaf units whose box is within this many metres of the view. */
 const VIEW_MARGIN = 200;
@@ -34,6 +35,7 @@ interface Smoothed {
 export class Scene {
   readonly figures: FigureLayer;
   readonly blocks: BlockLayer;
+  readonly fx: Fx;
   lod: Lod | undefined;
   private nodes: Map<string, OobNode>;
   /** leaf ids (the only units with figures), OOB pre-order */
@@ -59,6 +61,7 @@ export class Scene {
     const collect = (n: OobNode): string[] => (n.children?.length ? n.children.flatMap(collect) : [n.id]);
     for (const [id, e] of flat) this.leafOf.set(id, collect(e.node));
     this.figures = new FigureLayer(layers.bodies, layers.figures, atlas, this.nodes);
+    this.fx = new Fx(layers.fx, this.nodes);
     this.blocks = new BlockLayer(layers.blocks, blockGroups(data.oob), data.meta);
   }
 
@@ -75,7 +78,11 @@ export class Scene {
       const figs = this.place(snaps, m);
       this.smooth(figs, snaps, dtMinutes, playing && !scrubbed);
       this.figures.draw(figs, this.casualties.bodiesAt(m), snaps, cam, this.animTime);
-    }
+      if (scrubbed) this.fx.clear();
+      else if (playing) this.fx.step(dtMinutes, snaps, figs);
+    } else if (scrubbed) this.fx.clear();
+    this.fx.alpha = alphas.near;
+    this.fx.draw(cam);
     this.blocks.draw(snaps, cam, alphas);
   }
 
