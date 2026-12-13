@@ -1,8 +1,10 @@
-import { mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { checkSaveRequest, parseSaveBody, writeBattleFile } from '../../vite-plugin-battle-save';
+import { EventEmitter } from 'node:events';
+import type { IncomingMessage, ServerResponse } from 'node:http';
+import { battleSave, checkSaveRequest, isHostAllowed, parseSaveBody, writeBattleFile } from '../../vite-plugin-battle-save';
 
 const JSON_H = { 'content-type': 'application/json', host: 'localhost:5173' };
 
@@ -87,5 +89,80 @@ describe('writeBattleFile', () => {
     expect(() => writeBattleFile(root, 'missing', 'tracks.json', '{}\n')).toThrow(/unknown battle/);
     expect(() => writeBattleFile(root, '..', 'tracks.json', '{}\n')).toThrow();
     expect(() => writeBattleFile(root, 'test', 'x.json', '{}\n')).toThrow();
+  });
+});
+
+describe('DNS rebinding: Host must be loopback or in server.allowedHosts', () => {
+  it('isHostAllowed', () => {
+    for (const h of ['localhost', 'localhost:5173', '127.0.0.1:5173', '127.0.0.1', '[::1]:5173', '[::1]', 'LOCALHOST:80'])
+      expect(isHostAllowed(h), h).toBe(true);
+    for (const h of [undefined, '', 'evil.example', 'evil.example:5173', 'localhost.evil.example', '127.0.0.1.nip.io:5173',
+      '192.168.1.5:5173', '[::2]:5173', '[::1', 'localhost:abc', 'localhost:5173:1'])
+      expect(isHostAllowed(h), String(h)).toBe(false);
+    expect(isHostAllowed('dev.lan:5173', ['dev.lan'])).toBe(true);
+    expect(isHostAllowed('a.dev.lan', ['.dev.lan'])).toBe(true);
+    expect(isHostAllowed('dev.lan', ['.dev.lan'])).toBe(true);
+    expect(isHostAllowed('evil.example', ['.dev.lan'])).toBe(false);
+    expect(isHostAllowed('evil.example', true)).toBe(false); // allowedHosts: true does not open the save route
+  });
+
+  it('a rebound hostname is refused even when Origin matches it', () => {
+    const rebound = { 'content-type': 'application/json', host: 'evil.example:5173', origin: 'http://evil.example:5173', 'sec-fetch-site': 'same-origin' };
+    expect(checkSaveRequest('POST', '/__save/test/tracks.json', rebound)).toEqual({ ok: false, error: "host 'evil.example:5173' refused" });
+    expect(checkSaveRequest('POST', '/__save/test/tracks.json', { ...rebound, host: '127.0.0.1:5173', origin: 'http://127.0.0.1:5173' }).ok).toBe(true);
+    expect(checkSaveRequest('POST', '/__save/test/tracks.json', rebound, ['evil.example']).ok).toBe(true);
+  });
+});
+
+describe('battleSave plugin wiring', () => {
+  function fakeServer(root: string, allowedHosts: string[] | true = []) {
+    const used: ((req: IncomingMessage, res: ServerResponse, next: () => void) => void)[] = [];
+    const logs: string[] = [];
+    const server = {
+      config: { root, server: { allowedHosts }, logger: { info: (m: string) => logs.push(m) } },
+      middlewares: { use: (fn: (typeof used)[number]) => used.push(fn) },
+    };
+    return { server, used, logs };
+  }
+  function call(fn: (req: IncomingMessage, res: ServerResponse, next: () => void) => void, host: string, body = '{"a":1}') {
+    const req = Object.assign(new EventEmitter(), {
+      method: 'POST', url: '/__save/test/tracks.json',
+      headers: { 'content-type': 'application/json', host, origin: `http://${host}` },
+      destroy() {},
+    });
+    return new Promise<{ status: number; body: string; next: boolean }>((done) => {
+      const res = {
+        statusCode: 0, setHeader() {},
+        end(b: string) { done({ status: this.statusCode, body: b, next: false }); },
+      };
+      fn(req as unknown as IncomingMessage, res as unknown as ServerResponse, () => done({ status: 0, body: '', next: true }));
+      setTimeout(() => { req.emit('data', Buffer.from(body)); req.emit('end'); }, 0);
+    });
+  }
+
+  it('registers the route as a post hook (after Vite host checks) that refuses rebound hosts and saves from loopback', async () => {
+    const root = mkdtempSync(join(tmpdir(), 'root-'));
+    mkdirSync(join(root, 'public', 'battles', 'test'), { recursive: true });
+    const { server, used, logs } = fakeServer(root);
+    const plugin = battleSave();
+    const post = (plugin.configureServer as unknown as (s: unknown) => (() => void) | void)(server);
+    expect(used).toHaveLength(0); // nothing before Vite's internal middlewares
+    expect(typeof post).toBe('function');
+    (post as () => void)();
+    expect(used).toHaveLength(1);
+    const handler = used[0]!;
+
+    const bad = await call(handler, 'evil.example:5173');
+    expect(bad.status).toBe(403);
+    expect(existsSync(join(root, 'public', 'battles', 'test', 'tracks.json'))).toBe(false);
+
+    const good = await call(handler, 'localhost:5173');
+    expect(good.status).toBe(200);
+    expect(readFileSync(join(root, 'public', 'battles', 'test', 'tracks.json'), 'utf8')).toBe('{\n  "a": 1\n}\n');
+    expect(logs.some((l) => l.includes('wrote test/tracks.json'))).toBe(true);
+
+    const other = await new Promise<boolean>((done) =>
+      handler({ url: '/index.html', headers: {} } as unknown as IncomingMessage, {} as ServerResponse, () => done(true)));
+    expect(other).toBe(true);
   });
 });

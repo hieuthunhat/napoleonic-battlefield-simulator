@@ -10,6 +10,11 @@
  * Cross-site writes are refused: Content-Type must be application/json (a "simple" text/plain POST
  * from another site skips the CORS preflight; JSON forces one, which Vite's CORS refuses), and a
  * request with Sec-Fetch-Site: cross-site, or an Origin that is not this server's, is rejected.
+ *
+ * DNS rebinding: a page on evil.example whose name is re-pointed at 127.0.0.1 is "same-origin" with
+ * itself, so Origin == Host proves nothing. The Host header must therefore name a loopback host
+ * (localhost, 127.0.0.1, [::1], any port) or one listed in `server.allowedHosts`; and the route is
+ * registered as a post hook, after Vite's own host-check middleware.
  */
 import { existsSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import type { IncomingMessage, ServerResponse } from 'node:http';
@@ -32,6 +37,39 @@ const header = (h: SaveHeaders, name: string): string | undefined => {
   return Array.isArray(v) ? v[0] : v;
 };
 
+const LOOPBACK = new Set(['localhost', '127.0.0.1', '[::1]']);
+
+/** Hostname of a Host header, lower-case, without the port; IPv6 keeps its brackets. Null if malformed. */
+function hostnameOf(host: string): string | null {
+  const h = host.trim().toLowerCase();
+  if (!h) return null;
+  if (h.startsWith('[')) {
+    const end = h.indexOf(']');
+    if (end < 0) return null;
+    const rest = h.slice(end + 1);
+    return rest === '' || /^:\d+$/.test(rest) ? h.slice(0, end + 1) : null;
+  }
+  const m = /^([^:]+)(?::\d+)?$/.exec(h);
+  return m ? m[1]! : null;
+}
+
+/**
+ * Host header is loopback, or listed in `allowedHosts` (Vite's syntax: exact name, or ".example.com" for
+ * the domain and its subdomains). `allowedHosts: true` (Vite: allow any host) does not widen this check.
+ */
+export function isHostAllowed(host: string | undefined, allowedHosts: readonly string[] | boolean = []): boolean {
+  const name = host === undefined ? null : hostnameOf(host);
+  if (!name) return false;
+  if (LOOPBACK.has(name)) return true;
+  if (typeof allowedHosts === 'boolean') return false;
+  for (const a of allowedHosts) {
+    const al = a.toLowerCase();
+    if (al === name) return true;
+    if (al.startsWith('.') && (al.slice(1) === name || name.endsWith(al))) return true;
+  }
+  return false;
+}
+
 /** Only same-origin requests: JSON content type, not cross-site, Origin (if any) = this server. */
 function checkOrigin(headers: SaveHeaders): string | null {
   const type = header(headers, 'content-type')?.split(';')[0]!.trim().toLowerCase();
@@ -51,8 +89,15 @@ function checkOrigin(headers: SaveHeaders): string | null {
 }
 
 /** Validate method, URL and headers (lower-case names, as in Node). Pure: no filesystem access. */
-export function checkSaveRequest(method: string | undefined, url: string | undefined, headers: SaveHeaders = {}): SaveCheck {
+export function checkSaveRequest(
+  method: string | undefined,
+  url: string | undefined,
+  headers: SaveHeaders = {},
+  allowedHosts: readonly string[] | boolean = [],
+): SaveCheck {
   if (method !== 'POST') return { ok: false, error: 'POST only' };
+  const host = header(headers, 'host');
+  if (!isHostAllowed(host, allowedHosts)) return { ok: false, error: `host '${host ?? ''}' refused` };
   const bad = checkOrigin(headers);
   if (bad) return { ok: false, error: bad };
   const m = url ? URL_RE.exec(url) : null;
@@ -113,31 +158,47 @@ function reply(res: ServerResponse, status: number, body: object): void {
   res.end(JSON.stringify(body));
 }
 
+/** The POST /__save handler (connect-style middleware). */
+export function saveMiddleware(
+  battlesDir: string,
+  allowedHosts: readonly string[] | boolean,
+  log: (msg: string) => void = () => {},
+): (req: IncomingMessage, res: ServerResponse, next: () => void) => void {
+  return (req, res, next) => {
+    if (!req.url?.startsWith('/__save')) return next();
+    const check = checkSaveRequest(req.method, req.url, req.headers, allowedHosts);
+    if (!check.ok) return reply(res, check.error.startsWith('host ') ? 403 : 400, { error: check.error });
+    readBody(req).then(
+      (body) => {
+        const parsed = parseSaveBody(body);
+        if (!parsed.ok) return reply(res, 400, { error: parsed.error });
+        try {
+          writeBattleFile(battlesDir, check.battle, check.file, parsed.text);
+        } catch (e) {
+          return reply(res, 400, { error: (e as Error).message });
+        }
+        log(`[battle-save] wrote ${check.battle}/${check.file}`);
+        reply(res, 200, { ok: true, bytes: Buffer.byteLength(parsed.text) });
+      },
+      (e: Error) => reply(res, 400, { error: e.message }),
+    );
+  };
+}
+
 export function battleSave(opts: { battlesDir?: string } = {}): Plugin {
   return {
     name: 'battle-save',
     apply: 'serve',
     configureServer(server) {
       const battlesDir = opts.battlesDir ?? resolve(server.config.root, 'public', 'battles');
-      server.middlewares.use((req, res, next) => {
-        if (!req.url?.startsWith('/__save')) return next();
-        const check = checkSaveRequest(req.method, req.url, req.headers);
-        if (!check.ok) return reply(res, 400, { error: check.error });
-        readBody(req).then(
-          (body) => {
-            const parsed = parseSaveBody(body);
-            if (!parsed.ok) return reply(res, 400, { error: parsed.error });
-            try {
-              writeBattleFile(battlesDir, check.battle, check.file, parsed.text);
-            } catch (e) {
-              return reply(res, 400, { error: (e as Error).message });
-            }
-            server.config.logger.info(`[battle-save] wrote ${check.battle}/${check.file}`, { timestamp: true });
-            reply(res, 200, { ok: true, bytes: Buffer.byteLength(parsed.text) });
-          },
-          (e: Error) => reply(res, 400, { error: e.message }),
-        );
-      });
+      const handler = saveMiddleware(battlesDir, server.config.server.allowedHosts ?? [], (msg) =>
+        server.config.logger.info(msg, { timestamp: true }),
+      );
+      // Post hook: installed after Vite's internal middlewares (incl. its host check), before the HTML
+      // fallback, so the host check runs first.
+      return () => {
+        server.middlewares.use(handler);
+      };
     },
   };
 }
