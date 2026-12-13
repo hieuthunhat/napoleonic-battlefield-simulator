@@ -1,0 +1,80 @@
+import { describe, expect, it } from 'vitest';
+import { Camera } from '../../src/render/camera';
+
+const mk = () => new Camera(800, 600, 4000, 3000); // fit = 5 m/px
+
+describe('Camera', () => {
+  it('starts fitted to the whole map, centred', () => {
+    const c = mk();
+    expect(c.metresPerPixel).toBeCloseTo(5);
+    expect(c.x).toBeCloseTo(2000);
+    expect(c.y).toBeCloseTo(1500);
+  });
+
+  it('zoomAt keeps the world point under the cursor fixed', () => {
+    const c = mk();
+    c.zoomAt(400, 300, 0.5); // 2.5 m/px at centre
+    const before = c.screenToWorld(250, 180);
+    c.zoomAt(250, 180, 0.6);
+    const after = c.screenToWorld(250, 180);
+    expect(c.metresPerPixel).toBeCloseTo(1.5);
+    expect(after[0]).toBeCloseTo(before[0], 6);
+    expect(after[1]).toBeCloseTo(before[1], 6);
+  });
+
+  it('zoom clamps at both ends', () => {
+    const c = mk();
+    c.zoomAt(400, 300, 100);
+    expect(c.metresPerPixel).toBeCloseTo(5);
+    c.zoomAt(400, 300, 1e-6);
+    expect(c.metresPerPixel).toBeCloseTo(1.25);
+  });
+
+  it('pan clamps at the map edges', () => {
+    const c = mk();
+    c.zoomAt(400, 300, 0.2); // 1.25 m/px: view is 1000 x 750 m
+    c.pan(1e6, 1e6); // drag right/down => view moves west/north
+    expect(c.x).toBeCloseTo(500);
+    expect(c.y).toBeCloseTo(375);
+    c.pan(-1e6, -1e6);
+    expect(c.x).toBeCloseTo(3500);
+    expect(c.y).toBeCloseTo(2625);
+  });
+
+  it('centres the map on an axis where the view is larger than the map', () => {
+    const c = new Camera(1000, 200, 1000, 1000); // fit = 5 (height-limited)
+    expect(c.x).toBeCloseTo(500);
+    c.pan(300, 0);
+    expect(c.x).toBeCloseTo(500);
+  });
+
+  it('resize keeps the centre', () => {
+    const c = mk();
+    c.zoomAt(400, 300, 0.2);
+    c.pan(-100, 50);
+    const [x, y] = [c.x, c.y];
+    c.resize(1000, 500);
+    expect(c.x).toBeCloseTo(x);
+    expect(c.y).toBeCloseTo(y);
+  });
+
+  it('worldToScreen and screenToWorld are inverse', () => {
+    const c = mk();
+    c.zoomAt(100, 100, 0.3);
+    const [wx, wy] = c.screenToWorld(321, 123);
+    const [sx, sy] = c.worldToScreen(wx, wy);
+    expect(sx).toBeCloseTo(321);
+    expect(sy).toBeCloseTo(123);
+  });
+
+  it('frame fits a bbox with a 10% margin, clamped', () => {
+    const c = mk();
+    c.frame([1000, 1000, 1400, 1300]);
+    expect(c.x).toBeCloseTo(1200);
+    expect(c.y).toBeCloseTo(1150);
+    // 400 m * 1.2 / 800 px = 0.6 -> clamped to 1.25
+    expect(c.metresPerPixel).toBeCloseTo(1.25);
+    c.frame([0, 0, 4000, 3000]);
+    expect(c.metresPerPixel).toBeCloseTo(5);
+  });
+});

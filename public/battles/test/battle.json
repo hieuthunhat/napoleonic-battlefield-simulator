@@ -1,0 +1,41 @@
+{
+  "id": "test",
+  "name": "Synthetic test battle",
+  "date": "1815-06-18",
+  "belligerents": [
+    {
+      "id": "fr",
+      "name": "French",
+      "colour": "#2244aa"
+    },
+    {
+      "id": "al",
+      "name": "Allied",
+      "colour": "#aa2222"
+    }
+  ],
+  "start": "1815-06-18T11:00",
+  "end": "1815-06-18T13:00",
+  "segments": [
+    {
+      "start": "1815-06-18T11:00",
+      "end": "1815-06-18T13:00"
+    }
+  ],
+  "extent": {
+    "widthM": 750,
+    "heightM": 500,
+    "utmZone": 31,
+    "originLatLon": [
+      50.7,
+      4.4
+    ]
+  },
+  "outcome": "Synthetic fixture",
+  "sources": [
+    {
+      "id": "s1",
+      "citation": "Synthetic fixture (tools/fixtures/makeTestBattle.ts)"
+    }
+  ]
+}

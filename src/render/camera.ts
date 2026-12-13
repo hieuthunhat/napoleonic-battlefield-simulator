@@ -1,0 +1,73 @@
+/** Max zoom-in, metres per screen pixel. */
+export const MIN_MPP = 1.25;
+
+export type BBox = [number, number, number, number];
+
+/** Pure 2D camera (no Pixi). World in metres, x east, y south; (x, y) is the view centre. */
+export class Camera {
+  metresPerPixel: number;
+  x: number;
+  y: number;
+
+  constructor(public viewW: number, public viewH: number, public worldW: number, public worldH: number) {
+    this.metresPerPixel = this.maxMpp();
+    this.x = worldW / 2;
+    this.y = worldH / 2;
+    this.clamp();
+  }
+
+  /** Fit-whole-map scale (max zoom-out). */
+  private maxMpp(): number {
+    return Math.max(this.worldW / this.viewW, this.worldH / this.viewH);
+  }
+
+  private clamp(): void {
+    const max = this.maxMpp();
+    this.metresPerPixel = Math.min(max, Math.max(Math.min(MIN_MPP, max), this.metresPerPixel));
+    const hw = (this.viewW * this.metresPerPixel) / 2;
+    const hh = (this.viewH * this.metresPerPixel) / 2;
+    this.x = hw * 2 >= this.worldW ? this.worldW / 2 : Math.min(this.worldW - hw, Math.max(hw, this.x));
+    this.y = hh * 2 >= this.worldH ? this.worldH / 2 : Math.min(this.worldH - hh, Math.max(hh, this.y));
+  }
+
+  screenToWorld(sx: number, sy: number): [number, number] {
+    return [this.x + (sx - this.viewW / 2) * this.metresPerPixel, this.y + (sy - this.viewH / 2) * this.metresPerPixel];
+  }
+
+  worldToScreen(wx: number, wy: number): [number, number] {
+    return [(wx - this.x) / this.metresPerPixel + this.viewW / 2, (wy - this.y) / this.metresPerPixel + this.viewH / 2];
+  }
+
+  /** factor < 1 zooms in. The world point under (sx, sy) stays fixed (unless clamped). */
+  zoomAt(sx: number, sy: number, factor: number): void {
+    const [wx, wy] = this.screenToWorld(sx, sy);
+    const max = this.maxMpp();
+    this.metresPerPixel = Math.min(max, Math.max(Math.min(MIN_MPP, max), this.metresPerPixel * factor));
+    this.x = wx - (sx - this.viewW / 2) * this.metresPerPixel;
+    this.y = wy - (sy - this.viewH / 2) * this.metresPerPixel;
+    this.clamp();
+  }
+
+  /** Drag by screen pixels: the map follows the cursor. */
+  pan(dxScreen: number, dyScreen: number): void {
+    this.x -= dxScreen * this.metresPerPixel;
+    this.y -= dyScreen * this.metresPerPixel;
+    this.clamp();
+  }
+
+  resize(w: number, h: number): void {
+    this.viewW = w;
+    this.viewH = h;
+    this.clamp();
+  }
+
+  /** Fit [x0, y0, x1, y1] with a 10% margin. */
+  frame([x0, y0, x1, y1]: BBox): void {
+    const w = Math.max(x1 - x0, 1) * 1.2;
+    const h = Math.max(y1 - y0, 1) * 1.2;
+    this.metresPerPixel = Math.max(w / this.viewW, h / this.viewH);
+    this.x = (x0 + x1) / 2;
+    this.y = (y0 + y1) / 2;
+    this.clamp();
+  }
+}
