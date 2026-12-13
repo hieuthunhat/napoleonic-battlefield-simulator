@@ -11,7 +11,6 @@ import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { PNG } from 'pngjs';
-import proj4 from 'proj4';
 import { CROPS, type Crop } from '../../src/render/palette';
 import { hashString } from '../../src/sim/hash';
 import type { Obstacles } from '../../src/sim/overlap';
@@ -19,6 +18,7 @@ import {
   applyDemFix, buildPyramid, createRaster, cutTiles, paintBands, paintBuilding, paintField, paintHedge,
   paintMarsh, paintOrchard, paintRoad, paintWall, paintWalledFarm, paintWater, paintWood, type Pt, type Raster,
 } from './raster';
+import { battleProjection } from './projection';
 
 export const M_PER_PX = 2.5;
 /** Free-standing and farm walls as obstacles: thickness in metres. */
@@ -433,12 +433,8 @@ export async function main(battleId: string): Promise<void> {
   const { widthM, heightM, utmZone, originLatLon } = battle.extent as {
     widthM: number; heightM: number; utmZone: number; originLatLon: [number, number];
   };
-  const utm = proj4('WGS84', `+proj=utm +zone=${utmZone} +datum=WGS84 +units=m +no_defs`);
-  const [e0, n0] = utm.forward([originLatLon[1], originLatLon[0]]);
-  const project = ([lon, lat]: Pt): Pt => {
-    const [e, n] = utm.forward([lon, lat]);
-    return [e - e0, n0 - n];
-  };
+  const proj = battleProjection({ utmZone, originLatLon });
+  const project = (ll: Pt): Pt => proj.project(ll);
   const fc = JSON.parse(readFileSync(join(battleDir, 'features.geojson'), 'utf8'));
   checkFeatureIds(fc);
   const features = geojsonToMetres(fc, project);
@@ -452,7 +448,7 @@ export async function main(battleId: string): Promise<void> {
   // PixelIsArea (1, default): sample i sits at origin + (i + 0.5) * res; PixelIsPoint (2): at origin + i * res.
   const half = (img.getGeoKeys() as { GTRasterTypeGeoKey?: number } | null)?.GTRasterTypeGeoKey === 2 ? 0 : 0.5;
   const w = Math.ceil(widthM / M_PER_PX), h = Math.ceil(heightM / M_PER_PX);
-  const lonLatOf = (x: number, y: number): Pt => utm.inverse([e0 + x * M_PER_PX, n0 - y * M_PER_PX]) as Pt;
+  const lonLatOf = (x: number, y: number): Pt => proj.inverse([x * M_PER_PX, y * M_PER_PX]);
   const win = demWindow([lonLatOf(0, 0), lonLatOf(w, 0), lonLatOf(0, h), lonLatOf(w, h)], { ox, oy, rx, ry, half, dw, dh });
   const band = (await img.readRasters({ samples: [0], window: [win.i0, win.j0, win.i0 + win.w, win.j0 + win.h] }))[0] as ArrayLike<number>;
   const grid = Float32Array.from(band);
