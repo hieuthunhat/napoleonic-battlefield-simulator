@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Waterloo replay prototype (throwaway)</title><style>body{background:#1e1e1e;color:#ddd;font-family:system-ui;padding:20px}.subtitle{color:#aaa}</style></head><body>
+<h2>Interactive prototype: Waterloo, 16:00 – 17:30 (v4)</h2>
+<p class="subtitle">Press ▶ to watch. Click a unit to follow it, scroll to zoom, drag to pan, and drag the timeline to scrub. <b>Throwaway sketch:</b> unit positions are illustrative and haven't been researched yet. The goal is to judge the look and feel.</p>
+
+<div style="display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start;color:#111">
+  <div style="flex:1 1 820px;min-width:0">
+    <canvas id="view" width="1600" height="1000" style="width:100%;border:2px solid #111;cursor:grab;display:block;background:#000"></canvas>
+    <div style="background:#161616;color:#eee;font:13px monospace;padding:8px 10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+      <button id="play" style="font:15px monospace;width:40px;cursor:pointer">▶</button>
+      <span id="clock" style="font-size:16px;font-weight:bold;color:#f2c14e">16:00</span>
+      <input id="scrub" type="range" min="0" max="90" step="0.1" value="0" style="flex:1;min-width:200px">
+      <label>speed <select id="speed"><option value="0.5">slow</option><option value="1">normal</option><option value="2" selected>fast</option><option value="4">very fast</option></select></label>
+      <label><input type="checkbox" id="labels"> unit names</label>
+      <button id="reset" style="font:12px monospace;cursor:pointer">reset view</button>
+    </div>
+    <div id="forces" style="background:#222;color:#ddd;font:12px monospace;padding:5px 10px"></div>
+  </div>
+
+  <div style="flex:0 0 300px;display:flex;flex-direction:column;gap:10px">
+    <div id="card" style="border:2px solid #111;padding:10px;font:12px monospace;background:#fffbe9;color:#111;min-height:170px"></div>
+    <div style="border:2px solid #111;background:#fffbe9;color:#111;font:12px monospace">
+      <div style="padding:6px 10px;font-weight:bold;border-bottom:1px solid #ccc">Events: click to jump</div>
+      <div id="events" style="max-height:230px;overflow:auto"></div>
+    </div>
+    <div style="border:2px solid #111;background:#fffbe9;color:#111;font:11px monospace;padding:8px 10px;line-height:1.55">
+      <b>What you'll see</b><br>
+      <b>Forming up</b>: men shuffle into formation<br>
+      <b>Marching</b>: legs moving, dust behind<br>
+      <b>Engaged</b>: musket flashes, smoke drifting<br>
+      <b>Square</b>: hollow box against cavalry<br>
+      <b style="color:#b8860b">Wavering</b>: ragged, men drifting back, yellow !<br>
+      <b style="color:#c00">Routed</b>: scattering away, red !<br>
+      <b>Rallying</b>: men regroup on the flag<br>
+      <b style="color:#666">Surrendered</b>: hands up, white flag<br>
+      Fallen soldiers stay on the ground.
+    </div>
+  </div>
+</div>
+
+<script>
+(()=>{
+const W=800,H=500,K=2,VW=1600,VH=1000,TMAX=90;
+const view=document.getElementById('view'),vctx=view.getContext('2d');
+const world=document.createElement('canvas');world.width=W;world.height=H;const ctx=world.getContext('2d');
+const terr=document.createElement('canvas');terr.width=W;terr.height=H;const tctx=terr.getContext('2d');
+
+// ---------- utils ----------
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const hash=(i,j)=>{let h=Math.imul((i|0)*374761393+(j|0)*668265263,1274126177);h=Math.imul(h^(h>>>13),1274126177);return((h^(h>>>16))>>>0)/4294967296;};
+function vnoise(x,y){const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,s=t=>t*t*(3-2*t);const a=hash(xi,yi),b=hash(xi+1,yi),c=hash(xi,yi+1),d=hash(xi+1,yi+1),u=s(xf),v=s(yf);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v;}
+const hex=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
+let R=mulberry(42);
+
+// ---------- terrain ----------
+const height=(x,y)=>Math.exp(-((y-178-8*Math.sin(x/70))**2)/(2*45*45))
+  +0.85*Math.exp(-((y-412-7*Math.sin(x/55+1))**2)/(2*50*50))
+  -0.5*Math.exp(-((x-775)**2)/(2*28*28))
+  +0.18*vnoise(x/45,y/45)+0.05*vnoise(x/9,y/9);
+(function bake(){
+  const img=tctx.createImageData(W,H),d=img.data;
+  const pal=['#557f35','#5f8b3d','#6a9745','#76a34e','#82af57','#8fba60','#9cc46a'].map(hex);
+  const set=(x,y,c)=>{if(x<0||y<0||x>=W||y>=H)return;const o=(y*W+x)*4;d[o]=c[0];d[o+1]=c[1];d[o+2]=c[2];d[o+3]=255;};
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+    const h=height(x,y),light=(height(x+1,y-1)-h);
+    let i=Math.floor(2+h*2.6+light*55+(hash(x,y)-.5)*0.9);
+    set(x,y,pal[Math.max(0,Math.min(6,i))]);
+  }
+  // fields
+  const crops={wheat:['#d4c271','#bfac5c','#c9b766'],rye:['#a3b55c','#8ea04c','#9aac55'],plow:['#8c6c47','#76593a','#806240'],clover:['#82aa5c','#6f9550','#7aa156']};
+  const fields=[[40,55,110,70,'wheat',0],[170,45,95,62,'rye',1],[480,35,120,72,'wheat',1],[625,55,95,62,'plow',0],
+    [215,225,125,85,'rye',0],[470,250,110,95,'wheat',1],[560,185,80,55,'clover',0],[60,370,125,80,'plow',1],
+    [230,340,110,58,'wheat',1],[480,440,125,55,'wheat',0],[620,445,100,50,'rye',0],[15,185,85,60,'clover',1],[255,440,110,50,'plow',0]];
+  for(const[fx,fy,fw,fh,t,o] of fields){const c=crops[t].map(hex);
+    for(let y=fy;y<fy+fh;y++)for(let x=fx;x<fx+fw;x++){
+      const edge=(x-fx<2||fx+fw-x<3||y-fy<2||fy+fh-y<3);if(edge&&hash(x,y*7)<.45)continue;
+      const row=o?(x-fx)%3:(y-fy)%3;set(x,y,row===0?c[1]:(hash(x*3,y)<.12?c[2]:c[0]));}
+    const hedge=hex('#3c6427');
+    for(let x=fx;x<fx+fw;x++){if(hash(x,fy)<.7)set(x,fy-1,hedge);if(hash(x,fy+fh)<.5)set(x,fy+fh,hedge);}
+  }
+  tctx.putImageData(img,0,0);
+})();
+const T=(c,x,y,w,h)=>{tctx.fillStyle=c;tctx.fillRect(x|0,y|0,w,h);};
+function road(pts,w,col,edge,hedge){
+  for(let s=0;s<pts.length-1;s++){const[a,b]=[pts[s],pts[s+1]];const n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1]));
+    for(let k=0;k<=n;k++){const x=a[0]+(b[0]-a[0])*k/n,y=a[1]+(b[1]-a[1])*k/n;
+      if(hedge){T(hash(x|0,y|0)<.6?'#3c6427':'#2f5320',x-w,y-w,1,1);T('#2f5320',x+w,y+w,1,1);}
+      T(edge,x-1,y-1,w+1,w+1);T(col,x,y,w,w);if(hash(x*5|0,y*3|0)<.2)T(edge,x,y,1,1);}}
+}
+road([[402,0],[398,100],[402,180],[404,260],[410,350],[412,500]],3,'#cdb98c','#a8916a');
+road([[0,182],[150,176],[300,181],[402,178],[550,172],[700,180],[800,176]],2,'#c4ae80','#9c8660',true);
+road([[398,120],[300,190],[200,262],[100,332],[0,402]],2,'#cdb98c','#a8916a');
+road([[412,420],[550,406],[700,392],[800,382]],2,'#c4ae80','#9c8660');
+function tree(x,y,dark){x|=0;y|=0;T('#24381a',x,y+1,4,3);T(dark?'#2a4f1e':'#2f5a22',x-1,y-1,4,4);T('#3d7029',x-1,y-1,2,2);T('#5a8f3c',x-1,y-1,1,1);if(hash(x,y)<.3)T('#4a8033',x+1,y,1,1);}
+function forest(cx,cy,rx,ry,n,seed){const r=mulberry(seed);const pts=[];for(let k=0;k<n;k++){const a=r()*6.283,d=Math.sqrt(r());pts.push([cx+Math.cos(a)*rx*d,cy+Math.sin(a)*ry*d]);}pts.sort((a,b)=>a[1]-b[1]).forEach(p=>tree(p[0],p[1],r()<.4));}
+forest(150,322,46,28,260,1);forest(768,250,34,95,520,2);forest(765,450,38,40,230,3);forest(85,118,20,14,70,4);forest(620,305,15,11,45,5);forest(250,30,25,12,60,6);
+for(let x=176;x<204;x+=6)for(let y=268;y<292;y+=6)tree(x+(hash(x,y)*2|0),y);
+function bld(x,y,w,h,slate){T('#00000040',x+1,y+h,w,1);T('#00000040',x+w,y+1,1,h);
+  for(let j=0;j<h;j++)T(slate?(j%2?'#5d6570':'#6c7480'):(j%2?'#8f3524':'#a2412c'),x,y+j,w,1);
+  T(slate?'#8a929c':'#c05a3e',x,y+(h>>1),w,1);T('#5a2016',x,y+h-1,w,1);}
+function wall(x,y,w,h){T('#a89c84',x,y,w,1);T('#a89c84',x,y+h-1,w,1);T('#a89c84',x,y,1,h);T('#a89c84',x+w-1,y,1,h);T('#b9b09a',x+1,y+1,w-2,h-2);}
+// Hougoumont
+wall(128,268,42,36);bld(134,272,12,9);bld(150,271,15,6);bld(132,290,8,6,1);bld(155,290,10,7);wall(170,266,34,30);T('#7aa356',171,267,32,28);
+for(let x=176;x<202;x+=6)for(let y=270;y<292;y+=6)tree(x,y);
+// La Haye Sainte
+wall(392,210,22,20);bld(393,211,11,6);bld(405,214,8,13);bld(393,223,9,6);
+// Papelotte, La Haie, Mont St Jean, La Belle Alliance, Rossomme
+wall(640,156,20,16);bld(641,157,9,6);bld(651,160,8,10);bld(692,174,9,6);bld(703,176,6,5);
+wall(386,28,26,18);bld(387,29,12,6);bld(400,32,11,12);bld(387,38,8,6);
+bld(415,412,10,7);bld(426,478,9,6);
+// Plancenoit
+{const r=mulberry(9);for(let k=0;k<30;k++){const a=r()*6.283,d=8+r()*26;bld(700+Math.cos(a)*d*1.3,392+Math.sin(a)*d*0.8,5+(r()*4|0),4+(r()*2|0),r()<.2);}
+ T('#a89c84',690,380,16,1);T('#a89c84',690,395,16,1);T('#9a9a92',695,384,6,8);T('#7b7b74',697,378,2,6);T('#555',697,376,2,2);}
+const places=[[148,262,'Hougoumont'],[404,206,'La Haye Sainte'],[650,152,'Papelotte'],[398,22,'Mont-Saint-Jean'],[420,408,'La Belle Alliance'],[700,360,'Plancenoit'],[768,150,'Bois de Paris']];
+
+// ---------- nations ----------
+const NAT={
+ fr:{coat:'#2b4fa8',pants:'#e6e6e6',hat:'#151515',flag:['#2b4fa8','#f2f2f2','#d23a2a'],side:'French'},
+ frg:{coat:'#1e3577',pants:'#e6e6e6',hat:'#0a0a0a',flag:['#2b4fa8','#f2f2f2','#d23a2a'],side:'French'},
+ cui:{coat:'#2b4fa8',pants:'#e6e6e6',hat:'#d7dbe0',horse:'#5a3a1e',flag:['#2b4fa8','#f2f2f2','#d23a2a'],side:'French'},
+ lan:{coat:'#c8323a',pants:'#2b4fa8',hat:'#c8323a',horse:'#3f2815',pennon:1,flag:['#2b4fa8','#f2f2f2','#d23a2a'],side:'French'},
+ al:{coat:'#c2241f',pants:'#4f5560',hat:'#151515',flag:['#c2241f','#1b2f6e','#f2f2f2'],side:'Allied'},
+ kgl:{coat:'#26472e',pants:'#3a3a3a',hat:'#151515',flag:['#f2f2f2','#26472e','#e3c34a'],side:'Allied'},
+ bru:{coat:'#1c1c1c',pants:'#2a2a2a',hat:'#0a0a0a',flag:['#1c1c1c','#e3c34a','#1c1c1c'],side:'Allied'},
+ nl:{coat:'#34467a',pants:'#e0e0e0',hat:'#151515',horse:'#3a2614',flag:['#d23a2a','#f2f2f2','#2b4fa8'],side:'Allied'},
+ pr:{coat:'#2c3448',pants:'#5a5e66',hat:'#151515',flag:['#f2f2f2','#151515','#f2f2f2'],side:'Prussian'},
+};
+const FACE={N:[0,-1],S:[0,1],E:[1,0],W:[-1,0]};
+const STCOL={holding:'#2e7d32','forming up':'#1565c0',marching:'#1565c0',engaged:'#b71c1c',wavering:'#b8860b',routed:'#d00000',rallying:'#6a1b9a',surrendered:'#666'};
+const FORMNAME={line:'Line',column:'Column',square:'Square',skirmish:'Open order',garrison:'Holding buildings',battery:'Battery'};
+
+// ---------- scenario (illustrative) ----------
+const MPS=25,units=[];
+function U(name,sub,nat,type,kfs,opt={}){
+  let p=null;const KF=kfs.map(k=>{const o={t:k[0],x:k[1],y:k[2],f:k[3]??p.f,form:k[4]??p.form,st:k[5]??p.st,men:k[6]??p.men,mor:k[7]??p.mor,note:k[8]};p=o;return o;});
+  const N=Math.round(Math.max(...KF.map(k=>k.men))/MPS),r=mulberry(units.length*97+13),perm=[...Array(N).keys()];
+  for(let i=N-1;i>0;i--){const j=Math.floor(r()*(i+1));[perm[i],perm[j]]=[perm[j],perm[i]];}
+  const rank=new Int32Array(N);perm.forEach((v,k)=>rank[v]=k);
+  units.push({id:units.length,name,sub,nat,type,KF,N,rank,px:new Float32Array(N),py:new Float32Array(N),placed:new Uint8Array(N),mv:new Uint8Array(N),bodies:new Map(),guns:opt.guns||0,bbox:null,S:null,maxMen:N*MPS});
+}
+// Allied
+U('1st Bn, 27th Inniskilling','Lambert\'s Brigade','al','inf',[[0,388,160,'S','line','forming up',750,80,'Allied battalions wait behind the ridge'],[6,388,160,null,'square','holding'],[22,388,160,null,null,'engaged',720,75],[50,388,160,null,null,'wavering',580,40,'Squares near La Haye Sainte waver under cannon fire'],[68,388,160,null,null,'engaged',530,55],[90,388,160,null,null,'holding',500,50]]);
+U('Halkett\'s Brigade','3rd British Division','al','inf',[[0,300,158,'S','line','forming up',1000,85],[5,300,158,null,'square','holding'],[22,300,158,null,null,'engaged',960],[60,300,158,null,null,'engaged',840,70],[90,300,158,null,null,'holding',800,68]]);
+U('Brunswick Leib Battalion','Brunswick Corps','bru','inf',[[0,344,168,'S','line','forming up',600,75],[7,344,168,null,'square','holding'],[24,344,168,null,null,'engaged',580],[90,344,168,null,null,'holding',470,55]]);
+U('Kielmansegge\'s Hanoverians','3rd British Division','al','inf',[[0,452,160,'S','line','forming up',900,80],[7,452,160,null,'square','holding'],[25,452,160,null,null,'engaged',870],[90,452,160,null,null,'holding',700,60]]);
+U('Bijlandt\'s Brigade','2nd Netherlands Division','nl','inf',[[0,585,150,'S','line','holding',800,70],[30,585,150,null,null,'engaged',790,65,'French skirmishers press towards Papelotte'],[90,585,150,null,null,'engaged',700,58]]);
+U('Ross\'s Troop, RHA','Royal Horse Artillery','al','art',[[0,362,140,'S','battery','engaged',150,85,'Allied guns fire on the advancing cavalry'],[20,362,140,null,null,'holding',140,80,'Gunners shelter inside the squares'],[55,362,140,null,null,'engaged',130,80],[90,362,140,null,null,'engaged',120,78]],{guns:5});
+U('Dutch-Belgian Carabiniers','Trip\'s Heavy Brigade','nl','cav',[[0,420,75,'S','column','holding',1000,80],[58,420,75,null,null,'marching',null,null,'Allied heavy cavalry counter-charges'],[65,362,192,null,'line','engaged',980,85],[76,400,110,null,'column','marching',860,70],[90,420,80,null,null,'holding',820,70]]);
+U('2nd Light Bn, KGL','Garrison of La Haye Sainte','kgl','inf',[[0,402,220,'S','garrison','engaged',400,75],[60,402,220,null,null,'engaged',300,45,'La Haye Sainte garrison runs low on ammunition'],[80,402,220,null,null,'wavering',250,30],[90,402,220,null,null,'wavering',230,25]]);
+// French
+U('Milhaud\'s Cuirassiers','IV Cavalry Corps','cui','cav',[[0,330,360,'N','column','forming up',1600,85,'Ney orders the great cavalry charges'],[8,330,305,null,'line','marching'],[18,334,222,null,null,'marching'],[22,345,208,null,null,'engaged',1550,85,'Cuirassiers crash against the allied squares'],[45,345,208,null,null,'engaged',1250,60],[52,342,214,null,null,'wavering',1150,35],[62,330,215,null,null,'routed',1080,15,'Exhausted cuirassiers are driven back'],[76,320,330,null,null,'routed',1000,20],[80,320,335,null,'column','rallying',1000,30],[90,320,340,null,null,'holding',1000,45]]);
+U('Guard Lancers','Lefebvre-Desnouettes','lan','cav',[[0,472,365,'N','column','forming up',1000,90],[10,472,300,null,'line','marching'],[20,462,215,null,null,'marching'],[24,490,208,null,null,'engaged',980,85],[50,490,214,null,null,'wavering',800,35],[64,470,222,null,null,'routed',720,15],[78,480,338,null,null,'routed',660,20],[83,480,340,null,'column','rallying',650,30],[90,480,340,null,null,'holding']]);
+U('Donzelot\'s Division','I Corps','fr','inf',[[0,452,335,'N','column','forming up',1200,80],[12,452,330,null,null,'marching',null,null,'French infantry advance on La Haye Sainte'],[36,432,262,null,null,'marching'],[42,426,246,null,'skirmish','engaged',1180,75],[90,422,240,null,null,'engaged',920,55]]);
+U('Grand Battery','Imperial artillery','fr','art',[[0,392,392,'N','battery','engaged',300,90],[90,392,392,null,null,'engaged',260,85]],{guns:8});
+U('Lobau\'s VI Corps','Simmer\'s Division','fr','inf',[[0,605,360,'E','line','holding',1500,80],[25,605,360,null,null,'engaged',1480,75,'Prussians reach the edge of Plancenoit'],[58,598,362,null,null,'wavering',1200,35],[72,590,368,null,null,'engaged',1120,50],[90,590,368,null,null,'engaged',1080,50]]);
+U('Young Guard','Duhesme\'s Division','frg','inf',[[35,432,432,'E','column','forming up',1000,95,'Napoleon sends the Young Guard to Plancenoit'],[40,432,432,null,null,'marching'],[64,655,402,null,null,'marching'],[70,672,398,null,'line','engaged',990,95,'Young Guard counter-attacks into Plancenoit'],[90,690,396,null,null,'engaged',850,80]]);
+U('Detachment at Plancenoit','Lobau\'s VI Corps','fr','inf',[[0,712,388,'E','garrison','holding',200,70],[38,712,388,null,null,'engaged',195,60],[66,712,388,null,null,'wavering',150,25],[74,712,388,null,null,'surrendered',130,0,'A cut-off French detachment surrenders']]);
+// Prussian
+U('15th Brigade (Losthin)','Bülow\'s IV Corps','pr','inf',[[0,796,265,'W','column','marching',1400,85,'Bülow\'s Prussians emerge from the Bois de Paris'],[20,705,300,null,null,'marching'],[28,688,330,null,'line','engaged',1390,80],[90,676,350,null,null,'engaged',1150,65]]);
+U('16th Brigade (Hiller)','Bülow\'s IV Corps','pr','inf',[[10,798,345,'W','column','marching',1300,85],[34,742,380,null,null,'marching'],[40,735,386,null,'skirmish','engaged',1290,80],[70,735,386,null,null,'wavering',1100,30],[76,760,384,null,null,'routed',1040,15,'The Young Guard throws the Prussians back'],[84,776,376,null,'column','rallying',1000,30],[90,776,376,null,null,'holding',1000,40]]);
+U('Prussian Foot Battery','Bülow\'s IV Corps','pr','art',[[20,790,300,'W','battery','marching',150,85],[32,722,312,null,null,'engaged'],[90,722,312,null,null,'engaged',130,80]],{guns:6});
+
+// ---------- simulation ----------
+const OBST=[{bbox:[390,208,416,232]},{bbox:[126,266,206,306]},{bbox:[638,154,662,174]}];
+function stateAt(u,t){const KF=u.KF;if(t<KF[0].t)return null;let a=0;while(a<KF.length-1&&KF[a+1].t<=t)a++;
+  const A=KF[a],B=KF[Math.min(a+1,KF.length-1)],f=B.t>A.t?Math.max(0,Math.min(1,(t-A.t)/(B.t-A.t))):0,L=(p,q)=>p+(q-p)*f;
+  let j=a;while(j>0&&KF[j-1].st===A.st)j--;let note=null;for(let k=a;k>=0;k--)if(KF[k].note){note=KF[k].note;break;}
+  return{x:L(A.x,B.x),y:L(A.y,B.y),f:A.f,form:A.form,st:A.st,men:L(A.men,B.men),mor:L(A.mor,B.mor),stStart:KF[j].t,note};}
+function slots(u,form,n){const out=[],sp=u.type==='cav'?5:3;
+  if(u.type==='art'){const g=u.guns;for(let i=0;i<n;i++){const gi=i%g,r=Math.floor(i/g);out.push([(gi-(g-1)/2)*12+(r%2?2:-2),5+Math.floor(r/2)*3]);}return out;}
+  if(form==='line'){const files=Math.ceil(n/2);for(let i=0;i<n;i++)out.push([((i%files)-(files-1)/2)*sp,Math.floor(i/files)*sp]);}
+  else if(form==='column'){const files=Math.min(u.type==='cav'?6:8,n),ranks=Math.ceil(n/files);for(let i=0;i<n;i++)out.push([((i%files)-(files-1)/2)*sp,(Math.floor(i/files)-(ranks-1)/2)*sp]);}
+  else if(form==='square'){const Ls=Math.max(6,Math.ceil(n/4)*sp);for(let i=0;i<n;i++){const q=i/n*4,e=Math.floor(q),v=(q-e)*Ls-Ls/2,h=Ls/2;out.push(e===0?[v,-h]:e===1?[h,v]:e===2?[-v,h]:[-h,-v]);}}
+  else if(form==='skirmish'){const w=Math.max(40,n*2.2);for(let i=0;i<n;i++)out.push([(hash(i,71)-.5)*w,(hash(i,73)-.5)*14]);}
+  else if(form==='garrison'){for(let i=0;i<n;i++)out.push([(hash(i,31)-.5)*17,(hash(i,37)-.5)*15]);}
+  else{for(let i=0;i<n;i++){const a=hash(i,11)*6.283,r=Math.sqrt(hash(i,13))*6;out.push([Math.cos(a)*r,Math.sin(a)*r]);}}
+  return out;}
+function updateUnit(u,t,dt,jump){
+  const S=stateAt(u,t);u.S=S;if(!S){u.bbox=null;return;}
+  const alive=Math.min(u.N,Math.round(S.men/MPS)),F=FACE[S.f],Rv=[-F[1],F[0]];
+  let cx=S.x,cy=S.y;
+  u.c=[cx,cy];u.F=F;u.Rv=Rv;u.alive=alive;
+  const sl=slots(u,S.st==='surrendered'?'cluster':S.form,alive);let k=0,best=1e9;u.bearer=-1;
+  for(let i=0;i<u.N;i++){
+    if(u.rank[i]>=alive){if(u.placed[i]&&!u.bodies.has(i))u.bodies.set(i,[u.px[i],u.py[i]]);u.placed[i]=0;continue;}
+    u.bodies.delete(i);let[lx,ly]=sl[k++];
+    if(lx*lx+ly*ly<best&&u.type!=='art'){best=lx*lx+ly*ly;u.bearer=i;}
+    if(S.st==='routed'){const sp=Math.min(48,6+1.7*(t-S.stStart));lx=(hash(i,u.id)-.5)*2*sp;ly=(hash(i,u.id+50)-.25)*sp;}
+    else if(u.type==='cav'&&S.st==='engaged'){
+      // charge in waves: each squadron advances, recoils off the squares, falls back, re-forms
+      const files=Math.ceil(alive/2),sq=Math.floor(((k-1)%files)/6);
+      const ph=((t/6)+sq*0.17+u.id*.3)%1;
+      let adv=ph<.35?ph/.35:ph<.5?1:ph<.8?1-(ph-.5)/.3:0;adv=adv*adv*(3-2*adv);
+      ly-=adv*24;if(ph>=.35&&ph<.5)lx+=Math.sin((ph-.35)/.15*6.283+i)*2;}
+    else if(u.type==='cav'&&S.st==='wavering'){ly+=4+hash(i,87)*8;lx+=(hash(i,89)-.5)*6;}
+    else if(S.st==='wavering'&&hash(i,u.id+9)<.3)ly+=3+hash(i,2)*5;
+    else if(S.st==='rallying'&&t-S.stStart<4){const s=(4-(t-S.stStart))*4;lx+=(hash(i,5)-.5)*s;ly+=(hash(i,6)-.5)*s;}
+    let tx=cx+Rv[0]*lx-F[0]*ly,ty=cy+Rv[1]*lx-F[1]*ly;
+    if(u.type==='cav')for(const o of [...units,...OBST]){if(o===u||!o.bbox||o.type==='cav'||(o.nat&&NAT[o.nat].side===NAT[u.nat].side))continue;const b=o.bbox;
+      if(tx>b[0]-3&&tx<b[2]+3&&ty>b[1]-3&&ty<b[3]+6){if(F[1]<0)ty=b[3]+6;else if(F[1]>0)ty=b[1]-3;else if(F[0]>0)tx=b[0]-3;else tx=b[2]+3;}}
+    if(jump||!u.placed[i]){u.px[i]=tx;u.py[i]=ty;u.placed[i]=1;u.mv[i]=0;}
+    else{const dx=tx-u.px[i],dy=ty-u.py[i],d=Math.hypot(dx,dy),step=(S.st==='routed'?40:26)*dt;
+      if(d<=step){u.px[i]=tx;u.py[i]=ty;u.mv[i]=d>.02?1:0;}else{u.px[i]+=dx/d*step;u.py[i]+=dy/d*step;u.mv[i]=1;}}
+  }}
+
+// ---------- particles ----------
+let parts=[];
+function puff(x,y,r0,r1,life,col,a){if(parts.length<2500)parts.push({x,y,r0,r1,life,age:0,col,a,vx:1.4+Math.random()*.6,vy:-.4-Math.random()*.4});}
+let flashes=[];
+function spawn(dt){
+  for(const u of units){const S=u.S;if(!S||!u.alive)continue;
+    const idx=()=>{let i;do{i=(Math.random()*u.N)|0;}while(!u.placed[i]);return i;};
+    if(S.st==='engaged'||(S.st==='wavering'&&u.type!=='cav')){
+      if(u.type==='art'){for(let g=0;g<u.guns;g++)if(Math.random()<dt*.9){const gx=u.c[0]+u.Rv[0]*(g-(u.guns-1)/2)*12+u.F[0]*4,gy=u.c[1]+u.Rv[1]*(g-(u.guns-1)/2)*12+u.F[1]*4;puff(gx,gy,2,7,5,'#f0f0f0',.7);flashes.push([gx,gy,3]);}}
+      else if(u.type==='inf'){let n=dt*u.alive*(S.form==='column'?.04:.13)*(S.st==='wavering'?.5:1);while(n>0){if(Math.random()<n){const i=idx();const x=u.px[i]+u.F[0]*3,y=u.py[i]+u.F[1]*3;puff(x,y,1,4,3.5,'#ececec',.55);flashes.push([x,y,1]);}n-=1;}}
+      else{let n=dt*u.alive*.12;while(n>0){if(Math.random()<n){const i=idx();puff(u.px[i]+u.F[0]*4,u.py[i]+u.F[1]*4,1,3,1.2,'#cdb98a',.45);}n-=1;}}
+    }
+    if(S.st==='marching'||S.st==='routed'){let n=dt*u.alive*(u.type==='cav'?.12:.05);while(n>0){if(Math.random()<n){const i=idx();puff(u.px[i]-u.F[0]*3,u.py[i]-u.F[1]*3,1,2,1.2,'#d2bf92',.4);}n-=1;}}
+  }}
+function stepParts(dt){for(const p of parts){p.age+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;}parts=parts.filter(p=>p.age<p.life);}
+
+// ---------- drawing ----------
+const fr=(c,x,y,w,h)=>{ctx.fillStyle=c;ctx.fillRect(x,y,w,h);};
+function circle(x,y,r){x|=0;y|=0;r=Math.max(1,Math.round(r));for(let dy=-r;dy<=r;dy++){const w=Math.floor(Math.sqrt(r*r-dy*dy));ctx.fillRect(x-w,y+dy,2*w+1,1);}}
+let frame=0,playing=false;
+function drawSoldier(u,i,S){
+  const N=NAT[u.nat];let X=Math.round(u.px[i])-1,Y=Math.round(u.py[i])-1;
+  if(S.st==='wavering'&&playing&&hash(i,frame>>2)<.15)X+=hash(i,frame)<.5?-1:1;
+  const anim=playing&&u.mv[i],step=anim?(((frame>>3)+i)&1):0;
+  if(u.type==='cav'){const left=u.F[0]<0||(u.F[0]===0&&i%2===1);
+    fr(N.horse,X-1,Y+1,4,2);fr(N.horse,left?X-2:X+3,Y,1,2);fr('#2a1a0c',X-1+step,Y+3,1,1);fr('#2a1a0c',X+2-step,Y+3,1,1);
+    fr(N.hat,X,Y-1,1,1);fr(N.coat,X,Y,2,1);if(N.pennon){fr('#6b4423',X+1,Y-4,1,3);fr('#d23a2a',X+2,Y-4,1,1);fr('#f2f2f2',X+2,Y-3,1,1);}
+  }else{
+    if(S.st==='surrendered'){fr('#e8c8a0',X-1,Y-1,1,1);fr('#e8c8a0',X+2,Y-1,1,1);fr(N.coat,X,Y,2,2);fr(N.pants,X,Y+2,2,1);return;}
+    fr(N.hat,X,Y,2,1);fr(N.coat,X,Y+1,2,1);
+    if(anim){fr(N.pants,X+step,Y+2,1,1);fr('#00000055',X+1-step,Y+2,1,1);}else fr(N.pants,X,Y+2,2,1);
+  }}
+function drawFlag(u,S){if(u.bearer<0||S.st==='routed')return;const N=NAT[u.nat];const X=Math.round(u.px[u.bearer])-1,Y=Math.round(u.py[u.bearer])-1;
+  const top=u.type==='cav'?Y-7:Y-5;fr('#3a2a1a',X+1,top,1,u.type==='cav'?6:5);
+  const wave=playing?((frame>>4)&1):0,cols=S.st==='surrendered'?['#fff','#fff','#fff']:N.flag;
+  for(let c=0;c<3;c++)fr(cols[c],X+2+c,top+(c===2?wave:0),1,2);}
+function drawGuns(u,S){for(let g=0;g<u.guns;g++){const off=(g-(u.guns-1)/2)*12,gx=Math.round(u.c[0]+u.Rv[0]*off),gy=Math.round(u.c[1]+u.Rv[1]*off);
+  const vert=u.F[0]===0;fr('#6b4423',gx-(vert?2:0),gy-(vert?0:2),vert?1:1,1);fr('#6b4423',gx+(vert?2:0),gy+(vert?0:2),1,1);
+  fr('#2b2b2b',gx-(vert?0:2)+(u.F[0]>0?1:0),gy-(vert?2:0)+(u.F[1]>0?1:0),vert?1:4,vert?4:1);fr('#8a6a40',gx-u.F[0]*3,gy-u.F[1]*3,1,1);}}
+function render(){
+  ctx.drawImage(terr,0,0);
+  for(const u of units)for(const[,p]of u.bodies){const N=NAT[u.nat];fr(N.coat,Math.round(p[0])-1,Math.round(p[1]),2,1);fr('#3a2a1a',Math.round(p[0])+1,Math.round(p[1]),1,1);if(u.type==='cav')fr(N.horse,Math.round(p[0])-2,Math.round(p[1])+1,4,1);}
+  const list=[];
+  for(const u of units){if(!u.S){u.bbox=null;continue;}let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+    for(let i=0;i<u.N;i++)if(u.placed[i]){list.push([u.py[i],u,i]);x0=Math.min(x0,u.px[i]);y0=Math.min(y0,u.py[i]);x1=Math.max(x1,u.px[i]);y1=Math.max(y1,u.py[i]);}
+    if(u.type==='art'){const h=(u.guns-1)*6+3;x0=Math.min(x0,u.c[0]-h);x1=Math.max(x1,u.c[0]+h);}
+    u.bbox=x0<1e9?[x0-3,y0-6,x1+3,y1+4]:null;}
+  for(const u of units)if(u.S&&u.type==='art')drawGuns(u,u.S);
+  list.sort((a,b)=>a[0]-b[0]);for(const[,u,i]of list)drawSoldier(u,i,u.S);
+  for(const u of units)if(u.S&&u.alive)drawFlag(u,u.S);
+  if(playing)for(const u of units){const S=u.S;if(!S||u.type!=='inf'||S.st!=='engaged')continue;for(let k=0;k<u.alive*.03;k++){const i=(Math.random()*u.N)|0;if(u.placed[i])fr('#ffe066',Math.round(u.px[i]+u.F[0]*2),Math.round(u.py[i]+u.F[1]*2),1,1);}}
+  if(playing)for(const u of units){const S=u.S;if(!S||u.type!=='cav'||S.st!=='engaged')continue;for(let k=0;k<5;k++){const i=(Math.random()*u.N)|0;if(u.placed[i])fr(Math.random()<.5?'#ffffff':'#ffe066',Math.round(u.px[i]+u.F[0]*4),Math.round(u.py[i]+u.F[1]*4),1,1);}}
+  for(const f of flashes){fr('#fff3a0',f[0]-(f[2]>>1),f[1]-(f[2]>>1),f[2],f[2]);}flashes=[];
+  for(const p of parts){const k=p.age/p.life;ctx.globalAlpha=p.a*(1-k);ctx.fillStyle=p.col;circle(p.x,p.y,p.r0+(p.r1-p.r0)*k);}ctx.globalAlpha=1;
+  for(const u of units){if(!u.bbox||!u.S)continue;const st=u.S.st,cx=Math.round((u.bbox[0]+u.bbox[2])/2),ty=Math.round(u.bbox[1])-6;
+    if(st==='wavering'){fr('#000',cx-1,ty-1,3,6);fr('#f2c14e',cx,ty,1,3);fr('#f2c14e',cx,ty+4,1,1);}
+    if(st==='routed'&&((frame>>4)&1)){fr('#000',cx-1,ty-1,3,6);fr('#ff3030',cx,ty,1,3);fr('#ff3030',cx,ty+4,1,1);}}
+}
+
+// ---------- camera & view ----------
+let z=1,camX=0,camY=0;const clampCam=()=>{const vw=W/z,vh=H/z;camX=Math.max(0,Math.min(W-vw,camX));camY=Math.max(0,Math.min(H-vh,camY));};
+const toScreen=(x,y)=>[(x-camX)*K*z,(y-camY)*K*z];
+let selected=units[0],hover=null;
+function present(){
+  vctx.imageSmoothingEnabled=false;vctx.drawImage(world,camX,camY,W/z,H/z,0,0,VW,VH);
+  vctx.textBaseline='middle';
+  vctx.font='italic 20px Georgia';for(const[x,y,n]of places){const[sx,sy]=toScreen(x,y);if(sx<-100||sx>VW+100||sy<0||sy>VH)continue;vctx.lineWidth=4;vctx.strokeStyle='rgba(255,250,230,.85)';vctx.strokeText(n,sx-vctx.measureText(n).width/2,sy);vctx.fillStyle='#3b2f1a';vctx.fillText(n,sx-vctx.measureText(n).width/2,sy);}
+  const showAll=document.getElementById('labels').checked;
+  for(const u of units){if(!u.bbox)continue;const isSel=u===selected,isHov=u===hover;
+    const[a,b]=toScreen(u.bbox[0],u.bbox[1]),[c,d]=toScreen(u.bbox[2],u.bbox[3]);
+    if(isSel||isHov){vctx.strokeStyle=isSel?'#ffe14d':'rgba(255,255,255,.8)';vctx.lineWidth=3;const L=12;
+      for(const[px,py,dx,dy]of[[a,b,1,1],[c,b,-1,1],[a,d,1,-1],[c,d,-1,-1]]){vctx.beginPath();vctx.moveTo(px,py+dy*L);vctx.lineTo(px,py);vctx.lineTo(px+dx*L,py);vctx.stroke();}}
+    if(showAll||isSel||isHov){const t=u.name+(isHov||isSel?'  ·  '+u.S.st:'');vctx.font='bold 17px monospace';const w=vctx.measureText(t).width+12,x=(a+c)/2-w/2,y=b-20;
+      vctx.fillStyle='rgba(0,0,0,.7)';vctx.fillRect(x,y-12,w,24);vctx.fillStyle=isSel?'#ffe14d':'#fff';vctx.fillText(t,x+6,y);}}
+}
+
+// ---------- UI ----------
+const $=id=>document.getElementById(id);let t=0,speed=2,last=performance.now(),uiTick=0;
+const clock=m=>{const mm=Math.round(960+m);return String(Math.floor(mm/60)).padStart(2,'0')+':'+String(mm%60).padStart(2,'0');};
+const events=[];units.forEach(u=>u.KF.forEach(k=>{if(k.note)events.push({t:k.t,note:k.note,u});}));events.sort((a,b)=>a.t-b.t);
+$('events').innerHTML=events.map((e,i)=>`<div data-i="${i}" style="padding:5px 10px;border-bottom:1px solid #eee;cursor:pointer"><b>${clock(e.t)}</b> ${e.note}</div>`).join('');
+$('events').onclick=e=>{const d=e.target.closest('[data-i]');if(!d)return;const ev=events[+d.dataset.i];selected=ev.u;setTime(ev.t+0.5);};
+function setTime(v){t=Math.max(0,Math.min(TMAX,v));parts=[];for(const u of units)updateUnit(u,t,0,true);$('scrub').value=t;}
+$('scrub').oninput=e=>setTime(+e.target.value);
+$('play').onclick=()=>{if(t>=TMAX)setTime(0);playing=!playing;$('play').textContent=playing?'⏸':'▶';};
+$('speed').onchange=e=>speed=+e.target.value;
+$('reset').onclick=()=>{z=1;camX=camY=0;};
+function bar(p,col){return`<div style="height:7px;background:#ddd;margin:3px 0 7px"><div style="width:${Math.max(0,Math.min(100,p))}%;height:7px;background:${col}"></div></div>`;}
+function updUI(){
+  $('clock').textContent=clock(t);
+  const tot={French:0,Allied:0,Prussian:0};for(const u of units)if(u.S)tot[NAT[u.nat].side]+=u.S.men;
+  $('forces').innerHTML=`On this map: <span style="color:#7fa7ff">French ${Math.round(tot.French/10)*10}</span> · <span style="color:#ff7f7f">Allied ${Math.round(tot.Allied/10)*10}</span> · <span style="color:#bbb">Prussian ${Math.round(tot.Prussian/10)*10}</span>`;
+  [...$('events').children].forEach((d,i)=>{d.style.background=events[i].t<=t?'#f3e7b8':'';d.style.color=events[i].t<=t?'#111':'#888';});
+  const u=selected;if(!u){$('card').innerHTML='<i>Click a unit on the map</i>';return;}const S=u.S,N=NAT[u.nat];
+  if(!S){$('card').innerHTML=`<div style="font-weight:bold;font-size:13px">${u.name}</div><div style="color:#666">${u.sub} · ${N.side}</div><hr><i>Not yet on the field (arrives ${clock(u.KF[0].t)})</i>`;return;}
+  $('card').innerHTML=`<div style="font-weight:bold;font-size:13px"><span style="display:inline-block;width:10px;height:10px;background:${N.coat};border:1px solid #000"></span> ${u.name}</div>
+   <div style="color:#666">${u.sub} · ${N.side}</div><hr>
+   <div>Formation: <b>${S.st==='surrendered'?'—':(FORMNAME[S.form]||S.form)}</b></div>
+   <div>State: <b style="color:${STCOL[S.st]}">${S.st[0].toUpperCase()+S.st.slice(1)}</b></div>
+   <div>Men: ${Math.round(S.men/10)*10} / ${u.maxMen}</div>${bar(S.men/u.maxMen*100,'#b22')}
+   <div>Morale</div>${bar(S.mor,S.mor>60?'#3a8f3a':S.mor>30?'#e0a020':'#c03030')}
+   <div style="color:#444">${S.note||''}</div>`;}
+function pick(wx,wy){let best=null,ba=1e9;for(const u of units){const b=u.bbox;if(!b)continue;if(wx>=b[0]-2&&wx<=b[2]+2&&wy>=b[1]-2&&wy<=b[3]+2){const a=(b[2]-b[0])*(b[3]-b[1]);if(a<ba){ba=a;best=u;}}}return best;}
+const toWorld=e=>{const r=view.getBoundingClientRect();return[camX+(e.clientX-r.left)/r.width*VW/(K*z),camY+(e.clientY-r.top)/r.height*VH/(K*z)];};
+let drag=null;
+view.addEventListener('mousedown',e=>{drag={x:e.clientX,y:e.clientY,cx:camX,cy:camY,moved:false};view.style.cursor='grabbing';});
+window.addEventListener('mousemove',e=>{if(drag){const r=view.getBoundingClientRect(),dx=(e.clientX-drag.x)/r.width*W/z,dy=(e.clientY-drag.y)/r.height*H/z;if(Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y)>4)drag.moved=true;camX=drag.cx-dx;camY=drag.cy-dy;clampCam();}
+  else if(e.target===view){const[wx,wy]=toWorld(e);hover=pick(wx,wy);view.style.cursor=hover?'pointer':'grab';}});
+window.addEventListener('mouseup',e=>{if(drag&&!drag.moved&&e.target===view){const[wx,wy]=toWorld(e);const p=pick(wx,wy);if(p)selected=p;}drag=null;view.style.cursor='grab';});
+view.addEventListener('wheel',e=>{e.preventDefault();const[wx,wy]=toWorld(e);const nz=Math.max(1,Math.min(6,z*(e.deltaY<0?1.2:1/1.2)));const r=view.getBoundingClientRect();const fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;z=nz;camX=wx-fx*W/z;camY=wy-fy*H/z;clampCam();},{passive:false});
+view.addEventListener('dblclick',e=>{if(!selected||!selected.bbox)return;z=3.5;camX=(selected.bbox[0]+selected.bbox[2])/2-W/z/2;camY=(selected.bbox[1]+selected.bbox[3])/2-H/z/2;clampCam();});
+
+setTime(0);
+function loop(now){const dtReal=Math.min(.1,(now-last)/1000);last=now;frame++;
+  if(playing){const dt=dtReal*speed;t+=dt;if(t>=TMAX){t=TMAX;playing=false;$('play').textContent='▶';}
+    for(const u of units)updateUnit(u,t,dt,false);spawn(dt);stepParts(dt);$('scrub').value=t;}
+  render();present();if(++uiTick%6===0)updUI();requestAnimationFrame(loop);}
+requestAnimationFrame(loop);
+})();
+</script>
+
+</body></html>
