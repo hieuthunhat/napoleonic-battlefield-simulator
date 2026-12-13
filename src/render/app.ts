@@ -21,7 +21,7 @@ export async function createApp(canvasParent: HTMLElement): Promise<App> {
   TextureStyle.defaultOptions.scaleMode = 'nearest';
   const app = new Application();
   await app.init({
-    resizeTo: window,
+    resizeTo: canvasParent,
     background: '#1c2418',
     antialias: false,
     roundPixels: true,

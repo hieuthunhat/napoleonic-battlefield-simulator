@@ -1,0 +1,102 @@
+/* Palette, fonts and arrangement follow docs/prototype/waterloo-replay-prototype.html. */
+:root {
+  --page: #1e1e1e;
+  --bar: #161616;
+  --bar2: #222;
+  --ink: #111;
+  --paper: #fffbe9;
+  --past: #f3e7b8;
+  --gold: #f2c14e;
+  --muted: #666;
+}
+html, body { margin: 0; height: 100%; background: var(--page); color: #ddd; font-family: system-ui, sans-serif; }
+#app { height: 100%; }
+canvas { display: block; }
+button, select { font: 12px monospace; cursor: pointer; }
+.muted { color: #aaa; }
+.pad { padding: 8px 10px; }
+.spacer { flex: 1; }
+.swatch { display: inline-block; width: 10px; height: 10px; border: 1px solid #000; vertical-align: -1px; margin-right: 4px; }
+.fatal { padding: 20px; font: 14px monospace; }
+.fatal a { color: var(--gold); }
+
+/* ---------- replay layout ---------- */
+.replay { display: flex; gap: 10px; height: 100%; padding: 10px; box-sizing: border-box; }
+.main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+.side { flex: 0 0 300px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; min-height: 0; }
+.topbar { display: flex; gap: 12px; align-items: baseline; background: var(--bar); color: #eee; font: 13px monospace; padding: 6px 10px; }
+.topbar .title { font-weight: bold; color: var(--gold); }
+.topbar .back { color: #ccc; text-decoration: none; }
+.topbar .back:hover { color: #fff; text-decoration: underline; }
+.map { position: relative; flex: 1 1 auto; min-height: 200px; overflow: hidden; border: 2px solid var(--ink); background: #000; cursor: grab; }
+.map canvas { position: absolute; inset: 0; }
+
+/* ---------- timeline ---------- */
+.timeline { background: var(--bar); color: #eee; font: 13px monospace; padding: 8px 10px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.tl-play { font: 15px monospace; width: 40px; }
+.tl-clock { font-size: 16px; font-weight: bold; color: var(--gold); min-width: 5ch; }
+.tl-track { position: relative; flex: 1; min-width: 200px; padding-bottom: 8px; }
+.tl-track input[type='range'] { width: 100%; margin: 0; display: block; }
+.tl-marks { position: absolute; left: 7px; right: 7px; bottom: 0; height: 8px; pointer-events: none; }
+.tl-tick { position: absolute; bottom: 0; width: 2px; height: 7px; margin-left: -1px; background: var(--gold); }
+.tl-gap { position: absolute; bottom: -4px; transform: translateX(-50%); font-size: 10px; color: #9ab; }
+.forces { background: var(--bar2); color: #ddd; font: 12px monospace; padding: 5px 10px; }
+
+/* ---------- panels (cream cards) ---------- */
+.panel { border: 2px solid var(--ink); background: var(--paper); color: var(--ink); font: 12px monospace; flex: 0 0 auto; }
+.panel-head { padding: 6px 10px; font-weight: bold; border-bottom: 1px solid #ccc; }
+.card { padding: 10px; min-height: 170px; }
+.card hr { border: 0; border-top: 1px solid #ccc; margin: 6px 0; }
+.card-title { font-weight: bold; font-size: 13px; }
+.card-chain, .card-sub { color: var(--muted); }
+.card-note { color: #444; margin-top: 4px; }
+.card-src { margin-top: 6px; padding-top: 5px; border-top: 1px dashed #ccc; color: #555; font-size: 11px; }
+.card .muted { color: var(--muted); }
+.destroyed { font-weight: bold; color: #7a0000; margin-bottom: 4px; }
+.bar { height: 7px; background: #ddd; margin: 3px 0 7px; }
+.bar > div { height: 7px; }
+.conf { display: inline-block; padding: 0 4px; margin-right: 4px; border: 1px solid currentColor; font-size: 10px; text-transform: uppercase; }
+.conf-documented { color: #2e7d32; }
+.conf-reconstructed { color: #1565c0; }
+.conf-estimated { color: #b8860b; }
+
+.events-list { max-height: 230px; overflow: auto; }
+.event { padding: 5px 10px; border-bottom: 1px solid #eee; cursor: pointer; color: #888; }
+.event.past { background: var(--past); color: var(--ink); }
+.event:hover { outline: 1px solid #c9b46a; outline-offset: -1px; }
+.event-src { font-size: 10px; color: #8a7a55; margin-top: 2px; }
+
+.oob-tree, .oob-tree ul { list-style: none; margin: 0; padding: 0; }
+.oob-tree { max-height: 260px; overflow: auto; padding: 4px 0; }
+.oob-tree ul { padding-left: 12px; display: none; }
+.oob-tree li.open > ul { display: block; }
+.oob-row { display: flex; align-items: center; gap: 2px; padding: 1px 6px; white-space: nowrap; }
+.oob-caret { width: 16px; padding: 0; border: 0; background: none; font: 11px monospace; color: #555; }
+.oob-caret:disabled { cursor: default; }
+.oob-name { flex: 1; cursor: pointer; overflow: hidden; text-overflow: ellipsis; }
+.oob-name:hover { text-decoration: underline; }
+.oob-men { color: #888; font-size: 10px; }
+.oob-tree li.selected > .oob-row { background: var(--past); font-weight: bold; }
+
+.toggles label { display: block; cursor: pointer; line-height: 1.7; }
+.legend { font-size: 11px; line-height: 1.55; }
+
+.about { max-width: 560px; border: 2px solid var(--ink); background: var(--paper); color: var(--ink); font: 12px monospace; }
+.about::backdrop { background: rgba(0, 0, 0, 0.55); }
+.about h3 { margin: 0 0 4px; }
+.about .muted { color: var(--muted); }
+.about li { margin-bottom: 4px; }
+
+/* ---------- battle select ---------- */
+.battle-select { max-width: 1100px; margin: 0 auto; padding: 30px 20px; }
+.battle-select h1 { font: bold 22px monospace; color: var(--gold); margin: 0 0 4px; }
+.bs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; margin-top: 18px; }
+.bs-card { text-align: left; border: 2px solid var(--ink); background: var(--paper); color: var(--ink); padding: 0 0 10px; font: 12px monospace; }
+.bs-card:hover { outline: 2px solid var(--gold); }
+.bs-card > div { padding: 0 10px; }
+.bs-thumb { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; image-rendering: pixelated; background: #557f35; margin-bottom: 8px; border-bottom: 2px solid var(--ink); }
+.bs-thumb-missing { background: repeating-linear-gradient(45deg, #5f8b3d 0 8px, #557f35 8px 16px); }
+.bs-name { font-weight: bold; font-size: 14px; }
+.bs-date { color: var(--muted); }
+.bs-sides { margin-top: 4px; }
+.bs-outcome { margin-top: 4px; color: #444; font-style: italic; }

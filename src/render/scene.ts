@@ -37,6 +37,8 @@ export class Scene {
   readonly blocks: BlockLayer;
   readonly fx: Fx;
   lod: Lod | undefined;
+  /** the snapshots of the last update() (shared with the overlays and UI panels) */
+  snapshots: ReadonlyMap<string, UnitSnapshot> = new Map();
   private nodes: Map<string, OobNode>;
   /** leaf ids (the only units with figures), OOB pre-order */
   private leaves: string[];
@@ -69,6 +71,7 @@ export class Scene {
     const cam = this.camera;
     this.stamp++; // every call, so figures not drawn last frame (e.g. zoomed out) snap on return
     const snaps = this.track.at(m);
+    this.snapshots = snaps;
     this.lod = lodFor(cam.metresPerPixel, this.lod);
     const alphas = lodAlphas(cam.metresPerPixel);
     if (playing) this.animTime += dtSeconds;
