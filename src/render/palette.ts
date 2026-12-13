@@ -101,3 +101,16 @@ export const UNIFORMS: Record<string, Uniform> = {
   ru: { coat: '#24402c', facing: '#c2241f', pants: '#e6e6e6', hat: '#151515', flag: ['#f2f2f2', '#2b4fa8', '#c2241f'], side: 'Russian' },
   au: { coat: '#ecebe4', facing: '#a3242a', pants: '#e6e6e6', hat: '#151515', flag: ['#e3c34a', '#151515', '#e3c34a'], side: 'Austrian' },
 };
+
+/** State colours for block icons. Prototype `STCOL`; `melee` is new (darker than engaged). */
+export const STATE_COLOURS: Record<string, string> = {
+  holding: '#2e7d32',
+  'forming-up': '#1565c0',
+  marching: '#1565c0',
+  engaged: '#b71c1c',
+  melee: '#7f0000',
+  wavering: '#b8860b',
+  routed: '#d00000',
+  rallying: '#6a1b9a',
+  surrendered: '#666666',
+};

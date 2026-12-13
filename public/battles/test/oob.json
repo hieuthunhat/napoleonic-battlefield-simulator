@@ -1,0 +1,305 @@
+[
+  {
+    "id": "army-fr",
+    "name": "Armée du Nord",
+    "nation": "France",
+    "side": "fr",
+    "arm": "infantry",
+    "uniform": "fr-line",
+    "men": 2610,
+    "sourceRefs": [
+      "fixture"
+    ],
+    "children": [
+      {
+        "id": "corps-fr-1",
+        "name": "I Corps",
+        "nation": "France",
+        "side": "fr",
+        "arm": "infantry",
+        "uniform": "fr-line",
+        "men": 2110,
+        "sourceRefs": [
+          "fixture"
+        ],
+        "children": [
+          {
+            "id": "div-fr-1",
+            "name": "1st Division",
+            "nation": "France",
+            "side": "fr",
+            "arm": "infantry",
+            "uniform": "fr-line",
+            "men": 2110,
+            "sourceRefs": [
+              "fixture"
+            ],
+            "children": [
+              {
+                "id": "bde-fr-1",
+                "name": "1st Brigade",
+                "nation": "France",
+                "side": "fr",
+                "arm": "infantry",
+                "uniform": "fr-line",
+                "men": 1100,
+                "sourceRefs": [
+                  "fixture"
+                ],
+                "children": [
+                  {
+                    "id": "bn-fr-54",
+                    "name": "1/54e Ligne",
+                    "nation": "France",
+                    "side": "fr",
+                    "arm": "infantry",
+                    "uniform": "fr-line",
+                    "men": 550,
+                    "sourceRefs": [
+                      "fixture"
+                    ]
+                  },
+                  {
+                    "id": "bn-fr-55",
+                    "name": "1/55e Ligne",
+                    "nation": "France",
+                    "side": "fr",
+                    "arm": "infantry",
+                    "uniform": "fr-line",
+                    "men": 550,
+                    "sourceRefs": [
+                      "fixture"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "bde-fr-2",
+                "name": "2nd Brigade",
+                "nation": "France",
+                "side": "fr",
+                "arm": "infantry",
+                "uniform": "fr-line",
+                "men": 900,
+                "sourceRefs": [
+                  "fixture"
+                ],
+                "children": [
+                  {
+                    "id": "bn-fr-28",
+                    "name": "1/28e Ligne",
+                    "nation": "France",
+                    "side": "fr",
+                    "arm": "infantry",
+                    "uniform": "fr-line",
+                    "men": 600,
+                    "sourceRefs": [
+                      "fixture"
+                    ]
+                  },
+                  {
+                    "id": "bn-fr-105",
+                    "name": "3/105e Ligne",
+                    "nation": "France",
+                    "side": "fr",
+                    "arm": "infantry",
+                    "uniform": "fr-line",
+                    "men": 300,
+                    "sourceRefs": [
+                      "fixture"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "bty-fr-1",
+                "name": "Foot Battery 6/1",
+                "nation": "France",
+                "side": "fr",
+                "arm": "artillery",
+                "uniform": "fr-line",
+                "men": 110,
+                "guns": 4,
+                "sourceRefs": [
+                  "fixture"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "corps-fr-4c",
+        "name": "IV Cavalry Corps",
+        "nation": "France",
+        "side": "fr",
+        "arm": "cavalry",
+        "uniform": "fr-cuirassier",
+        "men": 500,
+        "sourceRefs": [
+          "fixture"
+        ],
+        "children": [
+          {
+            "id": "div-fr-14c",
+            "name": "14th Cavalry Division",
+            "nation": "France",
+            "side": "fr",
+            "arm": "cavalry",
+            "uniform": "fr-cuirassier",
+            "men": 500,
+            "sourceRefs": [
+              "fixture"
+            ],
+            "children": [
+              {
+                "id": "bde-fr-cui",
+                "name": "1st Cuirassier Brigade",
+                "nation": "France",
+                "side": "fr",
+                "arm": "cavalry",
+                "uniform": "fr-cuirassier",
+                "men": 500,
+                "sourceRefs": [
+                  "fixture"
+                ],
+                "children": [
+                  {
+                    "id": "reg-fr-5cui",
+                    "name": "5e Cuirassiers",
+                    "nation": "France",
+                    "side": "fr",
+                    "arm": "cavalry",
+                    "uniform": "fr-cuirassier",
+                    "men": 500,
+                    "sourceRefs": [
+                      "fixture"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "army-al",
+    "name": "Allied Army",
+    "nation": "Britain",
+    "side": "al",
+    "arm": "infantry",
+    "uniform": "br-line",
+    "men": 2000,
+    "sourceRefs": [
+      "fixture"
+    ],
+    "children": [
+      {
+        "id": "corps-al-1",
+        "name": "I Corps",
+        "nation": "Britain",
+        "side": "al",
+        "arm": "infantry",
+        "uniform": "br-line",
+        "men": 2000,
+        "sourceRefs": [
+          "fixture"
+        ],
+        "children": [
+          {
+            "id": "div-al-3",
+            "name": "3rd Division",
+            "nation": "Britain",
+            "side": "al",
+            "arm": "infantry",
+            "uniform": "br-line",
+            "men": 2000,
+            "sourceRefs": [
+              "fixture"
+            ],
+            "children": [
+              {
+                "id": "bde-al-5",
+                "name": "5th Brigade",
+                "nation": "Britain",
+                "side": "al",
+                "arm": "infantry",
+                "uniform": "br-line",
+                "men": 1100,
+                "sourceRefs": [
+                  "fixture"
+                ],
+                "children": [
+                  {
+                    "id": "bn-al-30",
+                    "name": "2/30th Foot",
+                    "nation": "Britain",
+                    "side": "al",
+                    "arm": "infantry",
+                    "uniform": "br-line",
+                    "men": 600,
+                    "sourceRefs": [
+                      "fixture"
+                    ]
+                  },
+                  {
+                    "id": "bn-al-73",
+                    "name": "2/73rd Foot",
+                    "nation": "Britain",
+                    "side": "al",
+                    "arm": "infantry",
+                    "uniform": "br-line",
+                    "men": 500,
+                    "sourceRefs": [
+                      "fixture"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "bde-al-kgl",
+                "name": "2nd KGL Brigade",
+                "nation": "Britain",
+                "side": "al",
+                "arm": "infantry",
+                "uniform": "kgl",
+                "men": 900,
+                "sourceRefs": [
+                  "fixture"
+                ],
+                "children": [
+                  {
+                    "id": "bn-al-kgl2",
+                    "name": "2nd Light Bn KGL",
+                    "nation": "Britain",
+                    "side": "al",
+                    "arm": "infantry",
+                    "uniform": "kgl-light",
+                    "men": 400,
+                    "sourceRefs": [
+                      "fixture"
+                    ]
+                  },
+                  {
+                    "id": "bn-al-kgl5",
+                    "name": "5th Line Bn KGL",
+                    "nation": "Britain",
+                    "side": "al",
+                    "arm": "infantry",
+                    "uniform": "kgl",
+                    "men": 500,
+                    "sourceRefs": [
+                      "fixture"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

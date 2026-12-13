@@ -34,7 +34,7 @@
   "outcome": "Synthetic fixture",
   "sources": [
     {
-      "id": "s1",
+      "id": "fixture",
       "citation": "Synthetic fixture (tools/fixtures/makeTestBattle.ts)"
     }
   ]

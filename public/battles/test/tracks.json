@@ -1,0 +1,1216 @@
+{
+  "bde-fr-1": [
+    {
+      "t": "1815-06-18T11:00",
+      "pos": [
+        530,
+        470
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "forming-up",
+      "men": 1100,
+      "morale": 85,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "fixture"
+      ]
+    },
+    {
+      "t": "1815-06-18T11:05",
+      "pos": [
+        530,
+        470
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "marching",
+      "men": 1100,
+      "morale": 85,
+      "note": "The French brigade advances in column",
+      "confidence": "estimated",
+      "sourceRefs": [
+        "fixture"
+      ]
+    },
+    {
+      "t": "1815-06-18T11:30",
+      "pos": [
+        520,
+        280
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "marching",
+      "men": 1100,
+      "morale": 85,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "fixture"
+      ]
+    },
+    {
+      "t": "1815-06-18T11:35",
+      "pos": [
+        520,
+        255
+      ],
+      "facing": 0,
+      "formation": "line",
+      "state": "holding",
+      "men": 1100,
+      "morale": 85,
+      "note": "Deploys into line",
+      "confidence": "estimated",
+      "sourceRefs": [
+        "fixture"
+      ]
+    },
+    {
+      "t": "1815-06-18T11:40",
+      "pos": [
+        520,
+        255
+      ],
+      "facing": 0,
+      "formation": "line",
+      "state": "engaged",
+      "men": 1100,
+      "morale": 80,
+      "note": "Opens fire on the ridge",
+      "confidence": "estimated",
+      "sourceRefs": [
+        "fixture"
+      ]
+    },
+    {
+      "t": "1815-06-18T12:10",
+      "pos": [
+        520,
+        255
+      ],
+      "facing": 0,
+      "formation": "line",
+      "state": "engaged",
+      "men": 960,
+      "morale": 65,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "fixture"
+      ]
+    },
+    {
+      "t": "1815-06-18T12:40",
+      "pos": [
+        520,
+        250
+      ],
+      "facing": 0,
+      "formation": "line",
+      "state": "engaged",
+      "men": 900,
+      "morale": 60,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "fixture"
+      ]
+    },
+    {
+      "t": "1815-06-18T13:00",
+      "pos": [
+        520,
+        250
+      ],
+      "facing": 0,
+      "formation": "line",
+      "state": "engaged",
+      "men": 860,
+      "morale": 55,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "fixture"
+      ]
+    }
+  ],
+  "bn-al-30": [
+    {
+      "t": "1815-06-18T11:00",
+      "pos": [
+        230,
+        165
+      ],
+      "facing": 180,
+      "formation": "line",
+      "state": "holding",
+      "men": 600,
+      "morale": 80,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "fixture"
+      ]
+    },
+    {
+      "t": "1815-06-18T11:10",
+      "pos": [
+        230,
+        165
+      ],
+      "facing": 180,
+      "formation": "square",
+      "state": "holding",
+      "men": 600,
+      "morale": 80,
+      "note": "Forms square as the cavalry approaches",
+      "confidence": "estimated",
+      "sourceRefs": [
+        "fixture"
+      ]
+    },
+    {
+      "t": "1815-06-18T11:25",
+      "pos": [
+        230,
+        165
+      ],
+      "facing": 180,
+      "formation": "square",
+      "state": "engaged",
+      "men": 600,
+      "morale": 80,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "fixture"
+      ]
+    },
+    {
+      "t": "1815-06-18T11:55",
+      "pos": [
+        230,
+        165
+      ],
+      "facing": 180,
+      "formation": "square",
+      "state": "engaged",
+      "men": 550,
+      "morale": 70,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "fixture"
+      ]
+    },
+    {
+      "t": "1815-06-18T12:20",
+      "pos": [
+        230,
+        165
+      ],
+      "facing": 180,
+      "formation": "square",
+      "state": "holding",
+      "men": 530,
+      "morale": 70,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "fixture"
+      ]
+    },
+    {
+      "t": "1815-06-18T12:50",
+      "pos": [
+        230,
+        165
+      ],
+      "facing": 180,
+      "formation": "square",
+      "state": "holding",
+      "men": 530,
+      "morale": 72,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "fixture"
+      ]
+    },
+    {
+      "t": "1815-06-18T13:00",
+      "pos": [
+        230,
+        165
+      ],
+      "facing": 180,
+      "formation": "line",
+      "state": "holding",
+      "men": 530,
+      "morale": 72,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "fixture"
+      ]
+    }
+  ],
+  "reg-fr-5cui": [
+    {
+      "t": "1815-06-18T11:00",
+      "pos": [
+        180,
+        470
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "forming-up",
+      "men": 500,
+      "morale": 85,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "fixture"
+      ]
+    },
+    {
+      "t": "1815-06-18T11:10",
+      "pos": [
+        200,
+        400
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "marching",
+      "men": 500,
+      "morale": 85,
+      "note": "Cuirassiers move up",
+      "confidence": "estimated",
+      "sourceRefs": [
+        "fixture"
+      ]
+    },
+    {
+      "t": "1815-06-18T11:20",
+      "pos": [
+        225,
+        300
+      ],
+      "facing": 0,
+      "formation": "line",
+      "state": "marching",
+      "men": 500,
+      "morale": 85,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "fixture"
+      ]
+    },
+    {
+      "t": "1815-06-18T11:25",
+      "pos": [
+        230,
+        245
+      ],
+      "facing": 0,
+      "formation": "line",
+      "state": "engaged",
+      "men": 490,
+      "morale": 85,
+      "note": "Cuirassiers charge the square in waves",
+      "confidence": "estimated",
+      "sourceRefs": [
+        "fixture"
+      ]
+    },
+    {
+      "t": "1815-06-18T11:50",
+      "pos": [
+        230,
+        245
+      ],
+      "facing": 0,
+      "formation": "line",
+      "state": "engaged",
+      "men": 430,
+      "morale": 65,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "fixture"
+      ]
+    },
+    {
+      "t": "1815-06-18T12:05",
+      "pos": [
+        230,
+        248
+      ],
+      "facing": 0,
+      "formation": "line",
+      "state": "wavering",
+      "men": 400,
+      "morale": 35,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "fixture"
+      ]
+    },
+    {
+      "t": "1815-06-18T12:10",
+      "pos": [
+        225,
+        255
+      ],
+      "facing": 0,
+      "formation": "line",
+      "state": "routed",
+      "men": 390,
+      "morale": 20,
+      "note": "The cuirassiers break and stream back",
+      "confidence": "estimated",
+      "sourceRefs": [
+        "fixture"
+      ]
+    },
+    {
+      "t": "1815-06-18T12:25",
+      "pos": [
+        210,
+        420
+      ],
+      "facing": 0,
+      "formation": "line",
+      "state": "routed",
+      "men": 375,
+      "morale": 15,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "fixture"
+      ]
+    },
+    {
+      "t": "1815-06-18T12:35",
+      "pos": [
+        210,
+        430
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "rallying",
+      "men": 375,
+      "morale": 30,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "fixture"
+      ]
+    },
+    {
+      "t": "1815-06-18T12:50",
+      "pos": [
+        210,
+        430
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "holding",
+      "men": 375,
+      "morale": 45,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "fixture"
+      ]
+    },
+    {
+      "t": "1815-06-18T13:00",
+      "pos": [
+        210,
+        430
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "holding",
+      "men": 375,
+      "morale": 45,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "fixture"
+      ]
+    }
+  ],
+  "bn-al-73": [
+    {
+      "t": "1815-06-18T11:00",
+      "pos": [
+        520,
+        170
+      ],
+      "facing": 180,
+      "formation": "line",
+      "state": "holding",
+      "men": 500,
+      "morale": 75,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "fixture"
+      ]
+    },
+    {
+      "t": "1815-06-18T11:20",
+      "pos": [
+        520,
+        170
+      ],
+      "facing": 180,
+      "formation": "line",
+      "state": "holding",
+      "men": 500,
+      "morale": 75,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "fixture"
+      ]
+    },
+    {
+      "t": "1815-06-18T11:40",
+      "pos": [
+        520,
+        170
+      ],
+      "facing": 180,
+      "formation": "line",
+      "state": "engaged",
+      "men": 500,
+      "morale": 70,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "fixture"
+      ]
+    },
+    {
+      "t": "1815-06-18T12:00",
+      "pos": [
+        520,
+        170
+      ],
+      "facing": 180,
+      "formation": "line",
+      "state": "wavering",
+      "men": 430,
+      "morale": 40,
+      "note": "The 73rd wavers under fire",
+      "confidence": "estimated",
+      "sourceRefs": [
+        "fixture"
+      ]
+    },
+    {
+      "t": "1815-06-18T12:10",
+      "pos": [
+        520,
+        172
+      ],
+      "facing": 180,
+      "formation": "line",
+      "state": "routed",
+      "men": 410,
+      "morale": 15,
+      "note": "The 73rd breaks",
+      "confidence": "estimated",
+      "sourceRefs": [
+        "fixture"
+      ]
+    },
+    {
+      "t": "1815-06-18T12:25",
+      "pos": [
+        500,
+        70
+      ],
+      "facing": 180,
+      "formation": "line",
+      "state": "routed",
+      "men": 400,
+      "morale": 15,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "fixture"
+      ]
+    },
+    {
+      "t": "1815-06-18T12:30",
+      "pos": [
+        500,
+        70
+      ],
+      "facing": 180,
+      "formation": "column",
+      "state": "rallying",
+      "men": 400,
+      "morale": 30,
+      "note": "Officers rally the 73rd behind the ridge",
+      "confidence": "estimated",
+      "sourceRefs": [
+        "fixture"
+      ]
+    },
+    {
+      "t": "1815-06-18T12:40",
+      "pos": [
+        500,
+        75
+      ],
+      "facing": 180,
+      "formation": "column",
+      "state": "holding",
+      "men": 400,
+      "morale": 45,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "fixture"
+      ]
+    },
+    {
+      "t": "1815-06-18T12:45",
+      "pos": [
+        500,
+        75
+      ],
+      "facing": 180,
+      "formation": "column",
+      "state": "marching",
+      "men": 400,
+      "morale": 50,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "fixture"
+      ]
+    },
+    {
+      "t": "1815-06-18T12:55",
+      "pos": [
+        520,
+        165
+      ],
+      "facing": 180,
+      "formation": "line",
+      "state": "engaged",
+      "men": 400,
+      "morale": 50,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "fixture"
+      ]
+    },
+    {
+      "t": "1815-06-18T13:00",
+      "pos": [
+        520,
+        165
+      ],
+      "facing": 180,
+      "formation": "line",
+      "state": "engaged",
+      "men": 395,
+      "morale": 50,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "fixture"
+      ]
+    }
+  ],
+  "bty-fr-1": [
+    {
+      "t": "1815-06-18T11:00",
+      "pos": [
+        410,
+        410
+      ],
+      "facing": 0,
+      "formation": "battery",
+      "state": "holding",
+      "men": 110,
+      "morale": 85,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "fixture"
+      ]
+    },
+    {
+      "t": "1815-06-18T11:10",
+      "pos": [
+        410,
+        410
+      ],
+      "facing": 0,
+      "formation": "battery",
+      "state": "engaged",
+      "men": 110,
+      "morale": 85,
+      "note": "The battery opens fire",
+      "confidence": "estimated",
+      "sourceRefs": [
+        "fixture"
+      ]
+    },
+    {
+      "t": "1815-06-18T11:40",
+      "pos": [
+        410,
+        410
+      ],
+      "facing": 0,
+      "formation": "battery",
+      "state": "engaged",
+      "men": 105,
+      "morale": 85,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "fixture"
+      ]
+    },
+    {
+      "t": "1815-06-18T12:10",
+      "pos": [
+        410,
+        410
+      ],
+      "facing": 0,
+      "formation": "battery",
+      "state": "engaged",
+      "men": 100,
+      "morale": 85,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "fixture"
+      ]
+    },
+    {
+      "t": "1815-06-18T12:40",
+      "pos": [
+        410,
+        410
+      ],
+      "facing": 0,
+      "formation": "battery",
+      "state": "engaged",
+      "men": 100,
+      "morale": 85,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "fixture"
+      ]
+    },
+    {
+      "t": "1815-06-18T13:00",
+      "pos": [
+        410,
+        410
+      ],
+      "facing": 0,
+      "formation": "battery",
+      "state": "engaged",
+      "men": 95,
+      "morale": 85,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "fixture"
+      ]
+    }
+  ],
+  "bn-fr-28": [
+    {
+      "t": "1815-06-18T11:00",
+      "pos": [
+        700,
+        470
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "forming-up",
+      "men": 600,
+      "morale": 80,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "fixture"
+      ]
+    },
+    {
+      "t": "1815-06-18T11:05",
+      "pos": [
+        700,
+        470
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "marching",
+      "men": 600,
+      "morale": 80,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "fixture"
+      ]
+    },
+    {
+      "t": "1815-06-18T11:35",
+      "pos": [
+        690,
+        260
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "marching",
+      "men": 600,
+      "morale": 80,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "fixture"
+      ]
+    },
+    {
+      "t": "1815-06-18T11:45",
+      "pos": [
+        690,
+        230
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "engaged",
+      "men": 590,
+      "morale": 75,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "fixture"
+      ]
+    },
+    {
+      "t": "1815-06-18T12:00",
+      "pos": [
+        690,
+        205
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "melee",
+      "men": 560,
+      "morale": 60,
+      "meleeWith": [
+        "bn-al-kgl5"
+      ],
+      "note": "Hand-to-hand fighting with the KGL",
+      "confidence": "estimated",
+      "sourceRefs": [
+        "fixture"
+      ]
+    },
+    {
+      "t": "1815-06-18T12:10",
+      "pos": [
+        690,
+        205
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "melee",
+      "men": 500,
+      "morale": 45,
+      "meleeWith": [
+        "bn-al-kgl5"
+      ],
+      "confidence": "estimated",
+      "sourceRefs": [
+        "fixture"
+      ]
+    },
+    {
+      "t": "1815-06-18T12:12",
+      "pos": [
+        690,
+        230
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "wavering",
+      "men": 495,
+      "morale": 35,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "fixture"
+      ]
+    },
+    {
+      "t": "1815-06-18T12:25",
+      "pos": [
+        695,
+        290
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "holding",
+      "men": 490,
+      "morale": 45,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "fixture"
+      ]
+    },
+    {
+      "t": "1815-06-18T12:55",
+      "pos": [
+        695,
+        290
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "holding",
+      "men": 490,
+      "morale": 50,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "fixture"
+      ]
+    },
+    {
+      "t": "1815-06-18T13:00",
+      "pos": [
+        695,
+        290
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "holding",
+      "men": 490,
+      "morale": 50,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "fixture"
+      ]
+    }
+  ],
+  "bn-al-kgl5": [
+    {
+      "t": "1815-06-18T11:00",
+      "pos": [
+        690,
+        175
+      ],
+      "facing": 180,
+      "formation": "line",
+      "state": "holding",
+      "men": 500,
+      "morale": 80,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "fixture"
+      ]
+    },
+    {
+      "t": "1815-06-18T11:25",
+      "pos": [
+        690,
+        175
+      ],
+      "facing": 180,
+      "formation": "line",
+      "state": "holding",
+      "men": 500,
+      "morale": 80,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "fixture"
+      ]
+    },
+    {
+      "t": "1815-06-18T11:45",
+      "pos": [
+        690,
+        175
+      ],
+      "facing": 180,
+      "formation": "line",
+      "state": "engaged",
+      "men": 495,
+      "morale": 75,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "fixture"
+      ]
+    },
+    {
+      "t": "1815-06-18T12:00",
+      "pos": [
+        690,
+        190
+      ],
+      "facing": 180,
+      "formation": "line",
+      "state": "melee",
+      "men": 470,
+      "morale": 60,
+      "meleeWith": [
+        "bn-fr-28"
+      ],
+      "note": "The KGL meet the French with the bayonet",
+      "confidence": "estimated",
+      "sourceRefs": [
+        "fixture"
+      ]
+    },
+    {
+      "t": "1815-06-18T12:10",
+      "pos": [
+        690,
+        190
+      ],
+      "facing": 180,
+      "formation": "line",
+      "state": "melee",
+      "men": 440,
+      "morale": 55,
+      "meleeWith": [
+        "bn-fr-28"
+      ],
+      "confidence": "estimated",
+      "sourceRefs": [
+        "fixture"
+      ]
+    },
+    {
+      "t": "1815-06-18T12:12",
+      "pos": [
+        690,
+        178
+      ],
+      "facing": 180,
+      "formation": "line",
+      "state": "holding",
+      "men": 440,
+      "morale": 60,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "fixture"
+      ]
+    },
+    {
+      "t": "1815-06-18T12:40",
+      "pos": [
+        690,
+        175
+      ],
+      "facing": 180,
+      "formation": "line",
+      "state": "holding",
+      "men": 440,
+      "morale": 62,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "fixture"
+      ]
+    },
+    {
+      "t": "1815-06-18T13:00",
+      "pos": [
+        690,
+        175
+      ],
+      "facing": 180,
+      "formation": "line",
+      "state": "holding",
+      "men": 440,
+      "morale": 62,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "fixture"
+      ]
+    }
+  ],
+  "bn-al-kgl2": [
+    {
+      "t": "1815-06-18T11:00",
+      "pos": [
+        415,
+        325
+      ],
+      "facing": 180,
+      "formation": "garrison",
+      "state": "holding",
+      "men": 400,
+      "morale": 80,
+      "note": "The KGL light battalion holds the walled farm",
+      "confidence": "estimated",
+      "sourceRefs": [
+        "fixture"
+      ]
+    },
+    {
+      "t": "1815-06-18T11:30",
+      "pos": [
+        415,
+        325
+      ],
+      "facing": 180,
+      "formation": "garrison",
+      "state": "engaged",
+      "men": 395,
+      "morale": 75,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "fixture"
+      ]
+    },
+    {
+      "t": "1815-06-18T12:00",
+      "pos": [
+        415,
+        325
+      ],
+      "facing": 180,
+      "formation": "garrison",
+      "state": "engaged",
+      "men": 370,
+      "morale": 70,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "fixture"
+      ]
+    },
+    {
+      "t": "1815-06-18T12:30",
+      "pos": [
+        415,
+        325
+      ],
+      "facing": 180,
+      "formation": "garrison",
+      "state": "engaged",
+      "men": 350,
+      "morale": 65,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "fixture"
+      ]
+    },
+    {
+      "t": "1815-06-18T13:00",
+      "pos": [
+        415,
+        325
+      ],
+      "facing": 180,
+      "formation": "garrison",
+      "state": "engaged",
+      "men": 330,
+      "morale": 60,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "fixture"
+      ]
+    }
+  ],
+  "bn-fr-105": [
+    {
+      "t": "1815-06-18T11:00",
+      "pos": [
+        330,
+        470
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "forming-up",
+      "men": 300,
+      "morale": 70,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "fixture"
+      ]
+    },
+    {
+      "t": "1815-06-18T11:20",
+      "pos": [
+        330,
+        470
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "marching",
+      "men": 300,
+      "morale": 70,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "fixture"
+      ]
+    },
+    {
+      "t": "1815-06-18T11:50",
+      "pos": [
+        330,
+        240
+      ],
+      "facing": 0,
+      "formation": "line",
+      "state": "engaged",
+      "men": 295,
+      "morale": 65,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "fixture"
+      ]
+    },
+    {
+      "t": "1815-06-18T12:20",
+      "pos": [
+        330,
+        240
+      ],
+      "facing": 0,
+      "formation": "line",
+      "state": "engaged",
+      "men": 260,
+      "morale": 45,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "fixture"
+      ]
+    },
+    {
+      "t": "1815-06-18T12:30",
+      "pos": [
+        330,
+        242
+      ],
+      "facing": 0,
+      "formation": "line",
+      "state": "wavering",
+      "men": 240,
+      "morale": 25,
+      "note": "Cut off, the 3/105e wavers",
+      "confidence": "estimated",
+      "sourceRefs": [
+        "fixture"
+      ]
+    },
+    {
+      "t": "1815-06-18T12:45",
+      "pos": [
+        330,
+        245
+      ],
+      "facing": 0,
+      "formation": "line",
+      "state": "surrendered",
+      "men": 230,
+      "morale": 0,
+      "note": "The 3/105e lays down its arms",
+      "confidence": "estimated",
+      "sourceRefs": [
+        "fixture"
+      ]
+    },
+    {
+      "t": "1815-06-18T13:00",
+      "pos": [
+        330,
+        245
+      ],
+      "facing": 0,
+      "formation": "line",
+      "state": "surrendered",
+      "men": 230,
+      "morale": 0,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "fixture"
+      ]
+    }
+  ]
+}

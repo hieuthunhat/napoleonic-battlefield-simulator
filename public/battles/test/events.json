@@ -1,0 +1,94 @@
+[
+  {
+    "t": "1815-06-18T11:05",
+    "text": "The French 1st Brigade advances in column",
+    "units": [
+      "bde-fr-1"
+    ],
+    "confidence": "estimated",
+    "sourceRefs": [
+      "fixture"
+    ]
+  },
+  {
+    "t": "1815-06-18T11:10",
+    "text": "The French battery opens fire; the 2/30th forms square",
+    "units": [
+      "bty-fr-1",
+      "bn-al-30"
+    ],
+    "confidence": "estimated",
+    "sourceRefs": [
+      "fixture"
+    ]
+  },
+  {
+    "t": "1815-06-18T11:25",
+    "text": "The 5e Cuirassiers charge the square",
+    "units": [
+      "reg-fr-5cui",
+      "bn-al-30"
+    ],
+    "confidence": "estimated",
+    "sourceRefs": [
+      "fixture"
+    ]
+  },
+  {
+    "t": "1815-06-18T11:35",
+    "text": "The French brigade deploys into line",
+    "units": [
+      "bde-fr-1"
+    ],
+    "confidence": "estimated",
+    "sourceRefs": [
+      "fixture"
+    ]
+  },
+  {
+    "t": "1815-06-18T12:00",
+    "text": "Melee between the 1/28e and the 5th Line Bn KGL",
+    "units": [
+      "bn-fr-28",
+      "bn-al-kgl5"
+    ],
+    "confidence": "estimated",
+    "sourceRefs": [
+      "fixture"
+    ]
+  },
+  {
+    "t": "1815-06-18T12:10",
+    "text": "The 73rd breaks; the cuirassiers are driven off",
+    "units": [
+      "bn-al-73",
+      "reg-fr-5cui"
+    ],
+    "confidence": "estimated",
+    "sourceRefs": [
+      "fixture"
+    ]
+  },
+  {
+    "t": "1815-06-18T12:30",
+    "text": "The 73rd rallies behind the ridge",
+    "units": [
+      "bn-al-73"
+    ],
+    "confidence": "estimated",
+    "sourceRefs": [
+      "fixture"
+    ]
+  },
+  {
+    "t": "1815-06-18T12:45",
+    "text": "The 3/105e surrenders",
+    "units": [
+      "bn-fr-105"
+    ],
+    "confidence": "estimated",
+    "sourceRefs": [
+      "fixture"
+    ]
+  }
+]
