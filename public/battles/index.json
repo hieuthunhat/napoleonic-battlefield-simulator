@@ -13,5 +13,22 @@
       2000
     ],
     "outcome": "Synthetic fixture"
+  },
+  {
+    "id": "waterloo",
+    "name": "Waterloo",
+    "date": "1815-06-18",
+    "thumbnail": "battles/waterloo/terrain/thumbnail.png",
+    "belligerents": [
+      "French",
+      "Anglo-Allied",
+      "Prussian"
+    ],
+    "strengths": [
+      73000,
+      68000,
+      50000
+    ],
+    "outcome": "Decisive Coalition victory"
   }
 ]

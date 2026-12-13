@@ -1,0 +1,53 @@
+{
+  "id": "waterloo",
+  "name": "Waterloo",
+  "date": "1815-06-18",
+  "belligerents": [
+    { "id": "fr", "name": "French", "colour": "#2b4fa8" },
+    { "id": "al", "name": "Anglo-Allied", "colour": "#c2241f" },
+    { "id": "pr", "name": "Prussian", "colour": "#2c3448" }
+  ],
+  "start": "1815-06-18T11:00",
+  "end": "1815-06-18T21:30",
+  "segments": [{ "start": "1815-06-18T11:00", "end": "1815-06-18T21:30" }],
+  "extent": {
+    "widthM": 6600,
+    "heightM": 5000,
+    "utmZone": 31,
+    "originLatLon": [50.696, 4.377]
+  },
+  "outcome": "Decisive Coalition victory",
+  "sources": [
+    {
+      "id": "ferraris",
+      "citation": "Joseph Jean François de Ferraris, Carte de Cabinet des Pays-Bas autrichiens levée à l'initiative du comte de Ferraris, 1:11,520, 275 sheets, 1771–1778; sheets covering Braine-l'Alleud, Waterloo and Lasne. Royal Library of Belgium (KBR), Brussels.",
+      "url": "https://www.kbr.be/en/projects/ferraris-map/"
+    },
+    {
+      "id": "craan",
+      "citation": "Willem Benjamin Craan, Plan du champ de bataille de Waterloo dit de la Belle Alliance, levé et dessiné par W. B. Craan, ingénieur vérificateur du cadastre, Brussels, 1816."
+    },
+    {
+      "id": "siborne",
+      "citation": "William Siborne, History of the War in France and Belgium in 1815, 2 vols. and atlas of plans, London: T. & W. Boone, 1844; and Siborne's Large Model of the battlefield (1838), National Army Museum, London."
+    },
+    {
+      "id": "adkin",
+      "citation": "Mark Adkin, The Waterloo Companion: The Complete Guide to History's Most Famous Land Battle, London: Aurum Press, 2001 (farm plans of Hougoumont, La Haye Sainte and Papelotte; terrain and the Lion's Mound earthworks)."
+    },
+    {
+      "id": "hofschroer",
+      "citation": "Peter Hofschröer, 1815: The Waterloo Campaign, vol. 2: The German Victory, London: Greenhill Books, 1999 (Plancenoit, the Lasne valley and the Prussian approach)."
+    },
+    {
+      "id": "copernicus-dem",
+      "citation": "Copernicus GLO-30 Digital Elevation Model, tile N50 E004, © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA; distributed by ESA, 2021, doi:10.5270/ESA-c5d3d65.",
+      "url": "https://doi.org/10.5270/ESA-c5d3d65"
+    },
+    {
+      "id": "osm",
+      "citation": "OpenStreetMap contributors, map data © OpenStreetMap contributors, available under the Open Database Licence (ODbL), extract of 14 December 2026 (positions of surviving farms, roads and streams).",
+      "url": "https://www.openstreetmap.org/copyright"
+    }
+  ]
+}
