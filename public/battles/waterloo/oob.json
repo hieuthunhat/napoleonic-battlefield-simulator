@@ -2910,6 +2910,60 @@
                 "sourceRefs": [
                   "nafziger-815fbf",
                   "siborne"
+                ],
+                "children": [
+                  {
+                    "id": "br-2div-3bde-52",
+                    "name": "1/52nd (Oxfordshire) Light Infantry",
+                    "nation": "Britain",
+                    "side": "al",
+                    "arm": "infantry",
+                    "uniform": "br-line",
+                    "men": 1130,
+                    "sourceRefs": [
+                      "nafziger-815fbf",
+                      "siborne"
+                    ]
+                  },
+                  {
+                    "id": "br-2div-3bde-71",
+                    "name": "1/71st (Highland) Light Infantry",
+                    "nation": "Britain",
+                    "side": "al",
+                    "arm": "infantry",
+                    "uniform": "br-line",
+                    "men": 900,
+                    "sourceRefs": [
+                      "nafziger-815fbf",
+                      "siborne"
+                    ]
+                  },
+                  {
+                    "id": "br-2div-3bde-2-95",
+                    "name": "2/95th Rifles",
+                    "nation": "Britain",
+                    "side": "al",
+                    "arm": "infantry",
+                    "uniform": "br-line",
+                    "men": 650,
+                    "sourceRefs": [
+                      "nafziger-815fbf",
+                      "siborne"
+                    ]
+                  },
+                  {
+                    "id": "br-2div-3bde-3-95",
+                    "name": "3/95th Rifles (2 companies)",
+                    "nation": "Britain",
+                    "side": "al",
+                    "arm": "infantry",
+                    "uniform": "br-line",
+                    "men": 260,
+                    "sourceRefs": [
+                      "nafziger-815fbf",
+                      "siborne"
+                    ]
+                  }
                 ]
               },
               {
