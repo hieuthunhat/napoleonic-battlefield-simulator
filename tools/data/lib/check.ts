@@ -50,6 +50,8 @@ export interface SanityOptions {
   cavalryStepM?: number;
   /** collects friendly pairs exempted because they fight a common enemy close by */
   exempted?: SharedMeleeExemption[];
+  /** collects friendly pairs ('a|b') let off because both are routed (fugitives of one flight intermix) */
+  routedExempt?: Set<string>;
 }
 
 export interface SanityIssue {
@@ -68,7 +70,9 @@ export interface SanityIssue {
  * resolveOverlap: the two sides of a melee pair (`meleeWith`, either direction, a parent standing for its
  * leaves). Also exempt: two friendly leaves in melee with a common enemy at that moment (intermixed in the
  * same melee) — but only when both have figures within SHARED_MELEE_RANGE of that enemy's figures; the
- * renderer never separates friends, so this only relaxes the data check.
+ * renderer never separates friends, so this only relaxes the data check. Also exempt: two friendly leaves that are
+ * both routed at that moment (fugitives of one flight run together; the renderer draws them intermixed). A routed
+ * leaf against a formed friend, or against an enemy, is still an issue.
  * Samples every `stepM` battle-minutes over [fromM, toM]. Over any step interval in which some cavalry leaf is
  * on the move or fighting at either end, it also samples every `cavalryStepM`; those extra samples look only at
  * pairs involving such a cavalry leaf (and its obstacle hits): charges and waves surge between keyframes.
@@ -190,6 +194,7 @@ export function sanityCheck(
       }
       aabb.set(id, all);
     }
+    const routed = new Set([...figsBy.keys()].filter((id) => snaps.get(id)!.state === 'routed'));
     for (const [id, figs] of figsBy) {
       const side = flat.get(id)!.node.side;
       const garrison = snaps.get(id)!.formation === 'garrison';
@@ -209,6 +214,12 @@ export function sanityCheck(
         if (b.x0 > mx1 || b.x1 < mx0 || b.y0 > my1 || b.y1 < my0) continue;
         if (only && !only.has(id) && !only.has(b.id)) continue;
         if (b.id === id || melee.has(meleeKey(id, b.id))) continue;
+        // two routed leaves of one side are fugitives in the same flight, intermixed: not an overlap (counted as a
+        // routed-flight exemption); a routed leaf running into formed friends still is
+        if (b.side === side && routed.has(id) && routed.has(b.id)) {
+          if (opts.routedExempt) opts.routedExempt.add([id, b.id].sort().join('|'));
+          continue;
+        }
         // friends fighting the same enemy, both close to it, are intermixed in that melee: not an overlap
         if (b.side === side && myFoes) {
           const other = figsBy.get(b.id)!;

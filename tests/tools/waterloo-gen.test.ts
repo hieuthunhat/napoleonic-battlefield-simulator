@@ -196,6 +196,22 @@ describe('sanityCheck', () => {
     expect(exempted.map((e) => [e.a, e.b, e.enemy].sort())).toEqual([['a1', 'a2', 'b']]);
   });
 
+  it('lets two routed friends mingle, but not a routed leaf and a formed friend, nor a routed leaf and an enemy', () => {
+    const run = (a2: 'routed' | 'holding', bPos: [number, number]) => {
+      const b = new TrackBuilder(meta, oob);
+      b.kf('a1', '11:00', { pos: [0, 0], facing: 180, formation: 'column', state: 'routed', src: SRC });
+      b.kf('a2', '11:00', { pos: [10, 0], facing: 180, formation: 'column', state: a2, src: SRC });
+      b.kf('b', '11:00', { pos: bPos, facing: 0, formation: 'column', state: 'holding', src: SRC });
+      const routedExempt = new Set<string>();
+      return { issues: sanityCheck(b.data(), noObstacles, 10, 10, 1, { routedExempt }), routedExempt };
+    };
+    const both = run('routed', [0, -2000]);
+    expect(both.issues).toEqual([]);
+    expect([...both.routedExempt]).toEqual(['a1|a2']);
+    expect(run('holding', [0, -2000]).issues.some((i) => i.kind === 'friendly-overlap')).toBe(true);
+    expect(run('routed', [0, 0]).issues.some((i) => i.kind === 'enemy-overlap')).toBe(true);
+  });
+
   const oob3: OobNode[] = [...oob, { id: 'c', name: 'C', side: 'al', nation: 'Britain', uniform: 'br-line', arm: 'infantry', men: 500, sourceRefs: SRC }];
   it('still flags friends in melee with different enemies', () => {
     const b = new TrackBuilder(meta, oob3);

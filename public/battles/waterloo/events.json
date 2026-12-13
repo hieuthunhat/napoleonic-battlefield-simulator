@@ -1118,5 +1118,226 @@
       "siborne",
       "hofschroer"
     ]
+  },
+  {
+    "t": "1815-06-18T19:30",
+    "text": "Napoleon sends the Middle Guard against the Allied right centre and has it spread along the line that Grouchy's troops are arriving on the right: in fact they are Zieten's Prussians.",
+    "units": [
+      "fr-guard-gren-3-1",
+      "fr-guard-gren-4",
+      "fr-guard-chass-3-1",
+      "fr-guard-chass-3-2",
+      "fr-guard-chass-4-1",
+      "fr-guard-chass-4-2"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne"
+    ]
+  },
+  {
+    "t": "1815-06-18T19:40",
+    "text": "Napoleon leads the Guard down past La Belle Alliance and hands it over to Ney. The battalions go up the slope between Hougoumont and La Haye Sainte in échelon, the right leading, with horse guns in the intervals (the number of battalions in the attack, five or six, varies between accounts).",
+    "units": [
+      "fr-guard-gren-3-1",
+      "fr-guard-gren-4",
+      "fr-guard-chass-3-1",
+      "fr-guard-chass-3-2",
+      "fr-guard-chass-4-1",
+      "fr-guard-chass-4-2"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne"
+    ]
+  },
+  {
+    "t": "1815-06-18T19:50",
+    "text": "Zieten's 1st Brigade comes down past Papelotte and Smohain onto the flank of Durutte's division. The cry of \"trahison!\" goes up and Durutte's men break; the panic spreads along d'Erlon's line from east to west.",
+    "units": [
+      "pr-i-1bde",
+      "fr-i-4div-2bde",
+      "fr-i-4div-1bde"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne",
+      "hofschroer"
+    ]
+  },
+  {
+    "t": "1815-06-18T19:53",
+    "text": "The 1/3e Grenadiers and the 4e Grenadiers reach Halkett's brigade and the Brunswickers and are checked by musketry and by Krahmer's case shot.",
+    "units": [
+      "fr-guard-gren-3-1",
+      "fr-guard-gren-4",
+      "br-3div-5bde",
+      "bw-2bde",
+      "nl-3div-art-krahmer"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne"
+    ]
+  },
+  {
+    "t": "1815-06-18T19:57",
+    "text": "The Chasseurs reach the crest in front of Maitland's Guards, who rise from the corn and fire at some fifty yards. Wellington's words are given in many forms (\"Now, Maitland! Now's your time!\" is tradition).",
+    "units": [
+      "fr-guard-chass-3-1",
+      "fr-guard-chass-3-2",
+      "br-1div-1bde-1gds-2",
+      "br-1div-1bde-1gds-3"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne"
+    ]
+  },
+  {
+    "t": "1815-06-18T19:58",
+    "text": "Detmers' brigade of Chassé's division charges the Grenadiers with the bayonet; they fall back.",
+    "units": [
+      "nl-3div-1bde",
+      "fr-guard-gren-3-1",
+      "fr-guard-gren-4"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne"
+    ]
+  },
+  {
+    "t": "1815-06-18T20:00",
+    "text": "Colborne wheels the 52nd out of the line onto the left flank of the 4e Chasseurs and pours in its fire; the Guards' Chasseurs break.",
+    "units": [
+      "br-2div-3bde-52",
+      "fr-guard-chass-4-1",
+      "fr-guard-chass-4-2"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne"
+    ]
+  },
+  {
+    "t": "1815-06-18T20:04",
+    "text": "\"La Garde recule!\" The repulse of the Guard is seen all along the French line, and the army begins to dissolve.",
+    "units": [
+      "fr-guard-gren-3-1",
+      "fr-guard-gren-4",
+      "fr-guard-chass-3-1",
+      "fr-guard-chass-3-2",
+      "fr-guard-chass-4-1",
+      "fr-guard-chass-4-2"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "siborne"
+    ]
+  },
+  {
+    "t": "1815-06-18T20:06",
+    "text": "Wellington rides to the crest, waves his hat, and the whole Allied line goes forward. Vivian and Vandeleur sweep down into the valley ahead of the infantry.",
+    "units": [
+      "br-cav-6bde",
+      "br-cav-4bde",
+      "br-2div-3bde-52",
+      "br-2div-3bde-71",
+      "br-5div-8bde",
+      "br-5div-9bde"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne"
+    ]
+  },
+  {
+    "t": "1815-06-18T20:15",
+    "text": "Napoleon has the battalions of the Old Guard still in hand formed in squares on the chaussée between La Belle Alliance and Rossomme to cover the retreat; he takes shelter for a time in a square of the 1er Grenadiers.",
+    "units": [
+      "fr-guard-gren-1-1",
+      "fr-guard-gren-1-2",
+      "fr-guard-chass-1-1",
+      "fr-guard-chass-1-2",
+      "fr-guard-gren-2-2",
+      "fr-guard-chass-2-2"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne"
+    ]
+  },
+  {
+    "t": "1815-06-18T20:15",
+    "text": "Bülow's corps, with Pirch's 5th Brigade, storms Plancenoit for the last time; the Old Guard battalions leave it in order and the Young Guard is broken.",
+    "units": [
+      "pr-iv-16bde",
+      "pr-iv-14bde",
+      "pr-ii-5bde",
+      "fr-guard-yg-1bde",
+      "fr-guard-yg-2bde",
+      "fr-guard-gren-2-1",
+      "fr-guard-chass-2-1"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne",
+      "hofschroer"
+    ]
+  },
+  {
+    "t": "1815-06-18T20:30",
+    "text": "Cambronne, with one of the last Guard battalions, is taken prisoner by Hew Halkett. The words \"La Garde meurt mais ne se rend pas\" are tradition: Cambronne denied saying them, and which square he was in is disputed.",
+    "units": [
+      "br-2div-3hanbde",
+      "fr-guard-gren-3-2"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne"
+    ]
+  },
+  {
+    "t": "1815-06-18T20:40",
+    "text": "The Old Guard squares go back down the chaussée in order through the flood of fugitives. Lobau is taken; the French army is in rout towards Genappe.",
+    "units": [
+      "fr-guard-gren-1-1",
+      "fr-guard-gren-1-2",
+      "fr-guard-chass-1-1",
+      "fr-guard-chass-1-2",
+      "fr-guard-gren-2-2",
+      "fr-guard-chass-2-2"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne"
+    ]
+  },
+  {
+    "t": "1815-06-18T21:15",
+    "text": "Wellington and Blücher meet. Where is disputed: at or near La Belle Alliance in most British accounts, at the Maison du Roi on the Genappe road (off the map to the south) in others. Wellington leaves the pursuit to the Prussians; his army bivouacs on the field.",
+    "units": [
+      "br-cav-6bde",
+      "pr-iv-cav-schwerin"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "siborne",
+      "hofschroer"
+    ]
+  },
+  {
+    "t": "1815-06-18T21:30",
+    "text": "Gneisenau presses the pursuit through the night, past Genappe. The French have lost some 25,000 killed and wounded and 8,000 prisoners, and almost all their guns; the Allies some 17,000 and the Prussians some 7,000.",
+    "units": [
+      "pr-iv-cav-schwerin",
+      "pr-iv-cav-sydow"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne",
+      "hofschroer"
+    ]
   }
 ]

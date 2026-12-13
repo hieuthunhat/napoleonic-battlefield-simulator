@@ -292,8 +292,10 @@ export function phase4(w: Waterloo): void {
     // two Old Guard battalions clear the village with the bayonet (~19:10)
     const ogNote = "1/2e Chasseurs (Pelet) and 1/2e Grenadiers, under Morand, are sent; the 2nd battalions stay with the reserve. Their presence is documented; strengths, routes and positions are reconstructed";
     b.detach(OG_CHASS, '18:44');
+    b.detach('fr-guard-chass-2-2', '18:44'); // own track from here: the 2nd battalion stays with the reserve at battalion strength
     b.march(OG_CHASS, '18:44', '19:08', [[2595, 3965], [2595, 3780], [3680, 3780], [3740, 3680], [3900, 3680]], { facing: 90, state: 'marching' }, { formation: 'column', src: sib, note: ogNote });
     b.detach(OG_GREN, '18:48');
+    b.detach('fr-guard-gren-2-2', '18:48');
     b.march(OG_GREN, '18:48', '19:08', [[2360, 3965], [2360, 3780], [3380, 3790], [3680, 3772]], { facing: 90, state: 'marching' }, { formation: 'column', src: sib });
     melee(OG_GREN, '19:10', OG_GREN_FIGHT, [P16], { men: 550, note: 'In column of attack, drums beating, without firing a shot: the Old Guard clears the churchyard and the streets with the bayonet (documented by Hofschröer and Siborne; men and the spot drawn are reconstructed)' });
     melee(P16, '19:10', [3880, 3770], [OG_GREN, OG_CHASS], { men: 4700, src: hof });
@@ -336,10 +338,10 @@ export function phase4(w: Waterloo): void {
       go(id, t0, OHAIN_EDGE, 215, { formation, state: 'marching', confidence: ESTIMATED, src: hof, ...k });
       b.march(id, t0, t1, path, { facing, state: 'holding', formation, src: hof }, { formation, src: hof });
     };
-    enter(STEINMETZ, '18:52', '19:24', [OHAIN_ROAD, [4500, 900], [4450, 1250], [4450, 1650]], 180, 'column', { note: "Zieten's advance guard (Steinmetz's 1st Brigade) comes down the Ohain road; Müffling has steered it to Wellington's left (time reconstructed: Hofschröer has the head near Smohain about 19:00-19:30)" });
+    enter(STEINMETZ, '19:00', '19:24', [OHAIN_ROAD, [4500, 900], [4450, 1250], [4450, 1650]], 180, 'column', { note: "Zieten's advance guard (Steinmetz's 1st Brigade) comes down the Ohain road; Müffling has steered it to Wellington's left (time reconstructed: Hofschröer has the head near Smohain about 19:00-19:30)" });
     set(STEINMETZ, '19:25', 'engaged', { src: hof, note: 'The head of the column is down between La Haie and Smohain, its skirmishers in the hedges towards Papelotte (position reconstructed)' });
     go(STEINMETZ, '19:30', [4450, 1690], 185, { state: 'engaged', men: 5950, src: hof, confidence: ESTIMATED });
-    enter(Z_ART, '19:00', '19:24', [OHAIN_ROAD, [4330, 950], [4250, 1250]], 190, 'battery');
+    enter(Z_ART, '19:05', '19:25', [OHAIN_ROAD, [4330, 950], [4250, 1250]], 190, 'battery');
     set(Z_ART, '19:26', 'engaged', { src: hof, note: "The Prussian guns open on Durutte's men by Papelotte" });
     enter(Z_HORSE, '19:08', '19:29', [OHAIN_ROAD, [4100, 950], [3990, 1150]], 180, 'battery', { note: "Zieten's horse batteries come up on the heights by the Ohain road (position estimated)" });
     enter(TRESKOW, '19:12', '19:28', [OHAIN_ROAD, [4750, 900]], 200, 'column');

@@ -21,6 +21,7 @@ import { phase1, PHASE1_ROLLUPS } from './phase1';
 import { phase2 } from './phase2';
 import { phase3 } from './phase3';
 import { phase4 } from './phase4';
+import { phase5 } from './phase5';
 
 /** Phase scripts in order, with the end of the time span each covers. */
 export const PHASES = [
@@ -28,6 +29,7 @@ export const PHASES = [
   { name: 'phase 2', end: '15:00', run: phase2, rollUps: [] as string[] },
   { name: 'phase 3', end: '18:00', run: phase3, rollUps: [] as string[] },
   { name: 'phase 4', end: '19:30', run: phase4, rollUps: [] as string[] },
+  { name: 'phase 5', end: '21:30', run: phase5, rollUps: [] as string[] },
 ];
 
 export function generate(inp: Inputs = loadInputs()): { tracks: Tracks; events: BattleEvent[]; w: Waterloo } {
@@ -47,9 +49,9 @@ const toJsonText = (v: unknown): string => `${JSON.stringify(v, null, 2)}\n`;
 export const CHECK_STEP_MIN = 1;
 
 /** Overlap / obstacle issues over the phases written so far (empty when clean). */
-export function checkGenerated(inp: Inputs, out: ReturnType<typeof generate>, exempted?: SharedMeleeExemption[]): SanityIssue[] {
+export function checkGenerated(inp: Inputs, out: ReturnType<typeof generate>, exempted?: SharedMeleeExemption[], routedExempt?: Set<string>): SanityIssue[] {
   const end = out.w.b.minutes(PHASES[PHASES.length - 1]!.end);
-  return sanityCheck({ meta: inp.meta, oob: inp.oob, tracks: out.tracks, events: out.events }, inp.obstacles, 0, end, CHECK_STEP_MIN, { exempted });
+  return sanityCheck({ meta: inp.meta, oob: inp.oob, tracks: out.tracks, events: out.events }, inp.obstacles, 0, end, CHECK_STEP_MIN, { exempted, routedExempt });
 }
 
 function main(): void {
@@ -71,14 +73,16 @@ function main(): void {
 
   let failed = false;
   const exempted: SharedMeleeExemption[] = [];
-  const issues = checkGenerated(inp, out, exempted);
+  const routedExempt = new Set<string>();
+  const issues = checkGenerated(inp, out, exempted, routedExempt);
   if (verbose) {
     for (const e of exempted) console.log(`shared-melee exempt: ${e.a} / ${e.b} (both on ${e.enemy}) from ${e.first}, ${e.samples} samples`);
+    for (const k of [...routedExempt].sort()) console.log(`routed-flight exempt: ${k.replace('|', ' / ')}`);
   }
   for (const i of issues.sort((a, b) => a.kind.localeCompare(b.kind) || a.a.localeCompare(b.a))) {
     console.log(`${i.kind}: ${i.a}${i.b ? ` / ${i.b}` : ''} from ${i.first}, ${i.samples} samples, up to ${i.worst} figures`);
   }
-  console.log(`sanity (every ${CHECK_STEP_MIN} min, ${CAVALRY_STEP_MIN} min with cavalry active): ${issues.length} issues, ${exempted.length} shared-melee exemptions${verbose ? '' : ' (--verbose lists them)'}`);
+  console.log(`sanity (every ${CHECK_STEP_MIN} min, ${CAVALRY_STEP_MIN} min with cavalry active): ${issues.length} issues, ${exempted.length} shared-melee exemptions, ${routedExempt.size} routed-flight pairs${verbose ? '' : ' (--verbose lists them)'}`);
   if (issues.length) failed = true;
 
   const files: [string, string][] = [['tracks.json', toJsonText(tracks)], ['events.json', toJsonText(events)]];
