@@ -340,7 +340,10 @@ export function paintWood(r: Raster, rings: Pt[][], seed: number): void {
   fillPolygon(rings, r.w, r.h, () => { area++; });
   const n = Math.round(area * WOOD_DENSITY);
   if (n === 0) return;
-  const [x0, y0, x1, y1] = bbox(rings);
+  // sample only over the on-map part of the bbox (plus a crown's margin), so a wood crossing the
+  // map edge keeps its density: `n` counts only the area inside the raster
+  const [bx0, by0, bx1, by1] = bbox(rings);
+  const x0 = Math.max(bx0, -2), y0 = Math.max(by0, -2), x1 = Math.min(bx1, r.w + 2), y1 = Math.min(by1, r.h + 2);
   const rnd = mulberry32(seed);
   const pts: Pt[] = [];
   for (let tries = 0; pts.length < n && tries < n * 50; tries++) {

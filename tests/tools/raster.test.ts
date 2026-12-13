@@ -159,6 +159,19 @@ describe('terrain raster', () => {
     expect(getPx(d, 1, 0)).toEqual([60, 60, 60, 255]);
   });
 
+  it('a wood crossing the map edge is as dense on the map as one inside it', () => {
+    const count = (ring: [number, number][]) => {
+      const r = createRaster(N, N);
+      paintWood(r, [ring], 7);
+      let n = 0;
+      for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (getPx(r, x, y)[3] !== 0) n++;
+      return n;
+    };
+    const inside = count([[0, 0], [N, 0], [N, N], [0, N]]);
+    const huge = count([[0, 0], [N * 20, 0], [N * 20, N * 20], [0, N * 20]]);
+    expect(huge).toBeGreaterThan(inside * 0.8);
+  });
+
   it('woods are seeded and deterministic', () => {
     const ring: [number, number][] = [[8, 8], [56, 12], [50, 56], [10, 50]];
     const a = createRaster(N, N), b = createRaster(N, N), c = createRaster(N, N);

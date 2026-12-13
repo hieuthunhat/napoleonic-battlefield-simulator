@@ -31,5 +31,58 @@
       48105
     ],
     "outcome": "Decisive Coalition victory"
+  },
+  {
+    "id": "austerlitz",
+    "name": "Austerlitz",
+    "date": "1805-12-02",
+    "thumbnail": "battles/austerlitz/terrain/thumbnail.png",
+    "belligerents": [
+      "French",
+      "Russian",
+      "Austrian"
+    ],
+    "strengths": [
+      76287,
+      68810,
+      17545
+    ],
+    "outcome": "Decisive French victory"
+  },
+  {
+    "id": "borodino",
+    "name": "Borodino",
+    "date": "1812-09-07",
+    "thumbnail": "battles/borodino/terrain/thumbnail.png",
+    "belligerents": [
+      "French (Grande Armée)",
+      "Russian"
+    ],
+    "strengths": [
+      130360,
+      156570
+    ],
+    "outcome": "French tactical victory; Russian army withdraws intact"
+  },
+  {
+    "id": "leipzig",
+    "name": "Leipzig",
+    "date": "1813-10-16",
+    "thumbnail": "battles/leipzig/terrain/thumbnail.png",
+    "belligerents": [
+      "French and allies",
+      "Russian",
+      "Prussian",
+      "Austrian",
+      "Swedish"
+    ],
+    "strengths": [
+      202042,
+      158001,
+      77957,
+      120206,
+      18942
+    ],
+    "outcome": "Decisive Coalition victory"
   }
 ]
