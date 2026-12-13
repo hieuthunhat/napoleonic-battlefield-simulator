@@ -1,0 +1,87 @@
+/**
+ * Leipzig tracks and events generator (ruling R29: authored in code, not in the editor).
+ *
+ *   npm run gen:leipzig            write public/battles/leipzig/{tracks,events}.json
+ *   npm run gen:leipzig -- --check write nothing; exit 1 if the committed files differ or a sanity issue exists
+ *
+ * Generation fails (exit 1, nothing written) on any overlap / obstacle issue, sampled every minute.
+ *
+ * Reads battle.json, oob.json and the baked terrain places/obstacles only. Deterministic: every run regenerates
+ * all phases written so far from scratch, so the output depends only on this code and those inputs.
+ */
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import type { BattleEvent, Tracks } from '../../../src/data/schema';
+import { flattenOob } from '../../../src/data/validate';
+import { TrackSource } from '../../../src/sim/track';
+import { sanityCheck, type SanityIssue } from '../lib/check';
+import { BATTLE_DIR, loadInputs, Leipzig, type Inputs } from './common';
+import { phase1 } from './phase1';
+
+/** Phase scripts in order, with the end of the time span each covers. */
+export const PHASES = [{ name: 'phase 1', end: '12:00', run: phase1 }];
+
+export function generate(inp: Inputs = loadInputs()): { tracks: Tracks; events: BattleEvent[]; w: Leipzig } {
+  const w = new Leipzig(inp);
+  for (const p of PHASES) p.run(w);
+  w.b.fillGaps();
+  // brigade-level parents get their tracks from their (all tracked) battalions, batteries and regiments
+  for (const id of w.brigadeRollUps()) w.b.rollUp(id);
+  return { ...w.b.build(), w };
+}
+
+const toJsonText = (v: unknown): string => `${JSON.stringify(v, null, 2)}\n`;
+
+/** Sanity-check sampling step (battle-minutes): every minute, so short pass-throughs are caught. */
+export const CHECK_STEP_MIN = 1;
+
+/** Overlap / obstacle issues over the phases written so far (empty when clean). */
+export function checkGenerated(inp: Inputs, out: ReturnType<typeof generate>): SanityIssue[] {
+  const end = out.w.b.minutes(PHASES[PHASES.length - 1]!.end);
+  return sanityCheck({ meta: inp.meta, oob: inp.oob, tracks: out.tracks, events: out.events }, inp.obstacles, 0, end, CHECK_STEP_MIN);
+}
+
+function main(): void {
+  const checkOnly = process.argv.includes('--check');
+  const inp = loadInputs();
+  const out = generate(inp);
+  const { tracks, events, w } = out;
+  const kfs = Object.values(tracks).reduce((a, l) => a + l.length, 0);
+  console.log(`leipzig: ${Object.keys(tracks).length} tracks, ${kfs} keyframes, ${events.length} events (${PHASES.map((p) => p.name).join(', ')})`);
+
+  // leaves never on the map in the phases written so far (expected: units not yet arrived)
+  const src = new TrackSource({ meta: inp.meta, oob: inp.oob, tracks, events });
+  const end = w.b.minutes(PHASES[PHASES.length - 1]!.end);
+  const seen = new Set<string>();
+  for (let m = 0; m <= end; m += 30) for (const id of src.at(m).keys()) seen.add(id);
+  const off = [...flattenOob(inp.oob)].filter(([id, e]) => !e.node.children?.length && !seen.has(id)).map(([id]) => id);
+  console.log(`not on the map yet: ${off.length} leaves`);
+
+  let failed = false;
+  const issues = checkGenerated(inp, out);
+  for (const i of issues.sort((a, b) => a.kind.localeCompare(b.kind) || a.a.localeCompare(b.a))) {
+    console.log(`${i.kind}: ${i.a}${i.b ? ` / ${i.b}` : ''} from ${i.first}, ${i.samples} samples, up to ${i.worst} figures`);
+  }
+  console.log(`sanity (every ${CHECK_STEP_MIN} min): ${issues.length} issues`);
+  if (issues.length) failed = true;
+
+  const files: [string, string][] = [['tracks.json', toJsonText(tracks)], ['events.json', toJsonText(events)]];
+  if (checkOnly) {
+    // compare with the committed files; never write
+    for (const [name, text] of files) {
+      const path = join(BATTLE_DIR, name);
+      const disk = existsSync(path) ? readFileSync(path, 'utf8') : '';
+      if (disk !== text) {
+        console.error(`${name}: differs from the generator output (run npm run gen:leipzig)`);
+        failed = true;
+      } else console.log(`${name}: up to date`);
+    }
+  } else if (!failed) {
+    for (const [name, text] of files) writeFileSync(join(BATTLE_DIR, name), text);
+    console.log('wrote tracks.json, events.json');
+  } else console.error('not written: fix the sanity issues above');
+  if (failed) process.exit(1);
+}
+
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) main();
