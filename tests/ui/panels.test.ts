@@ -2,7 +2,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { BattleEvent, BattleMeta, OobNode } from '../../src/data/schema';
 import type { UnitSnapshot } from '../../src/sim/snapshot';
-import { renderBattleSelect } from '../../src/ui/battleSelect';
+import { listedBattles, renderBattleSelect, type BattleIndexEntry } from '../../src/ui/battleSelect';
 import { EventsPanel } from '../../src/ui/events';
 import { forceTotals, ForcesBar } from '../../src/ui/forces';
 import { OobTree } from '../../src/ui/oobTree';
@@ -59,6 +59,23 @@ describe('forces', () => {
     const bar = new ForcesBar(meta, oob);
     bar.update(snaps);
     expect(bar.el.textContent).toBe('On the field: French 800 / 1,000 · Allied 700 / 800');
+  });
+});
+
+describe('listedBattles', () => {
+  it('hides dev/test fixtures in production only', () => {
+    const es = [
+      { id: 'test', name: 'Synthetic test battle', date: '1815-06-18', thumbnail: 'x', dev: true },
+      { id: 'waterloo', name: 'Waterloo', date: '1815-06-18', thumbnail: 'y' },
+    ];
+    expect(listedBattles(es, true).map((e) => e.id)).toEqual(['waterloo']);
+    expect(listedBattles(es, false).map((e) => e.id)).toEqual(['test', 'waterloo']);
+  });
+
+  it('the shipped index marks the synthetic battle as dev', async () => {
+    const { readFileSync } = await import('node:fs');
+    const idx = JSON.parse(readFileSync('public/battles/index.json', 'utf8')) as BattleIndexEntry[];
+    expect(listedBattles(idx, true).map((e) => e.id)).toEqual(['waterloo']);
   });
 });
 

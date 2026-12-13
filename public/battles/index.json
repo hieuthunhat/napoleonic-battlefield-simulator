@@ -12,7 +12,8 @@
       2610,
       2000
     ],
-    "outcome": "Synthetic fixture"
+    "outcome": "Synthetic fixture",
+    "dev": true
   },
   {
     "id": "waterloo",

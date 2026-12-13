@@ -11,6 +11,13 @@ export interface BattleIndexEntry {
   /** men at the start, aligned with `belligerents` */
   strengths?: number[];
   outcome?: string;
+  /** dev/test fixture: listed on the dev server only (still loadable directly with ?battle=<id>) */
+  dev?: boolean;
+}
+
+/** The entries the landing screen lists: dev/test fixtures are hidden in a production build. */
+export function listedBattles(entries: readonly BattleIndexEntry[], prod: boolean): BattleIndexEntry[] {
+  return prod ? entries.filter((e) => !e.dev) : [...entries];
 }
 
 function fmtDate(iso: string): string {
@@ -54,7 +61,7 @@ export function renderBattleSelect(entries: BattleIndexEntry[], root: string, on
 export async function showBattleSelect(parent: HTMLElement, root: string): Promise<void> {
   const res = await fetch(`${root}/battles/index.json`);
   if (!res.ok) throw new Error(`Cannot load the battle list (${res.status})`);
-  const entries = (await res.json()) as BattleIndexEntry[];
+  const entries = listedBattles((await res.json()) as BattleIndexEntry[], import.meta.env.PROD);
   parent.replaceChildren(
     renderBattleSelect(entries, root, (id) => {
       const url = new URL(location.href);

@@ -237,6 +237,8 @@ const entry = {
   belligerents: battle.belligerents.map((b) => b.name),
   strengths: battle.belligerents.map((b) => strength(b.id)),
   outcome: battle.outcome,
+  // Fixture: listed on the dev server only; ?battle=test still loads it directly (stress test).
+  dev: true,
 };
 const index = (existsSync(indexPath) ? JSON.parse(readFileSync(indexPath, 'utf8')) : []) as { id: string }[];
 const at = index.findIndex((e) => e.id === entry.id);
