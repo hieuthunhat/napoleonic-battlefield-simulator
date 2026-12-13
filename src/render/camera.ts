@@ -16,14 +16,20 @@ export class Camera {
     this.clamp();
   }
 
-  /** Fit-whole-map scale (max zoom-out). */
+  /** Fit-whole-map scale (max zoom-out), never finer than MIN_MPP. */
   private maxMpp(): number {
-    return Math.max(this.worldW / this.viewW, this.worldH / this.viewH);
+    return Math.max(MIN_MPP, this.worldW / this.viewW, this.worldH / this.viewH);
+  }
+
+  /** The m/px at which the whole map fits the view (the LOD reference, R36). */
+  get fitMpp(): number {
+    return this.maxMpp();
   }
 
   private clamp(): void {
     const max = this.maxMpp();
-    this.metresPerPixel = Math.min(max, Math.max(Math.min(MIN_MPP, max), this.metresPerPixel));
+    // R19: never finer than MIN_MPP, even when the whole map fits at a finer scale (it is letterboxed).
+    this.metresPerPixel = Math.max(MIN_MPP, Math.min(max, this.metresPerPixel));
     const hw = (this.viewW * this.metresPerPixel) / 2;
     const hh = (this.viewH * this.metresPerPixel) / 2;
     this.x = hw * 2 >= this.worldW ? this.worldW / 2 : Math.min(this.worldW - hw, Math.max(hw, this.x));
@@ -42,7 +48,7 @@ export class Camera {
   zoomAt(sx: number, sy: number, factor: number): void {
     const [wx, wy] = this.screenToWorld(sx, sy);
     const max = this.maxMpp();
-    this.metresPerPixel = Math.min(max, Math.max(Math.min(MIN_MPP, max), this.metresPerPixel * factor));
+    this.metresPerPixel = Math.max(MIN_MPP, Math.min(max, this.metresPerPixel * factor));
     this.x = wx - (sx - this.viewW / 2) * this.metresPerPixel;
     this.y = wy - (sy - this.viewH / 2) * this.metresPerPixel;
     this.clamp();

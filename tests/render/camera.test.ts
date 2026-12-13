@@ -77,4 +77,22 @@ describe('Camera', () => {
     c.frame([0, 0, 4000, 3000]);
     expect(c.metresPerPixel).toBeCloseTo(5);
   });
+
+  it('R19: a small map is never shown finer than 1.25 m/px; it is letterboxed, centred', () => {
+    const c = new Camera(800, 600, 400, 300); // whole map fits at 0.5 m/px
+    expect(c.metresPerPixel).toBeCloseTo(1.25);
+    expect(c.fitMpp).toBeCloseTo(1.25);
+    c.zoomAt(100, 100, 0.1);
+    expect(c.metresPerPixel).toBeCloseTo(1.25);
+    expect(c.x).toBeCloseTo(200);
+    expect(c.y).toBeCloseTo(150);
+    c.pan(500, -500);
+    expect([c.x, c.y]).toEqual([200, 150]);
+    c.zoomAt(100, 100, 10);
+    expect(c.metresPerPixel).toBeCloseTo(1.25);
+    c.frame([0, 0, 10, 10]);
+    expect(c.metresPerPixel).toBeCloseTo(1.25);
+    const [sx, sy] = c.worldToScreen(200, 150);
+    expect([sx, sy]).toEqual([400, 300]);
+  });
 });
