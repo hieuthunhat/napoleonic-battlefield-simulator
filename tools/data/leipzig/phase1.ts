@@ -344,9 +344,10 @@ function gortchakowPahlenKlenau(w: Leipzig): void {
     ['ru-witt-pahlen-ilovaisky', P(11500, 15350, 345, 'column')],
   ];
   for (const [id, pose] of pah) w.gmarch(id, '08:00', '08:45', [], pose, { state: 'holding', src: s, note: id === 'ru-witt-pahlen-rudinger' ? 'Unable to face the French artillery' : undefined });
-  // Klenau sends 14 squadrons of Pahlen's to the left of the Kolmberg (which regiments: estimated)
-  w.ghold('ru-witt-pahlen-rudinger', '11:10', { src: s });
-  w.gmarch('ru-witt-pahlen-rudinger', '11:15', '11:55', [[12300, 14200], [13300, 13700]], P(13050, 12850, 320, 'column'), { state: 'holding', src: s, confidence: 'reconstructed', note: "Pahlen's 14 squadrons, sent to Klenau, on the left of the Kolmberg" });
+  // Klenau sends 14 squadrons of Pahlen's to the left of the Kolmberg (which regiments: estimated);
+  // Petre p. 333: in place by 11 A.M., so they leave at Klenau's appeal (10:40) at a trot
+  w.ghold('ru-witt-pahlen-rudinger', '10:40', { src: s });
+  w.gmarch('ru-witt-pahlen-rudinger', '10:42', '11:00', [[12300, 14200], [13300, 13700]], P(13050, 12850, 320, 'column'), { state: 'holding', src: s, confidence: 'reconstructed', note: "Pahlen's 14 squadrons, sent to Klenau, on the left of the Kolmberg" });
 
   // Klenau advances from Gross Pösna at 10:00
   for (const id of ['au-iv-mohr-paumgarten', 'au-iv-hohenlohe-schaffer', 'au-iv-hohenlohe-splenyi', 'au-iv-mayer-abele', 'au-iv-mayer-best', 'au-iv-mayer-desfours', 'au-iv-res', 'pr-ii-11bde']) w.ghold(id, '09:55', { src: s });
