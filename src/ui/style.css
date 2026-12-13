@@ -100,3 +100,33 @@ button, select { font: 12px monospace; cursor: pointer; }
 .bs-date { color: var(--muted); }
 .bs-sides { margin-top: 4px; }
 .bs-outcome { margin-top: 4px; color: #444; font-style: italic; }
+
+/* ---------- keyframe editor ---------- */
+.ed-status { color: #ccc; font-size: 12px; max-width: 520px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ed-save.dirty { background: var(--gold); font-weight: bold; }
+.editor .ed-head { margin-bottom: 4px; }
+.ed-on { color: #2e7d32; }
+.ed-off { color: var(--muted); }
+.ed-hint { color: #8a5a00; font-size: 11px; margin-bottom: 4px; }
+.ed-form, .ed-absent { display: flex; flex-direction: column; gap: 3px; }
+.editor [hidden] { display: none !important; }
+.ed-field { display: flex; gap: 6px; align-items: flex-start; }
+.ed-field > span:first-child { flex: 0 0 74px; color: #555; padding-top: 2px; }
+.ed-field input[type='number'], .ed-field select, .ed-field textarea, .ed-melee { flex: 1; min-width: 0; font: 12px monospace; box-sizing: border-box; }
+.ed-melee { display: flex; flex-wrap: wrap; gap: 3px; }
+.ed-melee input { flex: 1; min-width: 80px; font: 12px monospace; }
+.ed-chip { background: #f3d9d9; border: 1px solid #c99; padding: 0 3px; cursor: pointer; }
+.ed-sources { flex: 1; max-height: 90px; overflow: auto; border: 1px solid #ccc; padding: 2px 4px; background: #fff; }
+.ed-sources { overflow-x: hidden; }
+.ed-sources label { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+.ed-buttons { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.ed-sub { margin-top: 8px; font-weight: bold; }
+.ed-kfs { max-height: 140px; overflow: auto; }
+.ed-kf { cursor: pointer; padding: 1px 4px; white-space: pre; }
+.ed-kf:hover { text-decoration: underline; }
+.ed-kf.current { background: var(--past); font-weight: bold; }
+.ed-issues { max-height: 180px; overflow: auto; }
+.ed-issue { padding: 3px 10px; border-bottom: 1px solid #eee; cursor: pointer; font-size: 11px; }
+.ed-issue.error b { color: #b00; }
+.ed-issue.warn b { color: #b8860b; }
+.ed-issue:hover { background: var(--past); }

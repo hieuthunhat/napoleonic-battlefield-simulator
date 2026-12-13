@@ -64,7 +64,7 @@ export interface ViewOptions {
   /** Document title after the battle name, e.g. "Napoleonic Battle Replay". */
   titleSuffix: string;
   back: { href: string; text: string };
-  side(panels: ViewPanels): HTMLElement[];
+  side(panels: ViewPanels, ctx: { meta: BattleMeta; index: UnitIndex }): HTMLElement[];
   /** Extra top-bar items, before the About button. */
   topbar?: HTMLElement[];
   /** Pointer down (left button) on the map: return a drag to take it over, or null for pan/click-select. */
@@ -154,7 +154,7 @@ export async function bootBattleView(mount: HTMLElement, root: string, battle: s
         bar.el,
         forces.el,
       ),
-      h('aside', { class: 'side' }, ...opts.side(panels)),
+      h('aside', { class: 'side' }, ...opts.side(panels, { meta, index })),
     ),
     about.dialog,
   );
