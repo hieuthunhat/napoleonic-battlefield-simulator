@@ -202,11 +202,17 @@ export function featurePlaces(features: MetreFeature[]): Place[] {
 
 // ---------- bake ----------
 
-/** Paint everything onto one raster at 2.5 m/px. `elev` is not mutated. */
-export function paintTerrain(elev: Float32Array, w: number, h: number, features: MetreFeature[]): Raster {
+/**
+ * Paint everything onto one raster at 2.5 m/px. `elev` is not mutated. `demFixApplied`: the caller already
+ * flattened the dem-fix polygons into `elev` (the CLI does it before smoothing), so they are not re-applied:
+ * a second, hard-edged flattening on top of the smoothed surface would leave a visible step.
+ */
+export function paintTerrain(
+  elev: Float32Array, w: number, h: number, features: MetreFeature[], opts: { demFixApplied?: boolean } = {},
+): Raster {
   const e = new Float32Array(elev);
   for (const f of features) {
-    if (f.kind === 'dem-fix' && f.geom === 'polygon' && typeof f.props.elevation === 'number') {
+    if (!opts.demFixApplied && f.kind === 'dem-fix' && f.geom === 'polygon' && typeof f.props.elevation === 'number') {
       applyDemFix(e, w, h, toPx(f.parts), f.props.elevation);
     }
   }
@@ -251,11 +257,11 @@ const writePng = (path: string, r: Raster): void => {
  * thumbnail.png (the whole map at z0, unpadded, for the battle-select card).
  */
 export function bakeTerrain(opts: {
-  elev: Float32Array; w: number; h: number; features: MetreFeature[]; outDir: string;
+  elev: Float32Array; w: number; h: number; features: MetreFeature[]; outDir: string; demFixApplied?: boolean;
 }): TerrainMeta {
   const { elev, w, h, features, outDir } = opts;
   if (elev.length !== w * h) throw new Error(`elev length ${elev.length} != ${w}x${h}`);
-  const levels = buildPyramid(paintTerrain(elev, w, h, features));
+  const levels = buildPyramid(paintTerrain(elev, w, h, features, { demFixApplied: opts.demFixApplied }));
   const maxZoom = levels.length - 1;
   for (let z = 0; z <= maxZoom; z++) {
     const dir = join(outDir, `z${z}`);
@@ -282,8 +288,17 @@ export interface DemWindow {
   i0: number; j0: number; w: number; h: number;
 }
 
-/** Extra samples read around the extent so the smoothing and the bilinear edge have neighbours. */
-const DEM_MARGIN = 8;
+/** Opening radius (samples): bumps narrower than ~(2r+1)×30 m ≈ 210 m (houses, tree belts, copses) are removed. */
+const DSM_OPEN_R = 3;
+/** Closing radius (samples): pits narrower than ~90 m (road cuttings) are filled. */
+const DSM_CLOSE_R = 1;
+/** Box-blur passes of radius 1 afterwards (≈ Gaussian σ 42 m): rounds the square filter's corners. */
+const DSM_BLUR_PASSES = 3;
+/**
+ * Extra samples read around the extent so the smoothing and the bilinear edge have real neighbours:
+ * the conditioning's full reach (opening 2r, closing 2r, one per blur pass) plus one for bilinear.
+ */
+export const DEM_MARGIN = 2 * DSM_OPEN_R + 2 * DSM_CLOSE_R + DSM_BLUR_PASSES + 1;
 
 /**
  * The DEM samples covering the extent's corners (lon/lat), plus a margin clamped to the raster.
@@ -360,12 +375,6 @@ function filter2d(src: Float32Array, w: number, h: number, r: number, op: 'min' 
   return pass(pass(src, true), false);
 }
 
-/** Opening radius (samples): bumps narrower than ~(2r+1)×30 m ≈ 210 m (houses, tree belts, copses) are removed. */
-const DSM_OPEN_R = 3;
-/** Closing radius (samples): pits narrower than ~90 m (road cuttings) are filled. */
-const DSM_CLOSE_R = 1;
-/** Box-blur passes of radius 1 afterwards (≈ Gaussian σ 42 m): rounds the square filter's corners. */
-const DSM_BLUR_PASSES = 3;
 
 /**
  * Surface model → bare-earth approximation at the DEM's own resolution: a grey-scale opening strips
@@ -386,6 +395,18 @@ type Ring = [number, number][];
 interface GeoFeature {
   geometry: { type: string; coordinates: unknown } | null;
   properties: Record<string, unknown> | null;
+}
+
+/** Throws if two features share a `properties.id` (ids seed the dither and are how reviewers refer to features). */
+export function checkFeatureIds(fc: { features: GeoFeature[] }): void {
+  const seen = new Set<string>(), dup = new Set<string>();
+  for (const f of fc.features) {
+    const id = f.properties?.id;
+    if (typeof id !== 'string') continue;
+    if (seen.has(id)) dup.add(id);
+    seen.add(id);
+  }
+  if (dup.size) throw new Error(`features.geojson: duplicate feature id(s): ${[...dup].join(', ')}`);
 }
 
 /** GeoJSON (lon/lat) → MetreFeatures via `project([lon, lat]) → [x, y]` metres. */
@@ -418,7 +439,9 @@ export async function main(battleId: string): Promise<void> {
     const [e, n] = utm.forward([lon, lat]);
     return [e - e0, n0 - n];
   };
-  const features = geojsonToMetres(JSON.parse(readFileSync(join(battleDir, 'features.geojson'), 'utf8')), project);
+  const fc = JSON.parse(readFileSync(join(battleDir, 'features.geojson'), 'utf8'));
+  checkFeatureIds(fc);
+  const features = geojsonToMetres(fc, project);
 
   // DEM (EPSG:4326 for Copernicus GLO-30, clipped or the whole 1° tile) → bilinear onto the 2.5 m grid.
   const tiff = await fromFile(resolve('data-src', battleId, 'dem.tif'));
@@ -460,7 +483,7 @@ export async function main(battleId: string): Promise<void> {
   }
   const outDir = join(battleDir, 'terrain');
   mkdirSync(outDir, { recursive: true });
-  const meta = bakeTerrain({ elev, w, h, features, outDir });
+  const meta = bakeTerrain({ elev, w, h, features, outDir, demFixApplied: true });
   console.log(`baked ${battleId}: ${w}x${h} px, z0..z${meta.maxZoom}, ${features.length} features → ${outDir}`);
 }
 

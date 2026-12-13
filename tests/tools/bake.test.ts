@@ -4,7 +4,8 @@ import { join } from 'node:path';
 import { PNG } from 'pngjs';
 import { afterAll, describe, expect, it } from 'vitest';
 import {
-  bakeTerrain, checkNoData, conditionDsm, demWindow, featurePlaces, featuresToObstacles, inRings, type MetreFeature,
+  bakeTerrain, checkFeatureIds, checkNoData, conditionDsm, DEM_MARGIN, demWindow, featurePlaces, featuresToObstacles, inRings,
+  paintTerrain, type MetreFeature,
 } from '../../tools/terrain/bake';
 
 const feats: MetreFeature[] = [
@@ -139,10 +140,11 @@ describe('DEM preparation (CLI)', () => {
 
   it('takes a window round the extent, with a margin clamped to the tile', () => {
     const win = demWindow([[4.377, 50.696], [4.4706, 50.696], [4.377, 50.651], [4.4706, 50.651]], geo);
-    expect(win.i0).toBe(Math.floor(0.377 * 3600) - 8);
-    expect(win.j0).toBe(Math.floor((51 - 50.696) * 3600) - 8);
-    expect(win.i0 + win.w).toBeGreaterThan(0.4706 * 3600 + 8);
-    expect(win.j0 + win.h).toBeGreaterThan((51 - 50.651) * 3600 + 8);
+    expect(DEM_MARGIN).toBeGreaterThanOrEqual(12); // ≥ the conditioning's reach (3+3+1+1+3) + bilinear
+    expect(win.i0).toBe(Math.floor(0.377 * 3600) - DEM_MARGIN);
+    expect(win.j0).toBe(Math.floor((51 - 50.696) * 3600) - DEM_MARGIN);
+    expect(win.i0 + win.w).toBeGreaterThan(0.4706 * 3600 + DEM_MARGIN);
+    expect(win.j0 + win.h).toBeGreaterThan((51 - 50.651) * 3600 + DEM_MARGIN);
     const edge = demWindow([[4.0, 51.0], [4.01, 50.99]], geo);
     expect([edge.i0, edge.j0]).toEqual([0, 0]);
   });
@@ -182,5 +184,33 @@ describe('DEM preparation (CLI)', () => {
     expect(c0[20 * w + 30]).toBeGreaterThan(ridge(30) - 3); // crest kept within a few metres
     expect(Math.abs(c0[20 * w + 15] - ridge(15))).toBeLessThan(1.5); // slopes barely move
     expect(() => conditionDsm(g, w, h + 1)).toThrow(/grid length/);
+  });
+});
+
+describe('dem-fix applied once', () => {
+  const w = 80, h = 60;
+  const elev = new Float32Array(w * h);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) elev[y * w + x] = 100 + x * 0.3 + 5 * Math.sin(y / 7);
+  const fix: MetreFeature = { kind: 'dem-fix', geom: 'polygon', parts: [[[50, 50], [130, 50], [130, 110], [50, 110]]], props: { elevation: 90 } };
+  const same = (a: { data: Uint8Array }, b: { data: Uint8Array }) => Buffer.from(a.data).equals(Buffer.from(b.data));
+
+  it('demFixApplied: the already-flattened DEM is not flattened again (no hard-edged step)', () => {
+    const skipped = paintTerrain(elev, w, h, [fix], { demFixApplied: true });
+    const without = paintTerrain(elev, w, h, []);
+    expect(same(skipped, without)).toBe(true);
+  });
+
+  it('by default (fixtures, synthetic DEM) the dem-fix is still applied', () => {
+    expect(same(paintTerrain(elev, w, h, [fix]), paintTerrain(elev, w, h, []))).toBe(false);
+  });
+});
+
+describe('feature ids', () => {
+  const f = (id?: string) => ({ geometry: null, properties: id === undefined ? {} : { id } });
+  it('accepts unique ids and features without one', () => {
+    expect(() => checkFeatureIds({ features: [f('a'), f('b'), f(), f()] })).not.toThrow();
+  });
+  it('refuses duplicate ids, naming them', () => {
+    expect(() => checkFeatureIds({ features: [f('a'), f('b'), f('a'), f('b'), f('c')] })).toThrow(/duplicate feature id\(s\): a, b/);
   });
 });
