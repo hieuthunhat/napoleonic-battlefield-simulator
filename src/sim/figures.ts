@@ -15,6 +15,8 @@ export interface Figure {
   frame: 0 | 1;
   /** battalion sub-square of a split square (formation.ts subSquareOf); absent otherwise */
   sub?: number;
+  /** carries the unit's colours: the figure in the formation's bearer slot (see bearerSlot) */
+  bearer?: true;
 }
 
 type Vec = [number, number];
@@ -120,6 +122,27 @@ const poseOf = (c: Ctx, idx: number): { pose: Pose; frame: 0 | 1 } => {
 };
 
 /**
+ * The colour party's slot: the centre of the front rank (smallest depth, then nearest the centre line,
+ * then the lowest slot). A function of the slot layout only, so the flag stays on one figure while the
+ * formation and strength persist instead of hopping between figures as the centroid jitters.
+ */
+export function bearerSlot(slots: readonly Vec[]): number {
+  let minY = Infinity;
+  for (const [, y] of slots) if (y < minY) minY = y;
+  let best = -1, bestX = Infinity;
+  for (let k = 0; k < slots.length; k++) {
+    const [x, y] = slots[k]!;
+    if (y > minY + 0.5) continue;
+    const ax = Math.abs(x);
+    if (ax < bestX - 1e-9) {
+      bestX = ax;
+      best = k;
+    }
+  }
+  return best;
+}
+
+/**
  * Pure: world position and pose of every living figure. `alive[k]` is the figure index that
  * takes slot k, so ranks close up as men fall. Same inputs give identical output.
  * `onlyIdx`: return just that figure (as placed among all of `alive`), e.g. for one body's position.
@@ -143,6 +166,7 @@ export function placeFigures(
   const rx = Math.cos(snap.facing);
   const ry = Math.sin(snap.facing);
   const cavWave = unit.arm === 'cavalry' && (state === 'engaged' || (state === 'melee' && !enemyPos));
+  const bearerK = bearerSlot(slots);
 
   const out: Figure[] = [];
   for (let k = 0; k < n; k++) {
@@ -169,6 +193,7 @@ export function placeFigures(
     }
     const fig: Figure = { unitId: snap.id, idx, x, y, ...poseOf(c, idx) };
     if (sub >= 0) fig.sub = sub;
+    if (k === bearerK) fig.bearer = true;
     out.push(fig);
   }
   return out;

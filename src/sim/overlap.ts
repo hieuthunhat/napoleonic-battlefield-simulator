@@ -281,6 +281,7 @@ export function resolveOverlap(
     // explicit literal (one hidden class), not a spread: this runs for every figure on screen each frame
     const o: Figure = { unitId: f.unitId, idx: f.idx, x, y, pose: f.pose, frame: f.frame };
     if (f.sub !== undefined) o.sub = f.sub;
+    if (f.bearer) o.bearer = true;
     out[i] = o;
   }
   return out;

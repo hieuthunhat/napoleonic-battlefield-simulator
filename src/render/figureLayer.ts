@@ -57,14 +57,11 @@ class Pool {
 
 interface UnitAcc {
   n: number;
-  sx: number;
-  sy: number;
   minX: number;
   maxX: number;
   minY: number;
-  /** index into figs of the flag bearer (nearest the centroid) */
+  /** index into figs of the flag bearer (the figure flagged `bearer`, else the unit's first) */
   bearer: number;
-  bestD: number;
 }
 
 /**
@@ -147,7 +144,7 @@ export class FigureLayer {
     }
     this.bodies.end();
 
-    // per-unit accumulators (centroid, bbox, bearer)
+    // per-unit accumulators (centroid, bbox, bearer: a stable slot flagged by placeFigures)
     const acc = this.acc;
     for (const a of acc.values()) a.n = 0;
     // Figures come grouped by unit, so the per-unit lookups below are cached on the last unit id; the
@@ -165,7 +162,7 @@ export class FigureLayer {
         lastId = f.unitId;
         a = acc.get(f.unitId);
         if (!a) {
-          a = { n: 0, sx: 0, sy: 0, minX: 0, maxX: 0, minY: 0, bearer: -1, bestD: 0 };
+          a = { n: 0, minX: 0, maxX: 0, minY: 0, bearer: -1 };
           acc.set(f.unitId, a);
         }
         node = this.nodes.get(f.unitId);
@@ -179,35 +176,16 @@ export class FigureLayer {
       } else texOf[i] = null;
       if (!a) continue;
       if (a.n === 0) {
-        a.sx = a.sy = 0;
         a.minX = a.maxX = f.x;
         a.minY = f.y;
+        a.bearer = i;
       }
+      if (f.bearer) a.bearer = i;
       a.n++;
-      a.sx += f.x;
-      a.sy += f.y;
       if (f.x < a.minX) a.minX = f.x;
       if (f.x > a.maxX) a.maxX = f.x;
       if (f.y < a.minY) a.minY = f.y;
     }
-    for (const a of acc.values()) {
-      a.bearer = -1;
-      a.bestD = Infinity;
-    }
-    lastId = undefined;
-    for (let i = 0; i < figs.length; i++) {
-      const f = figs[i];
-      if (f.unitId !== lastId) {
-        lastId = f.unitId;
-        a = acc.get(f.unitId)!;
-      }
-      const d = (f.x - a!.sx / a!.n) ** 2 + (f.y - a!.sy / a!.n) ** 2;
-      if (d < a!.bestD) {
-        a!.bestD = d;
-        a!.bearer = i;
-      }
-    }
-
     // guns: every artillery unit on the field (also when it has no living crew on screen)
     this.guns.begin();
     for (const [id, s] of snapshots) {

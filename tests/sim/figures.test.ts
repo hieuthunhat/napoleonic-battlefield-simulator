@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import type { OobNode } from '../../src/data/schema';
-import { cavalryWaveOffset, hash2, placeFigures } from '../../src/sim/figures';
-import { frontage } from '../../src/sim/formation';
+import { bearerSlot, cavalryWaveOffset, hash2, placeFigures } from '../../src/sim/figures';
+import { resolveOverlap } from '../../src/sim/overlap';
+import { frontage, slotLayout } from '../../src/sim/formation';
 import type { UnitSnapshot } from '../../src/sim/snapshot';
 
 const node = (arm: OobNode['arm'], id = 'u1'): OobNode => ({
@@ -112,5 +113,40 @@ describe('placeFigures', () => {
   });
   it('alive=[] gives []', () => {
     expect(placeFigures(node('infantry'), snap(), 1, [])).toEqual([]);
+  });
+});
+
+describe('flag bearer (stable slot)', () => {
+  const bearers = (fs: { bearer?: true; idx: number }[]) => fs.filter((f) => f.bearer).map((f) => f.idx);
+
+  it('is the centre of the front rank', () => {
+    // line, 20 figures: 10 files, front rank slots 0..9, centre files 4 and 5 (|x| equal) -> the lower slot
+    expect(bearerSlot(slotLayout('infantry', 'line', 20))).toBe(4);
+    const col = slotLayout('infantry', 'column', 40);
+    const k = bearerSlot(col);
+    expect(col[k]![1]).toBe(Math.min(...col.map((p) => p[1])));
+    expect(bearerSlot([])).toBe(-1);
+  });
+
+  it('never moves between figures while formation and strength persist (all states, every frame)', () => {
+    const alive = range(30).filter((i) => i % 7 !== 3); // some figures already fallen
+    for (const state of ['holding', 'engaged', 'wavering', 'marching', 'rallying', 'surrendered', 'melee'] as const) {
+      for (const formation of ['line', 'column', 'square', 'open-order'] as const) {
+        const seen = new Set<number>();
+        for (let m = 10; m < 40; m += 0.137) {
+          const fs = placeFigures(node('infantry'), snap({ state, formation, stateSince: 5 }), m, alive);
+          const b = bearers(fs);
+          expect(b, `${state} ${formation}`).toHaveLength(1);
+          seen.add(b[0]!);
+        }
+        expect(seen.size, `${state} ${formation}`).toBe(1);
+      }
+    }
+  });
+
+  it('survives overlap resolution', () => {
+    const fs = placeFigures(node('infantry'), snap(), 5, range(20));
+    const out = resolveOverlap(fs, new Map([['u1', { side: 'a', arm: 'infantry', facing: 0 }]]), { rects: [], polys: [] }, new Set());
+    expect(bearers(out)).toEqual(bearers(fs));
   });
 });
