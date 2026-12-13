@@ -1,1 +1,234 @@
-[]
+[
+  {
+    "t": "1805-12-02T07:00",
+    "text": "At seven the Allied columns leave the Pratzen heights in the half-light to turn the French right: Dokhturov (1st), Langeron (2nd) and Przhebishevsky (3rd) towards Telnitz and Sokolnitz, Kollowrat (4th) to follow later towards Kobelnitz. The valleys are full of mist. Kienmayer's advance guard, in front of Augezd, is nearest the enemy and is to open the defile of Telnitz.",
+    "units": [
+      "ru-col1",
+      "ru-col2",
+      "ru-col3",
+      "au-kienmayer"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "stutterheim"
+    ]
+  },
+  {
+    "t": "1805-12-02T07:00",
+    "text": "The French wait below the Pratzen. Legrand's division alone holds the Goldbach from Kobelnitz to Telnitz: the 3e Ligne and two battalions of tirailleurs in Telnitz and its vineyards, two battalions of the 26e Léger in Sokolnitz and the castle, Levasseur's brigade in reserve by Kobelnitz. Saint-Hilaire and Vandamme are massed in the valley behind Puntowitz, Bernadotte behind Girschikowitz, Murat and Lannes on the left as far as the Santon, the Guard and Oudinot's grenadiers in reserve.",
+    "units": [
+      "fr-iv-legrand",
+      "fr-iv-sthilaire",
+      "fr-iv-vandamme",
+      "fr-i-corps",
+      "fr-v-corps",
+      "fr-cav-reserve",
+      "fr-guard",
+      "fr-grenadiers"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "stutterheim",
+      "duffy"
+    ]
+  },
+  {
+    "t": "1805-12-02T07:05",
+    "text": "Liechtenstein's cavalry (the 5th column), wrongly posted overnight behind the left, rides north across the plateau towards Blasowitz. Its march cuts across the route of Langeron's 2nd column, which has to halt for the best part of an hour.",
+    "units": [
+      "ru-col5",
+      "au-col5",
+      "ru-col2"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "duffy",
+      "goetz"
+    ]
+  },
+  {
+    "t": "1805-12-02T07:10",
+    "text": "Kienmayer sends hussars across the plain to reconnoitre and a battalion of the 1st Szekler Grenzer against the vineyard knoll in front of Telnitz, held by French skirmishers. Nostitz's Hessen-Homburg Hussars cover the right of the attack and Moritz Liechtenstein's Szekler Hussars the left, against French cavalry seen beyond the defile.",
+    "units": [
+      "au-kien-szekler1",
+      "au-kien-nostitz",
+      "au-kien-mliechtenstein",
+      "fr-iv-tir-corses",
+      "fr-iv-tir-po",
+      "fr-iv-margaron"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "stutterheim"
+    ]
+  },
+  {
+    "t": "1805-12-02T07:32",
+    "text": "The Szeklers are thrown back. The second battalion comes up and they attack again, only to be repulsed a second time; the hussars suffer from the French sharpshooters in the vines and ditches.",
+    "units": [
+      "au-kien-szekler1",
+      "au-kien-szekler2",
+      "au-kien-nostitz",
+      "au-kien-mliechtenstein"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "stutterheim"
+    ]
+  },
+  {
+    "t": "1805-12-02T08:00",
+    "text": "Under cover of the mist Soult's divisions, Saint-Hilaire's and Vandamme's, cross the Goldbach by Puntowitz and below Girschikowitz and mass in the bottom below the Pratzen, unseen from the heights.",
+    "units": [
+      "fr-iv-sthilaire",
+      "fr-iv-vandamme"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "stutterheim",
+      "duffy"
+    ]
+  },
+  {
+    "t": "1805-12-02T08:00",
+    "text": "Kollowrat's 4th column, ordered not to move until about eight to give the left time to gain ground, forms and breaks into platoons from the left. Miloradovich's Russians lead, with Monakhtin's advance guard (I/Novgorod, I/Apsheron) and two squadrons of Archduke John Dragoons a short way ahead.",
+    "units": [
+      "ru-col4",
+      "au-col4",
+      "ru-col4-advgd",
+      "au-col4-advgd-drag"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "stutterheim"
+    ]
+  },
+  {
+    "t": "1805-12-02T08:08",
+    "text": "At length General Stutterheim carries the knoll with the two Szekler battalions. The French fall back to the ditch-lined vineyards round the village and keep up their fire.",
+    "units": [
+      "au-kien-szekler1",
+      "au-kien-szekler2",
+      "fr-iv-tir-corses",
+      "fr-iv-tir-po",
+      "fr-iv-3lig-2"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "stutterheim"
+    ]
+  },
+  {
+    "t": "1805-12-02T08:10",
+    "text": "Buxhöwden and the head of Dokhturov's 1st column appear from Augezd, more than an hour after the fight began. A battalion of the 7th Jäger is sent to help the Austrians and New Ingermanland forms the reserve; the rest of the column halts on the road.",
+    "units": [
+      "ru-col1",
+      "ru-col1-7jag",
+      "ru-col1-newing"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "stutterheim"
+    ]
+  },
+  {
+    "t": "1805-12-02T08:16",
+    "text": "Carneville brings up the rest of the Grenzer. The Austrians penetrate as far as the village but are driven back and barely hold the knoll; the 1st Szekler Regiment has lost more than half its strength.",
+    "units": [
+      "au-kien-brod",
+      "au-kien-pion",
+      "au-kien-szekler1",
+      "fr-iv-3lig-1"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "stutterheim"
+    ]
+  },
+  {
+    "t": "1805-12-02T08:30",
+    "text": "The 7th Jäger and two Szekler battalions charge and carry Telnitz. Faced with such numbers the 3e Ligne and the tirailleurs evacuate the village and the defile and draw up in order of battle beyond the Goldbach. Buxhöwden waits for the 2nd column before going further.",
+    "units": [
+      "ru-col1-7jag",
+      "au-kien-szekler1",
+      "fr-iv-3lig-1",
+      "fr-iv-3lig-2",
+      "fr-iv-tir-corses",
+      "fr-iv-tir-po"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "stutterheim"
+    ]
+  },
+  {
+    "t": "1805-12-02T08:30",
+    "text": "Przhebishevsky's 3rd column reaches the heights east of the Sokolnitz pheasantry; its 7th Jäger skirmish with the 26e Léger in the castle. The French guns on the hill between Sokolnitz and Kobelnitz open on the Russian columns.",
+    "units": [
+      "ru-col3",
+      "ru-col3-7jag",
+      "fr-iv-26leg-2",
+      "fr-iv-legrand-art"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "stutterheim"
+    ]
+  },
+  {
+    "t": "1805-12-02T08:45",
+    "text": "Friant's division of Davout's III Corps reaches the field from Raigern after a forced march of some 110 km from Vienna in two days; Bourcier's dragoons are already on the plain west of Telnitz. Stutterheim puts the reinforcement at 4,000 men.",
+    "units": [
+      "fr-iii-friant",
+      "fr-iii-bourcier"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "stutterheim",
+      "duffy"
+    ]
+  },
+  {
+    "t": "1805-12-02T08:50",
+    "text": "A sudden thick fog fills the valley. Heudelet's 108e Ligne retakes Telnitz and pushes on towards the knoll beyond it; the 7th Jäger and the Austrian battalion in the village fall back in disorder, and New Ingermanland, which should have supported them, gives way.",
+    "units": [
+      "fr-iii-friant-3bde",
+      "ru-col1-7jag",
+      "au-kien-szekler1",
+      "ru-col1-newing"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "stutterheim"
+    ]
+  },
+  {
+    "t": "1805-12-02T08:56",
+    "text": "Langeron's 2nd column at last reaches the Goldbach below Sokolnitz; its 8th Jäger open fire on the village.",
+    "units": [
+      "ru-col2",
+      "ru-col2-8jag",
+      "fr-iv-26leg-1"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "stutterheim"
+    ]
+  },
+  {
+    "t": "1805-12-02T09:00",
+    "text": "Kollowrat's 4th column, with the Tsar and Kutuzov at its head, comes down on Pratzen village; Liechtenstein's cavalry stands south of Blasowitz and the Russian Guard comes up behind it. On the north flank Bagration waits by the Olmütz road; Lannes holds the Santon.",
+    "units": [
+      "ru-col4",
+      "au-col4",
+      "ru-col5",
+      "ru-guard",
+      "ru-bagration",
+      "fr-v-suchet-1bde"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "stutterheim"
+    ]
+  }
+]
