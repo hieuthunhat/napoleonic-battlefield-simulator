@@ -67,6 +67,12 @@ export class Scene {
     this.blocks = new BlockLayer(layers.blocks, blockGroups(data.oob), data.meta);
   }
 
+  /** Swap in rebuilt tracks/casualties (the editor, after an edit). The next update should be scrubbed. */
+  setSource(track: TrackSource, casualties: Casualties): void {
+    this.track = track;
+    this.casualties = casualties;
+  }
+
   update(m: number, dtMinutes: number, playing: boolean, scrubbed: boolean, dtSeconds = 0): void {
     const cam = this.camera;
     this.stamp++; // every call, so figures not drawn last frame (e.g. zoomed out) snap on return

@@ -83,6 +83,13 @@ export class Overlays {
     }
   }
 
+  /** Swap the snapshot source (the editor, after an edit); drops the cached trail. */
+  setSource(source: SnapshotSource): void {
+    this.source = source;
+    this.trailId = null;
+    this.samples.clear();
+  }
+
   update(
     cam: Camera,
     m: number,
