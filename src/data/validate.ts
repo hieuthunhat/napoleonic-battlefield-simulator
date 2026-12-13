@@ -120,11 +120,26 @@ function checkTrack(d: BattleData, issues: Issues, unit: string, kfs: Keyframe[]
   else if (isBrigadeLevel(entry.node)) checkGaps(d, issues, unit, kfs);
 }
 
+/** Spec §7: event times lie inside the battle span, event unit ids resolve, sources exist. */
+function checkEvents(d: BattleData, issues: Issues, oob: Map<string, FlatOobEntry>): void {
+  const start = parseLocalIso(d.meta.start);
+  const end = parseLocalIso(d.meta.end);
+  d.events.forEach((e, i) => {
+    const path = `events[${i}]`;
+    const ms = parseLocalIso(e.t);
+    if (!(ms >= start && ms <= end)) err(issues, `${path}.t`, `event t ${e.t} is outside the battle span ${d.meta.start}–${d.meta.end}`);
+    e.units.forEach((u, j) => {
+      if (!oob.has(u)) err(issues, `${path}.units[${j}]`, `event unit '${u}' not in OOB`);
+    });
+    e.sourceRefs.forEach((r, j) => checkRef(d, issues, `${path}.sourceRefs[${j}]`, r));
+  });
+}
+
 export function validateBattle(d: BattleData): ValidationIssue[] {
   const issues: Issues = [];
   const oob = flattenOob(d.oob);
   checkOob(d, issues);
   for (const [unit, kfs] of Object.entries(d.tracks)) checkTrack(d, issues, unit, kfs, oob);
-  d.events.forEach((e, i) => e.sourceRefs.forEach((r, j) => checkRef(d, issues, `events[${i}].sourceRefs[${j}]`, r)));
+  checkEvents(d, issues, oob);
   return issues;
 }

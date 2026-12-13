@@ -56,6 +56,22 @@ describe('validateBattle', () => {
     expect(msgs(d, 'error').some((i) => i.path.startsWith('tracks.bde-1[0].sourceRefs'))).toBe(true);
   });
 
+  it('error: event unit id not in OOB', () => {
+    const d = base();
+    d.events[0].units = ['bde-1', 'ghost'];
+    const e = msgs(d, 'error');
+    expect(e.map((i) => i.path)).toEqual(['events[0].units[1]']);
+    expect(e[0].message).toMatch(/ghost/);
+  });
+
+  it('error: event t outside the battle span', () => {
+    const d = base();
+    d.events.push({ ...d.events[0], t: T('23:30') }, { ...d.events[0], t: '1815-06-17T23:00' });
+    expect(msgs(d, 'error').map((i) => i.path)).toEqual(['events[1].t', 'events[2].t']);
+    d.events = [{ ...d.events[0], t: d.meta.start }, { ...d.events[0], t: d.meta.end }];
+    expect(msgs(d, 'error')).toEqual([]);
+  });
+
   it('error: keyframes not sorted by t', () => {
     const d = base();
     d.tracks['bde-1'].reverse();
