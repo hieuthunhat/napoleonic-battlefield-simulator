@@ -48,7 +48,13 @@ main thread only; it does not slow the GPU.
    | near | 7 | 2.84 | figures |
    | nearWide | 6 | 3.26 | the widest view that draws figures only |
    | fade | 5 | 3.75 | inside the 3.6–4.4 m/px near/mid cross-fade, so figures **and** brigade blocks are drawn: the heaviest band |
-   | far | 0 | 7.54 | fit; brigade blocks only. The whole Waterloo map never reaches the division tier at this canvas size. |
+   | far | 0 | 7.54 | fit. Measured with brigade blocks only: at the time the far threshold was an absolute 12 m/px, which the whole Waterloo map never reached at this canvas size. See the R36 note below. |
+
+   **R36 (after these measurements):** the mid/far threshold now follows the whole-map fit scale:
+   `fit / 1.25`, clamped to 6–12 m/px (`farThreshold` in `src/sim/lod.ts`). The near threshold stays at
+   4 m/px and 12 m/px remains the upper bound. Here fit is 7.54 m/px, so the far threshold is 6.03 m/px
+   (cross-fade 5.43–6.64) and the fit view draws ~60 division blocks, not 164 brigade blocks. The
+   "far" rows below are therefore a pessimistic bound: they drew more blocks than fit zoom draws now.
 
 5. "Before" is commit 3f94c60 plus only the stress flag (so the stress test could run). It was built in a
    temporary worktree and served side by side on another port, using the same procedure.

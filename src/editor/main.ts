@@ -8,7 +8,7 @@ import '../ui/style.css';
 import { Graphics } from 'pixi.js';
 import { TracksSchema, type BattleData, type Keyframe, type Tracks } from '../data/schema';
 import type { ValidationIssue } from '../data/validate';
-import { lodAlphas } from '../render/blockModel';
+import { cameraLodAlphas } from '../render/blockModel';
 import { nearestUnit, pickUnit } from '../render/select';
 import { clockText, toMinutes } from '../sim/time';
 import { showBattleSelect } from '../ui/battleSelect';
@@ -302,7 +302,7 @@ async function bootEditor(mount: HTMLElement, root: string, battle: string): Pro
       end(ex, ey, moved) {
         if (moved) return;
         // A click: select as usual (another unit may sit under the selected one's box).
-        const pick = pickUnit(view.index, view.scene.snapshots, view.cam, ex, ey, lodAlphas(view.cam.metresPerPixel));
+        const pick = pickUnit(view.index, view.scene.snapshots, view.cam, ex, ey, cameraLodAlphas(view.cam));
         if (pick) view.select(pick);
       },
     };

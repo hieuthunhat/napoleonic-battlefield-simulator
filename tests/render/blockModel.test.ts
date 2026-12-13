@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { OobNode } from '../../src/data/schema';
-import { aggregateBlock, blockGroups, lodAlphas } from '../../src/render/blockModel';
+import { aggregateBlock, blockGroups, cameraLodAlphas, lodAlphas } from '../../src/render/blockModel';
 import type { UnitSnapshot } from '../../src/sim/snapshot';
 
 const node = (id: string, men: number, children?: OobNode[], arm: OobNode['arm'] = 'infantry'): OobNode => ({
@@ -115,5 +115,17 @@ describe('lodAlphas', () => {
       const c = lodAlphas(m);
       expect(c.near + c.mid + c.far).toBeCloseTo(1);
     }
+  });
+
+  it('R36: the far band follows the fit scale; the whole Waterloo view is pure division blocks', () => {
+    expect(cameraLodAlphas({ metresPerPixel: 7.54, fitMpp: 7.54 })).toEqual({ near: 0, mid: 0, far: 1 });
+    const mid = cameraLodAlphas({ metresPerPixel: 5, fitMpp: 7.54 });
+    expect(mid.mid).toBe(1);
+    expect(cameraLodAlphas({ metresPerPixel: 2, fitMpp: 7.54 }).near).toBe(1);
+    const fade = lodAlphas(6, 6);
+    expect(fade.mid).toBeCloseTo(0.5);
+    expect(fade.far).toBeCloseTo(0.5);
+    // large map: still 12
+    expect(cameraLodAlphas({ metresPerPixel: 8, fitMpp: 40 })).toEqual({ near: 0, mid: 1, far: 0 });
   });
 });

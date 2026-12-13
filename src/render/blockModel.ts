@@ -1,6 +1,7 @@
 import type { Arm, OobNode, UnitState } from '../data/schema';
 import { flattenOob, type FlatOobEntry } from '../data/validate';
 import { CAV_SPACING, INF_SPACING, slotLayout } from '../sim/formation';
+import { FAR_MPP_MAX, farThreshold, NEAR_MPP } from '../sim/lod';
 import type { UnitSnapshot } from '../sim/snapshot';
 
 /**
@@ -188,8 +189,6 @@ export function aggregateBlock(
   };
 }
 
-const NEAR_MPP = 4;
-const FAR_MPP = 12;
 const BAND = 0.1;
 const ramp = (mpp: number, at: number): number => {
   const lo = at * (1 - BAND), hi = at * (1 + BAND);
@@ -198,10 +197,16 @@ const ramp = (mpp: number, at: number): number => {
 
 /**
  * Cross-fade weights per LOD from the camera scale (m/px): linear ramps across the ±10% hysteresis
- * bands around the 4 (near/mid) and 12 (mid/far) thresholds of `lodFor`. Always sums to 1.
+ * bands around the near/mid (4) and mid/far (`far`, see farThreshold) thresholds of `lodFor`.
+ * Always sums to 1.
  */
-export function lodAlphas(mpp: number): { near: number; mid: number; far: number } {
+export function lodAlphas(mpp: number, far = FAR_MPP_MAX): { near: number; mid: number; far: number } {
   const toMid = ramp(mpp, NEAR_MPP);
-  const toFar = ramp(mpp, FAR_MPP);
+  const toFar = ramp(mpp, far);
   return { near: 1 - toMid, mid: toMid * (1 - toFar), far: toMid * toFar };
+}
+
+/** lodAlphas for a camera: the far threshold follows its whole-map fit scale (R36). */
+export function cameraLodAlphas(cam: { metresPerPixel: number; fitMpp: number }): { near: number; mid: number; far: number } {
+  return lodAlphas(cam.metresPerPixel, farThreshold(cam.fitMpp));
 }

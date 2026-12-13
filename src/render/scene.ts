@@ -3,7 +3,7 @@ import { flattenOob } from '../data/validate';
 import type { Casualties } from '../sim/casualties';
 import { placeFigures, type Figure } from '../sim/figures';
 import { frontage } from '../sim/formation';
-import { lodFor, type Lod } from '../sim/lod';
+import { farThreshold, lodFor, type Lod } from '../sim/lod';
 import { leafDescendants, meleeEnemy } from '../sim/melee';
 import { meleeKey, resolveOverlap, type Obstacles, type UnitInfo } from '../sim/overlap';
 import type { SnapshotSource, UnitSnapshot } from '../sim/snapshot';
@@ -79,8 +79,9 @@ export class Scene {
     this.stamp++; // every call, so figures not drawn last frame (e.g. zoomed out) snap on return
     const snaps = this.track.at(m);
     this.snapshots = snaps;
-    this.lod = lodFor(cam.metresPerPixel, this.lod);
-    const alphas = lodAlphas(cam.metresPerPixel);
+    const far = farThreshold(cam.fitMpp); // R36
+    this.lod = lodFor(cam.metresPerPixel, this.lod, far);
+    const alphas = lodAlphas(cam.metresPerPixel, far);
     if (playing) this.animTime += dtSeconds;
 
     this.figures.alpha = alphas.near;

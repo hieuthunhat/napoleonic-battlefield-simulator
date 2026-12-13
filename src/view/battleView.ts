@@ -8,7 +8,7 @@ import type { BattleData, BattleMeta } from '../data/schema';
 import { stressBattle, stressTarget } from '../data/stress';
 import { createApp, type Layers } from '../render/app';
 import { buildAtlas } from '../render/atlas';
-import { lodAlphas } from '../render/blockModel';
+import { cameraLodAlphas } from '../render/blockModel';
 import { Camera, wheelZoomFactor } from '../render/camera';
 import { Overlays } from '../render/overlays';
 import { Scene } from '../render/scene';
@@ -237,7 +237,7 @@ export async function bootBattleView(mount: HTMLElement, root: string, battle: s
       drag.custom.end(x, y, drag.moved, e);
     } else if (drag && !drag.moved) {
       const [x, y] = local(e);
-      const id = pickUnit(index, scene.snapshots, cam, x, y, lodAlphas(cam.metresPerPixel));
+      const id = pickUnit(index, scene.snapshots, cam, x, y, cameraLodAlphas(cam));
       if (id) select(id);
     }
     drag = null;
@@ -270,7 +270,7 @@ export async function bootBattleView(mount: HTMLElement, root: string, battle: s
     scene.update(bar.m, dtMinutes, bar.playing, bar.scrubbed, dtSeconds);
     bar.scrubbed = false;
     const snaps = scene.snapshots;
-    overlays.update(cam, bar.m, snaps, selected, toggles.state, lodAlphas(cam.metresPerPixel));
+    overlays.update(cam, bar.m, snaps, selected, toggles.state, cameraLodAlphas(cam));
     opts.onFrame?.();
     bar.sync();
     const now = performance.now();
