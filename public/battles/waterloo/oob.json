@@ -7,7 +7,7 @@
     "side": "fr",
     "arm": "infantry",
     "uniform": "fr-line",
-    "men": 71085,
+    "men": 71105,
     "guns": 254,
     "sourceRefs": [
       "nafziger-815fbe",
@@ -256,7 +256,7 @@
               },
               {
                 "id": "fr-i-4div-art",
-                "name": "9/6e Foot Artillery",
+                "name": "9/6e Foot Artillery (Grand Battery)",
                 "commander": "Capt. Bourgeois",
                 "nation": "France",
                 "side": "fr",
@@ -373,7 +373,7 @@
         "side": "fr",
         "arm": "infantry",
         "uniform": "fr-line",
-        "men": 15865,
+        "men": 15885,
         "guns": 38,
         "sourceRefs": [
           "nafziger-815fbe",
@@ -660,7 +660,7 @@
             "side": "fr",
             "arm": "infantry",
             "uniform": "fr-line",
-            "men": 3980,
+            "men": 4000,
             "guns": 8,
             "sourceRefs": [
               "nafziger-815fbe",
@@ -744,11 +744,91 @@
                 "side": "fr",
                 "arm": "infantry",
                 "uniform": "fr-line",
-                "men": 2200,
+                "men": 2220,
                 "sourceRefs": [
                   "nafziger-815fbe",
                   "millar-ns",
                   "siborne"
+                ],
+                "children": [
+                  {
+                    "id": "fr-ii-9div-2bde-4leg-1",
+                    "name": "I/4e Léger",
+                    "nation": "France",
+                    "side": "fr",
+                    "arm": "infantry",
+                    "uniform": "fr-line",
+                    "men": 440,
+                    "sourceRefs": [
+                      "nafziger-815fbe",
+                      "siborne"
+                    ]
+                  },
+                  {
+                    "id": "fr-ii-9div-2bde-4leg-2",
+                    "name": "II/4e Léger",
+                    "nation": "France",
+                    "side": "fr",
+                    "arm": "infantry",
+                    "uniform": "fr-line",
+                    "men": 440,
+                    "sourceRefs": [
+                      "nafziger-815fbe",
+                      "siborne"
+                    ]
+                  },
+                  {
+                    "id": "fr-ii-9div-2bde-4leg-3",
+                    "name": "III/4e Léger",
+                    "nation": "France",
+                    "side": "fr",
+                    "arm": "infantry",
+                    "uniform": "fr-line",
+                    "men": 440,
+                    "sourceRefs": [
+                      "nafziger-815fbe",
+                      "siborne"
+                    ]
+                  },
+                  {
+                    "id": "fr-ii-9div-2bde-100-1",
+                    "name": "I/100e Ligne",
+                    "nation": "France",
+                    "side": "fr",
+                    "arm": "infantry",
+                    "uniform": "fr-line",
+                    "men": 300,
+                    "sourceRefs": [
+                      "nafziger-815fbe",
+                      "siborne"
+                    ]
+                  },
+                  {
+                    "id": "fr-ii-9div-2bde-100-2",
+                    "name": "II/100e Ligne",
+                    "nation": "France",
+                    "side": "fr",
+                    "arm": "infantry",
+                    "uniform": "fr-line",
+                    "men": 300,
+                    "sourceRefs": [
+                      "nafziger-815fbe",
+                      "siborne"
+                    ]
+                  },
+                  {
+                    "id": "fr-ii-9div-2bde-100-3",
+                    "name": "III/100e Ligne",
+                    "nation": "France",
+                    "side": "fr",
+                    "arm": "infantry",
+                    "uniform": "fr-line",
+                    "men": 300,
+                    "sourceRefs": [
+                      "nafziger-815fbe",
+                      "siborne"
+                    ]
+                  }
                 ]
               },
               {
@@ -1264,7 +1344,7 @@
               {
                 "id": "fr-iiicav-12div-1bde",
                 "name": "1st Brigade (1er, 2e Carabiniers)",
-                "commander": "GdB Blanchard",
+                "commander": "GdB Blancard",
                 "nation": "France",
                 "side": "fr",
                 "arm": "cavalry",
@@ -1991,7 +2071,7 @@
             "children": [
               {
                 "id": "fr-guard-art-12pdr1",
-                "name": "1st Old Guard Foot Artillery Company, 12-pdr",
+                "name": "1st Old Guard Foot Artillery Company, 12-pdr (Grand Battery)",
                 "commander": "Capt. Marion",
                 "nation": "France",
                 "side": "fr",
@@ -2006,7 +2086,7 @@
               },
               {
                 "id": "fr-guard-art-12pdr2",
-                "name": "2nd Old Guard Foot Artillery Company, 12-pdr",
+                "name": "2nd Old Guard Foot Artillery Company, 12-pdr (Grand Battery)",
                 "commander": "Capt. Radet",
                 "nation": "France",
                 "side": "fr",
@@ -2021,7 +2101,7 @@
               },
               {
                 "id": "fr-guard-art-12pdr3",
-                "name": "3rd Old Guard Foot Artillery Company, 12-pdr",
+                "name": "3rd Old Guard Foot Artillery Company, 12-pdr (Grand Battery)",
                 "commander": "Capt. Tessier",
                 "nation": "France",
                 "side": "fr",
@@ -3117,10 +3197,23 @@
                 "side": "al",
                 "arm": "infantry",
                 "uniform": "nassau",
-                "men": 950,
+                "men": 750,
                 "sourceRefs": [
                   "wp-waterloo-oob",
                   "siborne"
+                ]
+              },
+              {
+                "id": "na-bde-1-lhs",
+                "name": "1st Nassau Regt, two flank companies (reinforcement to La Haye Sainte)",
+                "nation": "Nassau",
+                "side": "al",
+                "arm": "infantry",
+                "uniform": "nassau",
+                "men": 200,
+                "sourceRefs": [
+                  "siborne",
+                  "wp-waterloo-oob"
                 ]
               },
               {
