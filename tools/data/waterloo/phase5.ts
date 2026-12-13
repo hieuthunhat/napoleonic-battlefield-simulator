@@ -11,18 +11,23 @@
  *   charged by Detmers; the Chasseurs are broken by Maitland's Guards and by the 52nd wheeling onto their flank.
  * - Zieten's 1st Brigade comes down on Durutte (19:50, "trahison"); the panic runs from the east along d'Erlon's
  *   line and from the front to the rear. The Allied line goes forward at 20:06, the cavalry first.
- * - The French collapse (frenchCollapse): the six Old Guard battalions in reserve form square on the chaussée
- *   between La Belle Alliance and Rossomme and go back in square from 20:36; the two Old Guard battalions leave
- *   Plancenoit in column; the Guard batteries go back down the road. The grand-battery guns the advance reaches
- *   are taken with what is left of their crews; a few brigades caught between the British and Bülow are taken.
- *   Every other French leaf routs south off the map. Each flight is routed on a 40 m grid round the farms, the
- *   squares and the prisoners and timed (start delayed up to 30 min, or up to 12 min earlier than the panic
- *   front) so that it keeps clear of every Allied and Prussian figure, of the formed French and of those not
- *   yet gone, all measured as the sanity check draws them. Fugitives of two flights may mingle (the sanity
- *   check's routed-flight exemption). Movers keep going until 21:30, so the end state is reached with no one
- *   parked in anyone's way; the fugitives are off the map to the south by then (still counted "on the field").
+ * - The French collapse (frenchCollapse): the six Old Guard battalions in reserve form square beside the chaussée,
+ *   never on it: two south of La Belle Alliance, one each side of the road, which fall back towards Rossomme at
+ *   20:24-20:30; the 1er Grenadiers west of Rossomme; the 1er Chasseurs east of the road. The two Old Guard
+ *   battalions leave Plancenoit in column and halt east of the road near the map's south edge. The grand-battery
+ *   guns the advance reaches are taken with what is left of their crews; a few brigades caught between the British
+ *   and Bülow are taken. Every other French leaf (the Guard reserve batteries and the horse battery that went up
+ *   with the attack among them) routs. Each flight is routed on a 40 m grid round the farms, the squares and the
+ *   prisoners, with ground more than 200 m off the chaussée (south of La Belle Alliance) costing more, and timed
+ *   (start delayed up to 45 min, or up to 12 min earlier than the panic front) so that it keeps clear of every
+ *   Allied and Prussian figure, of the formed French and of those not yet gone, all measured as the sanity check
+ *   draws them. Fugitives of two flights may mingle (the sanity check's routed-flight exemption, R32). No unit
+ *   ever leaves the map (R33): the fugitives pile up, still routed, just inside its south edge on the Genappe
+ *   road, and the pursuit halts inside it.
  * - The Prussians: Pirch's 5th Brigade and Bülow storm Plancenoit for the last time; the Young Guard is broken
- *   and its last men taken; Gneisenau's cavalry takes up the pursuit down the chaussée.
+ *   and its last men taken; Pirch's 5th Brigade pushes on west towards Rossomme and the chaussée; Gneisenau's
+ *   cavalry takes up the pursuit past Plancenoit towards the Maison du Roi.
+ * - A Guard horse battery goes up with the échelon and unlimbers in the interval behind the leading Grenadiers.
  * - The famous words ("Now, Maitland", "La Garde meurt...") are tradition and labelled so; the place where
  *   Wellington met Blücher is disputed and both places are given.
  */
@@ -73,6 +78,9 @@ const C32 = 'fr-guard-chass-3-2';
 const C41 = 'fr-guard-chass-4-1';
 const C42 = 'fr-guard-chass-4-2';
 const G32 = 'fr-guard-gren-3-2';
+/** the Guard horse battery that goes up with the attack, and where it unlimbers (estimated) */
+const HGUN = 'fr-guard-hcav-art2';
+const HGUN_AT: Vec = [2050, 2060];
 const YG1 = 'fr-guard-yg-1bde';
 const YG2 = 'fr-guard-yg-2bde';
 
@@ -106,6 +114,8 @@ export function phase5(w: Waterloo): void {
   const sh = src('sibHof');
   const REC = 'reconstructed' as const;
   const DOC = 'documented' as const;
+  /** the map: no unit is ever placed beyond it (fugitives pile up on its south edge) */
+  const { widthM: W, heightM: H } = b.meta.extent;
 
   const go = (id: string, t: string, pos: Vec, facing: number, k: KfIn = {}) =>
     b.kf(id, t, { pos, facing, confidence: REC, src: sib, ...k });
@@ -223,19 +233,18 @@ export function phase5(w: Waterloo): void {
       const arrive: KfIn & { facing: number; state: UnitState } = id === G32
         ? { facing, state: 'holding', formation: 'square', confidence: REC, src: sib, note: 'The 2/3e Grenadiers are left in square on the slope as a reserve for the attack (position reconstructed)' }
         : { facing, state: 'engaged', confidence: REC, src: sib };
-      b.march(id, clock(t0), clock(t1), path, arrive, { formation: 'column', src: sib });
+      b.march(id, b.isoAt(t0), b.isoAt(t1), path, arrive, { formation: 'column', src: sib });
     });
+    // a Guard horse battery goes up with the échelon, on the chaussée side of the battalions' lane, and unlimbers in
+    // the interval behind the 1/3e and the 4e Grenadiers once the Chasseurs have passed behind them (which battery,
+    // its route and position are estimated)
+    march(HGUN, '19:40', '19:56', [[2450, 3790], [2580, 3700], [2700, 2600], [2720, 2280], [2400, 2170], [2250, 2140], HGUN_AT], 345, 'engaged', { formation: 'battery', confidence: ESTIMATED, note: 'Guard horse guns in the interval between the 1/3e and the 4e Grenadiers fire case into Halkett and the Brunswickers (battery and position estimated)' });
   }
 
   function pathLen(p: Vec[]): number {
     let d = 0;
     for (let i = 1; i < p.length; i++) d += Math.hypot(p[i]![0] - p[i - 1]![0], p[i]![1] - p[i - 1]![1]);
     return d;
-  }
-  function clock(m: number): string {
-    const h = 11 + Math.floor(m / 60);
-    const mm = Math.round(m - (h - 11) * 60);
-    return `${String(h).padStart(2, '0')}:${String(mm).padStart(2, '0')}`;
   }
 
   // ---------------------------------------------------------------- the repulse (19:52-20:06)
@@ -282,7 +291,7 @@ export function phase5(w: Waterloo): void {
   function plancenoit(): void {
     // Pirch's 5th Brigade (Tippelskirch) arrives from Maransart; the 6th follows too late to fight
     const enterE = (id: string, t: string, y: number, formation: Formation) =>
-      b.kf(id, t, { pos: [6600, y], facing: 270, formation, state: 'marching', confidence: ESTIMATED, src: sh });
+      b.kf(id, t, { pos: [W, y], facing: 270, formation, state: 'marching', confidence: ESTIMATED, src: sh });
     enterE(PII_5, '19:24', 3950, 'column');
     b.march(PII_5, '19:24', '20:00', [[4760, 3950]], { facing: 270, state: 'holding', src: sh, confidence: ESTIMATED, note: "Pirch's 5th Brigade (Tippelskirch) comes up from Maransart in support of Bülow's attack (route and time estimated)" }, { src: sh });
     enterE(PII_5A, '19:30', 3950, 'battery');
@@ -316,6 +325,8 @@ export function phase5(w: Waterloo): void {
     b.march(P16, '20:24', '20:34', [[3800, 3700], [3660, 3700]], { facing: 260, state: 'holding', men: 3250, confidence: ESTIMATED, src: sh, note: 'Plancenoit is in Prussian hands' }, { src: sh });
     b.march(P14, '20:24', '20:34', [[3990, 3880]], { facing: 270, state: 'holding', men: 5000, confidence: ESTIMATED, src: sh }, { src: sh });
     b.march(PII_5, '20:24', '20:40', [[4150, 3700]], { facing: 270, state: 'holding', men: 4300, confidence: ESTIMATED, src: sh }, { src: sh });
+    // the breakout: Tippelskirch's brigade goes on west out of the village towards Rossomme and the chaussée
+    b.march(PII_5, '20:46', '21:08', [[3950, 3560], [3450, 3560], [3250, 3640]], { facing: 250, state: 'engaged', men: 4250, confidence: ESTIMATED, src: sh, note: "Pirch's 5th Brigade pushes on west out of Plancenoit towards Rossomme and the chaussée, into the flank of the retreat (route and halt estimated)" }, { state: 'engaged', src: sh });
   }
 
   // ---------------------------------------------------------------- the French collapse
@@ -358,7 +369,7 @@ export function phase5(w: Waterloo): void {
     const foes = [...flat].filter(([, e]) => e.node.side !== 'fr' && !e.node.children?.length).map(([id]) => id);
     for (let m = M0; m <= END; m++) {
       const snaps = ts.at(m);
-      foeBoxes.push(foes.map((id) => [id, figBox(id, m, snaps)] as [string, Box | undefined]).filter((x): x is [string, Box] => !!x[1] && x[1][1] < 5600));
+      foeBoxes.push(foes.map((id) => [id, figBox(id, m, snaps)] as [string, Box | undefined]).filter((x): x is [string, Box] => !!x[1]));
     }
     /** minutes in which a box meets an Allied or Prussian figure box */
     const foeHit = (bx: Box, m: number, g = 2): string => {
@@ -367,14 +378,21 @@ export function phase5(w: Waterloo): void {
       return '';
     };
     for (const id of fr) if (!b.has(id)) b.detach(id, '19:30');
-    /** keep going south off the map at the same pace until the end of the battle: movers never park in each other's way */
-    const runOn = (pts: Vec[], t0: number, v: number): { pts: Vec[]; t1: number } => {
-      const len = pathLen(pts);
-      const spare = END - 1 - (t0 + 1) - len / v;
-      if (spare < 1) return { pts, t1: END }; // a long way round: they simply go faster and are still on it at the end
-      const last = pts[pts.length - 1]!;
-      return { pts: [...pts.slice(0, -1), [last[0], last[1] + spare * v]], t1: END };
+    /** the chaussée's line (x at a given y) south of La Belle Alliance, read off the baked road (features.geojson) */
+    const ROAD: Vec[] = [[2400, 2580], [2850, 2610], [3400, 2650], [3800, 2645], [4200, 2615], [4450, 2615], [4560, 2645], [4700, 2700], [4800, 2760], [4910, 2825], [5000, 2880]];
+    const roadX = (y: number): number => {
+      if (y <= ROAD[0]![0]) return ROAD[0]![1];
+      for (let i = 1; i < ROAD.length; i++) if (y <= ROAD[i]![0]) {
+        const [y0, x0] = ROAD[i - 1]!;
+        const [y1, x1] = ROAD[i]!;
+        return x0 + ((x1 - x0) * (y - y0)) / (y1 - y0);
+      }
+      return ROAD[ROAD.length - 1]![1];
     };
+    /** where the fugitives stop: in a heap on the map's south edge (the routed scatter reaches 0.25 x 120 m ahead) */
+    const EDGE_Y = H - 40;
+    /** arrival at pace v, or at the end of the battle if the way is too long for that */
+    const arrive = (pts: Vec[], t0: number, v: number): number => Math.min(END, t0 + 2 + Math.ceil(pathLen(pts) / v));
 
     // ---- surrenders and captured guns
     /** time, share of the men still with the unit who are taken (the rest are killed or wounded, or get away) */
@@ -387,6 +405,7 @@ export function phase5(w: Waterloo): void {
       'fr-vi-19div-2bde': ['20:32', 0.85, "Caught between Bülow and the British advance; Lobau himself is taken (numbers estimated)"],
       'fr-vi-20div-1bde': ['20:32', 0.85, 'Caught between Bülow and the British advance and taken (numbers estimated)'],
     };
+    /** the Guard foot batteries of the reserve, by the chaussée north of Rossomme */
     const GUARD_PARK = ['fr-guard-gren-art1', 'fr-guard-gren-art2', 'fr-guard-chass-art1', 'fr-guard-chass-art2', 'fr-guard-yg-art1', 'fr-guard-yg-art2', 'fr-guard-art-12pdr4'];
     // The gunners cut their traces or simply run, and the guns are found where they stood (not drawn: only crews
     // are figures); the crews join the flight.
@@ -406,83 +425,84 @@ export function phase5(w: Waterloo): void {
     const guns = [...gunTaken.keys()];
     for (const id of guns) {
       const m = gunTaken.get(id)!;
-      hold(id, clock(m - 2), { state: b.last(id, '20:00')!.state });
+      hold(id, b.isoAt(m - 2), { state: b.last(id, '20:00')!.state });
       b.kfAt(id, m, { state: 'surrendered', men: Math.round(b.last(id, '20:00')!.men * 0.7), confidence: ESTIMATED, src: sib, note: 'Guns of the grand battery overrun where they stand; the gunners who stayed are prisoners (time and numbers estimated)' });
     }
     for (const [id, [t, share, note]] of Object.entries(SURRENDER)) {
-      hold(id, clock(T(t) - 2));
+      hold(id, b.isoAt(T(t) - 2));
       b.kf(id, t, { state: 'surrendered', men: Math.round(b.last(id, t)!.men * share), confidence: ESTIMATED, src: sib, note });
     }
 
     const plans: Plan[] = [];
-    // ---- fixed plans: the Old Guard squares, the Guard battalions from Plancenoit, the Guard foot batteries
-    /** an Old Guard battalion forms square (after a march to `at`, or where it stands), holds, then goes back in square */
-    const sq = (id: string, tMove: string, at: Vec | undefined, tForm: string, tGo: string) => {
-      const p = pos0(id, '19:30');
-      const here = at ?? p;
-      if (at) {
-        b.march(id, tMove, tForm, [at], { facing: 0, state: 'holding', formation: 'square', confidence: REC, src: sib }, { formation: 'column', src: sib });
-        plans.push({ id, t0: T(tMove), pts: [p, at], t1: T(tForm), routed: false, hx: 45, hy: 45 });
-      } else {
-        hold(id, tMove);
-        set(id, tForm, 'holding', { formation: 'square', facing: 0, confidence: REC, src: sib });
-        plans.push({ id, t0: T(tMove), pts: [p, p], t1: T(tForm), routed: false, hx: 45, hy: 45 });
-      }
-      const m0 = T(tGo);
-      const r = runOn([here, [here[0], 5450]], m0, 70);
-      b.march(id, tGo, '21:30', r.pts.slice(1), { facing: 180, state: 'marching', formation: 'square', confidence: ESTIMATED, src: sib }, { state: 'marching', formation: 'square', src: sib });
-      plans.push({ id, t0: m0, pts: r.pts, t1: r.t1, routed: false, hx: 45, hy: 45 });
+    /** where the formed French stand for a while, as blocks the fugitives go round */
+    const finals: Vec[] = [];
+    // ---- fixed plans: the Old Guard squares and the Guard battalions from Plancenoit
+    /**
+     * An Old Guard battalion marches to `at` (beside the chaussée), forms square there and holds; then, if `back` is
+     * given, falls back in square at the pace of a square (70 m/min) to stand again further south.
+     */
+    const sq = (id: string, tMove: string, at: Vec, tForm: string, note: string, back?: { t: string; via: Vec[]; to: Vec; note: string }, via: Vec[] = []) => {
+      const p = pos0(id, tMove);
+      b.march(id, tMove, tForm, [...via, at], { facing: 0, state: 'holding', formation: 'square', confidence: ESTIMATED, src: sib, note }, { formation: 'column', src: sib });
+      plans.push({ id, t0: T(tMove), pts: [p, ...via, at], t1: T(tForm), routed: false, hx: 45, hy: 45 });
+      finals.push(at);
+      if (!back) return;
+      const pts = [at, ...back.via, back.to];
+      const t1 = arrive(pts, T(back.t), 70);
+      b.march(id, back.t, b.isoAt(t1), pts.slice(1), { facing: 0, state: 'holding', formation: 'square', confidence: ESTIMATED, src: sib, note: back.note }, { state: 'marching', formation: 'square', src: sib });
+      plans.push({ id, t0: T(back.t), pts, t1, routed: false, hx: 45, hy: 45 });
+      finals.push(back.to);
     };
-    // the six battalions in reserve form square where they stand, astride the chaussée between La Belle Alliance and
-    // Rossomme (the sources put squares at both; one block here, which keeps the fugitives' road open either side)
-    sq('fr-guard-gren-2-2', '20:08', undefined, '20:11', '20:36');
-    sq('fr-guard-chass-2-2', '20:08', undefined, '20:11', '20:36');
-    sq('fr-guard-gren-1-1', '20:08', undefined, '20:11', '20:36');
-    sq('fr-guard-gren-1-2', '20:08', undefined, '20:11', '20:36');
-    sq('fr-guard-chass-1-1', '20:08', undefined, '20:11', '20:36');
-    sq('fr-guard-chass-1-2', '20:08', undefined, '20:11', '20:36');
-    b.event('20:15', "Napoleon has the battalions of the Old Guard still in hand formed in squares on the chaussée between La Belle Alliance and Rossomme to cover the retreat; he takes shelter for a time in a square of the 1er Grenadiers.", ['fr-guard-gren-1-1', 'fr-guard-gren-1-2', 'fr-guard-chass-1-1', 'fr-guard-chass-1-2', 'fr-guard-gren-2-2', 'fr-guard-chass-2-2'], 'documented', sib);
-    // the two Old Guard battalions leave Plancenoit in column and in order
-    for (const [id, y, xLane] of [['fr-guard-gren-2-1', 3700, 3150], ['fr-guard-chass-2-1', 3800, 3150]] as [string, number, number][]) {
+    // Napoleon forms the battalions still in hand in squares to cover the retreat: two by La Belle Alliance, one each
+    // side of the chaussée, which fall back on Rossomme as Adam and Vivian come on; the 1er Grenadiers by Rossomme,
+    // west of the farm; the 1er Chasseurs east of the road. None stands on the road: the fugitives stream down it
+    // between the squares. (Positions estimated; Siborne has the squares at La Belle Alliance and at Rossomme.)
+    sq('fr-guard-gren-2-2', '20:06', [2150, 3400], '20:12', 'In square west of the chaussée south of La Belle Alliance (position estimated)',
+      { t: '20:24', via: [], to: [2150, 3800], note: 'Falls back in square towards Rossomme as the British come on (position estimated)' }, [[2490, 3560]]);
+    sq('fr-guard-chass-2-2', '20:06', [2900, 3450], '20:12', 'In square east of the chaussée south of La Belle Alliance (position estimated)',
+      { t: '20:30', via: [], to: [3000, 3850], note: 'Falls back in square towards Rossomme (position estimated)' });
+    sq('fr-guard-gren-1-1', '20:08', [2380, 4250], '20:12', 'The 1/1er Grenadiers form square by Rossomme, west of the chaussée; Napoleon shelters in one of the squares of the 1er Grenadiers (position estimated)');
+    b.march('fr-guard-gren-1-2', '20:08', '20:14', [[2480, 4300], [2400, 4450]], { facing: 0, state: 'holding', formation: 'square', confidence: ESTIMATED, src: sib, note: 'The 2/1er Grenadiers form square south of Rossomme, west of the chaussée (position estimated)' }, { formation: 'column', src: sib });
+    plans.push({ id: 'fr-guard-gren-1-2', t0: T('20:08'), pts: [pos0('fr-guard-gren-1-2', '20:08'), [2480, 4300], [2400, 4450]], t1: T('20:14'), routed: false, hx: 45, hy: 45 });
+    finals.push([2400, 4450]);
+    sq('fr-guard-chass-1-1', '20:08', [3000, 4650], '20:17', 'The 1/1er Chasseurs in square east of the chaussée south of Rossomme (position estimated)');
+    sq('fr-guard-chass-1-2', '20:09', [3060, 4200], '20:14', 'The 2/1er Chasseurs in square east of the chaussée by Rossomme (position estimated)');
+    b.event('20:15', "Napoleon has the battalions of the Old Guard still in hand formed in squares to cover the retreat, by La Belle Alliance and by Rossomme on either side of the chaussée; he takes shelter for a time in a square of the 1er Grenadiers by Rossomme.", ['fr-guard-gren-1-1', 'fr-guard-gren-1-2', 'fr-guard-chass-1-1', 'fr-guard-chass-1-2', 'fr-guard-gren-2-2', 'fr-guard-chass-2-2'], 'documented', sib);
+    // the two Old Guard battalions leave Plancenoit in column and in order, and halt east of the chaussée near the map's edge
+    for (const [id, y, xLane, end] of [['fr-guard-gren-2-1', 3700, 3150, [3250, 4820]], ['fr-guard-chass-2-1', 3800, 3250, [3390, 4760]]] as [string, number, number, Vec][]) {
       const p = pos0(id, '20:21');
-      const r = runOn([p, ...(id === 'fr-guard-chass-2-1' ? [[3900, 3790] as Vec] : []), [3350, id === 'fr-guard-chass-2-1' ? 3790 : y], [xLane, y + 300], [xLane, 5450]], T('20:22'), 80);
-      const pts = r.pts.slice(1);
-      const t1 = r.t1;
-      b.march(id, '20:22', clock(t1), pts, { facing: 180, state: 'marching', confidence: ESTIMATED, src: sh, note: 'The Old Guard battalions leave the village in column and in order' }, { formation: 'column', state: 'marching', src: sh });
-      plans.push({ id, t0: T('20:22'), pts: [p, ...pts], t1, routed: false, hx: 45, hy: 45 });
+      const pts: Vec[] = [p, ...(id === 'fr-guard-chass-2-1' ? [[3900, 3790] as Vec] : []), [3350, id === 'fr-guard-chass-2-1' ? 3790 : y], [xLane, y + 300], end];
+      const t1 = arrive(pts, T('20:22'), 80);
+      b.march(id, '20:22', b.isoAt(t1), pts.slice(1), { facing: 0, state: 'holding', confidence: ESTIMATED, src: sh, note: 'The Old Guard battalions leave the village in column and in order, and halt to cover the retreat (route and halt estimated)' }, { formation: 'column', state: 'marching', src: sh });
+      plans.push({ id, t0: T('20:22'), pts, t1, routed: false, hx: 45, hy: 45 });
+      finals.push(end);
     }
-    // the Guard foot batteries limber up and go back down the chaussée
-    GUARD_PARK.forEach((id) => {
-      const p = pos0(id, '19:30');
-      const lane = GUARD_PARK.filter((q) => Math.abs(pos0(q, '19:30')[0] - p[0]) < 50).sort((q, r) => pos0(r, '19:30')[1] - pos0(q, '19:30')[1]);
-      const rank = lane.indexOf(id);
-      const m0 = T('20:05') + Math.round(rank * 2.5);
-      const r = runOn([p, [p[0], 5450]], m0, 90);
-      const end = r.pts[1]!;
-      const t1 = r.t1;
-      b.march(id, clock(m0), clock(t1), [end], { facing: 270, state: 'marching', confidence: ESTIMATED, src: sib, note: rank === 0 ? 'The Guard foot batteries of the reserve limber up and go back down the chaussée (estimated)' : undefined }, { src: sib });
-      plans.push({ id, t0: m0, pts: [p, end], t1, routed: false, hx: 25, hy: 90 });
-    });
 
     // ---- the routing units
-    const fixed = new Set([...plans.map((p) => p.id), ...guns, ...Object.keys(SURRENDER), YG2, 'fr-guard-gren-2-1', 'fr-guard-chass-2-1']);
+    const fixed = new Set([...plans.map((p) => p.id), ...guns, ...Object.keys(SURRENDER), YG2]);
     const routers = fr.filter((id) => !fixed.has(id));
     const EARLY: Record<string, string> = {
       [G31]: '19:59', [G4]: '19:59', [C31]: '20:00', [C32]: '20:01', [C41]: '20:04', [C42]: '20:05',
       'fr-i-4div-2bde': '19:53', [YG1]: '20:24', [G32]: '20:20',
       // the cavalry in the centre goes as soon as the Guard is seen to break
-      ...Object.fromEntries(['fr-guard-lcav-chass', 'fr-guard-lcav-lanc', 'fr-guard-hcav-gren', 'fr-guard-hcav-drag', 'fr-iiicav-11div-1bde', 'fr-iiicav-11div-2bde', 'fr-iiicav-12div-1bde', 'fr-iiicav-12div-2bde', 'fr-ivcav-13div-1bde', 'fr-ivcav-13div-2bde'].map((id) => [id, '20:03'])),
-      'fr-ii-5div-2bde': '20:04', 'fr-ii-9div-1bde-92-1': '20:03', 'fr-5cavdiv-art': '20:12',
+      ...Object.fromEntries(['fr-guard-lcav-chass', 'fr-guard-lcav-lanc', 'fr-guard-hcav-gren', 'fr-guard-hcav-drag', 'fr-iiicav-11div-1bde', 'fr-iiicav-11div-2bde', 'fr-iiicav-12div-1bde', 'fr-iiicav-12div-2bde', 'fr-ivcav-13div-1bde', 'fr-ivcav-13div-2bde', 'fr-ivcav-14div-1bde', 'fr-ivcav-14div-2bde'].map((id) => [id, '20:03'])),
+      'fr-ii-5div-2bde': '20:04', 'fr-ii-9div-1bde-92-1': '20:03',
+      // the horse guns in the interval go with their battalions
+      [HGUN]: '20:00',
+      // the reserve batteries limber up and try to get away as soon as the Guard is seen to break
+      ...Object.fromEntries(GUARD_PARK.map((id) => [id, '20:02'])),
     };
     /** first legs of the broken Guard: back down the slope the way they came, away from their pursuers */
     const LEAD: Record<string, Vec[]> = {
-      [G31]: [[2250, 2180]], [G4]: [[2120, 2240]], [C31]: [[1700, 2200], [1900, 2420]], [C32]: [[1610, 2190], [1820, 2440], [1990, 2850]],
+      [G31]: [[2250, 2180], [2200, 2280], [2200, 2440], [2300, 2560], [2320, 2760], [2400, 2880], [2400, 3160]],
+      [G4]: [[2120, 2240], [2200, 2320], [2200, 2560], [2320, 2680], [2320, 2800], [2400, 2880], [2400, 3160]], [C31]: [[1700, 2200], [1900, 2420]], [C32]: [[1610, 2190], [1820, 2440], [1990, 2850]],
       [C41]: [[1700, 2230], [1960, 2480], [2050, 2900]], [C42]: [[1640, 2290], [1870, 2520], [1980, 2950]],
       'fr-guard-lcav-lanc': [[1900, 2700]], 'fr-guard-hcav-gren': [[1780, 2700]],
       'fr-iiicav-11div-2bde': [[1750, 2450], [1900, 2800]], 'fr-iiicav-12div-2bde': [[1950, 2800]], 'fr-ii-5div-2bde': [[2050, 2900]],
       // Donzelot's men by La Haye Sainte go back down the chaussée's side, between the abandoned guns
       'fr-i-2div-1bde': [[2470, 2100], [2490, 2600]],
       [YG1]: [[3350, 3550]],
+      [HGUN]: [[2200, 2300], [2300, 2700], [2350, 3000]],
     };
     const earliest = (id: string): number => {
       if (EARLY[id]) return T(EARLY[id]);
@@ -543,14 +563,16 @@ export function phase5(w: Waterloo): void {
       statics.push({ box: arty ? [p[0] - 25, p[1] - 25, p[0] + 25, p[1] + 25] : [p[0] - 45, p[1] - 45, p[0] + 45, p[1] + 45], from: 0 });
     }
     for (const id of routers) ownBox.set(id, figBox(id, earliest(id), ts.at(earliest(id)))!);
-    const pending = new Map(routers.map((id) => [id, { p: pos0(id, clock(earliest(id))), e: earliest(id) }]));
+    const pending = new Map(routers.map((id) => [id, { p: pos0(id, b.isoAt(earliest(id))), e: earliest(id) }]));
     const order = [...routers].sort((a, c) => earliest(a) - earliest(c) || pos0(c, '20:00')[1] - pos0(a, '20:00')[1]);
     // ---- flight routes: A* on a 40 m grid, south and sideways only, clear of buildings (by a router's spread),
     // the captured guns and the Prussian side; then a start time that keeps every pair of flights apart
     const GS = 40;
     const GY0 = 1400;
-    const NX = Math.ceil(6600 / GS) + 1;
-    const NY = Math.ceil((5600 - GY0) / GS) + 1;
+    const NX = Math.ceil(W / GS) + 1;
+    const NY = Math.floor((H - GY0) / GS) + 1;
+    /** a flight is home once it reaches this row; it then goes straight on to EDGE_Y and stops */
+    const GOAL_Y = H - 80;
     const blocked = new Uint8Array(NX * NY);
     const hard = new Uint8Array(NX * NY);
     const used = new Float32Array(NX * NY);
@@ -561,19 +583,25 @@ export function phase5(w: Waterloo): void {
     };
     for (const [x0, y0, x1, y1] of BANDS) mark(blocked, x0 - 130, y0 - 100, x1 + 130, y1 + 100, 1);
     for (const st of statics) mark(hard, st.box[0] - 45, st.box[1] - 35, st.box[2] + 45, st.box[3] + 35, 1);
-    mark(blocked, 4620, 2300, 6600, 5600, 1); // the Prussian side
-    mark(blocked, 4300, 3300, 6600, 5600, 1); // and Plancenoit's east side, where Bülow and Pirch come in
-    // the Old Guard squares standing on the chaussée: a flight passes them by more than its own scatter
-    for (const q of plans) if (q.pts.length === 2 && q.pts[0]![0] === q.pts[1]![0] && q.pts[0]![1] === q.pts[1]![1]) {
-      const [x, y] = q.pts[0]!;
-      mark(blocked, x - 185, y - 170, x + 185, y + 170, 1);
+    mark(blocked, 4620, 2300, W, H, 1); // the Prussian side
+    mark(blocked, 4300, 3300, W, H, 1); // and Plancenoit's east side, where Bülow and Pirch come in
+    // where the formed Guard stands at the end: a flight passes it by more than its own scatter
+    for (const [x, y] of finals) mark(blocked, x - 180, y - 165, x + 180, y + 165, 1);
+    // the flight keeps to the chaussée: ground more than 200 m off the road costs more the further off it is
+    const road = new Float32Array(NX * NY);
+    // (from La Belle Alliance on: on the slope below the crest they come back the way they can)
+    for (let cy = 0; cy < NY; cy++) {
+      const y = cy * GS + GY0;
+      const k = Math.min(1, Math.max(0, (y - 2900) / 400));
+      for (let cx = 0; cx < NX; cx++) road[cy * NX + cx] = (k * Math.max(0, Math.abs(cx * GS - roadX(y)) - 200)) / 150;
     }
-    // the Old Guard squares, the Guard batteries and the Plancenoit columns keep the chaussée: a flight goes wide of them
+    // and gives the taken guns and the prisoners a wide berth where it can (a fugitive's scatter is wider than the hard margin)
+    for (const st of statics) mark(road, st.box[0] - 130, st.box[1] - 130, st.box[2] + 130, st.box[3] + 130, 3, true);
+    // the Old Guard squares and the Plancenoit columns on the move: a flight goes wide of them
     for (const q of plans) for (let i = 0; i < q.pts.length; i++) {
       const a = q.pts[Math.max(0, i - 1)]!;
       const c = q.pts[i]!;
-      if (Math.min(a[1], c[1]) > 5450) continue;
-      mark(used, Math.min(a[0], c[0]) - 150, Math.min(a[1], c[1]) - 120, Math.max(a[0], c[0]) + 150, Math.min(5450, Math.max(a[1], c[1])) + 120, 4, true);
+      mark(used, Math.min(a[0], c[0]) - 150, Math.min(a[1], c[1]) - 120, Math.max(a[0], c[0]) + 150, Math.max(a[1], c[1]) + 120, 0.5, true);
     }
     const pend = new Uint8Array(NX * NY);
     const foeMask = new Uint8Array(NX * NY);
@@ -585,12 +613,12 @@ export function phase5(w: Waterloo): void {
       const free = (c: number) => (!blocked[c] || near(c, 210)) && (!hard[c] || near(c, 100)) && (!avoidPending || !pend[c] || near(c, 100)) && (!avoidFoes || !foeMask[c] || near(c, 60));
       const dist = new Map<number, number>([[s0, 0]]);
       const prev = new Map<number, number>();
-      const open: [number, number][] = [[5440 - gy(s0), s0]];
+      const open: [number, number][] = [[GOAL_Y - gy(s0), s0]];
       while (open.length) {
         let bi = 0;
         for (let i = 1; i < open.length; i++) if (open[i]![0] < open[bi]![0]) bi = i;
         const [, c] = open.splice(bi, 1)[0]!;
-        if (gy(c) >= 5440) {
+        if (gy(c) >= GOAL_Y) {
           const out: Vec[] = [];
           for (let k: number | undefined = c; k !== undefined; k = prev.get(k)) out.unshift([gx(k), gy(k)]);
           return out;
@@ -603,11 +631,11 @@ export function phase5(w: Waterloo): void {
           if (nx < 0 || nx >= NX || ny < 0 || ny >= NY) continue;
           const n = ny * NX + nx;
           if (!free(n)) continue;
-          const nd = dist.get(c)! + Math.hypot(dx, dy) * GS * (1 + used[n]!) + (dy === 0 ? GS : dy < 0 ? 4 * GS : 0);
+          const nd = dist.get(c)! + Math.hypot(dx, dy) * GS * (1 + used[n]! + road[n]!) + (dy === 0 ? GS : dy < 0 ? 4 * GS : 0);
           if (nd < (dist.get(n) ?? Infinity)) {
             dist.set(n, nd);
             prev.set(n, c);
-            open.push([nd + (5440 - gy(n)), n]);
+            open.push([nd + Math.max(0, GOAL_Y - gy(n)), n]);
           }
         }
       }
@@ -631,17 +659,18 @@ export function phase5(w: Waterloo): void {
       // standing where it was until it goes: not overrun, and not run over by a flight already placed
       for (let m = earliest(plan.id); m < plan.t0; m++) {
         const fh = foeHit(own, m, 2);
-        if (fh) return `overrun by ${fh} @${clock(m)}`;
-        for (const q of [...plans, ...out]) if (m >= q.t0 - 1 && hit(own, boxAt(q, Math.min(m, q.t1)))) return `stood on by ${q.id} @${clock(m)}`;
+        if (fh) return `overrun by ${fh} @${b.isoAt(m)}`;
+        for (const q of [...plans, ...out]) if (m >= q.t0 - 1 && hit(own, boxAt(q, Math.min(m, q.t1)))) return `stood on by ${q.id} @${b.isoAt(m)}`;
       }
       // on the way: clear of the Old Guard and the Guard batteries, of those not yet gone, and of the enemy (a cavalry
       // flight keeps a horse's length more, for the clearance rule); fugitives of two flights may mingle
-      for (let m = plan.t0; m <= plan.t1 + 3; m++) {
+      for (let m = plan.t0; m <= END; m++) {
         const bx = boxAt(plan, m);
-        for (const q of [...plans, ...out]) if (!(q.routed && m >= q.t0) && hit(bx, boxAt(q, Math.min(m, q.t1)))) return `plan ${q.id} @${clock(m)}`;
-        for (const [pid, v] of pending) if (m < v.e && hit(bx, ownBox.get(pid)!)) return `pending ${pid} @${clock(m)}`;
+        for (const q of [...plans, ...out]) if (!(q.routed && m >= q.t0) && hit(bx, boxAt(q, Math.min(m, q.t1)))) return `plan ${q.id} @${b.isoAt(m)}`;
+        for (const [pid, v] of pending) if (m < v.e && hit(bx, ownBox.get(pid)!)) return `pending ${pid} @${b.isoAt(m)}`;
+        if (m > plan.t0 + 2) for (const st of statics) if (hit(bx, st.box, 0)) return `static @${b.isoAt(m)}`;
         const fh = foeHit(bx, m, b.node(plan.id).arm === 'cavalry' ? 14 : 2);
-        if (fh) return `foe ${fh} @${clock(m)}`;
+        if (fh) return `foe ${fh} @${b.isoAt(m)}`;
       }
       return '';
     };
@@ -650,13 +679,17 @@ export function phase5(w: Waterloo): void {
       pend.fill(0);
       foeMask.fill(0);
       for (let m = earliest(id); m <= Math.min(END, earliest(id) + 25); m += 5) for (const [, f] of foeBoxes[m - M0]!) mark(foeMask, f[0] - 70, f[1] - 70, f[2] + 70, f[3] + 70, 1);
-      for (const [pid] of pending) {
+      const p = pos0(id, b.isoAt(earliest(id)));
+      // those not yet gone, if they will still be there when this flight comes by
+      for (const [pid, v] of pending) {
         const o = ownBox.get(pid)!;
+        if (v.e < earliest(id) + Math.hypot((o[0] + o[2]) / 2 - p[0], (o[1] + o[3]) / 2 - p[1]) / (b.node(id).arm === "cavalry" ? 180 : SPEED) + 1) continue;
         mark(pend, o[0] - 30, o[1] - 30, o[2] + 30, o[3] + 30, 1);
       }
-      const p = pos0(id, clock(earliest(id)));
       const e = earliest(id);
       let chosen: Plan | undefined;
+      let firstWhy = '';
+      const usedBefore = used.slice();
       for (let attempt = 0; attempt < 6 && !chosen; attempt++) {
         const lead = LEAD[id] ?? [];
         const from = lead.length ? lead[lead.length - 1]! : p;
@@ -664,30 +697,38 @@ export function phase5(w: Waterloo): void {
         if (!route) break;
         const pts = simplify([p, ...lead, ...route.slice(1)]);
         const last = pts[pts.length - 1]!;
-        pts[pts.length - 1] = [last[0], 5450];
+        pts[pts.length - 1] = [last[0], EDGE_Y];
         const v = b.node(id).arm === 'cavalry' ? 180 : SPEED;
-        const delays = [...Array.from({ length: 31 }, (_, i) => i), ...(EARLY[id] ? [] : Array.from({ length: 12 }, (_, i) => -1 - i))];
+        const delays = [...Array.from({ length: 46 }, (_, i) => i), ...(EARLY[id] ? [] : Array.from({ length: 12 }, (_, i) => -1 - i))];
         for (const d of delays) {
           if (chosen) break;
           const t0 = e + d;
-          const r = runOn(pts, t0, v);
-          const plan: Plan = { id, t0, pts: r.pts, t1: r.t1, routed: true, hx: 0, hy: 0 };
-          if (!conflict(plan)) chosen = plan;
+          const plan: Plan = { id, t0, pts, t1: arrive(pts, t0, v), routed: true, hx: 0, hy: 0 };
+          const why = conflict(plan);
+          if (!why) chosen = plan;
+          else if (d === 0) firstWhy ||= why;
         }
         // crowded: make the cells near the other flights dearer and look for another way
         for (const q of out) for (const pt of q.pts) mark(used, pt[0] - 150, pt[1] - 150, pt[0] + 150, pt[1] + 150, 0.2, true);
       }
       // every flight must be clean by the scheduler's own measure; the sanity check then has the last word
-      if (!chosen) throw new Error(`frenchCollapse: no clean flight for ${id}`);
-      for (let i = 1; i < chosen.pts.length; i++) mark(used, Math.min(chosen.pts[i - 1]![0], chosen.pts[i]![0]) - 120, Math.min(chosen.pts[i - 1]![1], chosen.pts[i]![1]), Math.max(chosen.pts[i - 1]![0], chosen.pts[i]![0]) + 120, Math.max(chosen.pts[i - 1]![1], chosen.pts[i]![1]), 0.3, true);
+      used.set(usedBefore);
+      if (!chosen) throw new Error(`frenchCollapse: no clean flight for ${id} (on time: ${firstWhy})`);
+      for (let i = 1; i < chosen.pts.length; i++) mark(used, Math.min(chosen.pts[i - 1]![0], chosen.pts[i]![0]) - 120, Math.min(chosen.pts[i - 1]![1], chosen.pts[i]![1]), Math.max(chosen.pts[i - 1]![0], chosen.pts[i]![0]) + 120, Math.max(chosen.pts[i - 1]![1], chosen.pts[i]![1]), 0.01, true);
       out.push(chosen);
       // keyframes
-      const men = b.last(id, clock(chosen.t0))!.men;
+      const men = b.last(id, b.isoAt(chosen.t0))!.men;
       const guard = id.startsWith('fr-guard');
-      hold(id, clock(chosen.t0 - 1), {});
+      hold(id, b.isoAt(chosen.t0 - 1), {});
       const arty = b.node(id).arm === 'artillery';
-      b.kfAt(id, chosen.t0, { state: 'routed', men: Math.round(men * (guard ? 0.88 : 0.95)), morale: 5, confidence: ESTIMATED, src: sib, note: guard ? '"La Garde recule!": the broken Guard goes back down the slope' : arty ? 'The gunners abandon their guns and join the flight; the guns are taken where they stand' : 'In flight (route and pace estimated)' });
-      b.march(id, clock(chosen.t0), clock(chosen.t1), chosen.pts.slice(1), { facing: 180, state: 'routed', men: Math.round(men * (guard ? 0.72 : 0.82)), confidence: ESTIMATED, src: sib }, { state: 'routed', src: sib });
+      // a square breaks up as it goes (G32 is the one still in square)
+      const formation: Formation | undefined = b.last(id, b.isoAt(chosen.t0))!.formation === 'square' ? 'column' : undefined;
+      const note = GUARD_PARK.includes(id) ? 'The Guard reserve batteries try to get away down the chaussée; the teams are caught in the press of the flight and the guns lost (estimated)'
+        : id === HGUN ? 'The horse gunners limber up and go back with the broken Guard (estimated)'
+        : guard ? '"La Garde recule!": the broken Guard goes back down the slope'
+        : arty ? 'The gunners abandon their guns and join the flight; the guns are taken where they stand' : 'In flight (route and pace estimated)';
+      b.kfAt(id, chosen.t0, { state: 'routed', formation, men: Math.round(men * (guard ? 0.88 : 0.95)), morale: 5, confidence: ESTIMATED, src: sib, note });
+      b.march(id, b.isoAt(chosen.t0), b.isoAt(chosen.t1), chosen.pts.slice(1), { facing: 180, state: 'routed', men: Math.round(men * (guard ? 0.72 : 0.82)), confidence: ESTIMATED, src: sib, note: chosen.t1 < END ? 'The fugitives pile up on the road to Genappe at the map\'s southern edge, still in flight (the rout goes on beyond the map)' : undefined }, { state: 'routed', src: sib });
     }
   }
 
@@ -708,7 +749,7 @@ export function phase5(w: Waterloo): void {
     march(DETMERS, '20:14', '20:30', [[2050, 2450]], 180, 'holding', { men: 2950, confidence: ESTIMATED }, { formation: 'column' });
     // Vandeleur and Vivian
     b.march(VANDELEUR, '20:06', '20:30', [[1870, 1330], [1870, 2250], [1750, 2650], [1800, 3250]], { facing: 180, state: 'holding', men: 1100, confidence: ESTIMATED, src: sib, note: "Vandeleur's light dragoons sweep down on Vivian's right (route estimated)" }, { state: 'engaged', src: sib });
-    b.march(VIVIAN, '20:11', '20:34', [[1870, 1330], [1870, 2250], [2150, 2700], [2200, 3550]], { facing: 180, state: 'holding', men: 1220, confidence: ESTIMATED, src: sib, note: "Vivian's hussars charge the French cavalry and the squares about La Belle Alliance, then halt beyond it (route estimated)" }, { state: 'engaged', src: sib });
+    b.march(VIVIAN, '20:11', '20:34', [[1870, 1330], [1870, 2250], [2150, 2700], [2200, 3550]], { facing: 180, state: 'holding', men: 1220, confidence: ESTIMATED, src: sib, note: "Vivian's hussars ride down past La Belle Alliance after the broken French; their charges on the last French cavalry and squares there are not drawn as melees (route and halt estimated)" }, { state: 'engaged', src: sib });
     // east of the chaussée: Picton's and Lambert's brigades, Best and Vincke go forward in columns
     form(KEMPT, '20:12', 'column', { pos: [2760, 1630], facing: 180, confidence: ESTIMATED });
     march(KEMPT, '20:14', '20:44', [[2720, 1700], [2720, 2650]], 180, 'holding', { men: 1600, confidence: ESTIMATED }, { formation: 'column' });
@@ -726,8 +767,9 @@ export function phase5(w: Waterloo): void {
     b.march(P15, '20:05', '20:40', [[4950, 1780], [4700, 1780], [4600, 2300]], { facing: 240, state: 'holding', men: 5450, confidence: ESTIMATED, src: sh }, { src: sh });
     b.kf(P13, '20:45', { state: 'holding', men: 5950, confidence: ESTIMATED, src: sh, note: 'The 13th Brigade stays in second line behind the guns' });
     // Gneisenau takes up the pursuit with the cavalry and what infantry can follow, down the Genappe road
-    b.march(SCHWERIN, '20:40', '21:20', [[4600, 3450], [3400, 3450], [3000, 3700], [3000, 5300]], { facing: 180, state: 'marching', confidence: ESTIMATED, src: sh, note: 'Gneisenau leads the pursuit by moonlight down the Genappe road (route estimated; beyond the map)' }, { state: 'marching', src: sh });
-    b.march(SYDOW, '20:48', '21:28', [[4600, 3450], [3400, 3450], [3000, 3700], [3000, 5050]], { facing: 180, state: 'marching', confidence: ESTIMATED, src: sh }, { state: 'marching', src: sh });
+    // round the south of Plancenoit and down the lane to the Maison du Roi, where it meets the chaussée beyond the map
+    b.march(SCHWERIN, '20:40', '21:22', [[4600, 3450], [4380, 4330], [3700, 4330], [3560, 4420]], { facing: 235, state: 'marching', confidence: ESTIMATED, src: sh, note: 'Gneisenau leads the pursuit by moonlight past Plancenoit towards the Maison du Roi and Genappe (route estimated; the pursuit goes on beyond the map)' }, { state: 'marching', src: sh });
+    b.march(SYDOW, '20:48', '21:28', [[4600, 3450], [4380, 4330], [3860, 4330]], { facing: 250, state: 'marching', confidence: ESTIMATED, src: sh }, { state: 'marching', src: sh });
     b.march(TRESKOW, '20:30', '21:00', [[3700, 3000], [3250, 3250]], { facing: 225, state: 'holding', confidence: ESTIMATED, src: sh }, { src: sh });
     b.march(LUTZOW, '20:40', '21:08', [[3900, 2900], [3500, 3200]], { facing: 225, state: 'holding', confidence: ESTIMATED, src: sh }, { src: sh });
   }
@@ -745,8 +787,8 @@ export function phase5(w: Waterloo): void {
     b.event('20:06', 'Wellington rides to the crest, waves his hat, and the whole Allied line goes forward. Vivian and Vandeleur sweep down into the valley ahead of the infantry.', [VIVIAN, VANDELEUR, A52, A71, KEMPT, PACK], 'documented', sib);
     b.event('20:15', "Bülow's corps, with Pirch's 5th Brigade, storms Plancenoit for the last time; the Old Guard battalions leave it in order and the Young Guard is broken.", [P16, P14, PII_5, YG1, YG2, 'fr-guard-gren-2-1', 'fr-guard-chass-2-1'], 'documented', sh);
     b.event('20:30', "Cambronne, with one of the last Guard battalions, is taken prisoner by Hew Halkett. The words \"La Garde meurt mais ne se rend pas\" are tradition: Cambronne denied saying them, and which square he was in is disputed.", [HEW_HALKETT, G32], 'documented', sib);
-    b.event('20:40', 'The Old Guard squares go back down the chaussée in order through the flood of fugitives. Lobau is taken; the French army is in rout towards Genappe.', ['fr-guard-gren-1-1', 'fr-guard-gren-1-2', 'fr-guard-chass-1-1', 'fr-guard-chass-1-2', 'fr-guard-gren-2-2', 'fr-guard-chass-2-2'], 'documented', sib);
-    b.event('21:15', 'Wellington and Blücher meet. Where is disputed: at or near La Belle Alliance in most British accounts, at the Maison du Roi on the Genappe road (off the map to the south) in others. Wellington leaves the pursuit to the Prussians; his army bivouacs on the field.', [VIVIAN, SCHWERIN], 'reconstructed', sh);
+    b.event('20:40', 'The Old Guard squares by La Belle Alliance fall back in order towards Rossomme, the flood of fugitives streaming down the chaussée between them. Lobau is taken; the French army is in rout towards Genappe.', ['fr-guard-gren-1-1', 'fr-guard-gren-1-2', 'fr-guard-chass-1-1', 'fr-guard-chass-1-2', 'fr-guard-gren-2-2', 'fr-guard-chass-2-2'], 'documented', sib);
+    b.event('21:15', 'Wellington and Blücher meet. Where is disputed: Wellington himself always said it was at Genappe, well beyond the map to the south (his account in Stanhope, Notes of Conversations with the Duke of Wellington); Prussian accounts and tradition put it at La Belle Alliance or at the Maison du Roi on the Genappe road. Wellington leaves the pursuit to the Prussians; his army bivouacs on the field.', [VIVIAN, SCHWERIN], 'reconstructed', sh);
     b.event('21:30', 'Gneisenau presses the pursuit through the night, past Genappe. The French have lost some 25,000 killed and wounded and 8,000 prisoners, and almost all their guns; the Allies some 17,000 and the Prussians some 7,000.', [SCHWERIN, SYDOW], 'documented', sh);
   }
 

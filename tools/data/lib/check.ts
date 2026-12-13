@@ -3,7 +3,7 @@ import { flattenOob } from '../../../src/data/validate';
 import { placeFigures, type Figure } from '../../../src/sim/figures';
 import { meleeKey, type Obstacles } from '../../../src/sim/overlap';
 import { TrackSource } from '../../../src/sim/track';
-import { clockText } from '../../../src/sim/time';
+import { clockText, toMinutes } from '../../../src/sim/time';
 import { MEN_PER_FIGURE } from './layout';
 
 /** Half a file: a box round a unit's figures, so one-rank lines still have an inside. */
@@ -55,12 +55,12 @@ export interface SanityOptions {
 }
 
 export interface SanityIssue {
-  kind: 'friendly-overlap' | 'enemy-overlap' | 'obstacle' | 'clearance';
+  kind: 'friendly-overlap' | 'enemy-overlap' | 'obstacle' | 'clearance' | 'out-of-bounds';
   a: string;
   b?: string;
   first: string;
   samples: number;
-  /** most figures involved in one sample */
+  /** most figures involved in one sample (out-of-bounds: most metres beyond the map's edge) */
   worst: number;
 }
 
@@ -79,6 +79,9 @@ export interface SanityIssue {
  * Clearance: a cavalry figure closer than CAVALRY_CLEARANCE to a figure of an enemy infantry leaf it is not in
  * melee with is an issue (`clearance`, a = the cavalry leaf, b = the infantry leaf): horsemen pressed against a
  * square's face read as contact the sources do not record.
+ * Out of bounds: a keyframe in [fromM, toM] whose position or a waypoint lies outside the map (`meta.extent`,
+ * [0, widthM] x [0, heightM]) is an issue (`out-of-bounds`, a = the unit, samples = points outside, worst = the
+ * most metres beyond the edge): units may stand on the edge to enter or leave, never beyond it.
  */
 export function sanityCheck(
   data: BattleData, obstacles: Obstacles, fromM: number, toM: number, stepM = 5, opts: SanityOptions = {},
@@ -96,6 +99,17 @@ export function sanityCheck(
       it.worst = Math.max(it.worst, count);
     } else issues.set(key, { kind, a, b, first: clockText(data.meta, m), samples: 1, worst: count });
   };
+  const { widthM, heightM } = data.meta.extent;
+  for (const [id, list] of Object.entries(data.tracks)) {
+    for (const k of list) {
+      const m = toMinutes(data.meta, k.t);
+      if (m < fromM || m > toM) continue;
+      for (const [x, y] of [k.pos, ...(k.waypoints ?? [])]) {
+        const out = Math.max(-x, x - widthM, -y, y - heightM);
+        if (out > 0) note('out-of-bounds', id, undefined, m, Math.ceil(out));
+      }
+    }
+  }
   const polys = [...obstacles.polys, ...obstacles.rects.map(([x0, y0, x1, y1]) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]] as [number, number][])];
   const polyBox = polys.map((p) => {
     const xs = p.map((q) => q[0]);

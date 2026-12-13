@@ -119,6 +119,25 @@ describe('TrackBuilder', () => {
     expect(b.last('a')!.state).toBe('melee');
   });
 
+  it('lose inserts a keyframe on the played path and carries the loss through every later keyframe', () => {
+    const b = new TrackBuilder(meta, oob);
+    b.kf('a', '11:00', { pos: [0, 0], facing: 0, formation: 'column', state: 'marching', men: 1000, src: SRC });
+    b.kf('a', '11:20', { pos: [200, 0], men: 900 });
+    b.kf('a', '11:40', { pos: [200, 200], men: 850, waypoints: [[200, 100]] });
+    const before = new TrackSource({ meta, oob, tracks: b.build().tracks, events: [] });
+    b.lose('a', '11:10', 100, { note: 'test loss', confidence: ESTIMATED, src: SRC });
+    const { tracks } = b.build();
+    expect(tracks.a!.map((k) => [k.t.slice(11), k.men])).toEqual([['11:00', 1000], ['11:10', 850], ['11:20', 800], ['11:40', 750]]);
+    expect(tracks.a![1]!.note).toBe('test loss');
+    expect(tracks.a![1]!.confidence).toBe(ESTIMATED);
+    const after = new TrackSource({ meta, oob, tracks, events: [] });
+    for (const m of [5, 10, 15, 30]) {
+      expect(after.at(m).get('a')!.pos[0]).toBeCloseTo(before.at(m).get('a')!.pos[0], 0);
+      expect(after.at(m).get('a')!.pos[1]).toBeCloseTo(before.at(m).get('a')!.pos[1], 0);
+    }
+    expect(() => b.lose('a', '11:30', 800, { src: SRC })).toThrow();
+  });
+
   it('never carries confidence over: kf defaults to reconstructed, hold to estimated', () => {
     const b = new TrackBuilder(meta, oob);
     b.kf('a', '11:00', { pos: [0, 0], facing: 0, formation: 'line', state: 'holding', confidence: 'documented', src: SRC });
@@ -210,6 +229,19 @@ describe('sanityCheck', () => {
     expect([...both.routedExempt]).toEqual(['a1|a2']);
     expect(run('holding', [0, -2000]).issues.some((i) => i.kind === 'friendly-overlap')).toBe(true);
     expect(run('routed', [0, 0]).issues.some((i) => i.kind === 'enemy-overlap')).toBe(true);
+  });
+
+  it('flags keyframe positions and waypoints outside the map extent, not those on its edge', () => {
+    const { widthM, heightM } = meta.extent;
+    const b = new TrackBuilder(meta, oob);
+    b.kf('a1', '11:00', { pos: [100, heightM], facing: 180, formation: 'column', state: 'routed', src: SRC });
+    b.kf('a1', '11:10', { pos: [100, heightM + 450], waypoints: [[100, heightM + 20]], src: SRC });
+    b.kf('a2', '11:00', { pos: [widthM, 100], facing: 90, formation: 'column', state: 'marching', src: SRC });
+    b.kf('b', '11:00', { pos: [-5, 1000], facing: 90, formation: 'column', state: 'marching', src: SRC });
+    const out = sanityCheck(b.data(), noObstacles, 0, 20, 1).filter((i) => i.kind === 'out-of-bounds');
+    expect(out.map((i) => [i.a, i.samples, i.worst])).toEqual([['a1', 2, 450], ['b', 1, 5]]);
+    // only keyframes inside the checked span count
+    expect(sanityCheck(b.data(), noObstacles, 5, 20, 1).filter((i) => i.kind === 'out-of-bounds').map((i) => i.a)).toEqual(['a1']);
   });
 
   const oob3: OobNode[] = [...oob, { id: 'c', name: 'C', side: 'al', nation: 'Britain', uniform: 'br-line', arm: 'infantry', men: 500, sourceRefs: SRC }];

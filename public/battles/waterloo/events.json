@@ -1254,7 +1254,7 @@
   },
   {
     "t": "1815-06-18T20:15",
-    "text": "Napoleon has the battalions of the Old Guard still in hand formed in squares on the chaussée between La Belle Alliance and Rossomme to cover the retreat; he takes shelter for a time in a square of the 1er Grenadiers.",
+    "text": "Napoleon has the battalions of the Old Guard still in hand formed in squares to cover the retreat, by La Belle Alliance and by Rossomme on either side of the chaussée; he takes shelter for a time in a square of the 1er Grenadiers by Rossomme.",
     "units": [
       "fr-guard-gren-1-1",
       "fr-guard-gren-1-2",
@@ -1300,7 +1300,7 @@
   },
   {
     "t": "1815-06-18T20:40",
-    "text": "The Old Guard squares go back down the chaussée in order through the flood of fugitives. Lobau is taken; the French army is in rout towards Genappe.",
+    "text": "The Old Guard squares by La Belle Alliance fall back in order towards Rossomme, the flood of fugitives streaming down the chaussée between them. Lobau is taken; the French army is in rout towards Genappe.",
     "units": [
       "fr-guard-gren-1-1",
       "fr-guard-gren-1-2",
@@ -1316,7 +1316,7 @@
   },
   {
     "t": "1815-06-18T21:15",
-    "text": "Wellington and Blücher meet. Where is disputed: at or near La Belle Alliance in most British accounts, at the Maison du Roi on the Genappe road (off the map to the south) in others. Wellington leaves the pursuit to the Prussians; his army bivouacs on the field.",
+    "text": "Wellington and Blücher meet. Where is disputed: Wellington himself always said it was at Genappe, well beyond the map to the south (his account in Stanhope, Notes of Conversations with the Duke of Wellington); Prussian accounts and tradition put it at La Belle Alliance or at the Maison du Roi on the Genappe road. Wellington leaves the pursuit to the Prussians; his army bivouacs on the field.",
     "units": [
       "br-cav-6bde",
       "pr-iv-cav-schwerin"

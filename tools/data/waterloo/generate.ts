@@ -22,6 +22,7 @@ import { phase2 } from './phase2';
 import { phase3 } from './phase3';
 import { phase4 } from './phase4';
 import { phase5 } from './phase5';
+import { allLosses } from './losses';
 
 /** Phase scripts in order, with the end of the time span each covers. */
 export const PHASES = [
@@ -35,6 +36,7 @@ export const PHASES = [
 export function generate(inp: Inputs = loadInputs()): { tracks: Tracks; events: BattleEvent[]; w: Waterloo } {
   const w = new Waterloo(inp);
   for (const p of PHASES) p.run(w);
+  allLosses(w);
   w.b.fillGaps();
   for (const p of PHASES) for (const id of p.rollUps) w.b.rollUp(id);
   return { ...w.b.build(), w };

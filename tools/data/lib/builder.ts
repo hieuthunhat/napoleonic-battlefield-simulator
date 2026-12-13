@@ -319,7 +319,8 @@ export class TrackBuilder {
     return this;
   }
 
-  private isoAt(m: number): string {
+  /** A battle-minute as an ISO local time (any TrackBuilder method accepts it as a `Time`). */
+  isoAt(m: number): string {
     const ms = parseLocalIso(this.meta.start) + Math.round(m * 60) * 1000;
     const d = new Date(ms);
     const p = (n: number) => String(n).padStart(2, '0');
@@ -329,6 +330,70 @@ export class TrackBuilder {
 
   private segmentOf(m: number): number {
     return this.meta.segments.findIndex((s) => m >= toMinutes(this.meta, s.start) && m <= toMinutes(this.meta, s.end));
+  }
+
+  /**
+   * The keyframe track.ts would play at minute g between entries a and b (b's remaining waypoints `wps`): the path
+   * split at the same arc length, facing/men/morale interpolated, a's state and formation, estimated. `after` is
+   * the waypoints still ahead of it, for b.
+   */
+  private between(a: Entry, b: Entry, wps: Vec[] | undefined, g: number): { kf: Keyframe; after: Vec[] } {
+    const f = (g - a.m) / (b.m - a.m);
+    const sp = splitPath(a.kf.pos as Vec, b.kf.pos as Vec, wps, f);
+    const fk = a.kf;
+    const kf: Keyframe = {
+      t: this.isoAt(g),
+      pos: sp.p,
+      facing: lerpDeg(fk.facing, b.kf.facing, f),
+      formation: fk.formation,
+      state: fk.state,
+      men: Math.round(fk.men + (b.kf.men - fk.men) * f),
+      morale: fk.morale + (b.kf.morale - fk.morale) * f,
+      confidence: ESTIMATED,
+      sourceRefs: [...fk.sourceRefs],
+    };
+    if (sp.before.length) kf.waypoints = sp.before;
+    if (fk.state === 'melee' && fk.meleeWith?.length) kf.meleeWith = [...fk.meleeWith];
+    return { kf, after: sp.after };
+  }
+
+  /**
+   * Casualties: `lost` more men gone at `hhmm`. Inserts a keyframe there exactly where track.ts plays the unit (as
+   * fillGaps does), with the men it has then less `lost`, and takes `lost` off every later keyframe too, so the
+   * losses authored after it are kept and men never rises. `k` gives the note, confidence (default ESTIMATED)
+   * and sources of the inserted keyframe. Throws if a keyframe already stands at `hhmm`, if the unit has none
+   * before it, or if men would fall to zero.
+   */
+  lose(id: string, hhmm: Time, lost: number, k: { note?: string; confidence?: Confidence; src: string[] }): this {
+    const m = this.minutes(hhmm);
+    const list = this.tracks.get(id) ?? [];
+    if (list.some((e) => e.m === m)) throw new Error(`${id}: lose at ${hhmm} falls on a keyframe`);
+    const i = list.findIndex((e) => e.m > m);
+    const a = list[(i < 0 ? list.length : i) - 1];
+    if (!a) throw new Error(`${id}: lose at ${hhmm} before the first keyframe`);
+    let kf: Keyframe;
+    if (i < 0) kf = { ...a.kf, t: this.isoAt(m), pos: [...a.kf.pos] as Vec, waypoints: undefined, meleeWith: a.kf.state === 'melee' ? a.kf.meleeWith : undefined };
+    else {
+      const b = list[i]!;
+      const r = this.between(a, b, b.kf.waypoints, m);
+      kf = r.kf;
+      const nb: Keyframe = { ...b.kf };
+      if (r.after.length) nb.waypoints = r.after;
+      else delete nb.waypoints;
+      list[i] = { m: b.m, kf: nb };
+    }
+    if (!kf.waypoints) delete kf.waypoints;
+    if (!kf.meleeWith) delete kf.meleeWith;
+    delete kf.note;
+    kf.men -= lost;
+    kf.confidence = k.confidence ?? ESTIMATED;
+    kf.sourceRefs = [...k.src];
+    if (k.note) kf.note = k.note;
+    for (const e of list) if (e.m > m) e.kf = { ...e.kf, men: e.kf.men - lost };
+    if (kf.men <= 0 || list.some((e) => e.m > m && e.kf.men <= 0)) throw new Error(`${id}: lose ${lost} at ${hhmm} leaves no men`);
+    list.push({ m, kf });
+    list.sort((p, q) => p.m - q.m);
+    return this;
   }
 
   /**
@@ -349,26 +414,11 @@ export class TrackBuilder {
           let from = a;
           let remaining = b.kf.waypoints ? [...b.kf.waypoints] : undefined;
           for (const g of grid) {
-            const f = (g - from.m) / (b.m - from.m);
-            const sp = splitPath(from.kf.pos as Vec, b.kf.pos as Vec, remaining, f);
-            const fk = from.kf;
-            const kf: Keyframe = {
-              t: this.isoAt(g),
-              pos: sp.p,
-              facing: lerpDeg(fk.facing, b.kf.facing, f),
-              formation: fk.formation,
-              state: fk.state,
-              men: Math.round(fk.men + (b.kf.men - fk.men) * f),
-              morale: fk.morale + (b.kf.morale - fk.morale) * f,
-              confidence: ESTIMATED,
-              sourceRefs: [...fk.sourceRefs],
-            };
-            if (sp.before.length) kf.waypoints = sp.before;
-            if (fk.state === 'melee' && fk.meleeWith?.length) kf.meleeWith = [...fk.meleeWith];
+            const { kf, after } = this.between(from, b, remaining, g);
             const e = { m: g, kf };
             out.push(e);
             from = e;
-            remaining = sp.after;
+            remaining = after;
           }
           const nb: Keyframe = { ...b.kf };
           if (remaining?.length) nb.waypoints = remaining;
