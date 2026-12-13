@@ -2,6 +2,7 @@ import type { Arm, BattleData, OobNode } from '../data/schema';
 import { flattenOob } from '../data/validate';
 import { placeFigures } from './figures';
 import { hash2, hashString } from './hash';
+import { leafDescendants, meleeEnemy } from './melee';
 import type { UnitSnapshot } from './snapshot';
 import type { TrackSource } from './track';
 
@@ -55,6 +56,8 @@ interface UnitCas {
 export class Casualties {
   private units = new Map<string, UnitCas>();
   private ids: string[] = [];
+  /** unit id -> leaf descendants: a melee opponent without a snapshot stands in by its leaves (as in Scene) */
+  private leafOf: Map<string, string[]>;
 
   /**
    * `prev`: the casualties of an earlier version of the same battle (same OOB), e.g. before an editor
@@ -63,6 +66,7 @@ export class Casualties {
    */
   constructor(private data: BattleData, private track: TrackSource, prev?: Casualties) {
     const nodes = flattenOob(data.oob);
+    this.leafOf = leafDescendants(data.oob);
     for (const [id, { node }] of nodes) {
       if (node.children?.length) continue;
       const src = track.sourceKeyframes(id);
@@ -154,8 +158,7 @@ export class Casualties {
       const alive: number[] = [];
       for (let idx = 0; idx < u.maxFigures; idx++) if (u.rank[idx]! < count || idx === self) alive.push(idx);
       if (snap.meleeWith.length > 0) iv.enemyDep = true;
-      let enemy: UnitSnapshot | undefined;
-      for (const e of snap.meleeWith) if ((enemy = this.track.unitAt(e, iv.t))) break;
+      const enemy = meleeEnemy(snap.meleeWith, this.leafOf, (e) => this.track.unitAt(e, iv.t));
       const fig = placeFigures(u.node, snap, iv.t, alive, enemy?.pos, self)[0];
       if (fig) pos = [fig.x, fig.y];
     }

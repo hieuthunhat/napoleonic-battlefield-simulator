@@ -144,6 +144,24 @@ describe('Casualties', () => {
     expect(bodies).toHaveLength(16);
     for (const x of bodies) expect(((x.x - 20) / 30) ** 2 + ((x.y - 100) / 20) ** 2).toBeLessThanOrEqual(1 + 1e-9);
   });
+  it('melee with an untracked parent: bodies close on its first tracked leaf, as the renderer does', () => {
+    const d = minimal() as unknown as BattleData;
+    const leaf = { ...(d.oob[0]!.children![0]!), id: 'bn-a', side: 'al' };
+    d.oob.push({ ...(d.oob[0]!), id: 'army-al', side: 'al', children: [{ ...leaf, id: 'div-al', children: [leaf] }] } as never);
+    const a = (min: number, men: number): Keyframe => ({ ...kf(min, men, 0), pos: [0, 100], state: 'melee', meleeWith: ['div-al'] });
+    const b = (min: number): Keyframe => ({ ...kf(min, 800, 0), pos: [40, 100], state: 'melee', meleeWith: ['bde-1'] });
+    d.tracks = { 'bde-1': [a(0, 800), a(30, 400)], 'bn-a': [b(0), b(30)] };
+    const track = new TrackSource(d);
+    expect(track.unitAt('div-al', 10)).toBeUndefined();
+    const c = new Casualties(d, track);
+    const bodies = c.bodiesAt(31).filter((x) => x.unitId === 'bde-1');
+    expect(bodies).toHaveLength(16);
+    for (const x of bodies) expect(((x.x - 20) / 30) ** 2 + ((x.y - 100) / 20) ** 2).toBeLessThanOrEqual(1 + 1e-9);
+    // deterministic: a fresh instance scrubbed elsewhere first agrees
+    const fresh = new Casualties(d, track);
+    fresh.bodiesAt(5);
+    expect(fresh.bodiesAt(31)).toEqual(c.bodiesAt(31));
+  });
   it('equal-t keyframes and flat segments give no NaN and no spurious deaths', () => {
     const { c } = make([kf(0, 800), kf(10, 800), kf(10, 800), kf(20, 800), kf(30, 800)]);
     for (const m of [0, 10, 15, 30, 50]) {

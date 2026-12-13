@@ -4,9 +4,9 @@ import type { Casualties } from '../sim/casualties';
 import { placeFigures, type Figure } from '../sim/figures';
 import { frontage } from '../sim/formation';
 import { lodFor, type Lod } from '../sim/lod';
+import { leafDescendants, meleeEnemy } from '../sim/melee';
 import { meleeKey, resolveOverlap, type Obstacles, type UnitInfo } from '../sim/overlap';
-import type { UnitSnapshot } from '../sim/snapshot';
-import type { TrackSource } from '../sim/track';
+import type { SnapshotSource, UnitSnapshot } from '../sim/snapshot';
 import type { Layers } from './app';
 import type { Atlas } from './atlas';
 import { BlockLayer } from './blockLayer';
@@ -43,7 +43,7 @@ export class Scene {
   /** leaf ids (the only units with figures), OOB pre-order */
   private leaves: string[];
   /** unit id -> its leaf descendants (itself for a leaf) */
-  private leafOf = new Map<string, string[]>();
+  private leafOf: Map<string, string[]>;
   /** unit id -> figure idx -> last smoothed position (nested: no per-figure string keys) */
   private last = new Map<string, Map<number, Smoothed>>();
   private lastCount = 0;
@@ -53,7 +53,7 @@ export class Scene {
   constructor(
     layers: Layers,
     data: BattleData,
-    private track: TrackSource,
+    private track: SnapshotSource,
     private casualties: Casualties,
     private obstacles: Obstacles,
     atlas: Atlas,
@@ -62,15 +62,14 @@ export class Scene {
     const flat = flattenOob(data.oob);
     this.nodes = new Map([...flat].map(([id, e]) => [id, e.node]));
     this.leaves = [...flat].filter(([, e]) => !e.node.children?.length).map(([id]) => id);
-    const collect = (n: OobNode): string[] => (n.children?.length ? n.children.flatMap(collect) : [n.id]);
-    for (const [id, e] of flat) this.leafOf.set(id, collect(e.node));
+    this.leafOf = leafDescendants(data.oob);
     this.figures = new FigureLayer(layers.bodies, layers.figures, atlas, this.nodes);
     this.fx = new Fx(layers.fx, this.nodes);
     this.blocks = new BlockLayer(layers.blocks, blockGroups(data.oob), data.meta);
   }
 
   /** Swap in rebuilt tracks/casualties (the editor, after an edit). The next update should be scrubbed. */
-  setSource(track: TrackSource, casualties: Casualties): void {
+  setSource(track: SnapshotSource, casualties: Casualties): void {
     this.track = track;
     this.casualties = casualties;
   }
@@ -97,16 +96,6 @@ export class Scene {
     this.blocks.draw(snaps, cam, alphas);
   }
 
-  private snapOf(snaps: ReadonlyMap<string, UnitSnapshot>, id: string): UnitSnapshot | undefined {
-    const s = snaps.get(id);
-    if (s) return s;
-    for (const l of this.leafOf.get(id) ?? []) {
-      const ls = snaps.get(l);
-      if (ls) return ls;
-    }
-    return undefined;
-  }
-
   private place(snaps: ReadonlyMap<string, UnitSnapshot>, m: number): Figure[] {
     const cam = this.camera;
     const [x0, y0] = cam.screenToWorld(0, 0);
@@ -122,11 +111,8 @@ export class Scene {
       if (s.pos[0] + half < x0 || s.pos[0] - half > x1 || s.pos[1] + half < y0 || s.pos[1] - half > y1) continue;
       let enemy: [number, number] | undefined;
       if (s.state === 'melee') {
-        for (const other of s.meleeWith) {
-          const os = this.snapOf(snaps, other);
-          if (os && !enemy) enemy = os.pos;
-          for (const l of this.leafOf.get(other) ?? [other]) meleePairs.add(meleeKey(id, l));
-        }
+        enemy = meleeEnemy(s.meleeWith, this.leafOf, (u) => snaps.get(u))?.pos;
+        for (const other of s.meleeWith) for (const l of this.leafOf.get(other) ?? [other]) meleePairs.add(meleeKey(id, l));
       }
       const alive = this.casualties.aliveAt(id, m);
       if (alive.length === 0) continue;
