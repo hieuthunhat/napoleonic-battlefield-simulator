@@ -40,6 +40,31 @@
       "id": "osm",
       "citation": "OpenStreetMap contributors, map data © OpenStreetMap contributors, available under the Open Database Licence (ODbL), extract of 14 December 2026 (positions of surviving villages, churches, the Sokolnitz castle, park and pheasantry, roads, streams and woods; generator tools/data/austerlitz/features.ts).",
       "url": "https://www.openstreetmap.org/copyright"
+    },
+    {
+      "id": "nafziger-805lci",
+      "citation": "George F. Nafziger, French Order of Battle at Austerlitz, 2 December 1805 (regimental strengths after P.-C. Alombert and J. Colin, La Campagne de 1805 en Allemagne, Paris, 1902–1908), Nafziger Collection of Napoleonic Orders of Battle, file 805LCI, U.S. Army Combined Arms Research Library, Fort Leavenworth; online at The Napoleon Series.",
+      "url": "https://www.napoleon-series.org/nafzigger/805LCI.pdf"
+    },
+    {
+      "id": "nafziger-805lcj",
+      "citation": "George F. Nafziger, Allied Order of Battle at Austerlitz, 2 December 1805 (after an Austrian source, with Russian strengths from Sbornik istoricheskikh materialov, izvlechennykh iz arkhiva, St Petersburg, 1902), Nafziger Collection of Napoleonic Orders of Battle, file 805LCJ, U.S. Army Combined Arms Research Library, Fort Leavenworth; online at The Napoleon Series.",
+      "url": "https://www.napoleon-series.org/nafzigger/805LCJ.pdf"
+    },
+    {
+      "id": "wp-austerlitz-oob",
+      "citation": "Wikipedia contributors, \"Battle of Austerlitz order of battle\", Wikipedia, revision 1389746828 of 5 December 2026, used as a pointer to its sources: Christopher Duffy, Austerlitz 1805 (1977), and Digby Smith, The Napoleonic Wars Data Book, London: Greenhill, 1998, pp. 215–217 (formation strengths and guns, brigading, Austrian battalion strengths).",
+      "url": "https://en.wikipedia.org/w/index.php?title=Battle_of_Austerlitz_order_of_battle&oldid=1389746828"
+    },
+    {
+      "id": "stutterheim",
+      "citation": "Karl von Stutterheim, A Detailed Account of the Battle of Austerlitz, trans. John Pine-Coffin, London: T. Goddard, 1807 (composition of the Allied columns on 27 November and the disposition of 2 December); Project Gutenberg eBook #66641, 2021.",
+      "url": "https://www.gutenberg.org/ebooks/66641"
+    },
+    {
+      "id": "millar-ns",
+      "citation": "Stephen Millar, \"Russian-Austrian Order-of-Battle at Austerlitz: 2 December 1805\", The Napoleon Series, September 2004 (Allied totals of 73,200–85,400 men and 278–334 guns; 113 battalions, 124 squadrons and 298 guns), used as a check on the Allied totals.",
+      "url": "https://www.napoleon-series.org/military-info/battles-campaigns/russian-austrian-order-of-battle-at-austerlitz-2-december-1805/"
     }
   ]
 }

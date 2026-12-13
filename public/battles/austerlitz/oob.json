@@ -1,1 +1,2831 @@
-[]
+[
+  {
+    "id": "fr-army",
+    "name": "Grande Armée",
+    "commander": "Emperor Napoleon I",
+    "nation": "France",
+    "side": "fr",
+    "arm": "infantry",
+    "uniform": "fr-line",
+    "men": 76287,
+    "guns": 139,
+    "sourceRefs": [
+      "nafziger-805lci",
+      "wp-austerlitz-oob"
+    ],
+    "children": [
+      {
+        "id": "fr-guard",
+        "name": "Imperial Guard",
+        "commander": "Maréchal Bessières",
+        "nation": "France",
+        "side": "fr",
+        "arm": "infantry",
+        "uniform": "fr-guard",
+        "men": 5476,
+        "guns": 24,
+        "sourceRefs": [
+          "nafziger-805lci",
+          "wp-austerlitz-oob"
+        ],
+        "children": [
+          {
+            "id": "fr-guard-hulin",
+            "name": "Brigade Hulin (Grenadiers à pied, 2 bns)",
+            "commander": "GdB Hulin",
+            "nation": "France",
+            "side": "fr",
+            "arm": "infantry",
+            "uniform": "fr-guard",
+            "men": 1650,
+            "sourceRefs": [
+              "nafziger-805lci",
+              "wp-austerlitz-oob"
+            ]
+          },
+          {
+            "id": "fr-guard-soules",
+            "name": "Brigade Soulès (Chasseurs à pied, 2 bns)",
+            "commander": "GdB Soulès",
+            "nation": "France",
+            "side": "fr",
+            "arm": "infantry",
+            "uniform": "fr-guard",
+            "men": 1450,
+            "sourceRefs": [
+              "nafziger-805lci",
+              "wp-austerlitz-oob"
+            ]
+          },
+          {
+            "id": "fr-guard-lecchi",
+            "name": "Italian Royal Guard (Grenadiers and Vélites)",
+            "commander": "GdB Lecchi",
+            "nation": "Italy",
+            "side": "fr",
+            "arm": "infantry",
+            "uniform": "it",
+            "men": 800,
+            "sourceRefs": [
+              "nafziger-805lci",
+              "wp-austerlitz-oob"
+            ]
+          },
+          {
+            "id": "fr-guard-ordener",
+            "name": "Grenadiers à cheval de la Garde",
+            "commander": "GdB Ordener",
+            "nation": "France",
+            "side": "fr",
+            "arm": "cavalry",
+            "uniform": "fr-guard-cav",
+            "men": 600,
+            "sourceRefs": [
+              "nafziger-805lci"
+            ]
+          },
+          {
+            "id": "fr-guard-morland",
+            "name": "Chasseurs à cheval and Mamelukes of the Guard",
+            "commander": "Col. Morland (charge led by GdB Rapp)",
+            "nation": "France",
+            "side": "fr",
+            "arm": "cavalry",
+            "uniform": "fr-light-cav",
+            "men": 426,
+            "sourceRefs": [
+              "nafziger-805lci",
+              "wp-austerlitz-oob"
+            ],
+            "children": [
+              {
+                "id": "fr-guard-chasseurs",
+                "name": "Chasseurs à cheval de la Garde",
+                "commander": "Col. Morland",
+                "nation": "France",
+                "side": "fr",
+                "arm": "cavalry",
+                "uniform": "fr-light-cav",
+                "men": 376,
+                "sourceRefs": [
+                  "nafziger-805lci"
+                ]
+              },
+              {
+                "id": "fr-guard-mamelukes",
+                "name": "Mamelukes de la Garde",
+                "nation": "France",
+                "side": "fr",
+                "arm": "cavalry",
+                "uniform": "fr-light-cav",
+                "men": 50,
+                "sourceRefs": [
+                  "nafziger-805lci",
+                  "wp-austerlitz-oob"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "fr-guard-gendarmes",
+            "name": "Gendarmes d'élite",
+            "commander": "GdB Savary",
+            "nation": "France",
+            "side": "fr",
+            "arm": "cavalry",
+            "uniform": "fr-guard-cav",
+            "men": 150,
+            "sourceRefs": [
+              "nafziger-805lci",
+              "wp-austerlitz-oob"
+            ]
+          },
+          {
+            "id": "fr-guard-art",
+            "name": "Guard foot and horse artillery",
+            "nation": "France",
+            "side": "fr",
+            "arm": "artillery",
+            "uniform": "fr-artillery",
+            "men": 400,
+            "guns": 24,
+            "sourceRefs": [
+              "nafziger-805lci",
+              "wp-austerlitz-oob"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fr-i-corps",
+        "name": "I Corps",
+        "commander": "Maréchal Bernadotte",
+        "nation": "France",
+        "side": "fr",
+        "arm": "infantry",
+        "uniform": "fr-line",
+        "men": 11441,
+        "guns": 24,
+        "sourceRefs": [
+          "nafziger-805lci",
+          "wp-austerlitz-oob"
+        ],
+        "children": [
+          {
+            "id": "fr-i-rivaud",
+            "name": "1st Division",
+            "commander": "GdD Rivaud de la Raffinière",
+            "nation": "France",
+            "side": "fr",
+            "arm": "infantry",
+            "uniform": "fr-line",
+            "men": 5266,
+            "guns": 8,
+            "sourceRefs": [
+              "nafziger-805lci",
+              "wp-austerlitz-oob"
+            ],
+            "children": [
+              {
+                "id": "fr-i-rivaud-1bde",
+                "name": "Brigade Dumoulin (8e, 45e Ligne)",
+                "commander": "GdB Dumoulin",
+                "nation": "France",
+                "side": "fr",
+                "arm": "infantry",
+                "uniform": "fr-line",
+                "men": 3461,
+                "sourceRefs": [
+                  "nafziger-805lci"
+                ]
+              },
+              {
+                "id": "fr-i-rivaud-2bde",
+                "name": "Brigade Pacthod (54e Ligne)",
+                "commander": "GdB Pacthod",
+                "nation": "France",
+                "side": "fr",
+                "arm": "infantry",
+                "uniform": "fr-line",
+                "men": 1614,
+                "sourceRefs": [
+                  "nafziger-805lci"
+                ]
+              },
+              {
+                "id": "fr-i-rivaud-art",
+                "name": "1st Division artillery and train",
+                "nation": "France",
+                "side": "fr",
+                "arm": "artillery",
+                "uniform": "fr-artillery",
+                "men": 191,
+                "guns": 8,
+                "sourceRefs": [
+                  "nafziger-805lci"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "fr-i-drouet",
+            "name": "2nd Division",
+            "commander": "GdD Drouet d'Erlon",
+            "nation": "France",
+            "side": "fr",
+            "arm": "infantry",
+            "uniform": "fr-line",
+            "men": 6015,
+            "guns": 8,
+            "sourceRefs": [
+              "nafziger-805lci",
+              "wp-austerlitz-oob"
+            ],
+            "children": [
+              {
+                "id": "fr-i-drouet-1bde",
+                "name": "Brigade Werlé (27e Léger)",
+                "commander": "GdB Werlé",
+                "nation": "France",
+                "side": "fr",
+                "arm": "infantry",
+                "uniform": "fr-line",
+                "men": 2069,
+                "sourceRefs": [
+                  "nafziger-805lci"
+                ]
+              },
+              {
+                "id": "fr-i-drouet-2bde",
+                "name": "Brigade Frère (94e, 95e Ligne)",
+                "commander": "GdB Frère",
+                "nation": "France",
+                "side": "fr",
+                "arm": "infantry",
+                "uniform": "fr-line",
+                "men": 3717,
+                "sourceRefs": [
+                  "nafziger-805lci"
+                ]
+              },
+              {
+                "id": "fr-i-drouet-art",
+                "name": "2nd Division artillery and train",
+                "nation": "France",
+                "side": "fr",
+                "arm": "artillery",
+                "uniform": "fr-artillery",
+                "men": 229,
+                "guns": 8,
+                "sourceRefs": [
+                  "nafziger-805lci"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "fr-i-art",
+            "name": "I Corps artillery reserve (8e Foot, 3e Horse)",
+            "nation": "France",
+            "side": "fr",
+            "arm": "artillery",
+            "uniform": "fr-artillery",
+            "men": 160,
+            "guns": 8,
+            "sourceRefs": [
+              "nafziger-805lci",
+              "wp-austerlitz-oob"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fr-iii-corps",
+        "name": "III Corps (Friant and Bourcier)",
+        "commander": "Maréchal Davout",
+        "nation": "France",
+        "side": "fr",
+        "arm": "infantry",
+        "uniform": "fr-line",
+        "men": 6130,
+        "guns": 12,
+        "sourceRefs": [
+          "nafziger-805lci",
+          "wp-austerlitz-oob"
+        ],
+        "children": [
+          {
+            "id": "fr-iii-friant",
+            "name": "2nd Division",
+            "commander": "GdD Friant",
+            "nation": "France",
+            "side": "fr",
+            "arm": "infantry",
+            "uniform": "fr-line",
+            "men": 3468,
+            "guns": 9,
+            "sourceRefs": [
+              "nafziger-805lci",
+              "wp-austerlitz-oob"
+            ],
+            "children": [
+              {
+                "id": "fr-iii-friant-1bde",
+                "name": "Brigade Kister (15e Léger, 33e Ligne)",
+                "commander": "GdB Kister",
+                "nation": "France",
+                "side": "fr",
+                "arm": "infantry",
+                "uniform": "fr-line",
+                "men": 984,
+                "sourceRefs": [
+                  "nafziger-805lci",
+                  "wp-austerlitz-oob"
+                ]
+              },
+              {
+                "id": "fr-iii-friant-2bde",
+                "name": "Brigade Lochet (48e, 111e Ligne)",
+                "commander": "GdB Lochet",
+                "nation": "France",
+                "side": "fr",
+                "arm": "infantry",
+                "uniform": "fr-line",
+                "men": 1403,
+                "sourceRefs": [
+                  "nafziger-805lci",
+                  "wp-austerlitz-oob"
+                ]
+              },
+              {
+                "id": "fr-iii-friant-3bde",
+                "name": "Brigade Heudelet (108e Ligne)",
+                "commander": "GdB Heudelet",
+                "nation": "France",
+                "side": "fr",
+                "arm": "infantry",
+                "uniform": "fr-line",
+                "men": 819,
+                "sourceRefs": [
+                  "nafziger-805lci",
+                  "wp-austerlitz-oob"
+                ]
+              },
+              {
+                "id": "fr-iii-friant-art",
+                "name": "2nd Division artillery and train",
+                "nation": "France",
+                "side": "fr",
+                "arm": "artillery",
+                "uniform": "fr-artillery",
+                "men": 262,
+                "guns": 9,
+                "sourceRefs": [
+                  "nafziger-805lci"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "fr-iii-bourcier",
+            "name": "4th Dragoon Division",
+            "commander": "GdD Bourcier",
+            "nation": "France",
+            "side": "fr",
+            "arm": "cavalry",
+            "uniform": "fr-dragoon",
+            "men": 2662,
+            "guns": 3,
+            "sourceRefs": [
+              "nafziger-805lci",
+              "wp-austerlitz-oob"
+            ],
+            "children": [
+              {
+                "id": "fr-iii-bourcier-1bde",
+                "name": "Brigade Laplanche (15e, 17e, 18e Dragons)",
+                "commander": "GdB Laplanche",
+                "nation": "France",
+                "side": "fr",
+                "arm": "cavalry",
+                "uniform": "fr-dragoon",
+                "men": 1412,
+                "sourceRefs": [
+                  "nafziger-805lci"
+                ]
+              },
+              {
+                "id": "fr-iii-bourcier-2bde",
+                "name": "Brigade Sahuc (19e, 25e, 28e Dragons)",
+                "commander": "GdB Sahuc",
+                "nation": "France",
+                "side": "fr",
+                "arm": "cavalry",
+                "uniform": "fr-dragoon",
+                "men": 1169,
+                "sourceRefs": [
+                  "nafziger-805lci"
+                ]
+              },
+              {
+                "id": "fr-iii-bourcier-art",
+                "name": "4th Dragoon Division horse artillery",
+                "nation": "France",
+                "side": "fr",
+                "arm": "artillery",
+                "uniform": "fr-artillery",
+                "men": 81,
+                "guns": 3,
+                "sourceRefs": [
+                  "nafziger-805lci"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fr-iv-corps",
+        "name": "IV Corps",
+        "commander": "Maréchal Soult",
+        "nation": "France",
+        "side": "fr",
+        "arm": "infantry",
+        "uniform": "fr-line",
+        "men": 24500,
+        "guns": 35,
+        "sourceRefs": [
+          "nafziger-805lci",
+          "wp-austerlitz-oob"
+        ],
+        "children": [
+          {
+            "id": "fr-iv-sthilaire",
+            "name": "1st Division",
+            "commander": "GdD Saint-Hilaire",
+            "nation": "France",
+            "side": "fr",
+            "arm": "infantry",
+            "uniform": "fr-line",
+            "men": 8060,
+            "guns": 6,
+            "sourceRefs": [
+              "nafziger-805lci",
+              "wp-austerlitz-oob"
+            ],
+            "children": [
+              {
+                "id": "fr-iv-sthilaire-1bde",
+                "name": "Brigade Morand (10e Léger)",
+                "commander": "GdB Morand",
+                "nation": "France",
+                "side": "fr",
+                "arm": "infantry",
+                "uniform": "fr-line",
+                "men": 1488,
+                "sourceRefs": [
+                  "nafziger-805lci",
+                  "wp-austerlitz-oob"
+                ],
+                "children": [
+                  {
+                    "id": "fr-iv-10leg-1",
+                    "name": "I/10e Léger",
+                    "nation": "France",
+                    "side": "fr",
+                    "arm": "infantry",
+                    "uniform": "fr-line",
+                    "men": 744,
+                    "sourceRefs": [
+                      "nafziger-805lci"
+                    ]
+                  },
+                  {
+                    "id": "fr-iv-10leg-2",
+                    "name": "II/10e Léger",
+                    "nation": "France",
+                    "side": "fr",
+                    "arm": "infantry",
+                    "uniform": "fr-line",
+                    "men": 744,
+                    "sourceRefs": [
+                      "nafziger-805lci"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "fr-iv-sthilaire-2bde",
+                "name": "Brigade Thiébault (14e, 36e Ligne)",
+                "commander": "GdB Thiébault",
+                "nation": "France",
+                "side": "fr",
+                "arm": "infantry",
+                "uniform": "fr-line",
+                "men": 3037,
+                "sourceRefs": [
+                  "nafziger-805lci",
+                  "wp-austerlitz-oob"
+                ],
+                "children": [
+                  {
+                    "id": "fr-iv-14lig",
+                    "name": "14e Ligne",
+                    "nation": "France",
+                    "side": "fr",
+                    "arm": "infantry",
+                    "uniform": "fr-line",
+                    "men": 1551,
+                    "sourceRefs": [
+                      "nafziger-805lci"
+                    ]
+                  },
+                  {
+                    "id": "fr-iv-36lig-1",
+                    "name": "I/36e Ligne",
+                    "nation": "France",
+                    "side": "fr",
+                    "arm": "infantry",
+                    "uniform": "fr-line",
+                    "men": 743,
+                    "sourceRefs": [
+                      "nafziger-805lci"
+                    ]
+                  },
+                  {
+                    "id": "fr-iv-36lig-2",
+                    "name": "II/36e Ligne",
+                    "nation": "France",
+                    "side": "fr",
+                    "arm": "infantry",
+                    "uniform": "fr-line",
+                    "men": 743,
+                    "sourceRefs": [
+                      "nafziger-805lci"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "fr-iv-sthilaire-3bde",
+                "name": "Brigade Varé (43e, 55e Ligne)",
+                "commander": "GdB Varé",
+                "nation": "France",
+                "side": "fr",
+                "arm": "infantry",
+                "uniform": "fr-line",
+                "men": 3307,
+                "sourceRefs": [
+                  "nafziger-805lci",
+                  "wp-austerlitz-oob"
+                ]
+              },
+              {
+                "id": "fr-iv-sthilaire-art",
+                "name": "1st Division artillery and train",
+                "nation": "France",
+                "side": "fr",
+                "arm": "artillery",
+                "uniform": "fr-artillery",
+                "men": 228,
+                "guns": 6,
+                "sourceRefs": [
+                  "nafziger-805lci"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "fr-iv-vandamme",
+            "name": "2nd Division",
+            "commander": "GdD Vandamme",
+            "nation": "France",
+            "side": "fr",
+            "arm": "infantry",
+            "uniform": "fr-line",
+            "men": 7890,
+            "guns": 8,
+            "sourceRefs": [
+              "nafziger-805lci",
+              "wp-austerlitz-oob"
+            ],
+            "children": [
+              {
+                "id": "fr-iv-vandamme-1bde",
+                "name": "Brigade Schiner (24e Léger)",
+                "commander": "GdB Schiner",
+                "nation": "France",
+                "side": "fr",
+                "arm": "infantry",
+                "uniform": "fr-line",
+                "men": 1291,
+                "sourceRefs": [
+                  "nafziger-805lci",
+                  "wp-austerlitz-oob"
+                ]
+              },
+              {
+                "id": "fr-iv-vandamme-2bde",
+                "name": "Brigade Ferey (4e, 28e Ligne)",
+                "commander": "GdB Ferey",
+                "nation": "France",
+                "side": "fr",
+                "arm": "infantry",
+                "uniform": "fr-line",
+                "men": 3257,
+                "sourceRefs": [
+                  "nafziger-805lci",
+                  "wp-austerlitz-oob"
+                ],
+                "children": [
+                  {
+                    "id": "fr-iv-4lig-1",
+                    "name": "I/4e Ligne",
+                    "nation": "France",
+                    "side": "fr",
+                    "arm": "infantry",
+                    "uniform": "fr-line",
+                    "men": 829,
+                    "sourceRefs": [
+                      "nafziger-805lci"
+                    ]
+                  },
+                  {
+                    "id": "fr-iv-4lig-2",
+                    "name": "II/4e Ligne",
+                    "nation": "France",
+                    "side": "fr",
+                    "arm": "infantry",
+                    "uniform": "fr-line",
+                    "men": 829,
+                    "sourceRefs": [
+                      "nafziger-805lci"
+                    ]
+                  },
+                  {
+                    "id": "fr-iv-28lig",
+                    "name": "28e Ligne",
+                    "nation": "France",
+                    "side": "fr",
+                    "arm": "infantry",
+                    "uniform": "fr-line",
+                    "men": 1599,
+                    "sourceRefs": [
+                      "nafziger-805lci"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "fr-iv-vandamme-3bde",
+                "name": "Brigade Candras (46e, 57e Ligne)",
+                "commander": "GdB Candras",
+                "nation": "France",
+                "side": "fr",
+                "arm": "infantry",
+                "uniform": "fr-line",
+                "men": 3093,
+                "sourceRefs": [
+                  "nafziger-805lci",
+                  "wp-austerlitz-oob"
+                ]
+              },
+              {
+                "id": "fr-iv-vandamme-art",
+                "name": "2nd Division artillery and train",
+                "nation": "France",
+                "side": "fr",
+                "arm": "artillery",
+                "uniform": "fr-artillery",
+                "men": 249,
+                "guns": 8,
+                "sourceRefs": [
+                  "nafziger-805lci"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "fr-iv-legrand",
+            "name": "3rd Division",
+            "commander": "GdD Legrand",
+            "nation": "France",
+            "side": "fr",
+            "arm": "infantry",
+            "uniform": "fr-line",
+            "men": 7345,
+            "guns": 6,
+            "sourceRefs": [
+              "nafziger-805lci",
+              "wp-austerlitz-oob"
+            ],
+            "children": [
+              {
+                "id": "fr-iv-legrand-1bde",
+                "name": "Brigade Merle (26e Léger, Tirailleurs corses)",
+                "commander": "GdB Merle",
+                "nation": "France",
+                "side": "fr",
+                "arm": "infantry",
+                "uniform": "fr-line",
+                "men": 2083,
+                "sourceRefs": [
+                  "nafziger-805lci"
+                ],
+                "children": [
+                  {
+                    "id": "fr-iv-26leg-1",
+                    "name": "I/26e Léger",
+                    "nation": "France",
+                    "side": "fr",
+                    "arm": "infantry",
+                    "uniform": "fr-line",
+                    "men": 782,
+                    "sourceRefs": [
+                      "nafziger-805lci"
+                    ]
+                  },
+                  {
+                    "id": "fr-iv-26leg-2",
+                    "name": "II/26e Léger",
+                    "nation": "France",
+                    "side": "fr",
+                    "arm": "infantry",
+                    "uniform": "fr-line",
+                    "men": 782,
+                    "sourceRefs": [
+                      "nafziger-805lci"
+                    ]
+                  },
+                  {
+                    "id": "fr-iv-tir-corses",
+                    "name": "Tirailleurs corses",
+                    "nation": "France",
+                    "side": "fr",
+                    "arm": "infantry",
+                    "uniform": "fr-line",
+                    "men": 519,
+                    "sourceRefs": [
+                      "nafziger-805lci",
+                      "wp-austerlitz-oob"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "fr-iv-legrand-2bde",
+                "name": "Brigade Féry (Tirailleurs du Pô, 3e Ligne)",
+                "commander": "GdB Féry",
+                "nation": "France",
+                "side": "fr",
+                "arm": "infantry",
+                "uniform": "fr-line",
+                "men": 1952,
+                "sourceRefs": [
+                  "nafziger-805lci"
+                ],
+                "children": [
+                  {
+                    "id": "fr-iv-tir-po",
+                    "name": "Tirailleurs du Pô",
+                    "nation": "France",
+                    "side": "fr",
+                    "arm": "infantry",
+                    "uniform": "fr-line",
+                    "men": 308,
+                    "sourceRefs": [
+                      "nafziger-805lci",
+                      "wp-austerlitz-oob"
+                    ]
+                  },
+                  {
+                    "id": "fr-iv-3lig-1",
+                    "name": "I/3e Ligne",
+                    "nation": "France",
+                    "side": "fr",
+                    "arm": "infantry",
+                    "uniform": "fr-line",
+                    "men": 822,
+                    "sourceRefs": [
+                      "nafziger-805lci"
+                    ]
+                  },
+                  {
+                    "id": "fr-iv-3lig-2",
+                    "name": "II/3e Ligne",
+                    "nation": "France",
+                    "side": "fr",
+                    "arm": "infantry",
+                    "uniform": "fr-line",
+                    "men": 822,
+                    "sourceRefs": [
+                      "nafziger-805lci"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "fr-iv-legrand-3bde",
+                "name": "Brigade Levasseur (18e, 75e Ligne)",
+                "commander": "GdB Levasseur",
+                "nation": "France",
+                "side": "fr",
+                "arm": "infantry",
+                "uniform": "fr-line",
+                "men": 3090,
+                "sourceRefs": [
+                  "nafziger-805lci"
+                ]
+              },
+              {
+                "id": "fr-iv-legrand-art",
+                "name": "3rd Division artillery and train",
+                "nation": "France",
+                "side": "fr",
+                "arm": "artillery",
+                "uniform": "fr-artillery",
+                "men": 220,
+                "guns": 6,
+                "sourceRefs": [
+                  "nafziger-805lci"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "fr-iv-margaron",
+            "name": "Light Cavalry Brigade (8e Hussards, 11e, 26e Chasseurs à cheval)",
+            "commander": "GdB Margaron",
+            "nation": "France",
+            "side": "fr",
+            "arm": "cavalry",
+            "uniform": "fr-light-cav",
+            "men": 905,
+            "sourceRefs": [
+              "nafziger-805lci",
+              "wp-austerlitz-oob"
+            ]
+          },
+          {
+            "id": "fr-iv-art",
+            "name": "IV Corps artillery reserve (5e Foot, 4/5e Horse)",
+            "nation": "France",
+            "side": "fr",
+            "arm": "artillery",
+            "uniform": "fr-artillery",
+            "men": 300,
+            "guns": 15,
+            "sourceRefs": [
+              "nafziger-805lci",
+              "wp-austerlitz-oob"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fr-v-corps",
+        "name": "V Corps",
+        "commander": "Maréchal Lannes",
+        "nation": "France",
+        "side": "fr",
+        "arm": "infantry",
+        "uniform": "fr-line",
+        "men": 15284,
+        "guns": 20,
+        "sourceRefs": [
+          "nafziger-805lci",
+          "wp-austerlitz-oob"
+        ],
+        "children": [
+          {
+            "id": "fr-v-suchet",
+            "name": "3rd Division",
+            "commander": "GdD Suchet",
+            "nation": "France",
+            "side": "fr",
+            "arm": "infantry",
+            "uniform": "fr-line",
+            "men": 7643,
+            "guns": 8,
+            "sourceRefs": [
+              "nafziger-805lci",
+              "wp-austerlitz-oob"
+            ],
+            "children": [
+              {
+                "id": "fr-v-suchet-1bde",
+                "name": "Brigade Claparède (17e Léger)",
+                "commander": "GdB Claparède",
+                "nation": "France",
+                "side": "fr",
+                "arm": "infantry",
+                "uniform": "fr-line",
+                "men": 1412,
+                "sourceRefs": [
+                  "nafziger-805lci",
+                  "wp-austerlitz-oob"
+                ]
+              },
+              {
+                "id": "fr-v-suchet-2bde",
+                "name": "Brigade Beker (34e, 40e Ligne)",
+                "commander": "GdB Beker",
+                "nation": "France",
+                "side": "fr",
+                "arm": "infantry",
+                "uniform": "fr-line",
+                "men": 3240,
+                "sourceRefs": [
+                  "nafziger-805lci",
+                  "wp-austerlitz-oob"
+                ]
+              },
+              {
+                "id": "fr-v-suchet-3bde",
+                "name": "Brigade Valhubert (64e, 88e Ligne)",
+                "commander": "GdB Valhubert",
+                "nation": "France",
+                "side": "fr",
+                "arm": "infantry",
+                "uniform": "fr-line",
+                "men": 2736,
+                "sourceRefs": [
+                  "nafziger-805lci",
+                  "wp-austerlitz-oob"
+                ]
+              },
+              {
+                "id": "fr-v-suchet-art",
+                "name": "3rd Division artillery and train",
+                "nation": "France",
+                "side": "fr",
+                "arm": "artillery",
+                "uniform": "fr-artillery",
+                "men": 255,
+                "guns": 8,
+                "sourceRefs": [
+                  "nafziger-805lci"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "fr-v-caffarelli",
+            "name": "1st Division (from III Corps)",
+            "commander": "GdD Caffarelli",
+            "nation": "France",
+            "side": "fr",
+            "arm": "infantry",
+            "uniform": "fr-line",
+            "men": 7115,
+            "guns": 6,
+            "sourceRefs": [
+              "nafziger-805lci",
+              "wp-austerlitz-oob"
+            ],
+            "children": [
+              {
+                "id": "fr-v-caffarelli-1bde",
+                "name": "Brigade Eppler (13e Léger)",
+                "commander": "GdB Eppler",
+                "nation": "France",
+                "side": "fr",
+                "arm": "infantry",
+                "uniform": "fr-line",
+                "men": 1407,
+                "sourceRefs": [
+                  "nafziger-805lci",
+                  "wp-austerlitz-oob"
+                ]
+              },
+              {
+                "id": "fr-v-caffarelli-2bde",
+                "name": "Brigade Demont (17e, 30e Ligne)",
+                "commander": "GdB Demont",
+                "nation": "France",
+                "side": "fr",
+                "arm": "infantry",
+                "uniform": "fr-line",
+                "men": 3033,
+                "sourceRefs": [
+                  "nafziger-805lci",
+                  "wp-austerlitz-oob"
+                ]
+              },
+              {
+                "id": "fr-v-caffarelli-3bde",
+                "name": "Brigade Debilly (51e, 61e Ligne)",
+                "commander": "GdB Debilly",
+                "nation": "France",
+                "side": "fr",
+                "arm": "infantry",
+                "uniform": "fr-line",
+                "men": 2484,
+                "sourceRefs": [
+                  "nafziger-805lci",
+                  "wp-austerlitz-oob"
+                ]
+              },
+              {
+                "id": "fr-v-caffarelli-art",
+                "name": "1st Division artillery and train",
+                "nation": "France",
+                "side": "fr",
+                "arm": "artillery",
+                "uniform": "fr-artillery",
+                "men": 191,
+                "guns": 6,
+                "sourceRefs": [
+                  "nafziger-805lci"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "fr-v-treilhard",
+            "name": "Light Cavalry Brigade (9e, 10e Hussards)",
+            "commander": "GdB Treilhard",
+            "nation": "France",
+            "side": "fr",
+            "arm": "cavalry",
+            "uniform": "fr-light-cav",
+            "men": 406,
+            "sourceRefs": [
+              "nafziger-805lci"
+            ]
+          },
+          {
+            "id": "fr-v-art",
+            "name": "V Corps artillery reserve (1er Foot, 4/6e Horse)",
+            "nation": "France",
+            "side": "fr",
+            "arm": "artillery",
+            "uniform": "fr-artillery",
+            "men": 120,
+            "guns": 6,
+            "sourceRefs": [
+              "nafziger-805lci",
+              "wp-austerlitz-oob"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fr-grenadiers",
+        "name": "Grenadier Division (Oudinot)",
+        "commander": "GdD Duroc (Oudinot convalescent)",
+        "nation": "France",
+        "side": "fr",
+        "arm": "infantry",
+        "uniform": "fr-line",
+        "men": 5700,
+        "sourceRefs": [
+          "wp-austerlitz-oob",
+          "nafziger-805lci"
+        ],
+        "children": [
+          {
+            "id": "fr-gren-1bde",
+            "name": "Brigade Laplanche-Morthières (1st, 2nd Grenadier Regiments)",
+            "commander": "GdB Laplanche-Morthières",
+            "nation": "France",
+            "side": "fr",
+            "arm": "infantry",
+            "uniform": "fr-line",
+            "men": 2280,
+            "sourceRefs": [
+              "nafziger-805lci",
+              "wp-austerlitz-oob"
+            ]
+          },
+          {
+            "id": "fr-gren-2bde",
+            "name": "Brigade Dupas (3rd, 4th Grenadier Regiments)",
+            "commander": "GdB Dupas",
+            "nation": "France",
+            "side": "fr",
+            "arm": "infantry",
+            "uniform": "fr-line",
+            "men": 2280,
+            "sourceRefs": [
+              "nafziger-805lci",
+              "wp-austerlitz-oob"
+            ]
+          },
+          {
+            "id": "fr-gren-3bde",
+            "name": "Brigade Ruffin (5th Grenadier Regiment)",
+            "commander": "GdB Ruffin",
+            "nation": "France",
+            "side": "fr",
+            "arm": "infantry",
+            "uniform": "fr-line",
+            "men": 1140,
+            "sourceRefs": [
+              "nafziger-805lci",
+              "wp-austerlitz-oob"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fr-cav-reserve",
+        "name": "Cavalry Reserve",
+        "commander": "Maréchal Murat",
+        "nation": "France",
+        "side": "fr",
+        "arm": "cavalry",
+        "uniform": "fr-cuirassier",
+        "men": 7756,
+        "guns": 24,
+        "sourceRefs": [
+          "nafziger-805lci",
+          "wp-austerlitz-oob"
+        ],
+        "children": [
+          {
+            "id": "fr-cav-nansouty",
+            "name": "1st Heavy Cavalry Division",
+            "commander": "GdD Nansouty",
+            "nation": "France",
+            "side": "fr",
+            "arm": "cavalry",
+            "uniform": "fr-cuirassier",
+            "men": 1672,
+            "guns": 6,
+            "sourceRefs": [
+              "nafziger-805lci",
+              "wp-austerlitz-oob"
+            ],
+            "children": [
+              {
+                "id": "fr-cav-nansouty-1bde",
+                "name": "Brigade Piston (1er, 2e Carabiniers)",
+                "commander": "GdB Piston",
+                "nation": "France",
+                "side": "fr",
+                "arm": "cavalry",
+                "uniform": "fr-guard-cav",
+                "men": 386,
+                "sourceRefs": [
+                  "nafziger-805lci",
+                  "wp-austerlitz-oob"
+                ]
+              },
+              {
+                "id": "fr-cav-nansouty-2bde",
+                "name": "Brigade La Houssaye (2e, 9e Cuirassiers)",
+                "commander": "GdB La Houssaye",
+                "nation": "France",
+                "side": "fr",
+                "arm": "cavalry",
+                "uniform": "fr-cuirassier",
+                "men": 584,
+                "sourceRefs": [
+                  "nafziger-805lci",
+                  "wp-austerlitz-oob"
+                ]
+              },
+              {
+                "id": "fr-cav-nansouty-3bde",
+                "name": "Brigade Saint-Germain (3e, 12e Cuirassiers)",
+                "commander": "GdB Saint-Germain",
+                "nation": "France",
+                "side": "fr",
+                "arm": "cavalry",
+                "uniform": "fr-cuirassier",
+                "men": 610,
+                "sourceRefs": [
+                  "nafziger-805lci",
+                  "wp-austerlitz-oob"
+                ]
+              },
+              {
+                "id": "fr-cav-nansouty-art",
+                "name": "1st Heavy Division horse artillery",
+                "nation": "France",
+                "side": "fr",
+                "arm": "artillery",
+                "uniform": "fr-artillery",
+                "men": 92,
+                "guns": 6,
+                "sourceRefs": [
+                  "nafziger-805lci",
+                  "wp-austerlitz-oob"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "fr-cav-hautpoul",
+            "name": "2nd Heavy Cavalry Division",
+            "commander": "GdD d'Hautpoul",
+            "nation": "France",
+            "side": "fr",
+            "arm": "cavalry",
+            "uniform": "fr-cuirassier",
+            "men": 1427,
+            "guns": 6,
+            "sourceRefs": [
+              "nafziger-805lci",
+              "wp-austerlitz-oob"
+            ],
+            "children": [
+              {
+                "id": "fr-cav-hautpoul-1bde",
+                "name": "Brigade Noirot (1er, 5e Cuirassiers)",
+                "commander": "Col. Noirot",
+                "nation": "France",
+                "side": "fr",
+                "arm": "cavalry",
+                "uniform": "fr-cuirassier",
+                "men": 763,
+                "sourceRefs": [
+                  "nafziger-805lci",
+                  "wp-austerlitz-oob"
+                ]
+              },
+              {
+                "id": "fr-cav-hautpoul-2bde",
+                "name": "Brigade Saint-Sulpice (10e, 11e Cuirassiers)",
+                "commander": "GdB Saint-Sulpice",
+                "nation": "France",
+                "side": "fr",
+                "arm": "cavalry",
+                "uniform": "fr-cuirassier",
+                "men": 581,
+                "sourceRefs": [
+                  "nafziger-805lci",
+                  "wp-austerlitz-oob"
+                ]
+              },
+              {
+                "id": "fr-cav-hautpoul-art",
+                "name": "2nd Heavy Division horse artillery and train",
+                "nation": "France",
+                "side": "fr",
+                "arm": "artillery",
+                "uniform": "fr-artillery",
+                "men": 83,
+                "guns": 6,
+                "sourceRefs": [
+                  "nafziger-805lci",
+                  "wp-austerlitz-oob"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "fr-cav-walther",
+            "name": "2nd Dragoon Division",
+            "commander": "GdD Walther",
+            "nation": "France",
+            "side": "fr",
+            "arm": "cavalry",
+            "uniform": "fr-dragoon",
+            "men": 1335,
+            "guns": 6,
+            "sourceRefs": [
+              "nafziger-805lci",
+              "wp-austerlitz-oob"
+            ],
+            "children": [
+              {
+                "id": "fr-cav-walther-1bde",
+                "name": "Brigade Sébastiani (3e, 6e Dragons)",
+                "commander": "GdB Sébastiani",
+                "nation": "France",
+                "side": "fr",
+                "arm": "cavalry",
+                "uniform": "fr-dragoon",
+                "men": 357,
+                "sourceRefs": [
+                  "nafziger-805lci",
+                  "wp-austerlitz-oob"
+                ]
+              },
+              {
+                "id": "fr-cav-walther-2bde",
+                "name": "Brigade Roget (10e, 11e Dragons)",
+                "commander": "GdB Roget",
+                "nation": "France",
+                "side": "fr",
+                "arm": "cavalry",
+                "uniform": "fr-dragoon",
+                "men": 460,
+                "sourceRefs": [
+                  "nafziger-805lci",
+                  "wp-austerlitz-oob"
+                ]
+              },
+              {
+                "id": "fr-cav-walther-3bde",
+                "name": "Brigade Boussart (13e, 22e Dragons)",
+                "commander": "GdB Boussart",
+                "nation": "France",
+                "side": "fr",
+                "arm": "cavalry",
+                "uniform": "fr-dragoon",
+                "men": 438,
+                "sourceRefs": [
+                  "nafziger-805lci",
+                  "wp-austerlitz-oob"
+                ]
+              },
+              {
+                "id": "fr-cav-walther-art",
+                "name": "2nd Dragoon Division horse artillery",
+                "nation": "France",
+                "side": "fr",
+                "arm": "artillery",
+                "uniform": "fr-artillery",
+                "men": 80,
+                "guns": 6,
+                "sourceRefs": [
+                  "wp-austerlitz-oob"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "fr-cav-beaumont",
+            "name": "3rd Dragoon Division",
+            "commander": "GdD Beaumont",
+            "nation": "France",
+            "side": "fr",
+            "arm": "cavalry",
+            "uniform": "fr-dragoon",
+            "men": 1501,
+            "guns": 6,
+            "sourceRefs": [
+              "nafziger-805lci",
+              "wp-austerlitz-oob"
+            ],
+            "children": [
+              {
+                "id": "fr-cav-beaumont-1bde",
+                "name": "Brigade Boyé (5e, 8e, 9e Dragons)",
+                "commander": "GdB Boyé",
+                "nation": "France",
+                "side": "fr",
+                "arm": "cavalry",
+                "uniform": "fr-dragoon",
+                "men": 851,
+                "sourceRefs": [
+                  "nafziger-805lci",
+                  "wp-austerlitz-oob"
+                ]
+              },
+              {
+                "id": "fr-cav-beaumont-2bde",
+                "name": "Brigade Scalfort (12e, 16e Dragons)",
+                "commander": "GdB Scalfort",
+                "nation": "France",
+                "side": "fr",
+                "arm": "cavalry",
+                "uniform": "fr-dragoon",
+                "men": 570,
+                "sourceRefs": [
+                  "nafziger-805lci",
+                  "wp-austerlitz-oob"
+                ]
+              },
+              {
+                "id": "fr-cav-beaumont-art",
+                "name": "3rd Dragoon Division horse artillery",
+                "nation": "France",
+                "side": "fr",
+                "arm": "artillery",
+                "uniform": "fr-artillery",
+                "men": 80,
+                "guns": 6,
+                "sourceRefs": [
+                  "wp-austerlitz-oob"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "fr-cav-kellermann",
+            "name": "Light Cavalry Division (from I Corps)",
+            "commander": "GdD Kellermann",
+            "nation": "France",
+            "side": "fr",
+            "arm": "cavalry",
+            "uniform": "fr-light-cav",
+            "men": 1267,
+            "sourceRefs": [
+              "nafziger-805lci",
+              "wp-austerlitz-oob"
+            ],
+            "children": [
+              {
+                "id": "fr-cav-kellermann-1bde",
+                "name": "Brigade Marisy (2e, 5e Hussards)",
+                "commander": "GdB Marisy",
+                "nation": "France",
+                "side": "fr",
+                "arm": "cavalry",
+                "uniform": "fr-light-cav",
+                "men": 670,
+                "sourceRefs": [
+                  "nafziger-805lci",
+                  "wp-austerlitz-oob"
+                ]
+              },
+              {
+                "id": "fr-cav-kellermann-2bde",
+                "name": "Brigade Picard (4e Hussards, 5e Chasseurs à cheval)",
+                "commander": "GdB Picard",
+                "nation": "France",
+                "side": "fr",
+                "arm": "cavalry",
+                "uniform": "fr-light-cav",
+                "men": 597,
+                "sourceRefs": [
+                  "nafziger-805lci",
+                  "wp-austerlitz-oob"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "fr-cav-milhaud",
+            "name": "Light Cavalry Brigade (16e, 22e Chasseurs à cheval)",
+            "commander": "GdB Milhaud",
+            "nation": "France",
+            "side": "fr",
+            "arm": "cavalry",
+            "uniform": "fr-light-cav",
+            "men": 554,
+            "sourceRefs": [
+              "nafziger-805lci",
+              "wp-austerlitz-oob"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ru-army",
+    "name": "Russian Army",
+    "commander": "Gen. Kutuzov (Tsar Alexander I present)",
+    "nation": "Russia",
+    "side": "ru",
+    "arm": "infantry",
+    "uniform": "ru",
+    "men": 68810,
+    "guns": 250,
+    "sourceRefs": [
+      "nafziger-805lcj",
+      "wp-austerlitz-oob",
+      "stutterheim",
+      "millar-ns"
+    ],
+    "children": [
+      {
+        "id": "ru-guard",
+        "name": "Imperial Guard (Reserve)",
+        "commander": "Grand Duke Constantine",
+        "nation": "Russia",
+        "side": "ru",
+        "arm": "infantry",
+        "uniform": "ru-guard",
+        "men": 10430,
+        "guns": 40,
+        "sourceRefs": [
+          "nafziger-805lcj",
+          "wp-austerlitz-oob",
+          "stutterheim"
+        ],
+        "children": [
+          {
+            "id": "ru-guard-inf",
+            "name": "Guard Infantry",
+            "commander": "Lt-Gen Maliutin; Maj-Gen Depreradovich I",
+            "nation": "Russia",
+            "side": "ru",
+            "arm": "infantry",
+            "uniform": "ru-guard",
+            "men": 6730,
+            "sourceRefs": [
+              "nafziger-805lcj",
+              "wp-austerlitz-oob"
+            ],
+            "children": [
+              {
+                "id": "ru-guard-preob",
+                "name": "Preobrazhensky Life Guard Regiment (2 bns)",
+                "nation": "Russia",
+                "side": "ru",
+                "arm": "infantry",
+                "uniform": "ru-guard",
+                "men": 1500,
+                "sourceRefs": [
+                  "nafziger-805lcj",
+                  "wp-austerlitz-oob"
+                ]
+              },
+              {
+                "id": "ru-guard-semen",
+                "name": "Semenovsky Life Guard Regiment (2 bns)",
+                "nation": "Russia",
+                "side": "ru",
+                "arm": "infantry",
+                "uniform": "ru-guard",
+                "men": 1400,
+                "sourceRefs": [
+                  "nafziger-805lcj",
+                  "wp-austerlitz-oob"
+                ]
+              },
+              {
+                "id": "ru-guard-izmail",
+                "name": "Izmailovsky Life Guard Regiment (2 bns)",
+                "nation": "Russia",
+                "side": "ru",
+                "arm": "infantry",
+                "uniform": "ru-guard",
+                "men": 1130,
+                "sourceRefs": [
+                  "nafziger-805lcj",
+                  "wp-austerlitz-oob"
+                ]
+              },
+              {
+                "id": "ru-guard-jager",
+                "name": "Life Guard Jäger Battalion",
+                "nation": "Russia",
+                "side": "ru",
+                "arm": "infantry",
+                "uniform": "ru-jager",
+                "men": 300,
+                "sourceRefs": [
+                  "nafziger-805lcj",
+                  "wp-austerlitz-oob"
+                ]
+              },
+              {
+                "id": "ru-guard-leibgren",
+                "name": "Leib-Grenadier Regiment (3 bns)",
+                "commander": "Maj-Gen Lobanov",
+                "nation": "Russia",
+                "side": "ru",
+                "arm": "infantry",
+                "uniform": "ru",
+                "men": 2300,
+                "sourceRefs": [
+                  "nafziger-805lcj",
+                  "wp-austerlitz-oob"
+                ]
+              },
+              {
+                "id": "ru-guard-pion",
+                "name": "Pioneer company",
+                "nation": "Russia",
+                "side": "ru",
+                "arm": "infantry",
+                "uniform": "ru",
+                "men": 100,
+                "sourceRefs": [
+                  "nafziger-805lcj",
+                  "wp-austerlitz-oob"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ru-guard-cav",
+            "name": "Guard Cavalry",
+            "commander": "Lt-Gen Kologrivov",
+            "nation": "Russia",
+            "side": "ru",
+            "arm": "cavalry",
+            "uniform": "ru-cuirassier",
+            "men": 2900,
+            "sourceRefs": [
+              "nafziger-805lcj",
+              "wp-austerlitz-oob"
+            ],
+            "children": [
+              {
+                "id": "ru-guard-cav-1bde",
+                "name": "Brigade Jankovich (Chevaliers Gardes, Life Guard Horse)",
+                "commander": "Maj-Gen Jankovich",
+                "nation": "Russia",
+                "side": "ru",
+                "arm": "cavalry",
+                "uniform": "ru-cuirassier",
+                "men": 1800,
+                "sourceRefs": [
+                  "nafziger-805lcj",
+                  "wp-austerlitz-oob"
+                ],
+                "children": [
+                  {
+                    "id": "ru-guard-chevaliers",
+                    "name": "Chevalier Guard Regiment (5 sqns)",
+                    "commander": "Prince Repnin-Volkonsky (charge)",
+                    "nation": "Russia",
+                    "side": "ru",
+                    "arm": "cavalry",
+                    "uniform": "ru-cuirassier",
+                    "men": 800,
+                    "sourceRefs": [
+                      "nafziger-805lcj",
+                      "wp-austerlitz-oob"
+                    ]
+                  },
+                  {
+                    "id": "ru-guard-lghorse",
+                    "name": "Life Guard Horse Regiment (5 sqns)",
+                    "nation": "Russia",
+                    "side": "ru",
+                    "arm": "cavalry",
+                    "uniform": "ru-cuirassier",
+                    "men": 1000,
+                    "sourceRefs": [
+                      "nafziger-805lcj",
+                      "wp-austerlitz-oob"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "ru-guard-cav-2bde",
+                "name": "Brigade Depreradovich II (Life Guard Hussars, Life Guard Cossacks)",
+                "commander": "Maj-Gen Depreradovich II",
+                "nation": "Russia",
+                "side": "ru",
+                "arm": "cavalry",
+                "uniform": "ru-hussar",
+                "men": 1100,
+                "sourceRefs": [
+                  "nafziger-805lcj",
+                  "wp-austerlitz-oob"
+                ],
+                "children": [
+                  {
+                    "id": "ru-guard-lghussar",
+                    "name": "Life Guard Hussar Regiment (5 sqns)",
+                    "nation": "Russia",
+                    "side": "ru",
+                    "arm": "cavalry",
+                    "uniform": "ru-hussar",
+                    "men": 800,
+                    "sourceRefs": [
+                      "nafziger-805lcj",
+                      "wp-austerlitz-oob"
+                    ]
+                  },
+                  {
+                    "id": "ru-guard-lgcossack",
+                    "name": "Life Guard Cossack Regiment",
+                    "nation": "Russia",
+                    "side": "ru",
+                    "arm": "cavalry",
+                    "uniform": "cossack",
+                    "men": 300,
+                    "sourceRefs": [
+                      "wp-austerlitz-oob"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ru-guard-art",
+            "name": "Guard artillery (heavy bty No. 1, two light btys, horse bty No. 1)",
+            "nation": "Russia",
+            "side": "ru",
+            "arm": "artillery",
+            "uniform": "ru-artillery",
+            "men": 800,
+            "guns": 40,
+            "sourceRefs": [
+              "wp-austerlitz-oob"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ru-bagration",
+        "name": "Advance Guard (Bagration's corps)",
+        "commander": "Lt-Gen Prince Bagration",
+        "nation": "Russia",
+        "side": "ru",
+        "arm": "infantry",
+        "uniform": "ru",
+        "men": 14460,
+        "guns": 38,
+        "sourceRefs": [
+          "nafziger-805lcj",
+          "wp-austerlitz-oob",
+          "stutterheim"
+        ],
+        "children": [
+          {
+            "id": "ru-bag-dolgorukov",
+            "name": "Brigade Dolgorukov (5th, 6th Jäger)",
+            "commander": "Maj-Gen Dolgorukov",
+            "nation": "Russia",
+            "side": "ru",
+            "arm": "infantry",
+            "uniform": "ru-jager",
+            "men": 3200,
+            "sourceRefs": [
+              "nafziger-805lcj",
+              "wp-austerlitz-oob"
+            ]
+          },
+          {
+            "id": "ru-bag-kamensky",
+            "name": "Brigade Kamensky II (Arkhangelgorod Musketeers)",
+            "commander": "Maj-Gen Kamensky II",
+            "nation": "Russia",
+            "side": "ru",
+            "arm": "infantry",
+            "uniform": "ru",
+            "men": 2000,
+            "sourceRefs": [
+              "nafziger-805lcj",
+              "wp-austerlitz-oob"
+            ]
+          },
+          {
+            "id": "ru-bag-engelhardt",
+            "name": "Brigade Engelhardt (Old Ingermanland, Pskov Musketeers)",
+            "commander": "Maj-Gen Engelhardt",
+            "nation": "Russia",
+            "side": "ru",
+            "arm": "infantry",
+            "uniform": "ru",
+            "men": 4000,
+            "sourceRefs": [
+              "nafziger-805lcj",
+              "wp-austerlitz-oob"
+            ]
+          },
+          {
+            "id": "ru-bag-wittgenstein",
+            "name": "Brigade Wittgenstein (Pavlograd, Mariupol Hussars)",
+            "commander": "Maj-Gen Wittgenstein",
+            "nation": "Russia",
+            "side": "ru",
+            "arm": "cavalry",
+            "uniform": "ru-hussar",
+            "men": 2000,
+            "sourceRefs": [
+              "nafziger-805lcj",
+              "wp-austerlitz-oob"
+            ]
+          },
+          {
+            "id": "ru-bag-voropaitzky",
+            "name": "Brigade Voropaitzky (Empress Cuirassiers, Tver and St Petersburg Dragoons)",
+            "commander": "Maj-Gen Voropaitzky",
+            "nation": "Russia",
+            "side": "ru",
+            "arm": "cavalry",
+            "uniform": "ru-cuirassier",
+            "men": 1000,
+            "sourceRefs": [
+              "nafziger-805lcj",
+              "wp-austerlitz-oob"
+            ]
+          },
+          {
+            "id": "ru-bag-chaplitz",
+            "name": "Cossack Brigade (Kiselev, Malakhov, Khanzhenkov)",
+            "commander": "Maj-Gen Chaplitz",
+            "nation": "Russia",
+            "side": "ru",
+            "arm": "cavalry",
+            "uniform": "cossack",
+            "men": 1500,
+            "sourceRefs": [
+              "nafziger-805lcj",
+              "wp-austerlitz-oob"
+            ]
+          },
+          {
+            "id": "ru-bag-foot-art",
+            "name": "Two foot artillery companies",
+            "nation": "Russia",
+            "side": "ru",
+            "arm": "artillery",
+            "uniform": "ru-artillery",
+            "men": 400,
+            "guns": 20,
+            "sourceRefs": [
+              "wp-austerlitz-oob"
+            ]
+          },
+          {
+            "id": "ru-bag-horse-art",
+            "name": "Horse batteries No. 1 and No. 4",
+            "nation": "Russia",
+            "side": "ru",
+            "arm": "artillery",
+            "uniform": "ru-artillery",
+            "men": 360,
+            "guns": 18,
+            "sourceRefs": [
+              "wp-austerlitz-oob"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ru-col1",
+        "name": "1st Column",
+        "commander": "Lt-Gen Dokhturov",
+        "nation": "Russia",
+        "side": "ru",
+        "arm": "infantry",
+        "uniform": "ru",
+        "men": 14370,
+        "guns": 64,
+        "sourceRefs": [
+          "nafziger-805lcj",
+          "wp-austerlitz-oob",
+          "stutterheim"
+        ],
+        "children": [
+          {
+            "id": "ru-col1-1bde",
+            "name": "Brigade Löwis (7th Jäger, New Ingermanland)",
+            "commander": "Maj-Gen Löwis",
+            "nation": "Russia",
+            "side": "ru",
+            "arm": "infantry",
+            "uniform": "ru",
+            "men": 2450,
+            "sourceRefs": [
+              "nafziger-805lcj",
+              "wp-austerlitz-oob"
+            ],
+            "children": [
+              {
+                "id": "ru-col1-7jag",
+                "name": "7th Jäger Regiment (1 bn)",
+                "nation": "Russia",
+                "side": "ru",
+                "arm": "infantry",
+                "uniform": "ru-jager",
+                "men": 450,
+                "sourceRefs": [
+                  "nafziger-805lcj",
+                  "wp-austerlitz-oob"
+                ]
+              },
+              {
+                "id": "ru-col1-newing",
+                "name": "New Ingermanland Musketeer Regiment (3 bns)",
+                "nation": "Russia",
+                "side": "ru",
+                "arm": "infantry",
+                "uniform": "ru",
+                "men": 2000,
+                "sourceRefs": [
+                  "nafziger-805lcj",
+                  "wp-austerlitz-oob"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ru-col1-2bde",
+            "name": "Brigade Urusov (Yaroslavl, Vladimir, Bryansk)",
+            "commander": "Maj-Gen Urusov",
+            "nation": "Russia",
+            "side": "ru",
+            "arm": "infantry",
+            "uniform": "ru",
+            "men": 6000,
+            "sourceRefs": [
+              "nafziger-805lcj",
+              "wp-austerlitz-oob"
+            ],
+            "children": [
+              {
+                "id": "ru-col1-yaroslavl",
+                "name": "Yaroslavl Musketeer Regiment",
+                "nation": "Russia",
+                "side": "ru",
+                "arm": "infantry",
+                "uniform": "ru",
+                "men": 2000,
+                "sourceRefs": [
+                  "nafziger-805lcj",
+                  "wp-austerlitz-oob"
+                ]
+              },
+              {
+                "id": "ru-col1-vladimir",
+                "name": "Vladimir Musketeer Regiment (3 bns)",
+                "nation": "Russia",
+                "side": "ru",
+                "arm": "infantry",
+                "uniform": "ru",
+                "men": 2000,
+                "sourceRefs": [
+                  "nafziger-805lcj",
+                  "wp-austerlitz-oob"
+                ]
+              },
+              {
+                "id": "ru-col1-bryansk",
+                "name": "Bryansk Musketeer Regiment (3 bns)",
+                "commander": "Lt-Col Rubanov",
+                "nation": "Russia",
+                "side": "ru",
+                "arm": "infantry",
+                "uniform": "ru",
+                "men": 2000,
+                "sourceRefs": [
+                  "nafziger-805lcj",
+                  "wp-austerlitz-oob"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ru-col1-3bde",
+            "name": "Brigade Lieders (Vyatka, Moscow, Kiev Grenadiers)",
+            "commander": "Maj-Gen Lieders",
+            "nation": "Russia",
+            "side": "ru",
+            "arm": "infantry",
+            "uniform": "ru",
+            "men": 4640,
+            "sourceRefs": [
+              "nafziger-805lcj",
+              "wp-austerlitz-oob"
+            ],
+            "children": [
+              {
+                "id": "ru-col1-vyatka",
+                "name": "Vyatka Musketeer Regiment (3 bns)",
+                "nation": "Russia",
+                "side": "ru",
+                "arm": "infantry",
+                "uniform": "ru",
+                "men": 2000,
+                "sourceRefs": [
+                  "nafziger-805lcj",
+                  "wp-austerlitz-oob"
+                ]
+              },
+              {
+                "id": "ru-col1-moscow",
+                "name": "Moscow Musketeer Regiment (3 bns)",
+                "nation": "Russia",
+                "side": "ru",
+                "arm": "infantry",
+                "uniform": "ru",
+                "men": 1500,
+                "sourceRefs": [
+                  "nafziger-805lcj",
+                  "wp-austerlitz-oob"
+                ]
+              },
+              {
+                "id": "ru-col1-kiev",
+                "name": "Kiev Grenadier Regiment (3 bns)",
+                "nation": "Russia",
+                "side": "ru",
+                "arm": "infantry",
+                "uniform": "ru",
+                "men": 1140,
+                "sourceRefs": [
+                  "nafziger-805lcj",
+                  "wp-austerlitz-oob"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ru-col1-pion",
+            "name": "Pioneer company",
+            "nation": "Russia",
+            "side": "ru",
+            "arm": "infantry",
+            "uniform": "ru",
+            "men": 150,
+            "sourceRefs": [
+              "nafziger-805lcj"
+            ]
+          },
+          {
+            "id": "ru-col1-denisov",
+            "name": "Denisov Cossack Regiment",
+            "nation": "Russia",
+            "side": "ru",
+            "arm": "cavalry",
+            "uniform": "cossack",
+            "men": 250,
+            "sourceRefs": [
+              "wp-austerlitz-oob",
+              "stutterheim"
+            ]
+          },
+          {
+            "id": "ru-col1-art",
+            "name": "1st Column artillery (position btys No. 1 and 2, battalion guns)",
+            "nation": "Russia",
+            "side": "ru",
+            "arm": "artillery",
+            "uniform": "ru-artillery",
+            "men": 880,
+            "guns": 64,
+            "sourceRefs": [
+              "nafziger-805lcj",
+              "wp-austerlitz-oob"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ru-col2",
+        "name": "2nd Column",
+        "commander": "Lt-Gen Langeron",
+        "nation": "Russia",
+        "side": "ru",
+        "arm": "infantry",
+        "uniform": "ru",
+        "men": 11850,
+        "guns": 30,
+        "sourceRefs": [
+          "nafziger-805lcj",
+          "wp-austerlitz-oob",
+          "stutterheim"
+        ],
+        "children": [
+          {
+            "id": "ru-col2-1bde",
+            "name": "Brigade Olsufiev (8th Jäger, Vyborg, Perm, Kursk)",
+            "commander": "Maj-Gen Olsufiev",
+            "nation": "Russia",
+            "side": "ru",
+            "arm": "infantry",
+            "uniform": "ru",
+            "men": 7100,
+            "sourceRefs": [
+              "nafziger-805lcj",
+              "wp-austerlitz-oob"
+            ],
+            "children": [
+              {
+                "id": "ru-col2-8jag",
+                "name": "8th Jäger Regiment (2 bns)",
+                "nation": "Russia",
+                "side": "ru",
+                "arm": "infantry",
+                "uniform": "ru-jager",
+                "men": 1250,
+                "sourceRefs": [
+                  "nafziger-805lcj",
+                  "wp-austerlitz-oob"
+                ]
+              },
+              {
+                "id": "ru-col2-vyborg",
+                "name": "Vyborg Musketeer Regiment (3 bns)",
+                "nation": "Russia",
+                "side": "ru",
+                "arm": "infantry",
+                "uniform": "ru",
+                "men": 1950,
+                "sourceRefs": [
+                  "nafziger-805lcj",
+                  "wp-austerlitz-oob"
+                ]
+              },
+              {
+                "id": "ru-col2-perm",
+                "name": "Perm Musketeer Regiment (3 bns)",
+                "nation": "Russia",
+                "side": "ru",
+                "arm": "infantry",
+                "uniform": "ru",
+                "men": 1950,
+                "sourceRefs": [
+                  "nafziger-805lcj",
+                  "wp-austerlitz-oob"
+                ]
+              },
+              {
+                "id": "ru-col2-kursk",
+                "name": "Kursk Musketeer Regiment (3 bns)",
+                "nation": "Russia",
+                "side": "ru",
+                "arm": "infantry",
+                "uniform": "ru",
+                "men": 1950,
+                "sourceRefs": [
+                  "nafziger-805lcj",
+                  "wp-austerlitz-oob"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ru-col2-2bde",
+            "name": "Brigade Kamensky I (Ryazan, Fanagoria Grenadiers)",
+            "commander": "Maj-Gen Kamensky I",
+            "nation": "Russia",
+            "side": "ru",
+            "arm": "infantry",
+            "uniform": "ru",
+            "men": 3980,
+            "sourceRefs": [
+              "nafziger-805lcj",
+              "wp-austerlitz-oob"
+            ],
+            "children": [
+              {
+                "id": "ru-col2-ryazan",
+                "name": "Ryazan Musketeer Regiment (3 bns)",
+                "nation": "Russia",
+                "side": "ru",
+                "arm": "infantry",
+                "uniform": "ru",
+                "men": 1990,
+                "sourceRefs": [
+                  "nafziger-805lcj",
+                  "wp-austerlitz-oob"
+                ]
+              },
+              {
+                "id": "ru-col2-fanagoria",
+                "name": "Fanagoria Grenadier Regiment (3 bns)",
+                "nation": "Russia",
+                "side": "ru",
+                "arm": "infantry",
+                "uniform": "ru",
+                "men": 1990,
+                "sourceRefs": [
+                  "nafziger-805lcj",
+                  "wp-austerlitz-oob"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ru-col2-pion",
+            "name": "Pioneer company",
+            "nation": "Russia",
+            "side": "ru",
+            "arm": "infantry",
+            "uniform": "ru",
+            "men": 170,
+            "sourceRefs": [
+              "nafziger-805lcj"
+            ]
+          },
+          {
+            "id": "ru-col2-isayev",
+            "name": "Isayev Cossack Regiment (2½ sqns)",
+            "nation": "Russia",
+            "side": "ru",
+            "arm": "cavalry",
+            "uniform": "cossack",
+            "men": 300,
+            "sourceRefs": [
+              "wp-austerlitz-oob",
+              "stutterheim"
+            ]
+          },
+          {
+            "id": "ru-col2-art",
+            "name": "2nd Column battalion guns",
+            "nation": "Russia",
+            "side": "ru",
+            "arm": "artillery",
+            "uniform": "ru-artillery",
+            "men": 300,
+            "guns": 30,
+            "sourceRefs": [
+              "nafziger-805lcj",
+              "wp-austerlitz-oob"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ru-col3",
+        "name": "3rd Column",
+        "commander": "Lt-Gen Przybyszewski",
+        "nation": "Russia",
+        "side": "ru",
+        "arm": "infantry",
+        "uniform": "ru",
+        "men": 8000,
+        "guns": 30,
+        "sourceRefs": [
+          "nafziger-805lcj",
+          "wp-austerlitz-oob",
+          "stutterheim"
+        ],
+        "children": [
+          {
+            "id": "ru-col3-1bde",
+            "name": "Brigade Müller III (7th Jäger, Galicia, Butyrsk)",
+            "commander": "Maj-Gen Müller III",
+            "nation": "Russia",
+            "side": "ru",
+            "arm": "infantry",
+            "uniform": "ru",
+            "men": 4100,
+            "sourceRefs": [
+              "nafziger-805lcj",
+              "wp-austerlitz-oob"
+            ],
+            "children": [
+              {
+                "id": "ru-col3-7jag",
+                "name": "7th Jäger Regiment (2 bns)",
+                "nation": "Russia",
+                "side": "ru",
+                "arm": "infantry",
+                "uniform": "ru-jager",
+                "men": 870,
+                "sourceRefs": [
+                  "nafziger-805lcj",
+                  "wp-austerlitz-oob"
+                ]
+              },
+              {
+                "id": "ru-col3-galicia",
+                "name": "Galicia Musketeer Regiment (3 bns)",
+                "nation": "Russia",
+                "side": "ru",
+                "arm": "infantry",
+                "uniform": "ru",
+                "men": 1530,
+                "sourceRefs": [
+                  "nafziger-805lcj",
+                  "wp-austerlitz-oob"
+                ]
+              },
+              {
+                "id": "ru-col3-butyrsk",
+                "name": "Butyrsk Musketeer Regiment (3 bns)",
+                "commander": "Lt-Col Lvov",
+                "nation": "Russia",
+                "side": "ru",
+                "arm": "infantry",
+                "uniform": "ru",
+                "men": 1530,
+                "sourceRefs": [
+                  "nafziger-805lcj",
+                  "wp-austerlitz-oob"
+                ]
+              },
+              {
+                "id": "ru-col3-pion",
+                "name": "Pioneer company",
+                "nation": "Russia",
+                "side": "ru",
+                "arm": "infantry",
+                "uniform": "ru",
+                "men": 170,
+                "sourceRefs": [
+                  "nafziger-805lcj"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ru-col3-2bde",
+            "name": "Brigade Strik (Narva, Azov, Podolsk)",
+            "commander": "Maj-Gen Strik (Selekhov)",
+            "nation": "Russia",
+            "side": "ru",
+            "arm": "infantry",
+            "uniform": "ru",
+            "men": 3600,
+            "sourceRefs": [
+              "nafziger-805lcj",
+              "wp-austerlitz-oob"
+            ],
+            "children": [
+              {
+                "id": "ru-col3-narva",
+                "name": "Narva Musketeer Regiment (3 bns)",
+                "nation": "Russia",
+                "side": "ru",
+                "arm": "infantry",
+                "uniform": "ru",
+                "men": 2000,
+                "sourceRefs": [
+                  "nafziger-805lcj",
+                  "wp-austerlitz-oob"
+                ]
+              },
+              {
+                "id": "ru-col3-azov",
+                "name": "Azov Musketeer Regiment (1 bn)",
+                "nation": "Russia",
+                "side": "ru",
+                "arm": "infantry",
+                "uniform": "ru",
+                "men": 800,
+                "sourceRefs": [
+                  "nafziger-805lcj",
+                  "wp-austerlitz-oob"
+                ]
+              },
+              {
+                "id": "ru-col3-podolsk",
+                "name": "Podolsk Musketeer Regiment (1 bn)",
+                "nation": "Russia",
+                "side": "ru",
+                "arm": "infantry",
+                "uniform": "ru",
+                "men": 800,
+                "sourceRefs": [
+                  "nafziger-805lcj",
+                  "wp-austerlitz-oob"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ru-col3-art",
+            "name": "3rd Column battalion guns",
+            "nation": "Russia",
+            "side": "ru",
+            "arm": "artillery",
+            "uniform": "ru-artillery",
+            "men": 300,
+            "guns": 30,
+            "sourceRefs": [
+              "nafziger-805lcj",
+              "wp-austerlitz-oob"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ru-col4",
+        "name": "4th Column, Russian division",
+        "commander": "Lt-Gen Miloradovich (column under Kutuzov)",
+        "nation": "Russia",
+        "side": "ru",
+        "arm": "infantry",
+        "uniform": "ru",
+        "men": 4900,
+        "guns": 32,
+        "sourceRefs": [
+          "nafziger-805lcj",
+          "wp-austerlitz-oob",
+          "stutterheim"
+        ],
+        "children": [
+          {
+            "id": "ru-col4-advgd",
+            "name": "Advance guard (I/Novgorod, I/Apsheron)",
+            "commander": "Lt-Col Monakhtin",
+            "nation": "Russia",
+            "side": "ru",
+            "arm": "infantry",
+            "uniform": "ru",
+            "men": 760,
+            "sourceRefs": [
+              "nafziger-805lcj",
+              "wp-austerlitz-oob"
+            ]
+          },
+          {
+            "id": "ru-col4-1bde",
+            "name": "Brigade Berg (Little Russia Grenadiers, Smolensk)",
+            "commander": "Maj-Gen Berg",
+            "nation": "Russia",
+            "side": "ru",
+            "arm": "infantry",
+            "uniform": "ru",
+            "men": 2000,
+            "sourceRefs": [
+              "nafziger-805lcj",
+              "wp-austerlitz-oob"
+            ]
+          },
+          {
+            "id": "ru-col4-2bde",
+            "name": "Brigade Repnin (Novgorod, Apsheron, 2 bns each)",
+            "commander": "Maj-Gen Prince Repnin",
+            "nation": "Russia",
+            "side": "ru",
+            "arm": "infantry",
+            "uniform": "ru",
+            "men": 1700,
+            "sourceRefs": [
+              "nafziger-805lcj",
+              "wp-austerlitz-oob"
+            ]
+          },
+          {
+            "id": "ru-col4-art",
+            "name": "4th Column Russian artillery (heavy bty No. 3, two light btys)",
+            "nation": "Russia",
+            "side": "ru",
+            "arm": "artillery",
+            "uniform": "ru-artillery",
+            "men": 440,
+            "guns": 32,
+            "sourceRefs": [
+              "wp-austerlitz-oob"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ru-col5",
+        "name": "5th Column, Russian cavalry",
+        "commander": "Lt-Gen Essen II; Lt-Gen Uvarov",
+        "nation": "Russia",
+        "side": "ru",
+        "arm": "cavalry",
+        "uniform": "ru-uhlan",
+        "men": 3800,
+        "guns": 16,
+        "sourceRefs": [
+          "nafziger-805lcj",
+          "wp-austerlitz-oob",
+          "stutterheim"
+        ],
+        "children": [
+          {
+            "id": "ru-col5-gladkov",
+            "name": "Brigade Gladkov (Grand Duke Constantine Uhlans, Gordeev Cossacks)",
+            "commander": "Maj-Gen Gladkov",
+            "nation": "Russia",
+            "side": "ru",
+            "arm": "cavalry",
+            "uniform": "ru-uhlan",
+            "men": 1400,
+            "sourceRefs": [
+              "nafziger-805lcj",
+              "wp-austerlitz-oob"
+            ]
+          },
+          {
+            "id": "ru-col5-uvarov",
+            "name": "Brigade Uvarov (Chernigov, Kharkov Dragoons, Elisavetgrad Hussars)",
+            "commander": "Lt-Gen Uvarov",
+            "nation": "Russia",
+            "side": "ru",
+            "arm": "cavalry",
+            "uniform": "ru-dragoon",
+            "men": 2000,
+            "sourceRefs": [
+              "nafziger-805lcj",
+              "wp-austerlitz-oob"
+            ]
+          },
+          {
+            "id": "ru-col5-art",
+            "name": "Horse batteries No. 2 and No. 3 (1½ btys)",
+            "nation": "Russia",
+            "side": "ru",
+            "arm": "artillery",
+            "uniform": "ru-artillery",
+            "men": 400,
+            "guns": 16,
+            "sourceRefs": [
+              "nafziger-805lcj"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ru-kien-cossacks",
+        "name": "Cossacks with Kienmayer's advance guard (Sysoev, Melentev)",
+        "nation": "Russia",
+        "side": "ru",
+        "arm": "cavalry",
+        "uniform": "cossack",
+        "men": 1000,
+        "sourceRefs": [
+          "wp-austerlitz-oob"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "au-army",
+    "name": "Austrian Army",
+    "commander": "FML Prince Johann Liechtenstein (Emperor Francis II present)",
+    "nation": "Austria",
+    "side": "au",
+    "arm": "infantry",
+    "uniform": "au",
+    "men": 17545,
+    "guns": 62,
+    "sourceRefs": [
+      "wp-austerlitz-oob",
+      "nafziger-805lcj",
+      "stutterheim",
+      "millar-ns"
+    ],
+    "children": [
+      {
+        "id": "au-kienmayer",
+        "name": "Advance Guard of the 1st Column (Kienmayer)",
+        "commander": "FML Kienmayer",
+        "nation": "Austria",
+        "side": "au",
+        "arm": "infantry",
+        "uniform": "au-grenz",
+        "men": 6120,
+        "guns": 12,
+        "sourceRefs": [
+          "wp-austerlitz-oob",
+          "nafziger-805lcj",
+          "stutterheim"
+        ],
+        "children": [
+          {
+            "id": "au-kien-carneville",
+            "name": "Brigade Carneville (Grenzer)",
+            "commander": "GM Carneville",
+            "nation": "Austria",
+            "side": "au",
+            "arm": "infantry",
+            "uniform": "au-grenz",
+            "men": 3440,
+            "sourceRefs": [
+              "wp-austerlitz-oob",
+              "nafziger-805lcj"
+            ],
+            "children": [
+              {
+                "id": "au-kien-brod",
+                "name": "Brod Grenz Infantry Regiment No. 7 (1 bn)",
+                "nation": "Austria",
+                "side": "au",
+                "arm": "infantry",
+                "uniform": "au-grenz",
+                "men": 500,
+                "sourceRefs": [
+                  "wp-austerlitz-oob",
+                  "nafziger-805lcj"
+                ]
+              },
+              {
+                "id": "au-kien-szekler1",
+                "name": "1st Szekler Grenz Infantry Regiment No. 14 (2 bns)",
+                "nation": "Austria",
+                "side": "au",
+                "arm": "infantry",
+                "uniform": "au-grenz",
+                "men": 1300,
+                "sourceRefs": [
+                  "wp-austerlitz-oob",
+                  "nafziger-805lcj"
+                ]
+              },
+              {
+                "id": "au-kien-szekler2",
+                "name": "2nd Szekler Grenz Infantry Regiment No. 15 (2 bns)",
+                "nation": "Austria",
+                "side": "au",
+                "arm": "infantry",
+                "uniform": "au-grenz",
+                "men": 1300,
+                "sourceRefs": [
+                  "wp-austerlitz-oob",
+                  "nafziger-805lcj"
+                ]
+              },
+              {
+                "id": "au-kien-pion",
+                "name": "Pioneers (3 coys)",
+                "nation": "Austria",
+                "side": "au",
+                "arm": "infantry",
+                "uniform": "au-grenz",
+                "men": 340,
+                "sourceRefs": [
+                  "wp-austerlitz-oob"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "au-kien-stutterheim",
+            "name": "Brigade Stutterheim (O'Reilly Chevaulegers, Merveldt Uhlans)",
+            "commander": "GM Stutterheim",
+            "nation": "Austria",
+            "side": "au",
+            "arm": "cavalry",
+            "uniform": "au-chevauleger",
+            "men": 940,
+            "sourceRefs": [
+              "wp-austerlitz-oob",
+              "nafziger-805lcj"
+            ]
+          },
+          {
+            "id": "au-kien-nostitz",
+            "name": "Brigade Nostitz (Hessen-Homburg Hussars, Schwarzenberg Uhlans)",
+            "commander": "GM Nostitz",
+            "nation": "Austria",
+            "side": "au",
+            "arm": "cavalry",
+            "uniform": "au-hussar",
+            "men": 700,
+            "sourceRefs": [
+              "wp-austerlitz-oob",
+              "nafziger-805lcj"
+            ]
+          },
+          {
+            "id": "au-kien-mliechtenstein",
+            "name": "Brigade Moritz Liechtenstein (Szekler Hussars No. 11)",
+            "commander": "GM Prince Moritz Liechtenstein",
+            "nation": "Austria",
+            "side": "au",
+            "arm": "cavalry",
+            "uniform": "au-hussar",
+            "men": 800,
+            "sourceRefs": [
+              "wp-austerlitz-oob"
+            ]
+          },
+          {
+            "id": "au-kien-art",
+            "name": "Horse batteries No. 1 and No. 2",
+            "nation": "Austria",
+            "side": "au",
+            "arm": "artillery",
+            "uniform": "au-artillery",
+            "men": 240,
+            "guns": 12,
+            "sourceRefs": [
+              "wp-austerlitz-oob"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "au-col4",
+        "name": "4th Column, Austrian division",
+        "commander": "FML Kollowrat",
+        "nation": "Austria",
+        "side": "au",
+        "arm": "infantry",
+        "uniform": "au",
+        "men": 10045,
+        "guns": 36,
+        "sourceRefs": [
+          "wp-austerlitz-oob",
+          "nafziger-805lcj",
+          "stutterheim"
+        ],
+        "children": [
+          {
+            "id": "au-col4-advgd-drag",
+            "name": "Archduke John Dragoons No. 1 (2 sqns, advance guard)",
+            "nation": "Austria",
+            "side": "au",
+            "arm": "cavalry",
+            "uniform": "au-cuirassier",
+            "men": 125,
+            "sourceRefs": [
+              "nafziger-805lcj",
+              "wp-austerlitz-oob"
+            ]
+          },
+          {
+            "id": "au-col4-rottermund",
+            "name": "Brigade Rottermund (Kaunitz, Salzburg, Auersperg)",
+            "commander": "GM Rottermund",
+            "nation": "Austria",
+            "side": "au",
+            "arm": "infantry",
+            "uniform": "au",
+            "men": 4500,
+            "sourceRefs": [
+              "wp-austerlitz-oob"
+            ]
+          },
+          {
+            "id": "au-col4-jurczik",
+            "name": "Brigade Jurczik (seven line battalions, Vienna Jäger)",
+            "commander": "GM Jurczik",
+            "nation": "Austria",
+            "side": "au",
+            "arm": "infantry",
+            "uniform": "au",
+            "men": 4600,
+            "sourceRefs": [
+              "wp-austerlitz-oob"
+            ]
+          },
+          {
+            "id": "au-col4-pion",
+            "name": "Pioneers (2 coys)",
+            "nation": "Austria",
+            "side": "au",
+            "arm": "infantry",
+            "uniform": "au",
+            "men": 340,
+            "sourceRefs": [
+              "wp-austerlitz-oob"
+            ]
+          },
+          {
+            "id": "au-col4-art",
+            "name": "4th Column Austrian artillery (battalion guns, position btys No. 1 and 2)",
+            "nation": "Austria",
+            "side": "au",
+            "arm": "artillery",
+            "uniform": "au-artillery",
+            "men": 480,
+            "guns": 36,
+            "sourceRefs": [
+              "nafziger-805lcj",
+              "wp-austerlitz-oob"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "au-col5",
+        "name": "5th Column, Austrian cavalry",
+        "commander": "FML Prince Hohenlohe (column under Prince Johann Liechtenstein)",
+        "nation": "Austria",
+        "side": "au",
+        "arm": "cavalry",
+        "uniform": "au-cuirassier",
+        "men": 1260,
+        "guns": 8,
+        "sourceRefs": [
+          "wp-austerlitz-oob",
+          "nafziger-805lcj",
+          "stutterheim"
+        ],
+        "children": [
+          {
+            "id": "au-col5-caramelli",
+            "name": "Brigade Caramelli (Nassau, Lorraine Cuirassiers)",
+            "commander": "GM Caramelli",
+            "nation": "Austria",
+            "side": "au",
+            "arm": "cavalry",
+            "uniform": "au-cuirassier",
+            "men": 600,
+            "sourceRefs": [
+              "wp-austerlitz-oob",
+              "nafziger-805lcj"
+            ]
+          },
+          {
+            "id": "au-col5-weber",
+            "name": "Brigade Weber (Kaiser Cuirassiers No. 1)",
+            "commander": "GM Weber",
+            "nation": "Austria",
+            "side": "au",
+            "arm": "cavalry",
+            "uniform": "au-cuirassier",
+            "men": 500,
+            "sourceRefs": [
+              "wp-austerlitz-oob"
+            ]
+          },
+          {
+            "id": "au-col5-art",
+            "name": "Cavalry battery (8 × 6-pdr)",
+            "nation": "Austria",
+            "side": "au",
+            "arm": "artillery",
+            "uniform": "au-artillery",
+            "men": 160,
+            "guns": 8,
+            "sourceRefs": [
+              "nafziger-805lcj"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "au-bag-hbty",
+        "name": "Horse battery No. 5 (with Bagration)",
+        "nation": "Austria",
+        "side": "au",
+        "arm": "artillery",
+        "uniform": "au-artillery",
+        "men": 120,
+        "guns": 6,
+        "sourceRefs": [
+          "wp-austerlitz-oob"
+        ]
+      }
+    ]
+  }
+]
