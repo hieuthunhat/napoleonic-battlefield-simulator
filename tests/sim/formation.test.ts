@@ -6,6 +6,9 @@ import {
   frontage,
   gunPositions,
   slotLayout,
+  SUB_SQUARE_MIN_FIGURES,
+  subSquareCount,
+  subSquareOf,
 } from '../../src/sim/formation';
 import { hash2 } from '../../src/sim/hash';
 
@@ -44,8 +47,8 @@ describe('slotLayout', () => {
   });
 
   it('square: slots on perimeter of a square centred on 0,0', () => {
-    const s = slotLayout('infantry', 'square', 40);
-    expect(s).toHaveLength(40);
+    const s = slotLayout('infantry', 'square', 24);
+    expect(s).toHaveLength(24);
     const h = Math.max(...s.map((p) => Math.max(Math.abs(p[0]), Math.abs(p[1]))));
     for (const [x, y] of s) expect(Math.max(Math.abs(x), Math.abs(y))).toBeCloseTo(h);
     expect(Math.min(...xs(s))).toBeCloseTo(-h);
@@ -106,5 +109,73 @@ describe('slotLayout', () => {
     for (const arm of ['infantry', 'cavalry', 'artillery'] as const)
       for (const f of ['line', 'column', 'square', 'open-order', 'garrison', 'battery'] as const)
         expect(slotLayout(arm, f, 13)).toHaveLength(13);
+  });
+});
+
+describe('square: battalion sub-squares (R30)', () => {
+  /** the pre-R30 single perimeter square's side */
+  const oldSide = (n: number) => Math.max(15, Math.ceil(n / 4) * INF_SPACING);
+  const groups = (n: number) => {
+    const s = slotLayout('infantry', 'square', n);
+    const out = new Map<number, [number, number][]>();
+    s.forEach((p, i) => {
+      const g = subSquareOf('square', n, i);
+      if (!out.has(g)) out.set(g, []);
+      out.get(g)!.push(p);
+    });
+    return out;
+  };
+
+  it('small squares (Maitland-size) keep the single perimeter layout', () => {
+    for (const n of [8, 20, 28, 30, SUB_SQUARE_MIN_FIGURES - 1]) {
+      expect(subSquareCount('square', n)).toBe(1);
+      expect(subSquareOf('square', n, 0)).toBe(-1);
+      const s = slotLayout('infantry', 'square', n);
+      expect(span(xs(s))).toBeCloseTo(oldSide(n));
+      expect(span(ys(s))).toBeCloseTo(oldSide(n));
+    }
+  });
+
+  it('k = max(3, round(n x 25 / 600)) sub-squares above the threshold; none for other formations', () => {
+    expect(subSquareCount('square', SUB_SQUARE_MIN_FIGURES)).toBe(3);
+    expect(subSquareCount('square', 68)).toBe(3);
+    expect(subSquareCount('square', 96)).toBe(4);
+    expect(subSquareCount('square', 105)).toBe(4);
+    expect(subSquareCount('square', 200)).toBe(8);
+    expect(subSquareCount('line', 200)).toBe(0);
+    expect(groups(96).size).toBe(4);
+  });
+
+  it('each sub-square is a perimeter square about 45 m a side for a 600-man battalion', () => {
+    for (const pts of groups(96).values()) {
+      expect(pts).toHaveLength(24);
+      expect(span(xs(pts))).toBeCloseTo(45);
+      expect(span(ys(pts))).toBeCloseTo(45);
+    }
+  });
+
+  it('no two slots coincide and sub-squares do not overlap (interval >= 0.5 side)', () => {
+    for (const n of [33, 47, 58, 68, 80, 96, 105, 160, 240]) {
+      const s = slotLayout('infantry', 'square', n);
+      expect(new Set(s.map(([x, y]) => `${x.toFixed(3)},${y.toFixed(3)}`)).size).toBe(n);
+      const bb = [...groups(n).values()].map((p) => [Math.min(...xs(p)), Math.min(...ys(p)), Math.max(...xs(p)), Math.max(...ys(p))]);
+      const side = bb[0]![2]! - bb[0]![0]!;
+      for (let i = 0; i < bb.length; i++)
+        for (let j = i + 1; j < bb.length; j++) {
+          const [a, b] = [bb[i]!, bb[j]!];
+          const gap = Math.max(b[0]! - a[2]!, a[0]! - b[2]!, b[1]! - a[3]!, a[1]! - b[3]!);
+          expect(gap).toBeGreaterThanOrEqual(side * 0.5);
+        }
+    }
+  });
+
+  it('footprint (frontage and depth) is no larger than the old single square', () => {
+    for (let n = SUB_SQUARE_MIN_FIGURES; n <= 400; n++) {
+      const s = slotLayout('infantry', 'square', n);
+      expect(s).toHaveLength(n);
+      expect(span(xs(s))).toBeLessThanOrEqual(oldSide(n) + 1e-9);
+      expect(span(ys(s))).toBeLessThanOrEqual(oldSide(n) + 1e-9);
+      expect(frontage('infantry', 'square', n)).toBeLessThanOrEqual(oldSide(n) + INF_SPACING + 1e-9);
+    }
   });
 });

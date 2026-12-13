@@ -1,5 +1,5 @@
 import type { OobNode } from '../data/schema';
-import { slotLayout } from './formation';
+import { slotLayout, subSquareOf } from './formation';
 import { hash2, hashString } from './hash';
 import type { UnitSnapshot } from './snapshot';
 
@@ -13,6 +13,8 @@ export interface Figure {
   y: number;
   pose: Pose;
   frame: 0 | 1;
+  /** battalion sub-square of a split square (formation.ts subSquareOf); absent otherwise */
+  sub?: number;
 }
 
 type Vec = [number, number];
@@ -145,6 +147,7 @@ export function placeFigures(
     const idx = alive[k];
     let x: number;
     let y: number;
+    let sub = -1;
     if (state === 'melee' && enemyPos) {
       [x, y] = meleePoint(c, idx, enemyPos);
     } else {
@@ -155,12 +158,15 @@ export function placeFigures(
       else if (cavWave) off = cavalryWaveOffsetFor(c, idx, k, n);
       else if (state === 'wavering') off = waveringOffset(c, idx);
       else if (state === 'rallying') off = rallyingOffset(c, idx);
+      if (state !== 'routed' && state !== 'surrendered') sub = subSquareOf(snap.formation, n, k);
       lx += off[0];
       ly += off[1];
       x = snap.pos[0] + rx * lx - fx * ly;
       y = snap.pos[1] + ry * lx - fy * ly;
     }
-    out.push({ unitId: snap.id, idx, x, y, ...poseOf(c, idx) });
+    const fig: Figure = { unitId: snap.id, idx, x, y, ...poseOf(c, idx) };
+    if (sub >= 0) fig.sub = sub;
+    out.push(fig);
   }
   return out;
 }

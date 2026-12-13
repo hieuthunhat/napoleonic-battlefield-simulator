@@ -49,12 +49,18 @@ function addToGrid<T>(grid: Map<number, T[]>, x0: number, y0: number, x1: number
   }
 }
 
+/**
+ * One oriented box per unit, except a square split into battalion sub-squares (Figure.sub), which gets one
+ * box per sub-square: the intervals of the chequer stay open, so cavalry may ride between the squares (as
+ * at Waterloo) but is still pushed out of every square. `id` stays the unit id for the melee/self tests.
+ */
 function buildBoxes(figs: Figure[], units: Map<string, UnitInfo>): Map<string, Box> {
   const boxes = new Map<string, Box>();
   for (const f of figs) {
     const u = units.get(f.unitId);
     if (!u) continue;
-    let b = boxes.get(f.unitId);
+    const key = f.sub === undefined ? f.unitId : `${f.unitId}#${f.sub}`;
+    let b = boxes.get(key);
     if (!b) {
       const a = Number.isFinite(u.facing) ? u.facing : 0;
       b = {
@@ -62,7 +68,7 @@ function buildBoxes(figs: Figure[], units: Map<string, UnitInfo>): Map<string, B
         rx: Math.cos(a), ry: Math.sin(a), fx: Math.sin(a), fy: -Math.cos(a),
         umin: Infinity, umax: -Infinity, vmin: Infinity, vmax: -Infinity,
       };
-      boxes.set(f.unitId, b);
+      boxes.set(key, b);
     }
     const pu = f.x * b.rx + f.y * b.ry;
     const pv = f.x * b.fx + f.y * b.fy;

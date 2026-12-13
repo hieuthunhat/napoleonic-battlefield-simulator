@@ -22,6 +22,14 @@ describe('placeFigures', () => {
     const b = placeFigures(node('infantry'), snap({ state: 'wavering' }), 12.34, range(20));
     expect(a).toEqual(b);
   });
+  it('tags figures of a split square with their battalion sub-square, and only those', () => {
+    const big = placeFigures(node('infantry'), snap({ formation: 'square', men: 2400 }), 5, range(96));
+    expect(new Set(big.map((f) => f.sub))).toEqual(new Set([0, 1, 2, 3]));
+    const small = placeFigures(node('infantry'), snap({ formation: 'square', men: 600 }), 5, range(24));
+    expect(small.every((f) => f.sub === undefined)).toBe(true);
+    const routed = placeFigures(node('infantry'), snap({ formation: 'square', state: 'routed' }), 5, range(96));
+    expect(routed.every((f) => f.sub === undefined)).toBe(true);
+  });
   it('re-exports hash2', () => expect(hash2(1, 2)).toBeGreaterThanOrEqual(0));
   it('line facing north: all figures within frontage/2 of pos in x', () => {
     const fs = placeFigures(node('infantry'), snap(), 5, range(20));

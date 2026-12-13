@@ -146,6 +146,21 @@ describe('resolveOverlap', () => {
     expect(inBox(c, 100, 142, 140, 150)).toBe(false);
   });
 
+  it('a split square gets one box per battalion sub-square: cavalry may stand in the interval, not in a square', () => {
+    // two sub-squares of the same unit, 100..137.5 and 200..237.5 (x), 100..137.5 (y)
+    const sq2 = [...block('sq', 100, 100, 6), ...block('sq', 200, 100, 6).map((f) => ({ ...f, idx: f.idx + 36 }))]
+      .map((f, i) => ({ ...f, sub: i < 36 ? 0 : 1 }));
+    const gap = fig('cav', 0, 170, 120);
+    const inside = fig('cav', 1, 220, 110);
+    const out = resolveOverlap([...sq2, gap, inside], units, none, new Set());
+    const [g, s] = out.filter((f) => f.unitId === 'cav');
+    expect([g!.x, g!.y]).toEqual([170, 120]);
+    expect(inBox(s!, 195, 95, 242.5, 142.5)).toBe(false);
+    // without the sub tags the unit's single box spans the interval and the gap figure is pushed out
+    const merged = resolveOverlap([...sq2.map(({ sub: _s, ...f }) => f), gap], units, none, new Set());
+    expect(merged.find((f) => f.unitId === 'cav')!.y).toBeGreaterThan(142);
+  });
+
   it('8,000 figures resolve in < 8 ms (performance guard)', () => {
     const us = new Map<string, UnitInfo>();
     const figs: Figure[] = [];

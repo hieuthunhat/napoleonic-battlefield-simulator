@@ -150,17 +150,25 @@ export function sanityCheck(
       }
       figsBy.set(id, placeFigures(node, s, m, Array.from({ length: n }, (_, i) => i), s.state === 'melee' ? enemy : undefined));
     }
+    // one box per leaf, or per battalion sub-square of a split square (as the renderer's resolveOverlap)
     const boxes: Box[] = [];
+    const aabb = new Map<string, [number, number, number, number]>();
     for (const [id, figs] of figsBy) {
       const s = snaps.get(id)!;
       const a = s.facing;
-      const b: Box = {
-        id, side: flat.get(id)!.node.side,
-        rx: Math.cos(a), ry: Math.sin(a), fx: Math.sin(a), fy: -Math.cos(a),
-        umin: Infinity, umax: -Infinity, vmin: Infinity, vmax: -Infinity,
-        x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity,
-      };
+      const byKey = new Map<number, Box>();
       for (const f of figs) {
+        const key = f.sub ?? -1;
+        let b = byKey.get(key);
+        if (!b) {
+          b = {
+            id, side: flat.get(id)!.node.side,
+            rx: Math.cos(a), ry: Math.sin(a), fx: Math.sin(a), fy: -Math.cos(a),
+            umin: Infinity, umax: -Infinity, vmin: Infinity, vmax: -Infinity,
+            x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity,
+          };
+          byKey.set(key, b);
+        }
         b.x0 = Math.min(b.x0, f.x - BOX_MARGIN); b.x1 = Math.max(b.x1, f.x + BOX_MARGIN);
         b.y0 = Math.min(b.y0, f.y - BOX_MARGIN); b.y1 = Math.max(b.y1, f.y + BOX_MARGIN);
         const u = f.x * b.rx + f.y * b.ry;
@@ -168,10 +176,15 @@ export function sanityCheck(
         b.umin = Math.min(b.umin, u); b.umax = Math.max(b.umax, u);
         b.vmin = Math.min(b.vmin, v); b.vmax = Math.max(b.vmax, v);
       }
-      b.umin -= BOX_MARGIN; b.umax += BOX_MARGIN; b.vmin -= BOX_MARGIN; b.vmax += BOX_MARGIN;
-      boxes.push(b);
+      const all: [number, number, number, number] = [Infinity, Infinity, -Infinity, -Infinity];
+      for (const b of byKey.values()) {
+        b.umin -= BOX_MARGIN; b.umax += BOX_MARGIN; b.vmin -= BOX_MARGIN; b.vmax += BOX_MARGIN;
+        boxes.push(b);
+        all[0] = Math.min(all[0], b.x0); all[1] = Math.min(all[1], b.y0);
+        all[2] = Math.max(all[2], b.x1); all[3] = Math.max(all[3], b.y1);
+      }
+      aabb.set(id, all);
     }
-    const boxById = new Map(boxes.map((b) => [b.id, b]));
     for (const [id, figs] of figsBy) {
       const side = flat.get(id)!.node.side;
       const garrison = snaps.get(id)!.formation === 'garrison';
@@ -185,9 +198,10 @@ export function sanityCheck(
       }
       if (inObst >= (garrison ? 4 : 2) && (!only || only.has(id))) note('obstacle', id, garrison ? 'garrison' : undefined, m, inObst);
       const myFoes = foes.get(id);
-      const mine = boxById.get(id)!;
+      const [mx0, my0, mx1, my1] = aabb.get(id)!;
+      const counted = new Map<string, number>();
       for (const b of boxes) {
-        if (b.x0 > mine.x1 || b.x1 < mine.x0 || b.y0 > mine.y1 || b.y1 < mine.y0) continue;
+        if (b.x0 > mx1 || b.x1 < mx0 || b.y0 > my1 || b.y1 < my0) continue;
         if (only && !only.has(id) && !only.has(b.id)) continue;
         if (b.id === id || melee.has(meleeKey(id, b.id))) continue;
         // friends fighting the same enemy, both close to it, are intermixed in that melee: not an overlap
@@ -210,8 +224,9 @@ export function sanityCheck(
           const v = f.x * b.fx + f.y * b.fy;
           if (u > b.umin && u < b.umax && v > b.vmin && v < b.vmax) c++;
         }
-        if (c > 0) note(b.side === side ? 'friendly-overlap' : 'enemy-overlap', id, b.id, m, c);
+        if (c > 0) counted.set(b.id, (counted.get(b.id) ?? 0) + c);
       }
+      for (const [bid, c] of counted) note(flat.get(bid)!.node.side === side ? 'friendly-overlap' : 'enemy-overlap', id, bid, m, c);
     }
   }
   if (opts.exempted) opts.exempted.push(...exempt.values());

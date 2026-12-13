@@ -19,6 +19,51 @@ export function gunPositions(guns: number): Slot[] {
   return out;
 }
 
+/** From this many figures (825 men) up, a square is drawn as battalion sub-squares (ruling R30). */
+export const SUB_SQUARE_MIN_FIGURES = 33;
+/** Men per battalion square when splitting a brigade's square. */
+export const SUB_SQUARE_MEN = 600;
+/** Interval between neighbouring sub-squares, as a fraction of a sub-square's side. */
+export const SUB_SQUARE_INTERVAL = 0.8;
+
+/**
+ * Number of battalion sub-squares a `square` of n figures is drawn as: 1 (a single perimeter square) up to
+ * SUB_SQUARE_MIN_FIGURES - 1 figures, else max(3, round(n x 25 / SUB_SQUARE_MEN)). At least 3, because a
+ * chequer of two squares with any interval between them cannot fit inside the single square it replaces.
+ * 0 for formations other than square.
+ */
+export function subSquareCount(formation: Formation, n: number): number {
+  if (formation !== 'square' || n <= 0) return 0;
+  if (n < SUB_SQUARE_MIN_FIGURES) return 1;
+  return Math.max(3, Math.round((n * 25) / SUB_SQUARE_MEN));
+}
+
+/** First slot index of sub-square g (of k) among n slots; g = k gives n. */
+const subSquareStart = (g: number, k: number, n: number): number => Math.floor((g * n) / k);
+
+/** Sub-square that slot i (of n) belongs to, or -1 when the square is not split. */
+export function subSquareOf(formation: Formation, n: number, i: number): number {
+  const k = subSquareCount(formation, n);
+  if (k <= 1) return -1;
+  let g = Math.min(k - 1, Math.floor((i * k) / n));
+  while (g > 0 && subSquareStart(g, k, n) > i) g--;
+  while (g < k - 1 && subSquareStart(g + 1, k, n) <= i) g++;
+  return g;
+}
+
+/** n slots on the perimeter of a square of side `side` (default max(15, ceil(n/4) x sp)) centred on 0,0. */
+function perimeterSquare(n: number, sp: number, side = Math.max(15, Math.ceil(n / 4) * sp)): Slot[] {
+  const out: Slot[] = [];
+  const h = side / 2;
+  for (let i = 0; i < n; i++) {
+    const q = (i / n) * 4;
+    const e = Math.floor(q);
+    const v = (q - e) * side - h;
+    out.push(e === 0 ? [v, -h] : e === 1 ? [h, v] : e === 2 ? [-v, h] : [-h, -v]);
+  }
+  return out;
+}
+
 /**
  * Local figure slots in metres: x along the front (right positive), y = depth behind the front.
  * Artillery always uses the battery layout (crew figures, 2 per gun behind each gun).
@@ -45,13 +90,20 @@ export function slotLayout(arm: Arm, formation: Formation, n: number, guns?: num
     for (let i = 0; i < n; i++)
       out.push([((i % files) - (files - 1) / 2) * sp, (Math.floor(i / files) - (ranks - 1) / 2) * sp]);
   } else if (formation === 'square') {
-    const side = Math.max(15, Math.ceil(n / 4) * sp);
-    const h = side / 2;
-    for (let i = 0; i < n; i++) {
-      const q = (i / n) * 4;
-      const e = Math.floor(q);
-      const v = (q - e) * side - h;
-      out.push(e === 0 ? [v, -h] : e === 1 ? [h, v] : e === 2 ? [-v, h] : [-h, -v]);
+    const k = subSquareCount(formation, n);
+    if (k <= 1) return perimeterSquare(n, sp);
+    // Battalion sub-squares in a chequer: square g holds slots [g*n/k, (g+1)*n/k); even g in the front row,
+    // odd g in the rear row, offset half a pitch so each rear square covers a front-row interval. Side: one
+    // figure every `sp` round the perimeter, not rounded up to whole files, so the chequer fits inside the
+    // single square it replaces.
+    const side = Math.max(15, (Math.ceil(n / k) / 4) * sp);
+    const pitchX = (side * (1 + SUB_SQUARE_INTERVAL)) / 2;
+    const pitchY = side * (1 + SUB_SQUARE_INTERVAL);
+    for (let g = 0; g < k; g++) {
+      const a = subSquareStart(g, k, n);
+      const cx = (g - (k - 1) / 2) * pitchX;
+      const cy = ((g % 2) - 0.5) * pitchY;
+      for (const [x, y] of perimeterSquare(subSquareStart(g + 1, k, n) - a, sp, side)) out.push([cx + x, cy + y]);
     }
   } else if (formation === 'open-order') {
     // Stratified along the front so the width is guaranteed >= n x 5.5 m; jitter on interior figures only.
