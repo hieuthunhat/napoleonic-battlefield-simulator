@@ -1,15 +1,10 @@
 import { Container, Graphics, Text } from 'pixi.js';
+import type { Place } from '../../tools/terrain/bake';
 import type { SnapshotSource, UnitSnapshot } from '../sim/snapshot';
 import type { Block } from './blockModel';
 import type { Camera } from './camera';
 import type { UnitIndex } from './select';
 
-/** A map label in battle metres (terrain/places.json, written by the bake). */
-export interface Place {
-  name: string;
-  x: number;
-  y: number;
-}
 
 export interface OverlayToggles {
   names: boolean;

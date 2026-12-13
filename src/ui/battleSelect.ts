@@ -5,7 +5,7 @@ export interface BattleIndexEntry {
   id: string;
   name: string;
   date: string;
-  /** path relative to the site root, e.g. "battles/test/thumbnail.png" */
+  /** path relative to the site root: "battles/<id>/terrain/thumbnail.png" */
   thumbnail: string;
   belligerents?: string[];
   /** men at the start, aligned with `belligerents` */

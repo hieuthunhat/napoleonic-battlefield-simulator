@@ -83,6 +83,22 @@ describe('featurePlaces', () => {
       { name: 'Chaussée', x: 50, y: 25 },
     ]);
   });
+
+  it('a named line is labelled halfway along its length, on the line', () => {
+    // L-shaped road: 100 m east then 300 m south; total 400, midpoint 200 m along = (100, 100).
+    // (The bbox centre would be (50, 150), off the road.)
+    const [p] = featurePlaces([
+      { kind: 'road', geom: 'line', parts: [[[0, 0], [100, 0], [100, 300]]], props: { name: 'Chemin' } },
+    ]);
+    expect(p).toEqual({ name: 'Chemin', x: 100, y: 100 });
+  });
+
+  it('a multi-part line uses its longest part', () => {
+    const [p] = featurePlaces([
+      { kind: 'road', geom: 'line', parts: [[[0, 0], [10, 0]], [[0, 50], [0, 250]]], props: { name: 'R' } },
+    ]);
+    expect(p).toEqual({ name: 'R', x: 0, y: 150 });
+  });
 });
 
 describe('bakeTerrain', () => {

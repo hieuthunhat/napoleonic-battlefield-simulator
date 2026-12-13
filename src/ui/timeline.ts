@@ -140,6 +140,7 @@ export class TimelineBar {
 
   private key(e: KeyboardEvent): void {
     if (e.ctrlKey || e.metaKey || e.altKey || isTypingTarget(e.target)) return;
+    if (document.querySelector('dialog[open]')) return; // e.g. About: no playback changes behind a modal
     if (e.code === 'Space') this.togglePlay();
     else if (e.code === 'KeyN') this.nextEvent();
     else if (e.code === 'ArrowLeft' || e.code === 'ArrowRight') {

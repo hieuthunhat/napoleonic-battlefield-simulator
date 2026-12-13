@@ -29,8 +29,30 @@ const FORMNAME: Record<Formation, string> = {
 export interface UnitCardDeps {
   meta: BattleMeta;
   nodes: ReadonlyMap<string, FlatOobEntry>;
-  /** battle-minute of the unit's first snapshot (own or inherited track); undefined if never tracked */
+  /**
+   * battle-minute of the unit's first snapshot from its own or an ancestor's track; undefined if none.
+   * The card falls back to its leaf descendants (see `arrivalOf`).
+   */
   arrival(id: string): number | undefined;
+}
+
+/**
+ * When a unit first appears: from its own or an ancestor's track, else (a formation tracked only
+ * through its subordinates) the earliest arrival among its leaf descendants.
+ */
+export function arrivalOf(
+  id: string,
+  arrival: (id: string) => number | undefined,
+  leaves: readonly string[],
+): number | undefined {
+  const own = arrival(id);
+  if (own !== undefined) return own;
+  let best: number | undefined;
+  for (const l of leaves) {
+    const a = arrival(l);
+    if (a !== undefined && (best === undefined || a < best)) best = a;
+  }
+  return best;
 }
 
 const stateName = (s: UnitState): string => (s[0]!.toUpperCase() + s.slice(1)).replace('-', ' ');
@@ -95,7 +117,7 @@ export class UnitCard {
           '<div class="muted">Positions are tracked for its subordinate units.</div>'
         );
       }
-      const a = this.deps.arrival(id);
+      const a = arrivalOf(id, this.deps.arrival, this.leaves.get(id) ?? []);
       if (a !== undefined && m < a) return out + `<i>Not yet on the field (arrives ${esc(clockText(meta, a))})</i>`;
       return out + '<i>Not on the field</i>';
     }
@@ -103,8 +125,8 @@ export class UnitCard {
     if (s.men <= 0) out += `<div class="destroyed">Destroyed</div>`;
     else {
       out +=
-        `<div>Formation: <b>${s.state === 'surrendered' ? '—' : FORMNAME[s.formation]}</b></div>` +
-        `<div>State: <b style="color:${STCOL[s.state]}">${stateName(s.state)}</b></div>`;
+        `<div>Formation: <b>${s.state === 'surrendered' ? '—' : esc(FORMNAME[s.formation])}</b></div>` +
+        `<div>State: <b style="color:${esc(STCOL[s.state])}">${esc(stateName(s.state))}</b></div>`;
     }
     const men = Math.round(s.men);
     out += `<div>Men: ${fmtInt(men)} / ${fmtInt(n.men)}</div>${bar(n.men > 0 ? (men / n.men) * 100 : 0, '#b22')}`;
@@ -115,7 +137,7 @@ export class UnitCard {
     if (s.note) out += `<div class="card-note">${esc(s.note)}</div>`;
     const cites = s.sourceRefs.map((r) => meta.sources.find((x) => x.id === r)?.citation ?? r);
     out +=
-      `<div class="card-src"><span class="conf conf-${s.confidence}">${s.confidence}</span>` +
+      `<div class="card-src"><span class="conf conf-${esc(s.confidence)}">${esc(s.confidence)}</span>` +
       cites.map((c) => `<div>${esc(c)}</div>`).join('') +
       '</div>';
     return out;

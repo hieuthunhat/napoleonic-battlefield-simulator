@@ -40,6 +40,33 @@ describe('TimelineBar', () => {
     expect(b.el.querySelector('[data-role="play"]')!.textContent).toBe('▶');
   });
 
+  it('Space is ignored while typing in a text input', () => {
+    const b = mk();
+    const input = document.createElement('input');
+    document.body.append(input);
+    input.dispatchEvent(new KeyboardEvent('keydown', { code: 'Space', key: ' ', bubbles: true }));
+    expect(b.playing).toBe(false);
+  });
+
+  it('Space is ignored while a dialog is open', () => {
+    const b = mk();
+    const dlg = document.createElement('dialog');
+    dlg.setAttribute('open', '');
+    document.body.append(dlg);
+    const e = new KeyboardEvent('keydown', { code: 'Space', key: ' ', bubbles: true, cancelable: true });
+    window.dispatchEvent(e);
+    expect(b.playing).toBe(false);
+    expect(e.defaultPrevented).toBe(false);
+  });
+
+  it('a normal Space press calls preventDefault', () => {
+    const b = mk();
+    const e = new KeyboardEvent('keydown', { code: 'Space', key: ' ', bubbles: true, cancelable: true });
+    window.dispatchEvent(e);
+    expect(b.playing).toBe(true);
+    expect(e.defaultPrevented).toBe(true);
+  });
+
   it('next event jumps to the first event after now', () => {
     const b = mk();
     b.seek(10);

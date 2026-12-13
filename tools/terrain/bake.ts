@@ -134,19 +134,58 @@ export function featuresToObstacles(features: MetreFeature[]): Obstacles {
 
 // ---------- place names ----------
 
-/** A map label for a named feature (props.name), in battle metres. */
+/** A map label for a named feature (props.name), in battle metres: terrain/places.json. */
 export interface Place {
   name: string;
   x: number;
   y: number;
 }
 
-/** Named features → labels at the centre of their bounding box. */
+/** The point halfway along a polyline's length. */
+function midpointAlong(pts: Pt[]): Pt {
+  const seg: number[] = [];
+  let total = 0;
+  for (let i = 1; i < pts.length; i++) {
+    const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+    seg.push(d);
+    total += d;
+  }
+  let rest = total / 2;
+  for (let i = 1; i < pts.length; i++) {
+    const d = seg[i - 1];
+    if (rest <= d && d > 0) {
+      const f = rest / d;
+      return [pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * f, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * f];
+    }
+    rest -= d;
+  }
+  return pts[pts.length - 1];
+}
+
+const lineLength = (pts: Pt[]): number =>
+  pts.reduce((a, p, i) => (i === 0 ? 0 : a + Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1])), 0);
+
+/**
+ * Named features → labels. Polygons: the centre of their bounding box. Lines (roads, streams): the
+ * point halfway along the longest part, so the label sits on the line.
+ */
 export function featurePlaces(features: MetreFeature[]): Place[] {
   const out: Place[] = [];
   for (const f of features) {
     const name = typeof f.props.name === 'string' ? f.props.name.trim() : '';
     if (!name) continue;
+    if (f.geom === 'line') {
+      let longest: Pt[] | undefined, len = -1;
+      for (const part of f.parts) {
+        const l = lineLength(part);
+        if (part.length > 0 && l > len) { len = l; longest = part; }
+      }
+      if (longest) {
+        const [x, y] = midpointAlong(longest);
+        out.push({ name, x, y });
+      }
+      continue;
+    }
     let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
     for (const part of f.parts) {
       for (const [x, y] of part) {

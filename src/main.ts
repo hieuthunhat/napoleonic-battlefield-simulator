@@ -4,7 +4,7 @@ import { createApp } from './render/app';
 import { buildAtlas } from './render/atlas';
 import { lodAlphas } from './render/blockModel';
 import { Camera } from './render/camera';
-import { Overlays, type Place } from './render/overlays';
+import { Overlays } from './render/overlays';
 import { Scene } from './render/scene';
 import { pickUnit, UnitIndex } from './render/select';
 import { TerrainLayer } from './render/terrainLayer';
@@ -20,8 +20,8 @@ import { ForcesBar } from './ui/forces';
 import { OobTree } from './ui/oobTree';
 import { TimelineBar } from './ui/timeline';
 import { Toggles } from './ui/toggles';
-import { UnitCard } from './ui/unitCard';
-import type { TerrainMeta } from '../tools/terrain/bake';
+import { arrivalOf, UnitCard } from './ui/unitCard';
+import type { Place, TerrainMeta } from '../tools/terrain/bake';
 
 /** Panels that need snapshots (card, forces, events) refresh at most this often while playing. */
 const UI_INTERVAL_MS = 200;
@@ -72,7 +72,8 @@ async function bootReplay(mount: HTMLElement, root: string, battle: string): Pro
   });
   const t0 = Number(new URLSearchParams(location.search).get('t') ?? 0);
   const bar = new TimelineBar(meta, tl, events.events.map((e) => e.m), Number.isFinite(t0) ? t0 : 0);
-  const card = new UnitCard({ meta, nodes: index.nodes, arrival: (id) => track.menBreakpoints(id)?.[0] });
+  const ownArrival = (id: string): number | undefined => track.menBreakpoints(id)?.[0];
+  const card = new UnitCard({ meta, nodes: index.nodes, arrival: ownArrival });
   const forces = new ForcesBar(meta, data.oob);
   const toggles = new Toggles();
   const oob = new OobTree(meta, data.oob, (id) => {
@@ -126,7 +127,7 @@ async function bootReplay(mount: HTMLElement, root: string, battle: string): Pro
   /** Frame a unit: where it is now, or where it first appears if it has not arrived yet. */
   function frameUnit(id: string): void {
     let b = index.box(id, track.at(bar.m));
-    const arrive = track.menBreakpoints(id)?.[0];
+    const arrive = arrivalOf(id, ownArrival, index.leafOf.get(id) ?? []);
     if (!b && arrive !== undefined) b = index.box(id, track.at(arrive));
     if (!b) return;
     const r = Math.max(b.w, b.d, 2 * FRAME_MIN_R) / 2;

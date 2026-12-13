@@ -42,6 +42,12 @@ describe('UnitCard', () => {
     expect(card.el.textContent).toContain('Armée du Nord');
   });
 
+  it('a formation tracked only through its subordinates shows the earliest subordinate arrival', () => {
+    const card = mkCard();
+    card.update('army', 100, new Map());
+    expect(card.el.textContent).toContain('Not yet on the field (arrives 16:30)');
+  });
+
   it('men 0 → "Destroyed"', () => {
     const card = mkCard();
     card.update('u', 400, new Map([['u', snap({ men: 0 })]]));
