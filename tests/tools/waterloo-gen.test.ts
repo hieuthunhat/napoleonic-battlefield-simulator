@@ -6,7 +6,7 @@ import type { BattleMeta, OobNode } from '../../src/data/schema';
 import { validateBattle } from '../../src/data/validate';
 import { TrackSource } from '../../src/sim/track';
 import { ESTIMATED, splitPath, TrackBuilder } from '../../tools/data/lib/builder';
-import { sanityCheck, type SharedMeleeExemption } from '../../tools/data/lib/check';
+import { CAVALRY_CLEARANCE, sanityCheck, type SharedMeleeExemption } from '../../tools/data/lib/check';
 import { Geo } from '../../tools/data/lib/geo';
 import { BATTLE_DIR, loadInputs } from '../../tools/data/waterloo/common';
 import { checkGenerated, generate } from '../../tools/data/waterloo/generate';
@@ -237,6 +237,33 @@ describe('sanityCheck', () => {
     const fine = sanityCheck(b.data(), noObstacles, 0, 1, 1);
     expect(coarse.filter((i) => i.kind === 'enemy-overlap')).toEqual([]);
     expect(fine.some((i) => i.kind === 'enemy-overlap')).toBe(true);
+  });
+});
+
+describe('sanityCheck clearance', () => {
+  const noObstacles = { rects: [], polys: [] };
+  const oobK: OobNode[] = [
+    ...oob,
+    { id: 'k', name: 'K', side: 'al', nation: 'Britain', uniform: 'br-line', arm: 'cavalry', men: 500, sourceRefs: SRC },
+  ];
+  /** cavalry 'k' (allied) in line facing south, its front `gap` metres north of French square 'a1' */
+  const run = (gap: number, melee = false) => {
+    const b = new TrackBuilder(meta, oobK);
+    b.kf('a1', '11:00', { pos: [0, 0], facing: 0, formation: 'square', state: 'holding', src: SRC });
+    // a1: 20 figures, side 37.5 m => north face at y = -18.75; k's line is 2 ranks deep (12.5 m)
+    b.kf('k', '11:00', { pos: [0, -18.75 - gap], facing: 180, formation: 'line', state: 'holding', src: SRC });
+    if (melee) {
+      b.kf('k', '11:10', { meleeWith: ['a1'] });
+      b.kf('a1', '11:10', { meleeWith: ['k'] });
+    }
+    return sanityCheck(b.data(), noObstacles, 10, 10, 1).filter((i) => i.kind === 'clearance');
+  };
+  it('flags cavalry figures within CAVALRY_CLEARANCE of enemy infantry, not farther off', () => {
+    expect(run(CAVALRY_CLEARANCE / 2).map((i) => [i.a, i.b])).toEqual([['k', 'a1']]);
+    expect(run(CAVALRY_CLEARANCE + 2)).toEqual([]);
+  });
+  it('does not flag a melee pair', () => {
+    expect(run(CAVALRY_CLEARANCE / 2, true)).toEqual([]);
   });
 });
 

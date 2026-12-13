@@ -627,6 +627,7 @@
       "fr-ivcav-14div-1bde",
       "fr-ivcav-14div-2bde",
       "fr-guard-lcav-lanc",
+      "fr-guard-lcav-chass",
       "br-1div-art-kuhlmann",
       "br-3div-art-lloyd",
       "br-3div-art-cleeves",
@@ -686,6 +687,7 @@
       "fr-ivcav-13div-1bde",
       "fr-ivcav-13div-2bde",
       "fr-guard-lcav-lanc",
+      "fr-guard-lcav-chass",
       "br-cav-1bde",
       "br-cav-3bde",
       "bw-cav"
@@ -723,7 +725,7 @@
   },
   {
     "t": "1815-06-18T17:10",
-    "text": "Kellermann's corps and Guyot's Guard heavy cavalry join the attack: some 80 squadrons in all. Mercer's troop is ordered into the front line before the Brunswickers.",
+    "text": "Kellermann's corps and Guyot's Guard heavy cavalry join the attack: some 80 squadrons in all. Mercer's troop is ordered into the front line between two squares of Brunswickers.",
     "units": [
       "fr-iiicav-12div-1bde",
       "fr-iiicav-12div-2bde",
@@ -752,7 +754,7 @@
   },
   {
     "t": "1815-06-18T17:22",
-    "text": "Grant, back from the extreme right, launches the 13th Light Dragoons at French dragoons coming up by Hougoumont and the 15th Hussars at a mass of cuirassiers, driving both some 300 yards.",
+    "text": "Grant, back from the extreme right, launches the 13th Light Dragoons at French dragoons coming up by Hougoumont and the 15th Hussars at a mass of cuirassiers, driving both some 300 yards (drawn as one fight with L'Héritier's cuirassiers).",
     "units": [
       "br-cav-5bde",
       "fr-iiicav-11div-2bde"
@@ -879,6 +881,7 @@
       "fr-iiicav-11div-1bde",
       "fr-iiicav-11div-2bde",
       "fr-guard-hcav-gren",
+      "fr-guard-hcav-drag",
       "fr-ivcav-14div-1bde",
       "fr-ivcav-14div-2bde"
     ],

@@ -12,6 +12,8 @@ const BOX_MARGIN = 3;
 export const SHARED_MELEE_RANGE = 100;
 /** Sub-step (battle-minutes) used over any interval in which cavalry is moving, engaged or in melee. */
 export const CAVALRY_STEP_MIN = 0.25;
+/** Cavalry figures keep at least this many metres from enemy infantry figures they are not in melee with. */
+export const CAVALRY_CLEARANCE = 10;
 /** Cavalry states that make an interval worth sampling finely (surging waves, charges, pursuits). */
 const CAV_ACTIVE = new Set(['marching', 'engaged', 'melee', 'wavering', 'routed', 'rallying']);
 
@@ -51,7 +53,7 @@ export interface SanityOptions {
 }
 
 export interface SanityIssue {
-  kind: 'friendly-overlap' | 'enemy-overlap' | 'obstacle';
+  kind: 'friendly-overlap' | 'enemy-overlap' | 'obstacle' | 'clearance';
   a: string;
   b?: string;
   first: string;
@@ -70,6 +72,9 @@ export interface SanityIssue {
  * Samples every `stepM` battle-minutes over [fromM, toM]. Over any step interval in which some cavalry leaf is
  * on the move or fighting at either end, it also samples every `cavalryStepM`; those extra samples look only at
  * pairs involving such a cavalry leaf (and its obstacle hits): charges and waves surge between keyframes.
+ * Clearance: a cavalry figure closer than CAVALRY_CLEARANCE to a figure of an enemy infantry leaf it is not in
+ * melee with is an issue (`clearance`, a = the cavalry leaf, b = the infantry leaf): horsemen pressed against a
+ * square's face read as contact the sources do not record.
  */
 export function sanityCheck(
   data: BattleData, obstacles: Obstacles, fromM: number, toM: number, stepM = 5, opts: SanityOptions = {},
@@ -225,6 +230,22 @@ export function sanityCheck(
           if (u > b.umin && u < b.umax && v > b.vmin && v < b.vmax) c++;
         }
         if (c > 0) counted.set(b.id, (counted.get(b.id) ?? 0) + c);
+      }
+      if (flat.get(id)!.node.arm === 'cavalry') {
+        const r = CAVALRY_CLEARANCE;
+        const r2 = r * r;
+        for (const [oid, ofigs] of figsBy) {
+          const o = flat.get(oid)!.node;
+          if (o.arm !== 'infantry' || o.side === side || melee.has(meleeKey(id, oid))) continue;
+          const [ox0, oy0, ox1, oy1] = aabb.get(oid)!;
+          if (ox0 - r > mx1 || ox1 + r < mx0 || oy0 - r > my1 || oy1 + r < my0) continue;
+          let c = 0;
+          for (const f of figs) {
+            if (f.x < ox0 - r || f.x > ox1 + r || f.y < oy0 - r || f.y > oy1 + r) continue;
+            if (ofigs.some((q) => (q.x - f.x) ** 2 + (q.y - f.y) ** 2 < r2)) c++;
+          }
+          if (c > 0) note('clearance', id, oid, m, c);
+        }
       }
       for (const [bid, c] of counted) note(flat.get(bid)!.node.side === side ? 'friendly-overlap' : 'enemy-overlap', id, bid, m, c);
     }

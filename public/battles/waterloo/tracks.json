@@ -7191,7 +7191,7 @@
           2900
         ],
         [
-          1995,
+          2060,
           2650
         ]
       ],
@@ -15484,7 +15484,7 @@
       "state": "marching",
       "men": 2150,
       "morale": 85,
-      "note": "Napoleon orders Lobau's VI Corps to the right, with Domon's cavalry, to meet the Prussians",
+      "note": "Napoleon orders Lobau's VI Corps to the right, with Domon's cavalry, to meet the Prussians (Siborne's timing; Adkin and Hofschröer have VI Corps sent to the right already about 13:30-14:00)",
       "confidence": "reconstructed",
       "sourceRefs": [
         "siborne",
@@ -19860,8 +19860,8 @@
     {
       "t": "1815-06-18T17:47",
       "pos": [
-        4080,
-        3800
+        3930,
+        3710
       ],
       "facing": 250,
       "formation": "column",
@@ -19877,8 +19877,8 @@
     {
       "t": "1815-06-18T17:48",
       "pos": [
-        4080,
-        3800
+        3930,
+        3710
       ],
       "facing": 70,
       "formation": "line",
@@ -19894,8 +19894,8 @@
     {
       "t": "1815-06-18T18:00",
       "pos": [
-        4080,
-        3800
+        3930,
+        3710
       ],
       "facing": 70,
       "formation": "line",
@@ -20505,7 +20505,7 @@
       ]
     },
     {
-      "t": "1815-06-18T17:30",
+      "t": "1815-06-18T17:03",
       "pos": [
         1687.6,
         3624.1
@@ -20521,15 +20521,186 @@
       ]
     },
     {
-      "t": "1815-06-18T18:00",
+      "t": "1815-06-18T17:04",
       "pos": [
         1687.6,
         3624.1
       ],
       "facing": 343.3,
-      "formation": "line",
+      "formation": "column",
+      "state": "marching",
+      "men": 1100,
+      "morale": 85,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T17:21",
+      "pos": [
+        1975,
+        2620
+      ],
+      "facing": 0,
+      "formation": "column",
       "state": "holding",
       "men": 1100,
+      "morale": 85,
+      "waypoints": [
+        [
+          2100,
+          3640
+        ],
+        [
+          2100,
+          2700
+        ]
+      ],
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T17:23",
+      "pos": [
+        1975,
+        2620
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "holding",
+      "men": 1100,
+      "morale": 85,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T17:24",
+      "pos": [
+        1975,
+        2620
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "marching",
+      "men": 1100,
+      "morale": 85,
+      "note": "L'Héritier's dragoons follow Roussel's cuirassiers as a supporting line",
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T17:27",
+      "pos": [
+        1970,
+        2330
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "marching",
+      "men": 1100,
+      "morale": 85,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T17:28",
+      "pos": [
+        1970,
+        2330
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "engaged",
+      "men": 1100,
+      "morale": 85,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T17:30",
+      "pos": [
+        1970,
+        2330
+      ],
+      "facing": 180,
+      "formation": "column",
+      "state": "wavering",
+      "men": 1060,
+      "morale": 85,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T17:31",
+      "pos": [
+        1970,
+        2330
+      ],
+      "facing": 180,
+      "formation": "column",
+      "state": "rallying",
+      "men": 1060,
+      "morale": 85,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T17:34",
+      "pos": [
+        1975,
+        2620
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "holding",
+      "men": 1060,
+      "morale": 85,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T17:58",
+      "pos": [
+        1975,
+        2620
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "holding",
+      "men": 1060,
+      "morale": 85,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T18:00",
+      "pos": [
+        1975,
+        2620
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "holding",
+      "men": 1060,
       "morale": 85,
       "confidence": "estimated",
       "sourceRefs": [
@@ -20791,7 +20962,7 @@
           2600
         ]
       ],
-      "note": "Kellermann's corps sent forward by Napoleon; Ney adds Guyot's Guard heavy cavalry (only the squadrons shown attacking are moved; the rest stay in reserve here)",
+      "note": "Kellermann's corps sent forward by Napoleon; Ney adds Guyot's Guard heavy cavalry",
       "confidence": "estimated",
       "sourceRefs": [
         "siborne"
@@ -20844,7 +21015,8 @@
       "meleeWith": [
         "br-cav-5bde"
       ],
-      "confidence": "documented",
+      "note": "Siborne's dragoons and cuirassiers at this point are not identified: L'Héritier's cuirassiers here are a reconstruction",
+      "confidence": "reconstructed",
       "sourceRefs": [
         "siborne"
       ]
@@ -20922,7 +21094,7 @@
       "t": "1815-06-18T17:48",
       "pos": [
         1510,
-        2430
+        2415
       ],
       "facing": 270,
       "formation": "column",
@@ -20938,8 +21110,8 @@
     {
       "t": "1815-06-18T17:49",
       "pos": [
-        1500,
-        2450
+        1505,
+        2425
       ],
       "facing": 90,
       "formation": "column",
@@ -20954,8 +21126,8 @@
     {
       "t": "1815-06-18T17:51",
       "pos": [
-        1500,
-        2450
+        1505,
+        2425
       ],
       "facing": 270,
       "formation": "column",
@@ -20971,7 +21143,7 @@
       "t": "1815-06-18T17:52",
       "pos": [
         1510,
-        2430
+        2415
       ],
       "facing": 270,
       "formation": "column",
@@ -20986,8 +21158,8 @@
     {
       "t": "1815-06-18T17:53",
       "pos": [
-        1500,
-        2450
+        1505,
+        2425
       ],
       "facing": 90,
       "formation": "column",
@@ -21002,8 +21174,8 @@
     {
       "t": "1815-06-18T17:55",
       "pos": [
-        1500,
-        2450
+        1505,
+        2425
       ],
       "facing": 270,
       "formation": "column",
@@ -21019,7 +21191,7 @@
       "t": "1815-06-18T17:56",
       "pos": [
         1510,
-        2430
+        2415
       ],
       "facing": 270,
       "formation": "column",
@@ -21034,8 +21206,8 @@
     {
       "t": "1815-06-18T17:57",
       "pos": [
-        1500,
-        2450
+        1505,
+        2425
       ],
       "facing": 90,
       "formation": "column",
@@ -21050,8 +21222,8 @@
     {
       "t": "1815-06-18T18:00",
       "pos": [
-        1500,
-        2450
+        1505,
+        2425
       ],
       "facing": 0,
       "formation": "column",
@@ -22085,7 +22257,7 @@
         ],
         [
           1990,
-          2540
+          2440
         ]
       ],
       "confidence": "estimated",
@@ -22129,7 +22301,7 @@
       "t": "1815-06-18T17:25",
       "pos": [
         1877,
-        2040
+        2080
       ],
       "facing": 0,
       "formation": "column",
@@ -22150,8 +22322,8 @@
     {
       "t": "1815-06-18T17:28",
       "pos": [
-        1845,
-        1890
+        1860,
+        1880
       ],
       "facing": 0,
       "formation": "column",
@@ -22160,8 +22332,8 @@
       "morale": 85,
       "waypoints": [
         [
-          1845,
-          1960
+          1865,
+          1990
         ]
       ],
       "note": "Over the crest and through the abandoned guns, among the squares: the squadrons open out and pass by their flanks under fire",
@@ -22173,8 +22345,8 @@
     {
       "t": "1815-06-18T17:29",
       "pos": [
-        1845,
-        1890
+        1865,
+        2000
       ],
       "facing": 0,
       "formation": "column",
@@ -22184,7 +22356,8 @@
       "meleeWith": [
         "br-cav-7bde"
       ],
-      "confidence": "documented",
+      "note": "Siborne's line of cuirassiers and heavy dragoons is not identified: Roussel's cuirassiers here are a reconstruction",
+      "confidence": "reconstructed",
       "sourceRefs": [
         "siborne"
       ]
@@ -22192,8 +22365,8 @@
     {
       "t": "1815-06-18T17:32",
       "pos": [
-        1845,
-        1890
+        1865,
+        2000
       ],
       "facing": 0,
       "formation": "column",
@@ -22211,8 +22384,8 @@
     {
       "t": "1815-06-18T17:34",
       "pos": [
-        1845,
-        1890
+        1865,
+        2000
       ],
       "facing": 180,
       "formation": "column",
@@ -22225,7 +22398,7 @@
       ]
     },
     {
-      "t": "1815-06-18T17:38",
+      "t": "1815-06-18T17:37",
       "pos": [
         1877,
         2300
@@ -22237,12 +22410,8 @@
       "morale": 85,
       "waypoints": [
         [
-          1845,
-          1960
-        ],
-        [
           1877,
-          2040
+          2080
         ]
       ],
       "confidence": "reconstructed",
@@ -23089,7 +23258,7 @@
       "t": "1815-06-18T16:44",
       "pos": [
         1877,
-        2040
+        2080
       ],
       "facing": 0,
       "formation": "column",
@@ -23110,8 +23279,8 @@
     {
       "t": "1815-06-18T16:47",
       "pos": [
-        1845,
-        1890
+        1860,
+        1880
       ],
       "facing": 0,
       "formation": "column",
@@ -23120,8 +23289,8 @@
       "morale": 55,
       "waypoints": [
         [
-          1845,
-          1960
+          1865,
+          1990
         ]
       ],
       "note": "Over the crest and through the abandoned guns, among the squares: the squadrons open out and pass by their flanks under fire",
@@ -23133,8 +23302,8 @@
     {
       "t": "1815-06-18T16:49",
       "pos": [
-        1845,
-        1890
+        1865,
+        2000
       ],
       "facing": 0,
       "formation": "column",
@@ -23144,7 +23313,8 @@
       "meleeWith": [
         "br-cav-1bde"
       ],
-      "confidence": "documented",
+      "note": "Siborne does not name the cuirassiers Somerset met: Dubois' brigade here is a reconstruction",
+      "confidence": "reconstructed",
       "sourceRefs": [
         "siborne"
       ]
@@ -23152,8 +23322,8 @@
     {
       "t": "1815-06-18T16:53",
       "pos": [
-        1845,
-        1890
+        1865,
+        2000
       ],
       "facing": 0,
       "formation": "column",
@@ -23171,8 +23341,8 @@
     {
       "t": "1815-06-18T16:54",
       "pos": [
-        1845,
-        1890
+        1865,
+        2000
       ],
       "facing": 180,
       "formation": "column",
@@ -23185,7 +23355,7 @@
       ]
     },
     {
-      "t": "1815-06-18T16:58",
+      "t": "1815-06-18T16:57",
       "pos": [
         1877,
         2300
@@ -23197,12 +23367,8 @@
       "morale": 55,
       "waypoints": [
         [
-          1845,
-          1960
-        ],
-        [
           1877,
-          2040
+          2080
         ]
       ],
       "confidence": "reconstructed",
@@ -24466,7 +24632,7 @@
         ],
         [
           1990,
-          2540
+          2440
         ]
       ],
       "note": "Ney forms Milhaud's corps of cuirassiers in the hollow west of La Haye Sainte, Lefebvre-Desnouettes' Guard light cavalry following",
@@ -24511,7 +24677,7 @@
       "t": "1815-06-18T16:09",
       "pos": [
         1877,
-        2040
+        2080
       ],
       "facing": 0,
       "formation": "column",
@@ -24532,8 +24698,8 @@
     {
       "t": "1815-06-18T16:12",
       "pos": [
-        1845,
-        1890
+        1860,
+        1880
       ],
       "facing": 0,
       "formation": "column",
@@ -24542,8 +24708,8 @@
       "morale": 85,
       "waypoints": [
         [
-          1845,
-          1960
+          1865,
+          1990
         ]
       ],
       "note": "Over the crest and through the abandoned guns, among the squares: the squadrons open out and pass by their flanks under fire",
@@ -24555,8 +24721,25 @@
     {
       "t": "1815-06-18T16:13",
       "pos": [
-        1845,
-        1890
+        1865,
+        2000
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "wavering",
+      "men": 830,
+      "morale": 85,
+      "note": "Fired into from the squares, the cuirassiers fall back on the crest in disorder",
+      "confidence": "reconstructed",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T16:14",
+      "pos": [
+        1865,
+        2000
       ],
       "facing": 0,
       "formation": "column",
@@ -24566,7 +24749,8 @@
       "meleeWith": [
         "br-cav-3bde"
       ],
-      "confidence": "documented",
+      "note": "Siborne does not name the cuirassier brigade the 23rd LD charged: Farine's here is a reconstruction",
+      "confidence": "reconstructed",
       "sourceRefs": [
         "siborne"
       ]
@@ -24574,8 +24758,8 @@
     {
       "t": "1815-06-18T16:17",
       "pos": [
-        1845,
-        1890
+        1865,
+        2000
       ],
       "facing": 0,
       "formation": "column",
@@ -24593,8 +24777,8 @@
     {
       "t": "1815-06-18T16:18",
       "pos": [
-        1845,
-        1890
+        1865,
+        2000
       ],
       "facing": 180,
       "formation": "column",
@@ -24607,7 +24791,7 @@
       ]
     },
     {
-      "t": "1815-06-18T16:22",
+      "t": "1815-06-18T16:21",
       "pos": [
         1877,
         2300
@@ -24619,12 +24803,8 @@
       "morale": 85,
       "waypoints": [
         [
-          1845,
-          1960
-        ],
-        [
           1877,
-          2040
+          2080
         ]
       ],
       "confidence": "reconstructed",
@@ -24647,6 +24827,10 @@
         [
           1877,
           2420
+        ],
+        [
+          2000,
+          2440
         ]
       ],
       "confidence": "reconstructed",
@@ -25238,8 +25422,8 @@
       "meleeWith": [
         "br-3div-2kglbde-8line"
       ],
-      "note": "The 8th Line KGL, caught in the act of charging, is surprised: its right wing cut down, Colonel Schröder mortally wounded, the King's Colour taken",
-      "confidence": "documented",
+      "note": "Siborne does not identify the cuirassiers that cut up the 8th Line: Vial's brigade here is a reconstruction",
+      "confidence": "reconstructed",
       "sourceRefs": [
         "siborne"
       ]
@@ -29564,39 +29748,23 @@
       ]
     },
     {
+      "t": "1815-06-18T15:29",
+      "pos": [
+        3727.1,
+        2962.2
+      ],
+      "facing": 331.2,
+      "formation": "line",
+      "state": "holding",
+      "men": 1200,
+      "morale": 90,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
       "t": "1815-06-18T15:30",
-      "pos": [
-        3727.1,
-        2962.2
-      ],
-      "facing": 331.2,
-      "formation": "line",
-      "state": "holding",
-      "men": 1200,
-      "morale": 90,
-      "confidence": "estimated",
-      "sourceRefs": [
-        "siborne"
-      ]
-    },
-    {
-      "t": "1815-06-18T15:34",
-      "pos": [
-        3727.1,
-        2962.2
-      ],
-      "facing": 331.2,
-      "formation": "line",
-      "state": "holding",
-      "men": 1200,
-      "morale": 90,
-      "confidence": "estimated",
-      "sourceRefs": [
-        "siborne"
-      ]
-    },
-    {
-      "t": "1815-06-18T15:35",
       "pos": [
         3727.1,
         2962.2
@@ -29612,10 +29780,10 @@
       ]
     },
     {
-      "t": "1815-06-18T15:57",
+      "t": "1815-06-18T15:52",
       "pos": [
-        2450,
-        2830
+        1877,
+        2525
       ],
       "facing": 0,
       "formation": "column",
@@ -29625,7 +29793,23 @@
       "waypoints": [
         [
           3400,
-          2850
+          2840
+        ],
+        [
+          2900,
+          2880
+        ],
+        [
+          2400,
+          2900
+        ],
+        [
+          2150,
+          2760
+        ],
+        [
+          1950,
+          2640
         ]
       ],
       "confidence": "estimated",
@@ -29634,10 +29818,10 @@
       ]
     },
     {
-      "t": "1815-06-18T16:00",
+      "t": "1815-06-18T16:05",
       "pos": [
-        2450,
-        2830
+        1877,
+        2525
       ],
       "facing": 0,
       "formation": "column",
@@ -29650,14 +29834,31 @@
       ]
     },
     {
-      "t": "1815-06-18T16:30",
+      "t": "1815-06-18T16:06",
       "pos": [
-        2450,
-        2830
+        1877,
+        2525
       ],
       "facing": 0,
       "formation": "column",
-      "state": "holding",
+      "state": "marching",
+      "men": 1200,
+      "morale": 90,
+      "note": "The Guard chasseurs follow as a second line, halt below the crest under the fire of the guns and go about",
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T16:10",
+      "pos": [
+        1877,
+        2340
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "marching",
       "men": 1200,
       "morale": 90,
       "confidence": "estimated",
@@ -29666,15 +29867,175 @@
       ]
     },
     {
-      "t": "1815-06-18T17:00",
+      "t": "1815-06-18T16:11",
       "pos": [
-        2450,
-        2830
+        1877,
+        2340
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "engaged",
+      "men": 1200,
+      "morale": 90,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T16:13",
+      "pos": [
+        1877,
+        2340
+      ],
+      "facing": 180,
+      "formation": "column",
+      "state": "wavering",
+      "men": 1180,
+      "morale": 90,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T16:14",
+      "pos": [
+        1877,
+        2340
+      ],
+      "facing": 180,
+      "formation": "column",
+      "state": "rallying",
+      "men": 1180,
+      "morale": 90,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T16:17",
+      "pos": [
+        1877,
+        2525
       ],
       "facing": 0,
       "formation": "column",
       "state": "holding",
-      "men": 1200,
+      "men": 1180,
+      "morale": 90,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T16:40",
+      "pos": [
+        1877,
+        2525
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "holding",
+      "men": 1180,
+      "morale": 90,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T16:41",
+      "pos": [
+        1877,
+        2525
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "marching",
+      "men": 1180,
+      "morale": 90,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T16:45",
+      "pos": [
+        1877,
+        2340
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "marching",
+      "men": 1180,
+      "morale": 90,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T16:46",
+      "pos": [
+        1877,
+        2340
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "engaged",
+      "men": 1180,
+      "morale": 90,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T16:48",
+      "pos": [
+        1877,
+        2340
+      ],
+      "facing": 180,
+      "formation": "column",
+      "state": "wavering",
+      "men": 1150,
+      "morale": 90,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T16:49",
+      "pos": [
+        1877,
+        2340
+      ],
+      "facing": 180,
+      "formation": "column",
+      "state": "rallying",
+      "men": 1150,
+      "morale": 90,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T16:52",
+      "pos": [
+        1877,
+        2525
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "holding",
+      "men": 1150,
       "morale": 90,
       "confidence": "estimated",
       "sourceRefs": [
@@ -29684,13 +30045,13 @@
     {
       "t": "1815-06-18T17:20",
       "pos": [
-        2450,
-        2830
+        1877,
+        2525
       ],
       "facing": 0,
       "formation": "column",
       "state": "holding",
-      "men": 1200,
+      "men": 1150,
       "morale": 90,
       "confidence": "estimated",
       "sourceRefs": [
@@ -29700,13 +30061,13 @@
     {
       "t": "1815-06-18T17:30",
       "pos": [
-        2450,
-        2830
+        1877,
+        2525
       ],
       "facing": 0,
       "formation": "column",
       "state": "holding",
-      "men": 1200,
+      "men": 1150,
       "morale": 90,
       "confidence": "estimated",
       "sourceRefs": [
@@ -29716,13 +30077,13 @@
     {
       "t": "1815-06-18T18:00",
       "pos": [
-        2450,
-        2830
+        1877,
+        2525
       ],
       "facing": 0,
       "formation": "column",
       "state": "holding",
-      "men": 1200,
+      "men": 1150,
       "morale": 90,
       "confidence": "estimated",
       "sourceRefs": [
@@ -29941,19 +30302,27 @@
         ],
         [
           2900,
-          2980
+          2950
         ],
         [
           2400,
-          2950
+          2920
         ],
         [
           2200,
           2800
         ],
         [
-          1900,
-          2620
+          1910,
+          2665
+        ],
+        [
+          1800,
+          2600
+        ],
+        [
+          1760,
+          2560
         ]
       ],
       "confidence": "estimated",
@@ -30018,8 +30387,8 @@
     {
       "t": "1815-06-18T16:13",
       "pos": [
-        1400,
-        2030
+        1330,
+        2080
       ],
       "facing": 0,
       "formation": "column",
@@ -30032,7 +30401,7 @@
           2200
         ],
         [
-          1400,
+          1330,
           2120
         ]
       ],
@@ -30045,8 +30414,8 @@
     {
       "t": "1815-06-18T16:14",
       "pos": [
-        1400,
-        2030
+        1330,
+        2080
       ],
       "facing": 0,
       "formation": "column",
@@ -30064,8 +30433,8 @@
     {
       "t": "1815-06-18T16:17",
       "pos": [
-        1400,
-        2030
+        1330,
+        2080
       ],
       "facing": 0,
       "formation": "column",
@@ -30083,8 +30452,8 @@
     {
       "t": "1815-06-18T16:18",
       "pos": [
-        1400,
-        2030
+        1330,
+        2080
       ],
       "facing": 180,
       "formation": "column",
@@ -30109,7 +30478,7 @@
       "morale": 90,
       "waypoints": [
         [
-          1400,
+          1330,
           2120
         ],
         [
@@ -30199,8 +30568,8 @@
     {
       "t": "1815-06-18T16:47",
       "pos": [
-        1400,
-        2030
+        1330,
+        2080
       ],
       "facing": 0,
       "formation": "column",
@@ -30213,7 +30582,7 @@
           2200
         ],
         [
-          1400,
+          1330,
           2120
         ]
       ],
@@ -30226,8 +30595,8 @@
     {
       "t": "1815-06-18T16:49",
       "pos": [
-        1400,
-        2030
+        1330,
+        2080
       ],
       "facing": 0,
       "formation": "column",
@@ -30245,8 +30614,8 @@
     {
       "t": "1815-06-18T16:53",
       "pos": [
-        1400,
-        2030
+        1330,
+        2080
       ],
       "facing": 0,
       "formation": "column",
@@ -30264,8 +30633,8 @@
     {
       "t": "1815-06-18T16:54",
       "pos": [
-        1400,
-        2030
+        1330,
+        2080
       ],
       "facing": 180,
       "formation": "column",
@@ -30290,7 +30659,7 @@
       "morale": 90,
       "waypoints": [
         [
-          1400,
+          1330,
           2120
         ],
         [
@@ -31138,8 +31507,8 @@
     {
       "t": "1815-06-18T17:20",
       "pos": [
-        1600,
-        2340
+        1620,
+        2200
       ],
       "facing": 355,
       "formation": "column",
@@ -31155,8 +31524,8 @@
     {
       "t": "1815-06-18T17:22",
       "pos": [
-        1600,
-        2340
+        1620,
+        2200
       ],
       "facing": 355,
       "formation": "column",
@@ -31205,8 +31574,8 @@
     {
       "t": "1815-06-18T17:36",
       "pos": [
-        1600,
-        2340
+        1620,
+        2200
       ],
       "facing": 355,
       "formation": "column",
@@ -31221,8 +31590,8 @@
     {
       "t": "1815-06-18T17:37",
       "pos": [
-        1600,
-        2340
+        1620,
+        2200
       ],
       "facing": 355,
       "formation": "column",
@@ -31510,7 +31879,7 @@
       ]
     },
     {
-      "t": "1815-06-18T17:30",
+      "t": "1815-06-18T17:07",
       "pos": [
         1852.6,
         3882.6
@@ -31526,15 +31895,174 @@
       ]
     },
     {
-      "t": "1815-06-18T18:00",
+      "t": "1815-06-18T17:08",
       "pos": [
         1852.6,
         3882.6
       ],
       "facing": 343.3,
-      "formation": "line",
+      "formation": "column",
+      "state": "marching",
+      "men": 820,
+      "morale": 90,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T17:24",
+      "pos": [
+        2117,
+        2530
+      ],
+      "facing": 0,
+      "formation": "column",
       "state": "holding",
       "men": 820,
+      "morale": 90,
+      "waypoints": [
+        [
+          1900,
+          3700
+        ],
+        [
+          2100,
+          3640
+        ],
+        [
+          2100,
+          2650
+        ]
+      ],
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T17:25",
+      "pos": [
+        2117,
+        2530
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "marching",
+      "men": 820,
+      "morale": 90,
+      "note": "The Guard dragoons follow the carabiniers as a supporting line and go about with them",
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T17:27",
+      "pos": [
+        2117,
+        2340
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "marching",
+      "men": 820,
+      "morale": 90,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T17:28",
+      "pos": [
+        2117,
+        2340
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "engaged",
+      "men": 820,
+      "morale": 90,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T17:29",
+      "pos": [
+        2117,
+        2340
+      ],
+      "facing": 180,
+      "formation": "column",
+      "state": "wavering",
+      "men": 800,
+      "morale": 90,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T17:30",
+      "pos": [
+        2117,
+        2340
+      ],
+      "facing": 180,
+      "formation": "column",
+      "state": "rallying",
+      "men": 800,
+      "morale": 90,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T17:33",
+      "pos": [
+        2117,
+        2530
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "holding",
+      "men": 800,
+      "morale": 90,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T17:58",
+      "pos": [
+        2117,
+        2530
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "holding",
+      "men": 800,
+      "morale": 90,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T18:00",
+      "pos": [
+        2117,
+        2530
+      ],
+      "facing": 0,
+      "formation": "column",
+      "state": "holding",
+      "men": 800,
       "morale": 90,
       "confidence": "estimated",
       "sourceRefs": [
@@ -34228,12 +34756,28 @@
       ]
     },
     {
+      "t": "1815-06-18T15:22",
+      "pos": [
+        1628.5,
+        1866.8
+      ],
+      "facing": 185.3,
+      "formation": "column",
+      "state": "holding",
+      "men": 1574,
+      "morale": 84,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
       "t": "1815-06-18T15:30",
       "pos": [
-        1600.7,
-        2061.9
+        1622.9,
+        1840.2
       ],
-      "facing": 194.5,
+      "facing": 190,
       "formation": "column",
       "state": "holding",
       "men": 1570,
@@ -34246,10 +34790,10 @@
     {
       "t": "1815-06-18T15:57",
       "pos": [
-        1600.7,
-        2061.9
+        1622.9,
+        1840.2
       ],
-      "facing": 194.5,
+      "facing": 190,
       "formation": "column",
       "state": "holding",
       "men": 1570,
@@ -34262,10 +34806,10 @@
     {
       "t": "1815-06-18T15:58",
       "pos": [
-        1600.7,
-        2061.9
+        1622.9,
+        1840.2
       ],
-      "facing": 194.5,
+      "facing": 190,
       "formation": "square",
       "state": "holding",
       "men": 1570,
@@ -34278,10 +34822,10 @@
     {
       "t": "1815-06-18T16:00",
       "pos": [
-        1600.7,
-        2062
+        1622.9,
+        1840.2
       ],
-      "facing": 194.5,
+      "facing": 190,
       "formation": "square",
       "state": "holding",
       "men": 1566,
@@ -34294,10 +34838,10 @@
     {
       "t": "1815-06-18T16:30",
       "pos": [
-        1601.1,
-        2062.3
+        1622.8,
+        1840.5
       ],
-      "facing": 194.5,
+      "facing": 190,
       "formation": "square",
       "state": "holding",
       "men": 1490,
@@ -34310,10 +34854,10 @@
     {
       "t": "1815-06-18T17:00",
       "pos": [
-        1601.2,
-        2062.5
+        1622.5,
+        1840.7
       ],
-      "facing": 194.5,
+      "facing": 190,
       "formation": "square",
       "state": "holding",
       "men": 1435,
@@ -34326,10 +34870,10 @@
     {
       "t": "1815-06-18T17:30",
       "pos": [
-        1601.3,
-        2062.7
+        1622.2,
+        1840.9
       ],
-      "facing": 194.5,
+      "facing": 190,
       "formation": "square",
       "state": "holding",
       "men": 1380,
@@ -34342,10 +34886,10 @@
     {
       "t": "1815-06-18T18:00",
       "pos": [
-        1601.3,
-        2062.7
+        1622.2,
+        1840.9
       ],
-      "facing": 194.5,
+      "facing": 190,
       "formation": "square",
       "state": "holding",
       "men": 1380,
@@ -34503,12 +35047,45 @@
       ]
     },
     {
-      "t": "1815-06-18T15:30",
+      "t": "1815-06-18T15:12",
       "pos": [
         1530,
         2050
       ],
       "facing": 195,
+      "formation": "column",
+      "state": "holding",
+      "men": 690,
+      "morale": 85,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T15:22",
+      "pos": [
+        1560,
+        1830
+      ],
+      "facing": 190,
+      "formation": "column",
+      "state": "holding",
+      "men": 690,
+      "morale": 85,
+      "note": "Maitland's battalions withdraw a little behind the crest (estimated); the Brunswickers are brought up on their right front",
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T15:30",
+      "pos": [
+        1560,
+        1830
+      ],
+      "facing": 190,
       "formation": "column",
       "state": "holding",
       "men": 690,
@@ -34521,10 +35098,10 @@
     {
       "t": "1815-06-18T15:57",
       "pos": [
-        1530,
-        2050
+        1560,
+        1830
       ],
-      "facing": 195,
+      "facing": 190,
       "formation": "column",
       "state": "holding",
       "men": 690,
@@ -34537,10 +35114,10 @@
     {
       "t": "1815-06-18T15:58",
       "pos": [
-        1530,
-        2050
+        1560,
+        1830
       ],
-      "facing": 195,
+      "facing": 190,
       "formation": "square",
       "state": "holding",
       "men": 690,
@@ -34553,10 +35130,10 @@
     {
       "t": "1815-06-18T16:00",
       "pos": [
-        1530,
-        2050
+        1560,
+        1830
       ],
-      "facing": 195,
+      "facing": 190,
       "formation": "square",
       "state": "holding",
       "men": 688,
@@ -34569,10 +35146,10 @@
     {
       "t": "1815-06-18T16:30",
       "pos": [
-        1530,
-        2050
+        1560,
+        1830
       ],
-      "facing": 195,
+      "facing": 190,
       "formation": "square",
       "state": "holding",
       "men": 650,
@@ -34585,10 +35162,10 @@
     {
       "t": "1815-06-18T17:00",
       "pos": [
-        1530,
-        2050
+        1560,
+        1830
       ],
-      "facing": 195,
+      "facing": 190,
       "formation": "square",
       "state": "holding",
       "men": 625,
@@ -34601,10 +35178,10 @@
     {
       "t": "1815-06-18T17:30",
       "pos": [
-        1530,
-        2050
+        1560,
+        1830
       ],
-      "facing": 195,
+      "facing": 190,
       "formation": "square",
       "state": "holding",
       "men": 600,
@@ -34617,10 +35194,10 @@
     {
       "t": "1815-06-18T18:00",
       "pos": [
-        1530,
-        2050
+        1560,
+        1830
       ],
-      "facing": 195,
+      "facing": 190,
       "formation": "square",
       "state": "holding",
       "men": 600,
@@ -34794,12 +35371,44 @@
       ]
     },
     {
-      "t": "1815-06-18T15:30",
+      "t": "1815-06-18T15:12",
       "pos": [
         1655.5,
         2062
       ],
       "facing": 195,
+      "formation": "column",
+      "state": "holding",
+      "men": 760,
+      "morale": 85,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T15:22",
+      "pos": [
+        1690,
+        1840
+      ],
+      "facing": 190,
+      "formation": "column",
+      "state": "holding",
+      "men": 760,
+      "morale": 85,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T15:30",
+      "pos": [
+        1690,
+        1840
+      ],
+      "facing": 190,
       "formation": "column",
       "state": "holding",
       "men": 760,
@@ -34812,10 +35421,10 @@
     {
       "t": "1815-06-18T15:57",
       "pos": [
-        1655.5,
-        2062
+        1690,
+        1840
       ],
-      "facing": 195,
+      "facing": 190,
       "formation": "column",
       "state": "holding",
       "men": 760,
@@ -34828,10 +35437,10 @@
     {
       "t": "1815-06-18T15:58",
       "pos": [
-        1655.5,
-        2062
+        1690,
+        1840
       ],
-      "facing": 195,
+      "facing": 190,
       "formation": "square",
       "state": "holding",
       "men": 760,
@@ -34844,10 +35453,10 @@
     {
       "t": "1815-06-18T16:00",
       "pos": [
-        1655.5,
-        2062
+        1690,
+        1840
       ],
-      "facing": 195,
+      "facing": 190,
       "formation": "square",
       "state": "holding",
       "men": 758,
@@ -34860,10 +35469,10 @@
     {
       "t": "1815-06-18T16:30",
       "pos": [
-        1655.5,
-        2062
+        1690,
+        1840
       ],
-      "facing": 195,
+      "facing": 190,
       "formation": "square",
       "state": "holding",
       "men": 720,
@@ -34876,10 +35485,10 @@
     {
       "t": "1815-06-18T17:00",
       "pos": [
-        1655.5,
-        2062
+        1690,
+        1840
       ],
-      "facing": 195,
+      "facing": 190,
       "formation": "square",
       "state": "holding",
       "men": 690,
@@ -34892,10 +35501,10 @@
     {
       "t": "1815-06-18T17:30",
       "pos": [
-        1655.5,
-        2062
+        1690,
+        1840
       ],
-      "facing": 195,
+      "facing": 190,
       "formation": "square",
       "state": "holding",
       "men": 660,
@@ -34908,10 +35517,10 @@
     {
       "t": "1815-06-18T18:00",
       "pos": [
-        1655.5,
-        2062
+        1690,
+        1840
       ],
-      "facing": 195,
+      "facing": 190,
       "formation": "square",
       "state": "holding",
       "men": 660,
@@ -35188,10 +35797,10 @@
     {
       "t": "1815-06-18T15:30",
       "pos": [
-        1660,
-        2130
+        1560,
+        1900
       ],
-      "facing": 20,
+      "facing": 190,
       "formation": "column",
       "state": "holding",
       "men": 120,
@@ -35200,6 +35809,10 @@
         [
           1690,
           2380
+        ],
+        [
+          1600,
+          2150
         ]
       ],
       "confidence": "reconstructed",
@@ -35210,10 +35823,10 @@
     {
       "t": "1815-06-18T16:00",
       "pos": [
-        1660,
-        2130
+        1560,
+        1900
       ],
-      "facing": 20,
+      "facing": 190,
       "formation": "column",
       "state": "holding",
       "men": 120,
@@ -35226,10 +35839,10 @@
     {
       "t": "1815-06-18T16:30",
       "pos": [
-        1660,
-        2130
+        1560,
+        1900
       ],
-      "facing": 20,
+      "facing": 190,
       "formation": "column",
       "state": "holding",
       "men": 120,
@@ -35242,10 +35855,10 @@
     {
       "t": "1815-06-18T17:00",
       "pos": [
-        1660,
-        2130
+        1560,
+        1900
       ],
-      "facing": 20,
+      "facing": 190,
       "formation": "column",
       "state": "holding",
       "men": 120,
@@ -35258,10 +35871,10 @@
     {
       "t": "1815-06-18T17:30",
       "pos": [
-        1660,
-        2130
+        1560,
+        1900
       ],
-      "facing": 20,
+      "facing": 190,
       "formation": "column",
       "state": "holding",
       "men": 120,
@@ -35274,10 +35887,10 @@
     {
       "t": "1815-06-18T18:00",
       "pos": [
-        1660,
-        2130
+        1560,
+        1900
       ],
-      "facing": 20,
+      "facing": 190,
       "formation": "column",
       "state": "holding",
       "men": 120,
@@ -37549,10 +38162,10 @@
       ]
     },
     {
-      "t": "1815-06-18T16:00",
+      "t": "1815-06-18T15:36",
       "pos": [
-        1760,
-        2060
+        1755,
+        2125
       ],
       "facing": 195,
       "formation": "battery",
@@ -37567,8 +38180,8 @@
     {
       "t": "1815-06-18T16:06",
       "pos": [
-        1760,
-        2060
+        1755,
+        2125
       ],
       "facing": 195,
       "formation": "battery",
@@ -37583,8 +38196,8 @@
     {
       "t": "1815-06-18T16:07",
       "pos": [
-        1760,
-        2060
+        1755,
+        2125
       ],
       "facing": 195,
       "formation": "battery",
@@ -37600,8 +38213,8 @@
     {
       "t": "1815-06-18T16:21",
       "pos": [
-        1760,
-        2060
+        1755,
+        2125
       ],
       "facing": 195,
       "formation": "battery",
@@ -37616,8 +38229,8 @@
     {
       "t": "1815-06-18T16:22",
       "pos": [
-        1760,
-        2060
+        1755,
+        2125
       ],
       "facing": 195,
       "formation": "battery",
@@ -37633,8 +38246,8 @@
     {
       "t": "1815-06-18T16:42",
       "pos": [
-        1760,
-        2060
+        1755,
+        2125
       ],
       "facing": 195,
       "formation": "battery",
@@ -37649,8 +38262,8 @@
     {
       "t": "1815-06-18T16:43",
       "pos": [
-        1760,
-        2060
+        1755,
+        2125
       ],
       "facing": 195,
       "formation": "battery",
@@ -37665,8 +38278,8 @@
     {
       "t": "1815-06-18T16:59",
       "pos": [
-        1760,
-        2060
+        1755,
+        2125
       ],
       "facing": 195,
       "formation": "battery",
@@ -37681,8 +38294,8 @@
     {
       "t": "1815-06-18T17:00",
       "pos": [
-        1760,
-        2060
+        1755,
+        2125
       ],
       "facing": 195,
       "formation": "battery",
@@ -37697,8 +38310,8 @@
     {
       "t": "1815-06-18T17:17",
       "pos": [
-        1760,
-        2060
+        1755,
+        2125
       ],
       "facing": 195,
       "formation": "battery",
@@ -37713,8 +38326,8 @@
     {
       "t": "1815-06-18T17:18",
       "pos": [
-        1760,
-        2060
+        1755,
+        2125
       ],
       "facing": 195,
       "formation": "battery",
@@ -37729,8 +38342,8 @@
     {
       "t": "1815-06-18T17:30",
       "pos": [
-        1760,
-        2060
+        1755,
+        2125
       ],
       "facing": 195,
       "formation": "battery",
@@ -37745,8 +38358,8 @@
     {
       "t": "1815-06-18T17:53",
       "pos": [
-        1760,
-        2060
+        1755,
+        2125
       ],
       "facing": 195,
       "formation": "battery",
@@ -37761,8 +38374,8 @@
     {
       "t": "1815-06-18T17:54",
       "pos": [
-        1760,
-        2060
+        1755,
+        2125
       ],
       "facing": 195,
       "formation": "battery",
@@ -37778,8 +38391,8 @@
     {
       "t": "1815-06-18T18:00",
       "pos": [
-        1760,
-        2060
+        1755,
+        2125
       ],
       "facing": 195,
       "formation": "battery",
@@ -40953,6 +41566,7 @@
       "meleeWith": [
         "fr-ivcav-14div-2bde"
       ],
+      "note": "The 8th Line KGL, caught in the act of charging, is surprised: its right wing cut down, Colonel Schröder mortally wounded, the King's Colour taken",
       "confidence": "documented",
       "sourceRefs": [
         "siborne"
@@ -50284,8 +50898,8 @@
     {
       "t": "1815-06-18T15:45",
       "pos": [
-        1620,
-        1700
+        1465,
+        2000
       ],
       "facing": 185,
       "formation": "column",
@@ -50302,7 +50916,7 @@
           1300
         ]
       ],
-      "note": "The Brunswickers are brought up into the front line, between Maitland's Guards and Halkett",
+      "note": "The Brunswickers are brought up into the front line on the right of Maitland's Guards",
       "confidence": "estimated",
       "sourceRefs": [
         "siborne"
@@ -50311,8 +50925,8 @@
     {
       "t": "1815-06-18T15:57",
       "pos": [
-        1620,
-        1700
+        1465,
+        2000
       ],
       "facing": 185,
       "formation": "column",
@@ -50327,8 +50941,8 @@
     {
       "t": "1815-06-18T15:58",
       "pos": [
-        1620,
-        1700
+        1465,
+        2000
       ],
       "facing": 185,
       "formation": "square",
@@ -50343,8 +50957,8 @@
     {
       "t": "1815-06-18T16:00",
       "pos": [
-        1620,
-        1700
+        1465,
+        2000
       ],
       "facing": 185,
       "formation": "square",
@@ -50359,8 +50973,8 @@
     {
       "t": "1815-06-18T16:30",
       "pos": [
-        1620,
-        1700
+        1465,
+        2000
       ],
       "facing": 185,
       "formation": "square",
@@ -50375,8 +50989,8 @@
     {
       "t": "1815-06-18T17:00",
       "pos": [
-        1620,
-        1700
+        1465,
+        2000
       ],
       "facing": 185,
       "formation": "square",
@@ -50391,8 +51005,8 @@
     {
       "t": "1815-06-18T17:30",
       "pos": [
-        1620,
-        1700
+        1465,
+        2000
       ],
       "facing": 185,
       "formation": "square",
@@ -50407,8 +51021,8 @@
     {
       "t": "1815-06-18T18:00",
       "pos": [
-        1620,
-        1700
+        1465,
+        2000
       ],
       "facing": 185,
       "formation": "square",
@@ -50586,8 +51200,8 @@
     {
       "t": "1815-06-18T15:52",
       "pos": [
-        1720,
-        1900
+        1755,
+        2010
       ],
       "facing": 185,
       "formation": "column",
@@ -50605,11 +51219,11 @@
         ],
         [
           1510,
-          1300
+          1400
         ],
         [
-          1560,
-          1800
+          1780,
+          1720
         ]
       ],
       "confidence": "estimated",
@@ -50620,8 +51234,8 @@
     {
       "t": "1815-06-18T15:57",
       "pos": [
-        1720,
-        1900
+        1755,
+        2010
       ],
       "facing": 185,
       "formation": "column",
@@ -50636,8 +51250,8 @@
     {
       "t": "1815-06-18T15:58",
       "pos": [
-        1720,
-        1900
+        1755,
+        2010
       ],
       "facing": 185,
       "formation": "square",
@@ -50652,8 +51266,8 @@
     {
       "t": "1815-06-18T16:00",
       "pos": [
-        1720,
-        1900
+        1755,
+        2010
       ],
       "facing": 185,
       "formation": "square",
@@ -50668,8 +51282,8 @@
     {
       "t": "1815-06-18T16:30",
       "pos": [
-        1720,
-        1900
+        1755,
+        2010
       ],
       "facing": 185,
       "formation": "square",
@@ -50684,8 +51298,8 @@
     {
       "t": "1815-06-18T17:00",
       "pos": [
-        1720,
-        1900
+        1755,
+        2010
       ],
       "facing": 185,
       "formation": "square",
@@ -50700,8 +51314,8 @@
     {
       "t": "1815-06-18T17:30",
       "pos": [
-        1720,
-        1900
+        1755,
+        2010
       ],
       "facing": 185,
       "formation": "square",
@@ -50716,8 +51330,8 @@
     {
       "t": "1815-06-18T18:00",
       "pos": [
-        1720,
-        1900
+        1755,
+        2010
       ],
       "facing": 185,
       "formation": "square",
@@ -50894,8 +51508,8 @@
     {
       "t": "1815-06-18T15:12",
       "pos": [
-        1420,
-        1620
+        1340,
+        1680
       ],
       "facing": 185,
       "formation": "column",
@@ -50910,8 +51524,8 @@
     {
       "t": "1815-06-18T15:30",
       "pos": [
-        1420,
-        1620
+        1340,
+        1680
       ],
       "facing": 183.4,
       "formation": "column",
@@ -50926,8 +51540,8 @@
     {
       "t": "1815-06-18T16:00",
       "pos": [
-        1420,
-        1620
+        1340,
+        1680
       ],
       "facing": 180.8,
       "formation": "column",
@@ -50942,8 +51556,8 @@
     {
       "t": "1815-06-18T16:09",
       "pos": [
-        1420,
-        1620
+        1340,
+        1680
       ],
       "facing": 180,
       "formation": "column",
@@ -50958,8 +51572,8 @@
     {
       "t": "1815-06-18T16:14",
       "pos": [
-        1400,
-        1950
+        1330,
+        2000
       ],
       "facing": 180,
       "formation": "column",
@@ -50978,8 +51592,8 @@
     {
       "t": "1815-06-18T16:17",
       "pos": [
-        1400,
-        1950
+        1330,
+        2000
       ],
       "facing": 180,
       "formation": "column",
@@ -50997,7 +51611,7 @@
     {
       "t": "1815-06-18T16:19",
       "pos": [
-        1400,
+        1330,
         1900
       ],
       "facing": 0,
@@ -51013,8 +51627,8 @@
     {
       "t": "1815-06-18T16:28",
       "pos": [
-        1420,
-        1620
+        1340,
+        1680
       ],
       "facing": 185,
       "formation": "column",
@@ -51029,8 +51643,8 @@
     {
       "t": "1815-06-18T16:44",
       "pos": [
-        1420,
-        1620
+        1340,
+        1680
       ],
       "facing": 180,
       "formation": "column",
@@ -51045,8 +51659,8 @@
     {
       "t": "1815-06-18T16:49",
       "pos": [
-        1400,
-        1950
+        1330,
+        2000
       ],
       "facing": 180,
       "formation": "column",
@@ -51064,8 +51678,8 @@
     {
       "t": "1815-06-18T16:53",
       "pos": [
-        1400,
-        1950
+        1330,
+        2000
       ],
       "facing": 180,
       "formation": "column",
@@ -51083,7 +51697,7 @@
     {
       "t": "1815-06-18T16:55",
       "pos": [
-        1400,
+        1330,
         1900
       ],
       "facing": 0,
@@ -51099,8 +51713,8 @@
     {
       "t": "1815-06-18T17:04",
       "pos": [
-        1420,
-        1620
+        1340,
+        1680
       ],
       "facing": 185,
       "formation": "column",
@@ -51115,8 +51729,8 @@
     {
       "t": "1815-06-18T17:30",
       "pos": [
-        1420,
-        1620
+        1340,
+        1680
       ],
       "facing": 185,
       "formation": "column",
@@ -51131,8 +51745,8 @@
     {
       "t": "1815-06-18T18:00",
       "pos": [
-        1420,
-        1620
+        1340,
+        1680
       ],
       "facing": 185,
       "formation": "column",
@@ -52838,15 +53452,15 @@
       ]
     },
     {
-      "t": "1815-06-18T16:49",
+      "t": "1815-06-18T16:47",
       "pos": [
-        1845,
-        1810
+        1860,
+        1760
       ],
       "facing": 180,
       "formation": "column",
-      "state": "melee",
-      "men": 850,
+      "state": "marching",
+      "men": 880,
       "morale": 60,
       "waypoints": [
         [
@@ -52858,6 +53472,22 @@
           1600
         ]
       ],
+      "confidence": "reconstructed",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T16:49",
+      "pos": [
+        1865,
+        1940
+      ],
+      "facing": 180,
+      "formation": "column",
+      "state": "melee",
+      "men": 850,
+      "morale": 60,
       "meleeWith": [
         "fr-ivcav-13div-1bde"
       ],
@@ -52870,8 +53500,8 @@
     {
       "t": "1815-06-18T16:53",
       "pos": [
-        1845,
-        1810
+        1865,
+        1940
       ],
       "facing": 180,
       "formation": "column",
@@ -52889,7 +53519,7 @@
     {
       "t": "1815-06-18T16:55",
       "pos": [
-        1845,
+        1860,
         1760
       ],
       "facing": 0,
@@ -52981,16 +53611,20 @@
           1600
         ],
         [
-          1845,
-          1890
+          1860,
+          1760
         ],
         [
-          1845,
-          1960
+          1860,
+          1880
+        ],
+        [
+          1865,
+          1990
         ],
         [
           1877,
-          2040
+          2080
         ]
       ],
       "note": "Somerset charges the column: too weak to penetrate it, the brigade is checked by its fire",
@@ -53002,8 +53636,8 @@
     {
       "t": "1815-06-18T17:53",
       "pos": [
-        1845,
-        1890
+        1860,
+        1880
       ],
       "facing": 0,
       "formation": "column",
@@ -53013,7 +53647,7 @@
       "waypoints": [
         [
           1877,
-          2040
+          2080
         ]
       ],
       "confidence": "reconstructed",
@@ -53817,7 +54451,7 @@
       ]
     },
     {
-      "t": "1815-06-18T15:30",
+      "t": "1815-06-18T15:09",
       "pos": [
         1680,
         1900
@@ -53833,12 +54467,54 @@
       ]
     },
     {
-      "t": "1815-06-18T15:44",
+      "t": "1815-06-18T15:18",
       "pos": [
         1845,
         1430
       ],
       "facing": 185,
+      "formation": "column",
+      "state": "holding",
+      "men": 1360,
+      "morale": 80,
+      "waypoints": [
+        [
+          1790,
+          1780
+        ],
+        [
+          1800,
+          1560
+        ]
+      ],
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T15:30",
+      "pos": [
+        1845,
+        1430
+      ],
+      "facing": 183.8,
+      "formation": "column",
+      "state": "holding",
+      "men": 1360,
+      "morale": 80,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T16:00",
+      "pos": [
+        1845,
+        1430
+      ],
+      "facing": 180.8,
       "formation": "column",
       "state": "holding",
       "men": 1360,
@@ -53867,8 +54543,24 @@
     {
       "t": "1815-06-18T16:13",
       "pos": [
-        1845,
-        1810
+        1860,
+        1760
+      ],
+      "facing": 180,
+      "formation": "column",
+      "state": "marching",
+      "men": 1360,
+      "morale": 80,
+      "confidence": "reconstructed",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T16:14",
+      "pos": [
+        1865,
+        1940
       ],
       "facing": 180,
       "formation": "column",
@@ -53878,7 +54570,7 @@
       "meleeWith": [
         "fr-ivcav-14div-1bde"
       ],
-      "note": "The 23rd Light Dragoons charge the cuirassiers among the squares (Trip's carabiniers, also named by Siborne, are not shown: no lane for them in this layout)",
+      "note": "The 23rd Light Dragoons charge a column of cuirassiers among the squares and drive it back over the crest (Trip's carabiniers, also named by Siborne, are not shown: no lane for them in this layout)",
       "confidence": "documented",
       "sourceRefs": [
         "siborne"
@@ -53887,8 +54579,8 @@
     {
       "t": "1815-06-18T16:17",
       "pos": [
-        1845,
-        1810
+        1865,
+        1940
       ],
       "facing": 180,
       "formation": "column",
@@ -53906,8 +54598,8 @@
     {
       "t": "1815-06-18T16:19",
       "pos": [
-        1835,
-        1740
+        1860,
+        1760
       ],
       "facing": 0,
       "formation": "column",
@@ -54568,7 +55260,7 @@
       ]
     },
     {
-      "t": "1815-06-18T15:30",
+      "t": "1815-06-18T15:02",
       "pos": [
         1480,
         1950
@@ -54584,17 +55276,65 @@
       ]
     },
     {
-      "t": "1815-06-18T15:48",
+      "t": "1815-06-18T15:12",
       "pos": [
-        1480,
-        1950
+        1262,
+        1790
       ],
-      "facing": 200,
+      "facing": 180,
       "formation": "column",
       "state": "holding",
       "men": 1220,
       "morale": 80,
       "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T15:30",
+      "pos": [
+        1262,
+        1790
+      ],
+      "facing": 180,
+      "formation": "column",
+      "state": "holding",
+      "men": 1220,
+      "morale": 80,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T15:48",
+      "pos": [
+        1262,
+        1790
+      ],
+      "facing": 180,
+      "formation": "column",
+      "state": "holding",
+      "men": 1220,
+      "morale": 80,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T15:52",
+      "pos": [
+        1262,
+        1700
+      ],
+      "facing": 180,
+      "formation": "column",
+      "state": "marching",
+      "men": 1220,
+      "morale": 80,
+      "confidence": "reconstructed",
       "sourceRefs": [
         "siborne"
       ]
@@ -54611,14 +55351,6 @@
       "men": 1220,
       "morale": 80,
       "waypoints": [
-        [
-          1360,
-          1800
-        ],
-        [
-          1250,
-          1700
-        ],
         [
           1000,
           1700
@@ -54681,8 +55413,8 @@
     {
       "t": "1815-06-18T17:13",
       "pos": [
-        1350,
-        1830
+        1290,
+        1840
       ],
       "facing": 165,
       "formation": "column",
@@ -54695,12 +55427,8 @@
           1700
         ],
         [
-          1250,
-          1700
-        ],
-        [
-          1360,
-          1760
+          1270,
+          1720
         ]
       ],
       "note": "Grant returns from the extreme right at the critical moment",
@@ -54712,8 +55440,8 @@
     {
       "t": "1815-06-18T17:16",
       "pos": [
-        1350,
-        1830
+        1290,
+        1840
       ],
       "facing": 165,
       "formation": "column",
@@ -54738,11 +55466,11 @@
       "morale": 80,
       "waypoints": [
         [
-          1400,
+          1330,
           1960
         ],
         [
-          1400,
+          1330,
           2120
         ],
         [
@@ -54773,7 +55501,7 @@
       "meleeWith": [
         "fr-iiicav-11div-2bde"
       ],
-      "note": "The 13th LD charge over the crest and rout a body of French dragoons; the 15th Hussars charge a mass of cuirassiers (one leaf each side here)",
+      "note": "The 13th LD charge over the crest and rout a body of French dragoons; the 15th Hussars charge a mass of cuirassiers (one leaf each side here: L'Héritier's cuirassiers stand for both)",
       "confidence": "documented",
       "sourceRefs": [
         "siborne"
@@ -54834,8 +55562,8 @@
     {
       "t": "1815-06-18T17:35",
       "pos": [
-        1350,
-        1830
+        1290,
+        1840
       ],
       "facing": 165,
       "formation": "column",
@@ -54852,11 +55580,11 @@
           2200
         ],
         [
-          1400,
+          1330,
           2120
         ],
         [
-          1400,
+          1330,
           1960
         ]
       ],
@@ -54868,8 +55596,8 @@
     {
       "t": "1815-06-18T18:00",
       "pos": [
-        1350,
-        1830
+        1290,
+        1840
       ],
       "facing": 165,
       "formation": "column",
@@ -55368,14 +56096,14 @@
       ]
     },
     {
-      "t": "1815-06-18T17:29",
+      "t": "1815-06-18T17:28",
       "pos": [
-        1845,
-        1810
+        1860,
+        1760
       ],
       "facing": 180,
       "formation": "column",
-      "state": "melee",
+      "state": "marching",
       "men": 690,
       "morale": 80,
       "waypoints": [
@@ -55388,6 +56116,22 @@
           1600
         ]
       ],
+      "confidence": "reconstructed",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T17:29",
+      "pos": [
+        1865,
+        1940
+      ],
+      "facing": 180,
+      "formation": "column",
+      "state": "melee",
+      "men": 690,
+      "morale": 80,
       "meleeWith": [
         "fr-iiicav-12div-2bde"
       ],
@@ -55400,8 +56144,8 @@
     {
       "t": "1815-06-18T17:32",
       "pos": [
-        1845,
-        1810
+        1865,
+        1940
       ],
       "facing": 180,
       "formation": "column",
@@ -55419,7 +56163,7 @@
     {
       "t": "1815-06-18T17:34",
       "pos": [
-        1845,
+        1860,
         1760
       ],
       "facing": 0,
@@ -57330,7 +58074,7 @@
       ]
     },
     {
-      "t": "1815-06-18T15:22",
+      "t": "1815-06-18T15:24",
       "pos": [
         1100,
         1550
@@ -57350,12 +58094,12 @@
           2120
         ],
         [
-          1360,
-          1900
+          1400,
+          1880
         ],
         [
-          1300,
-          1720
+          1450,
+          1600
         ]
       ],
       "note": "Withdrawn to repair casualties and complete ammunition",
@@ -57365,7 +58109,7 @@
       ]
     },
     {
-      "t": "1815-06-18T15:24",
+      "t": "1815-06-18T15:26",
       "pos": [
         1100,
         1550
@@ -58932,7 +59676,7 @@
       ]
     },
     {
-      "t": "1815-06-18T17:00",
+      "t": "1815-06-18T16:59",
       "pos": [
         1250,
         1560
@@ -58948,17 +59692,82 @@
       ]
     },
     {
-      "t": "1815-06-18T17:03",
+      "t": "1815-06-18T17:00",
       "pos": [
         1250,
         1560
+      ],
+      "facing": 0,
+      "formation": "battery",
+      "state": "marching",
+      "men": 180,
+      "morale": 80,
+      "confidence": "reconstructed",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T17:05",
+      "pos": [
+        1625,
+        1580
+      ],
+      "facing": 0,
+      "formation": "battery",
+      "state": "marching",
+      "men": 180,
+      "morale": 80,
+      "confidence": "reconstructed",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T17:06",
+      "pos": [
+        1625,
+        1580
+      ],
+      "facing": 90,
+      "formation": "battery",
+      "state": "marching",
+      "men": 180,
+      "morale": 80,
+      "confidence": "reconstructed",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T17:10",
+      "pos": [
+        1625,
+        2070
+      ],
+      "facing": 90,
+      "formation": "battery",
+      "state": "marching",
+      "men": 180,
+      "morale": 80,
+      "note": "Down between Maitland's squares to the front",
+      "confidence": "reconstructed",
+      "sourceRefs": [
+        "siborne"
+      ]
+    },
+    {
+      "t": "1815-06-18T17:11",
+      "pos": [
+        1625,
+        2070
       ],
       "facing": 195,
       "formation": "battery",
       "state": "holding",
       "men": 180,
       "morale": 80,
-      "confidence": "estimated",
+      "confidence": "reconstructed",
       "sourceRefs": [
         "siborne"
       ]
@@ -58966,25 +59775,15 @@
     {
       "t": "1815-06-18T17:13",
       "pos": [
-        1560,
-        2200
+        1625,
+        2070
       ],
       "facing": 195,
       "formation": "battery",
       "state": "engaged",
       "men": 180,
       "morale": 80,
-      "waypoints": [
-        [
-          1340,
-          1900
-        ],
-        [
-          1420,
-          2130
-        ]
-      ],
-      "note": "Mercer's troop ordered up into the front line; its guns run up to a low bank, the Brunswick squares close behind",
+      "note": "Mercer's troop ordered up into the front line between two squares of Brunswickers; its guns run up to a low bank",
       "confidence": "reconstructed",
       "sourceRefs": [
         "siborne"
@@ -58993,8 +59792,8 @@
     {
       "t": "1815-06-18T17:30",
       "pos": [
-        1560,
-        2200
+        1625,
+        2070
       ],
       "facing": 195,
       "formation": "battery",
@@ -59009,8 +59808,8 @@
     {
       "t": "1815-06-18T18:00",
       "pos": [
-        1560,
-        2200
+        1625,
+        2070
       ],
       "facing": 195,
       "formation": "battery",
@@ -59472,8 +60271,8 @@
     {
       "t": "1815-06-18T17:45",
       "pos": [
-        4750,
-        3300
+        4450,
+        3600
       ],
       "facing": 235,
       "formation": "column",
@@ -59489,15 +60288,15 @@
     {
       "t": "1815-06-18T18:00",
       "pos": [
-        4450,
-        3600
+        4180,
+        3770
       ],
-      "facing": 240,
+      "facing": 250,
       "formation": "column",
       "state": "engaged",
       "men": 5900,
       "morale": 80,
-      "note": "Hiller's brigade closes on Plancenoit, in the French right rear and still unoccupied",
+      "note": "Hiller's brigade reaches the eastern edge of Plancenoit, in the French right rear. Siborne has the village still unoccupied; Hofschröer has Lobau's detachments already holding it before Hiller's first assault",
       "confidence": "reconstructed",
       "sourceRefs": [
         "siborne",
