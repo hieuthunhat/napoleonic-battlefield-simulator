@@ -1,0 +1,133 @@
+import { z } from 'zod';
+
+export const ARMS = ['infantry', 'cavalry', 'artillery'] as const;
+export const CONFIDENCES = ['documented', 'reconstructed', 'estimated'] as const;
+export const UNIT_STATES = [
+  'forming-up',
+  'marching',
+  'holding',
+  'engaged',
+  'melee',
+  'wavering',
+  'routed',
+  'rallying',
+  'surrendered',
+] as const;
+export const FORMATIONS = ['line', 'column', 'square', 'open-order', 'garrison', 'battery'] as const;
+
+export const ArmSchema = z.enum(ARMS);
+export const ConfidenceSchema = z.enum(CONFIDENCES);
+export const UnitStateSchema = z.enum(UNIT_STATES);
+export const FormationSchema = z.enum(FORMATIONS);
+
+export type Arm = z.infer<typeof ArmSchema>;
+export type Confidence = z.infer<typeof ConfidenceSchema>;
+export type UnitState = z.infer<typeof UnitStateSchema>;
+export type Formation = z.infer<typeof FormationSchema>;
+
+const Vec2 = z.tuple([z.number(), z.number()]);
+
+export const SourceSchema = z.object({
+  id: z.string().min(1),
+  citation: z.string().min(1),
+  url: z.string().optional(),
+});
+export type Source = z.infer<typeof SourceSchema>;
+
+export const BattleMetaSchema = z.object({
+  id: z.string().min(1),
+  name: z.string().min(1),
+  date: z.string(),
+  belligerents: z.array(z.object({ id: z.string().min(1), name: z.string(), colour: z.string() })),
+  /** ISO local time */
+  start: z.string(),
+  end: z.string(),
+  /** Active periods; nights are gaps between segments. */
+  segments: z.array(z.object({ start: z.string(), end: z.string() })).min(1),
+  extent: z.object({
+    widthM: z.number().positive(),
+    heightM: z.number().positive(),
+    utmZone: z.number().int(),
+    originLatLon: Vec2,
+  }),
+  outcome: z.string(),
+  sources: z.array(SourceSchema),
+});
+export type BattleMeta = z.infer<typeof BattleMetaSchema>;
+
+export interface OobNode {
+  id: string;
+  name: string;
+  commander?: string;
+  nation: string;
+  side: string;
+  arm: Arm;
+  uniform: string;
+  men: number;
+  guns?: number;
+  sourceRefs: string[];
+  children?: OobNode[];
+}
+
+export const OobNodeSchema: z.ZodType<OobNode> = z.lazy(() =>
+  z.object({
+    id: z.string().min(1),
+    name: z.string(),
+    commander: z.string().optional(),
+    nation: z.string(),
+    side: z.string(),
+    arm: ArmSchema,
+    uniform: z.string(),
+    men: z.number().int().nonnegative(),
+    guns: z.number().int().nonnegative().optional(),
+    sourceRefs: z.array(z.string()),
+    children: z.array(OobNodeSchema).optional(),
+  }),
+);
+
+export const KeyframeSchema = z
+  .object({
+    t: z.string(),
+    pos: Vec2,
+    /** degrees, 0 = north, clockwise */
+    facing: z.number(),
+    formation: FormationSchema,
+    state: UnitStateSchema,
+    men: z.number().int().nonnegative(),
+    morale: z.number().min(0).max(100),
+    /** path from the previous keyframe */
+    waypoints: z.array(Vec2).optional(),
+    meleeWith: z.array(z.string()).optional(),
+    note: z.string().optional(),
+    confidence: ConfidenceSchema,
+    sourceRefs: z.array(z.string()).min(1),
+  })
+  .superRefine((kf, ctx) => {
+    if (kf.meleeWith && kf.meleeWith.length > 0 && kf.state !== 'melee') {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['meleeWith'],
+        message: "meleeWith is only allowed when state is 'melee'",
+      });
+    }
+  });
+export type Keyframe = z.infer<typeof KeyframeSchema>;
+
+export const TracksSchema = z.record(z.string(), z.array(KeyframeSchema));
+export type Tracks = z.infer<typeof TracksSchema>;
+
+export const EventSchema = z.object({
+  t: z.string(),
+  text: z.string(),
+  units: z.array(z.string()),
+  sourceRefs: z.array(z.string()).min(1),
+});
+export type BattleEvent = z.infer<typeof EventSchema>;
+
+export const BattleDataSchema = z.object({
+  meta: BattleMetaSchema,
+  oob: z.array(OobNodeSchema),
+  tracks: TracksSchema,
+  events: z.array(EventSchema),
+});
+export type BattleData = z.infer<typeof BattleDataSchema>;
