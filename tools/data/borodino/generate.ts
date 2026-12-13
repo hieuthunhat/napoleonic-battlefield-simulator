@@ -18,9 +18,13 @@ import { TrackSource } from '../../../src/sim/track';
 import { sanityCheck, type SanityIssue } from '../lib/check';
 import { BATTLE_DIR, loadInputs, Borodino, type Inputs } from './common';
 import { phase1, PHASE1_ROLLUPS } from './phase1';
+import { phase2, PHASE2_ROLLUPS } from './phase2';
 
 /** Phase scripts in order, with the end of the time span each covers. */
-export const PHASES = [{ name: 'phase 1', end: '08:00', run: phase1, rollUps: PHASE1_ROLLUPS }];
+export const PHASES = [
+  { name: 'phase 1', end: '08:00', run: phase1, rollUps: PHASE1_ROLLUPS },
+  { name: 'phase 2', end: '11:00', run: phase2, rollUps: PHASE2_ROLLUPS },
+];
 
 export function generate(inp: Inputs = loadInputs()): { tracks: Tracks; events: BattleEvent[]; w: Borodino } {
   const w = new Borodino(inp);

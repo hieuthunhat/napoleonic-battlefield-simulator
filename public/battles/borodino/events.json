@@ -241,5 +241,222 @@
     "sourceRefs": [
       "mikaberidze"
     ]
+  },
+  {
+    "t": "1812-09-07T08:00",
+    "text": "Third attack on the flèches: Ney sends Ledru's division against the northern and middle flèches with Razout's division in support, Davout the last fresh battalions of Compans' division against the southern; Marchand's Württembergers follow on the left. Bagration calls Konovnitsyn's 3rd Division from Tuchkov's corps.",
+    "units": [
+      "fr-iii-10div-3bde",
+      "fr-iii-10div-2bde",
+      "fr-iii-10div-1bde",
+      "fr-iii-11div-2bde",
+      "fr-61e-4",
+      "fr-61e-5",
+      "fr-iii-25div-inf",
+      "ru-iii-3div-1bde",
+      "ru-iii-3div-2bde"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "mikaberidze"
+    ]
+  },
+  {
+    "t": "1812-09-07T08:21",
+    "text": "The French storm all three flèches and fight hand to hand with Neverovsky's battalions and the gunners; by about 08:30 the flèches are theirs again.",
+    "units": [
+      "fr-iii-10div-3bde",
+      "fr-iii-10div-2bde",
+      "fr-iii-10div-1bde",
+      "fr-61e-4",
+      "fr-61e-5",
+      "ru-odessa-1",
+      "ru-odessa-3",
+      "ru-vilna-1",
+      "ru-vilna-3",
+      "ru-viii-2cgdiv-art"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "mikaberidze"
+    ]
+  },
+  {
+    "t": "1812-09-07T08:30",
+    "text": "Poniatowski attacks Utitsa. Shakhovsky's jäger set the village on fire and fall back on the kurgan, where Tuchkov stands with the 1st Grenadier Division; an artillery duel follows.",
+    "units": [
+      "fr-v-16div-1bde",
+      "fr-v-16div-2bde",
+      "ru-iii-3div-3bde",
+      "ru-iii-1grdiv-1bde"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "mikaberidze"
+    ]
+  },
+  {
+    "t": "1812-09-07T08:52",
+    "text": "Konovnitsyn's 3rd Division and Neverovsky's Tarnopol Regiment counter-attack with the bayonet and retake the flèches; the French are thrown back to their guns.",
+    "units": [
+      "ru-iii-3div-1bde",
+      "ru-iii-3div-2bde",
+      "ru-tarnopol-1",
+      "ru-tarnopol-3",
+      "ru-cg-24-1",
+      "fr-iii-10div-3bde",
+      "fr-iii-10div-2bde",
+      "fr-iii-10div-1bde",
+      "fr-61e-4",
+      "fr-61e-5"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "mikaberidze"
+    ]
+  },
+  {
+    "t": "1812-09-07T08:55",
+    "text": "Duka's cuirassiers charge the French north of the flèches. Murat, nearly taken, escapes into a square of the Württemberg infantry; the cuirassiers twice pull up short of the square under its fire and go back across the Semyonovka.",
+    "units": [
+      "ru-2cuir-1bde",
+      "fr-iii-25div-inf"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "mikaberidze"
+    ]
+  },
+  {
+    "t": "1812-09-07T09:00",
+    "text": "Eugène's guns open on the Kurgan battery; Gérard's and then Broussier's divisions cross the Kolocha below Borodino to support Morand.",
+    "units": [
+      "fr-iv-art",
+      "fr-i-3div-1bde",
+      "fr-iv-14div-1bde"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "mikaberidze",
+      "labaume"
+    ]
+  },
+  {
+    "t": "1812-09-07T09:15",
+    "text": "Kutuzov orders Baggovut's II Corps from the quiet right wing to the left; the 4th Division marches first, the 17th follows.",
+    "units": [
+      "ru-ii-4div-1bde",
+      "ru-ii-17div-1bde"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "mikaberidze"
+    ]
+  },
+  {
+    "t": "1812-09-07T09:40",
+    "text": "Ney and Davout storm the flèches a fourth time and take them.",
+    "units": [
+      "fr-iii-10div-3bde",
+      "fr-iii-10div-2bde",
+      "fr-iii-11div-3bde",
+      "fr-25e-1",
+      "fr-25e-2",
+      "ru-tarnopol-1",
+      "ru-iii-3div-1bde",
+      "ru-iii-3div-2bde"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "mikaberidze"
+    ]
+  },
+  {
+    "t": "1812-09-07T09:49",
+    "text": "Morand's division attacks the Kurgan battery. Bonamy's 30e Ligne, far ahead of the rest, storms it with the bayonet and takes the guns.",
+    "units": [
+      "fr-30e-1",
+      "fr-30e-2",
+      "ru-vii-26div-art",
+      "ru-vii-26div-3bde"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "mikaberidze",
+      "labaume",
+      "yermolov"
+    ]
+  },
+  {
+    "t": "1812-09-07T10:01",
+    "text": "Bagration leads the 2nd Grenadier Division and the remnants of his army in a general counter-attack on the flèches. He is struck in the left leg by a shell fragment and carried from the field (the accounts put the wound anywhere between 9 and 11 a.m.); he dies of it on 24 September. The attack falters.",
+    "units": [
+      "ru-viii-2grdiv-1bde",
+      "ru-viii-2grdiv-2bde",
+      "ru-iii-3div-1bde",
+      "fr-iii-11div-2bde"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "mikaberidze"
+    ]
+  },
+  {
+    "t": "1812-09-07T10:12",
+    "text": "Yermolov, passing on his way to the left, rallies the troops behind the battery and leads the 3rd Battalion of the Ufa Regiment and the 19th and 40th Jäger back into it with the bayonet while Paskevich's regiments fall on the flanks. The 30e is destroyed; Bonamy is taken, wounded by many bayonet thrusts. Kutaisov, chief of the 1st Army's artillery, is killed.",
+    "units": [
+      "ru-vi-24div-1bde",
+      "ru-vi-24div-3bde",
+      "ru-vii-26div-1bde",
+      "fr-30e-1",
+      "fr-30e-2",
+      "fr-30e-3"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "mikaberidze",
+      "yermolov"
+    ]
+  },
+  {
+    "t": "1812-09-07T10:15",
+    "text": "Konovnitsyn takes command of the 2nd Army and withdraws it behind the Semyonovka ravine to Semyonovskoye. The flèches remain in French hands.",
+    "units": [
+      "ru-viii-2grdiv-1bde",
+      "ru-iii-3div-1bde",
+      "ru-tarnopol-1",
+      "ru-odessa-1"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "mikaberidze"
+    ]
+  },
+  {
+    "t": "1812-09-07T10:15",
+    "text": "Kutuzov sends the Izmailovsky, Lithuanian and Finland Guard regiments towards Semyonovskoye. Likhachev's 24th Division takes over the Kurgan battery.",
+    "units": [
+      "ru-v-gddiv-2bde",
+      "ru-lg-finland",
+      "ru-vi-24div-2bde"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "mikaberidze"
+    ]
+  },
+  {
+    "t": "1812-09-07T10:30",
+    "text": "Friant's division is brought up behind the flèches and Junot's Westphalian corps is ordered forward to close the gap between Davout and Poniatowski.",
+    "units": [
+      "fr-i-2div-1bde",
+      "fr-i-2div-2bde",
+      "fr-i-2div-3bde",
+      "fr-viii-23div-1bde"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "mikaberidze"
+    ]
   }
 ]

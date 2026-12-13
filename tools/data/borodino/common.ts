@@ -33,6 +33,10 @@ export const SRC = {
   mik: ['mikaberidze'],
   /** Mikaberidze plus Labaume (an eyewitness on Eugène's staff) for Borodino village and the bridge */
   mikLab: ['mikaberidze', 'labaume'],
+  /** Mikaberidze plus Yermolov's memoirs for the counter-attack on the Kurgan battery */
+  mikYer: ['mikaberidze', 'yermolov'],
+  /** Mikaberidze, Labaume and Yermolov for Bonamy's storm of the Kurgan battery and its recapture */
+  mikLabYer: ['mikaberidze', 'labaume', 'yermolov'],
   /** positions of rear units: Mikaberidze's maps for the corps' sectors, the orders of battle for what stood there */
   mikOobFr: ['mikaberidze', 'mikaberidze-vovsi-ns'],
   mikOobRu: ['mikaberidze', 'mikaberidze-ns'],

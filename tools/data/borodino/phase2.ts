@@ -1,0 +1,463 @@
+/**
+ * Phase 2, 08:00-11:00: the struggle for the flèches and the first storm of the Kurgan battery.
+ *
+ * - The flèches change hands repeatedly. Ney (Razout, Ledru's 1st Brigade) and Davout (the last fresh battalions
+ *   of Compans' division) carry them about 08:20-08:30; Konovnitsyn's 3rd Division, brought over from Tuchkov at
+ *   Utitsa, and Neverovsky's Tarnopol Regiment retake them about 08:50-09:00, while Duka's cuirassiers charge the
+ *   French north of the flèches and Murat takes refuge in a Württemberg square. Ney and Davout take them a third
+ *   time about 09:40; Bagration's general counter-attack about 10:00 fails and Bagration is mortally wounded.
+ *   Konovnitsyn takes the 2nd Army back behind the Semyonovka ravine to Semyonovskoye.
+ * - Eugène sends Morand's division at the Kurgan battery (the Raevsky redoubt): Bonamy's 30e Ligne storms it about
+ *   09:50 and is thrown out about 10:15 by the counter-attack Yermolov leads with the Ufa Regiment and the 19th and
+ *   40th Jäger, Paskevich's regiments falling on the flanks. Bonamy is taken; Kutaisov is killed.
+ * - Poniatowski takes Utitsa; Tuchkov's jäger burn the village and fall back on the kurgan; artillery duel.
+ * - Kutuzov moves Baggovut's II Corps from the right to the left and sends Guard regiments towards Semyonovskoye;
+ *   Junot's VIII Corps moves up behind Davout; Friant's division comes up behind the flèches.
+ *
+ * Narrative and times: Mikaberidze (2007); the Kurgan battery also after Labaume (Eugène's staff) and Yermolov's
+ * memoirs. The accounts' clock times for this phase disagree by up to an hour (Bagration's wound is put anywhere
+ * from about 9 to about 11 a.m.); the times here are 'reconstructed', and which battalion met which in the melees,
+ * and the positions of units the sources place only by sector, are 'estimated'.
+ */
+import type { Confidence } from '../../../src/data/schema';
+import { ESTIMATED, type KfIn } from '../lib/builder';
+import { along, bearing, type Vec } from '../lib/geo';
+import { src, type Borodino } from './common';
+
+const E = ESTIMATED;
+const MIK = src('mik');
+const ML = src('mikLab');
+const MY = src('mikYer');
+const MLY = src('mikLabYer');
+const OFR = src('mikOobFr');
+const ORU = src('mikOobRu');
+
+// ---------------------------------------------------------------------------------------------- ids
+const B = (reg: string, n: number | 'art') => `fr-${reg}-${n}`;
+const CG = (s: string) => `ru-cg-${s}`;
+const NEV = (reg: string, n: 1 | 3) => `ru-${reg}-${n}`;
+const RAZ1 = 'fr-iii-11div-1bde';
+const RAZ2 = 'fr-iii-11div-2bde';
+const RAZ3 = 'fr-iii-11div-3bde';
+const L24 = 'fr-iii-10div-1bde'; // 24e Léger and the 1st Portuguese Legion
+const L2 = 'fr-iii-10div-2bde';
+const L3 = 'fr-iii-10div-3bde';
+const WUR = 'fr-iii-25div-inf';
+const ART_N = 'ru-2wa-art-23';
+const ART_M = 'ru-viii-2cgdiv-art';
+const ART_S = 'ru-2wa-art-26';
+const KON1 = 'ru-iii-3div-1bde';
+const KON2 = 'ru-iii-3div-2bde';
+const SHAKH = 'ru-iii-3div-3bde';
+const GR = (n: 1 | 2 | 3) => `ru-viii-2grdiv-${n}bde`;
+const DUKA1 = 'ru-2cuir-1bde';
+const UFA = 'ru-vi-24div-1bde';
+const JAG19 = 'ru-vi-24div-3bde';
+const PASK1 = 'ru-vii-26div-1bde';
+const PASKJ = 'ru-vii-26div-3bde';
+const KURGAN_ART = 'ru-vii-26div-art';
+const FRIANT = ['fr-i-2div-1bde', 'fr-i-2div-2bde', 'fr-i-2div-3bde'];
+
+interface Ctx {
+  w: Borodino;
+  go: (id: string, t: string, pos: Vec | null, facing: number | null, k?: KfIn) => void;
+  mv: (id: string, t0: string, t1: string, path: Vec[], facing: number, arrive: KfIn & { state: KfIn['state'] & string }, move?: KfIn) => void;
+  clash: (t: string, a: string, pa: Vec | null, c: string, pc: Vec | null, o: ClashOpts) => void;
+}
+interface ClashOpts {
+  src: string[];
+  confidence?: Confidence;
+  men?: [number | undefined, number | undefined];
+  morale?: [number | undefined, number | undefined];
+  note?: [string | undefined, string | undefined];
+}
+
+function ctx(w: Borodino): Ctx {
+  const { b } = w;
+  const go: Ctx['go'] = (id, t, pos, facing, k = {}) => b.kf(id, t, { ...(pos ? { pos } : {}), ...(facing !== null ? { facing } : {}), ...k });
+  const mv: Ctx['mv'] = (id, t0, t1, path, facing, arrive, move = {}) => b.march(id, t0, t1, path, { facing, ...arrive } as KfIn & { facing: number; state: NonNullable<KfIn['state']> }, move);
+  /** A melee pair: both sides name each other; each faces the other. */
+  const clash: Ctx['clash'] = (t, a, pa, c, pc, o) => {
+    const posA = pa ?? (b.last(a, t)!.pos as Vec);
+    const posC = pc ?? (b.last(c, t)!.pos as Vec);
+    b.kf(a, t, { pos: posA, facing: bearing(posA, posC), meleeWith: [c], src: o.src, confidence: o.confidence, men: o.men?.[0], morale: o.morale?.[0], note: o.note?.[0] });
+    b.kf(c, t, { pos: posC, facing: bearing(posC, posA), meleeWith: [a], src: o.src, confidence: o.confidence, men: o.men?.[1], morale: o.morale?.[1], note: o.note?.[1] });
+  };
+  return { w, go, mv, clash };
+}
+
+// ---------------------------------------------------------------------------------------------- the flèches
+/** French positions holding the flèches after a successful attack (north, north, middle, south, south). */
+const HOLD_N1: Vec = [4870, 6000];
+const HOLD_N2: Vec = [4870, 6095];
+const HOLD_M: Vec = [4975, 6240];
+const HOLD_S1: Vec = [4880, 6460];
+const HOLD_S2: Vec = [4885, 6545];
+/** Ledru's 1st Brigade is driven by its leading regiment (the 24e Léger); the Portuguese stay in support. */
+const PORT = 'fr-iii-10div-1bde-port';
+/** Parent position that puts the 24e Léger (first of two inherited slots, 36 m to the left) at `p`, facing ~east. */
+const l24 = (p: Vec): Vec => [p[0], p[1] + 36];
+
+/**
+ * Rally area for the wrecked combined grenadier and Neverovsky battalions: the ground south of the 2nd Army's
+ * reserve battery (2wa-art-12). Columns of slots fill from the east, each from the south, so that no battalion
+ * crosses one already there; the last four come in from the south-west.
+ */
+const REAR: Record<string, Vec> = {};
+[
+  [CG('7-1'), NEV('odessa', 1), NEV('odessa', 3), CG('7-2')],
+  [CG('27-2'), CG('27-1'), CG('26-2'), CG('2g-2')],
+  [CG('24-2'), CG('2g-1'), NEV('tarnopol', 3), CG('24-1')],
+  [NEV('tarnopol', 1)],
+  [NEV('vilna', 1), NEV('vilna', 3), CG('12-1'), CG('12-2')],
+].forEach((col, ci) => col.forEach((id, ri) => (REAR[id] = [6120 - ci * 80, 6570 - ri * 80])));
+/** the rally area's entrance from the flèches, clear of the 27th Division's guns */
+const REAR_GATE: Vec = [5690, 6280];
+
+function fleches(c: Ctx): void {
+  const { go, mv, clash, w } = c;
+  const { b } = w;
+  const toRear = (id: string, t0: string, t1: string, via: Vec[], k: KfIn = {}) =>
+    mv(id, t0, t1, [...via, ...(via.some((p) => p[1] > 6600) ? [] : [REAR_GATE]), REAR[id]!], 240, { state: 'rallying', src: MIK, confidence: E, ...k }, { state: 'rallying', src: MIK });
+  b.detach(PORT, '08:00');
+
+  // ---- 08:02-08:30 the wrecked flèche batteries and the fresh combined grenadiers in the second line go back
+  mv(ART_N, '08:02', '08:24', [[4800, 6080], [4840, 5930], [5000, 5930], [5450, 5900], [5900, 5560], [6600, 5520]], 255, { state: 'rallying', src: MIK, confidence: E, note: 'The remnant of the northern flèche battery goes back to refit' }, { state: 'rallying', src: MIK });
+  mv(ART_S, '08:00', '08:20', [[5000, 6390], [5300, 6390], REAR_GATE, [6000, 6250], [6350, 6300]], 255, { state: 'rallying', src: MIK, confidence: E }, { state: 'rallying', src: MIK });
+
+  // ---- 08:02-08:22 the third attack: Ledru's rallied brigades on the northern flèche, the 24e Léger on the
+  // middle one, the 61e's last fresh battalions on the southern; Razout's division moves up in support
+  mv(L3, '08:05', '08:19', [[4790, 6000]], 90, { state: 'marching', morale: 60, src: MIK, note: "Ney's third attack: Ledru's division, rallied, goes in again against the northern flèche" }, { src: MIK });
+  mv(L2, '08:05', '08:19', [[4795, 6090]], 90, { state: 'marching', morale: 60, src: MIK }, { src: MIK });
+  mv(L24, '08:04', '08:19', [l24([4860, 6240])], 85, { state: 'marching', src: MIK, note: 'The 24e Léger attacks the middle flèche; the Portuguese stay in support' }, { src: MIK });
+  mv(B('61e', 4), '08:06', '08:19', [[4700, 6570], [4780, 6440]], 80, { state: 'marching', src: MIK, note: "The 61e's 4th and 5th Battalions lead Davout's part of the third attack" }, { src: MIK });
+  mv(B('61e', 5), '08:07', '08:19', [[4720, 6650], [4790, 6520]], 80, { state: 'marching', src: MIK }, { src: MIK });
+  [[4330, 6390], [4330, 6480], [4330, 6570]].forEach((p, i) =>
+    mv(B('61e', i + 1), '08:00', '08:10', [p as Vec], 95, { state: 'rallying', src: MIK, confidence: E }, { state: 'wavering', src: MIK }));
+  mv(RAZ1, '08:00', '08:05', [[4300, 5840]], 90, { state: 'holding', src: MIK, confidence: E }, { src: MIK });
+  mv(RAZ2, '08:10', '08:24', [[4560, 6020]], 90, { state: 'engaged', src: MIK, note: "Razout's division moves up behind Ledru" }, { src: MIK });
+  mv(RAZ3, '08:12', '08:26', [[4540, 6140]], 90, { state: 'engaged', src: MIK, confidence: E }, { src: MIK });
+  mv(B('25e', 1), '08:08', '08:24', [[4440, 6650], [4560, 6400]], 90, { state: 'engaged', src: MIK, confidence: E }, { src: MIK });
+  mv(B('25e', 2), '08:09', '08:24', [[4440, 6720], [4570, 6630]], 90, { state: 'engaged', src: MIK, confidence: E }, { src: MIK });
+  // the Württembergers come up on the left, by the edge of the Semyonovka ravine
+  mv(WUR, '08:05', '08:38', [[3500, 5955], [4100, 5955], [4650, 5905]], 90, { state: 'engaged', src: MIK, note: "Marchand's Württembergers come up on the left of the flèches" }, { src: MIK });
+
+  // 08:21-08:29 hand to hand in the flèches
+  const n1 = { src: MIK };
+  const e1 = { src: MIK, confidence: E };
+  clash('08:21', L3, [4800, 6000], NEV('odessa', 1), null, { ...n1, note: ['The northern flèche is stormed a third time', "Neverovsky's battalions fight for the northern flèche"] });
+  clash('08:21', L2, [4800, 6090], NEV('odessa', 3), null, n1);
+  clash('08:22', L24, l24([4905, 6245]), ART_M, null, { ...n1, note: ['The middle flèche is carried', 'The gunners of the middle flèche fight at their guns'] });
+  clash('08:22', B('61e', 4), [4815, 6428], NEV('vilna', 1), null, { ...n1, note: ['The southern flèche is carried', undefined] });
+  clash('08:22', B('61e', 5), [4825, 6510], NEV('vilna', 3), null, n1);
+  clash('08:29', L3, null, NEV('odessa', 1), null, { ...e1, men: [1100, 260] });
+  clash('08:29', L2, null, NEV('odessa', 3), null, { ...e1, men: [1150, 270] });
+  clash('08:29', L24, null, ART_M, null, { ...e1, men: [1000, 120] });
+  clash('08:29', B('61e', 4), null, NEV('vilna', 1), null, { ...e1, men: [360, 260] });
+  clash('08:29', B('61e', 5), null, NEV('vilna', 3), null, { ...e1, men: [360, 270] });
+  // 08:30 Neverovsky's battalions and the gunners fall back; the French close up into the flèches
+  for (const id of [L3, L2, L24, B('61e', 4), B('61e', 5)]) go(id, '08:30', null, 90, { state: 'engaged', src: MIK, confidence: E });
+  // round the north of the combined grenadiers still in the second line, then south-east to the rally area
+  const NORTH_OF_BLOCK: Vec[] = [[5150, 5985], [5450, 5985]];
+  toRear(NEV('odessa', 1), '08:30', '08:55', NORTH_OF_BLOCK, { morale: 35 });
+  toRear(NEV('odessa', 3), '08:33', '08:58', NORTH_OF_BLOCK, { morale: 35 });
+  toRear(CG('7-2'), '08:36', '09:01', NORTH_OF_BLOCK);
+  toRear(CG('7-1'), '08:18', '08:44', [[5050, 5930], ...NORTH_OF_BLOCK]);
+  mv(NEV('vilna', 1), '08:30', '08:40', [[5300, 6400]], 260, { state: 'rallying', morale: 35, src: MIK, confidence: E }, { state: 'wavering', src: MIK });
+  mv(NEV('vilna', 3), '08:30', '08:40', [[5330, 6500]], 260, { state: 'rallying', morale: 35, src: MIK, confidence: E }, { state: 'wavering', src: MIK });
+  mv(ART_M, '08:30', '08:50', [[5050, 6390], [5300, 6390], REAR_GATE, [6000, 6260], [6420, 6520]], 255, { state: 'rallying', morale: 30, src: MIK, confidence: E, note: 'The middle flèche battery loses its guns; the survivors go back' }, { state: 'rallying', src: MIK });
+  go(L3, '08:37', HOLD_N1, 90, { state: 'engaged', src: MIK, note: 'The flèches are in French hands again' });
+  go(L2, '08:37', HOLD_N2, 90, { state: 'engaged', src: MIK, confidence: E });
+  go(L24, '08:38', l24(HOLD_M), 90, { state: 'engaged', src: MIK, confidence: E });
+  go(B('61e', 4), '08:38', HOLD_S1, 90, { state: 'engaged', src: MIK, confidence: E });
+  go(B('61e', 5), '08:38', HOLD_S2, 90, { state: 'engaged', src: MIK, confidence: E });
+
+  // ---- 08:00-08:50 Konovnitsyn's 3rd Division comes over from Tuchkov at the Utitsa kurgan
+  mv(KON1, '08:00', '08:46', [[6200, 7250], [5650, 6850], [5250, 6620], [5040, 6480]], 260, { state: 'marching', src: MIK, note: "Bagration calls Konovnitsyn's 3rd Division from Tuchkov's corps to the flèches" }, { src: MIK });
+  mv(KON2, '08:03', '08:47', [[6250, 7450], [5700, 6980], [5300, 6720], [5060, 6575]], 260, { state: 'marching', src: MIK }, { src: MIK });
+  // Neverovsky's Tarnopol Regiment and the combined grenadiers of the 24th Division come in on the north
+  mv(NEV('tarnopol', 1), '08:40', '08:50', [[5250, 5870], [5000, 6005]], 250, { state: 'marching', src: MIK, confidence: E }, { src: MIK });
+  mv(NEV('tarnopol', 3), '08:41', '08:51', [[5300, 5900], [5150, 5960], [5000, 6100]], 255, { state: 'marching', src: MIK, confidence: E }, { src: MIK });
+  mv(CG('24-1'), '08:42', '08:50', [[5090, 6240]], 260, { state: 'marching', src: MIK, confidence: E }, { src: MIK });
+
+  // 08:52-09:01 the Russian counter-attack retakes the flèches with the bayonet
+  clash('08:52', L3, null, NEV('tarnopol', 1), [4965, 6005], { ...n1, note: [undefined, 'The Tarnopol Regiment retakes the northern flèche'] });
+  clash('08:52', L2, null, NEV('tarnopol', 3), [4965, 6100], n1);
+  clash('08:52', L24, null, CG('24-1'), [5070, 6245], n1);
+  clash('08:52', B('61e', 4), null, KON1, [4975, 6465], { ...n1, note: [undefined, "Konovnitsyn's 3rd Division throws the French out of the southern flèche"] });
+  clash('08:52', B('61e', 5), null, KON2, [4985, 6550], n1);
+  clash('09:01', L3, null, NEV('tarnopol', 1), null, { ...e1, men: [900, 330] });
+  clash('09:01', L2, null, NEV('tarnopol', 3), null, { ...e1, men: [950, 340] });
+  clash('09:01', L24, null, CG('24-1'), null, { ...e1, men: [850, 300] });
+  clash('09:01', B('61e', 4), null, KON1, null, { ...e1, men: [250, 1800] });
+  clash('09:01', B('61e', 5), null, KON2, null, { ...e1, men: [260, 1400] });
+  // 09:02-09:12 the French are thrown back; the Russians re-occupy the flèches
+  mv(L3, '09:02', '09:12', [[4690, 6000]], 90, { state: 'rallying', morale: 45, src: MIK, note: 'Thrown out of the flèches' }, { state: 'wavering', src: MIK });
+  mv(L2, '09:02', '09:12', [[4690, 6095]], 90, { state: 'rallying', morale: 45, src: MIK, confidence: E }, { state: 'wavering', src: MIK });
+  // the 24e Léger backs off facing the flèche (a march would turn it, and its inherited slot with it)
+  go(L24, '09:02', null, 90, { state: 'wavering', src: MIK, confidence: E });
+  go(L24, '09:14', l24([4640, 6230]), 90, { state: 'rallying', morale: 45, src: MIK, confidence: E });
+  mv(B('61e', 4), '09:02', '09:14', [[4460, 6470]], 95, { state: 'rallying', morale: 35, src: MIK, confidence: E }, { state: 'wavering', src: MIK });
+  mv(B('61e', 5), '09:02', '09:14', [[4460, 6550]], 95, { state: 'rallying', morale: 35, src: MIK, confidence: E }, { state: 'wavering', src: MIK });
+  go(NEV('tarnopol', 1), '09:09', [4900, 6005], 265, { state: 'engaged', src: MIK, confidence: E });
+  go(NEV('tarnopol', 3), '09:09', [4895, 6100], 265, { state: 'engaged', src: MIK, confidence: E });
+  go(CG('24-1'), '09:09', [5010, 6235], 255, { state: 'engaged', src: MIK, confidence: E });
+  go(KON1, '09:09', [4920, 6460], 265, { state: 'engaged', src: MIK, confidence: E });
+  go(KON2, '09:09', [4925, 6550], 265, { state: 'engaged', src: MIK, confidence: E });
+
+  // ---- 08:40-09:30 Duka's cuirassiers charge the French north of the flèches. The Württembergers form square
+  // and Murat, nearly taken, finds refuge inside it; the cuirassiers pull up short of the square, go about and
+  // re-form, charge again and are driven off by its fire.
+  const dukaIn: Vec[] = [[5900, 5640], [5560, 5880], [5300, 5900], [4990, 5890]];
+  mv(DUKA1, '08:38', '08:54', dukaIn, 270, { state: 'marching', formation: 'column', src: MIK, note: "Duka's cuirassiers charge across the Semyonovka" }, { src: MIK });
+  go(WUR, '08:54', null, null, { formation: 'square', state: 'engaged', src: MIK, note: 'Charged by Russian cuirassiers, the Württembergers form square; Murat takes refuge in it' });
+  go(DUKA1, '08:57', [4840, 5890], 270, { state: 'engaged', src: MIK, confidence: E, note: 'The charge pulls up short of the square under its fire' });
+  go(DUKA1, '09:02', [4840, 5890], 270, { state: 'engaged', src: MIK, confidence: E });
+  go(DUKA1, '09:05', [5000, 5890], 90, { state: 'rallying', src: MIK, confidence: E });
+  go(DUKA1, '09:09', [5000, 5890], 270, { state: 'holding', src: MIK, confidence: E, note: 'Re-formed for a second charge' });
+  go(DUKA1, '09:12', [4845, 5890], 270, { state: 'engaged', src: MIK, confidence: E });
+  go(DUKA1, '09:16', [4845, 5890], 270, { state: 'engaged', src: MIK, confidence: E });
+  go(DUKA1, '09:19', [5010, 5890], 90, { state: 'rallying', morale: 55, src: MIK, confidence: E });
+  mv(DUKA1, '09:20', '09:36', [...dukaIn.slice(0, 3).reverse(), [5950, 5300]], 265, { state: 'holding', morale: 60, src: MIK, confidence: E }, { src: MIK });
+  go(WUR, '09:24', null, null, { formation: 'column', state: 'engaged', src: MIK, confidence: E });
+
+  // ---- 09:15-09:30 the combined grenadiers of the second line, much reduced, go back to the rally area
+  [CG('27-2'), CG('27-1'), CG('26-2'), CG('2g-2'), CG('24-2'), CG('2g-1')].forEach((id, i) =>
+    toRear(id, `09:${String(12 + i * 3)}`, `09:${30 + i * 3}`, [], { state: 'holding', men: 300, note: i === 0 ? 'The combined grenadier battalions, much reduced, re-form in the rear' : undefined }));
+
+  // (the 2nd Combined Grenadiers of the 2nd Grenadier Division first step back clear of their neighbours)
+  go(CG('2g-2'), '09:16', null, null, { src: MIK, confidence: E });
+  go(CG('2g-2'), '09:19', [5260, 6130], null, { state: 'marching', src: MIK, confidence: E });
+
+  // ---- 09:15-09:40 Ney and Davout re-form for a fourth attack
+  for (const id of [L3, L2]) go(id, '09:26', null, 90, { state: 'holding', morale: 60, src: MIK, confidence: E });
+  mv(L3, '09:28', '09:38', [[4795, 6005]], 90, { state: 'marching', src: MIK, note: 'The fourth attack on the flèches' }, { src: MIK });
+  mv(L2, '09:28', '09:38', [[4795, 6100]], 90, { state: 'marching', src: MIK, confidence: E }, { src: MIK });
+  mv(RAZ3, '09:27', '09:38', [[4910, 6240]], 75, { state: 'marching', src: MIK, confidence: E, note: "Razout's 3rd Brigade against the middle flèche" }, { src: MIK });
+  mv(B('25e', 1), '09:26', '09:38', [[4820, 6460]], 90, { state: 'marching', src: MIK, confidence: E }, { src: MIK });
+  mv(B('25e', 2), '09:26', '09:38', [[4830, 6550]], 90, { state: 'marching', src: MIK, confidence: E }, { src: MIK });
+  clash('09:40', L3, null, NEV('tarnopol', 1), null, { ...n1, note: ['The northern flèche is stormed again', undefined] });
+  clash('09:40', L2, null, NEV('tarnopol', 3), null, n1);
+  clash('09:40', RAZ3, null, CG('24-1'), null, n1);
+  clash('09:40', B('25e', 1), null, KON1, null, { ...n1, note: ['The 25e takes the southern flèche', undefined] });
+  clash('09:40', B('25e', 2), null, KON2, null, n1);
+  clash('09:47', L3, null, NEV('tarnopol', 1), null, { ...e1, men: [750, 200] });
+  clash('09:47', L2, null, NEV('tarnopol', 3), null, { ...e1, men: [800, 210] });
+  clash('09:47', RAZ3, null, CG('24-1'), null, { ...e1, men: [1250, 160] });
+  clash('09:47', B('25e', 1), null, KON1, null, { ...e1, men: [330, 1550] });
+  clash('09:47', B('25e', 2), null, KON2, null, { ...e1, men: [330, 1200] });
+  for (const id of [L3, L2, RAZ3, B('25e', 1), B('25e', 2)]) go(id, '09:48', null, 90, { state: 'engaged', src: MIK, confidence: E });
+  // the defenders of the northern and middle flèches are spent and go to the rear; Konovnitsyn's men give ground
+  toRear(NEV('tarnopol', 3), '09:48', '10:08', [[5200, 6180]], { morale: 35 });
+  toRear(CG('24-1'), '09:49', '10:09', [[5260, 6250]], { morale: 30 });
+  toRear(NEV('tarnopol', 1), '09:51', '10:11', [[5100, 6080], [5300, 6200]], { morale: 35 });
+  mv(KON1, '09:48', '09:56', [[5070, 6445]], 265, { state: 'engaged', morale: 60, src: MIK, confidence: E }, { src: MIK });
+  mv(KON2, '09:48', '09:56', [[5080, 6545]], 265, { state: 'engaged', morale: 60, src: MIK, confidence: E }, { src: MIK });
+  go(L3, '09:55', HOLD_N1, 90, { state: 'engaged', src: MIK, confidence: E });
+  go(L2, '09:55', HOLD_N2, 90, { state: 'engaged', src: MIK, confidence: E });
+  go(RAZ3, '09:55', HOLD_M, 90, { state: 'engaged', src: MIK, confidence: E });
+  go(B('25e', 1), '09:55', HOLD_S1, 90, { state: 'engaged', src: MIK, confidence: E });
+  go(B('25e', 2), '09:55', HOLD_S2, 90, { state: 'engaged', src: MIK, confidence: E });
+
+  // ---- 09:30-10:10 Bagration's general counter-attack with the 2nd Grenadier Division; Bagration is wounded
+  mv(GR(1), '09:30', '09:58', [[5572, 5470], [5572, 5700], [5330, 5880], [5050, 5990]], 255, { state: 'marching', src: MIK, note: 'Bagration leads the 2nd Grenadier Division in a general counter-attack' }, { src: MIK });
+  mv(GR(2), '09:40', '10:04', [[5520, 5800], [5400, 5960], [5220, 6140], [5100, 6250]], 255, { state: 'marching', src: MIK, confidence: E }, { src: MIK });
+  clash('10:01', L3, null, GR(1), [4965, 6000], { src: MIK, note: [undefined, 'The grenadiers reach the northern flèche'] });
+  clash('10:05', RAZ3, null, GR(2), [5065, 6245], { src: MIK, confidence: E });
+  clash('10:02', B('25e', 1), null, KON1, [4970, 6460], { src: MIK, confidence: E });
+  go(GR(1), '10:05', null, null, { meleeWith: [L3], src: MIK, note: 'Bagration is struck in the leg by a shell fragment and carried from the field; the attack loses heart' });
+  clash('10:09', L3, null, GR(1), null, { ...e1, men: [600, 1350] });
+  clash('10:11', RAZ3, null, GR(2), null, { ...e1, men: [1050, 1400] });
+  clash('10:09', B('25e', 1), null, KON1, null, { ...e1, men: [270, 1300] });
+  go(L2, '10:02', null, null, { state: 'engaged', src: MIK, confidence: E });
+  go(B('25e', 2), '10:02', null, null, { state: 'engaged', src: MIK, confidence: E });
+  go(L3, '10:10', HOLD_N1, 90, { state: 'engaged', src: MIK, confidence: E, note: 'The flèches remain in French hands' });
+  go(RAZ3, '10:12', HOLD_M, 90, { state: 'engaged', src: MIK, confidence: E });
+  go(B('25e', 1), '10:10', HOLD_S1, 90, { state: 'engaged', src: MIK, confidence: E });
+
+  // ---- 10:10-10:40 Konovnitsyn brings the 2nd Army back behind the Semyonovka ravine to Semyonovskoye
+  const line: [string, string, Vec][] = [
+    [GR(1), '10:11', [5300, 5880]], [GR(2), '10:13', [5400, 5975]], [GR(3), '10:14', [5490, 6060]],
+    [KON1, '10:11', [5600, 6110]], [KON2, '10:15', [5720, 6130]],
+  ];
+  line.forEach(([id, t, p], i) => mv(id, t, '10:40', id === KON2 ? [[5180, 6340], p] : id === KON1 ? [[5050, 6250], p] : [p], 225, { state: 'holding', src: MIK, confidence: E, note: i === 0 ? 'Konovnitsyn takes command and brings the 2nd Army back behind the Semyonovka ravine' : undefined }, { state: id === GR(3) ? 'marching' : 'rallying', src: MIK }));
+  // the last battalions go back by the edge of the wood, south of the 27th Division's guns
+  const SW: Vec[] = [[5400, 6660], [5700, 6660]];
+  toRear(CG('12-2'), '10:12', '10:38', SW, { men: 200 });
+  toRear(CG('12-1'), '10:15', '10:42', SW, { men: 200 });
+  toRear(NEV('vilna', 3), '10:24', '10:46', [[5380, 6620], ...SW.slice(1)]);
+  toRear(NEV('vilna', 1), '10:28', '10:52', [[5380, 6620], ...SW.slice(1)]);
+}
+
+// ---------------------------------------------------------------------------------------------- the Kurgan battery
+function kurgan(c: Ctx): void {
+  const { go, mv, clash, w } = c;
+  const { b, g } = w;
+  const red = g.at('raevsky');
+  // 09:00-09:45 Eugène's guns; Morand's guns move up; the jäger before the battery fall back on it
+  for (const id of ['fr-iv-art', 'fr-iv-13div-art']) b.hold(id, '09:00', { state: 'engaged', src: ML });
+  mv('fr-i-1div-art', '09:10', '09:25', [[4470, 4280]], 100, { state: 'engaged', src: ML, confidence: E }, { src: ML });
+  mv(PASKJ, '09:30', '09:42', [[4830, 4400]], 255, { state: 'engaged', formation: 'column', src: ML, confidence: E, note: 'The jäger before the battery fall back as Morand advances' }, { formation: 'column', src: ML });
+  // Bonamy's 30e leads; the 13e Léger and the 17e follow on its right and left and lag behind
+  mv(B('30e', 2), '09:30', '09:46', [[4110, 4675], [4500, 4675], [4640, 4640]], 85, { state: 'marching', src: ML, note: "Bonamy's 30e Ligne leads Morand's attack on the Kurgan battery" }, { src: ML });
+  mv(B('30e', 1), '09:34', '09:48', [[4110, 4700], [4420, 4700], [4560, 4570], [4650, 4545]], 70, { state: 'marching', src: ML }, { src: ML });
+  mv(B('30e', 5), '09:30', '09:46', [[4130, 4475], [4500, 4470]], 85, { state: 'engaged', src: ML, confidence: E }, { src: ML });
+  mv(B('30e', 4), '09:36', '09:50', [[4130, 4475], [4400, 4470]], 85, { state: 'engaged', src: ML, confidence: E }, { src: ML });
+  mv(B('30e', 3), '09:38', '09:52', [[4110, 4680], [4520, 4640]], 85, { state: 'engaged', src: ML, confidence: E }, { src: ML });
+  mv('fr-i-1div-1bde', '09:40', '09:58', [[4420, 4800]], 80, { state: 'engaged', src: ML, confidence: E }, { src: ML });
+  mv('fr-i-1div-2bde', '09:40', '09:58', [[4300, 4570]], 80, { state: 'engaged', src: ML, confidence: E }, { src: ML });
+  // 09:49-09:57 the 30e storms the battery
+  clash('09:49', B('30e', 2), [4690, 4630], KURGAN_ART, null, { src: MLY, note: ['The 30e storms the Kurgan battery with the bayonet', 'The gunners fight at their guns'] });
+  clash('09:50', B('30e', 1), [4700, 4535], PASKJ, [4790, 4480], { src: MLY, confidence: E });
+  clash('09:57', B('30e', 2), null, KURGAN_ART, null, { src: MLY, confidence: E, men: [330, 180] });
+  clash('09:57', B('30e', 1), null, PASKJ, null, { src: MLY, confidence: E, men: [340, 1500] });
+  mv(KURGAN_ART, '09:58', '10:08', [[5000, 4580], [5250, 4520]], 260, { state: 'rallying', morale: 25, src: MLY, confidence: E }, { state: 'rallying', src: MLY });
+  mv(PASKJ, '09:58', '10:06', [[5150, 4560]], 255, { state: 'wavering', morale: 40, src: MLY, confidence: E }, { state: 'wavering', src: MLY });
+  go(B('30e', 2), '10:00', red, 90, { state: 'engaged', src: MLY, note: 'The battery is in French hands' });
+  go(B('30e', 1), '10:01', [4760, 4530], 80, { state: 'engaged', src: MLY, confidence: E });
+  mv(B('30e', 3), '09:58', '10:06', [[4680, 4440]], 70, { state: 'engaged', src: MLY, confidence: E });
+
+  // ---- 10:00-10:27 Yermolov's counter-attack
+  mv(UFA, '09:58', '10:11', [[5300, 4250], [5050, 4500], [4880, 4510]], 250, { state: 'marching', src: MY, note: 'Yermolov, riding by, leads the 3rd Battalion of the Ufa Regiment at the battery' }, { src: MY });
+  mv(JAG19, '09:58', '10:11', [[4720, 4250], [4700, 4320]], 180, { state: 'marching', formation: 'column', src: MY, note: 'The 19th and 40th Jäger join the counter-attack' }, { formation: 'column', src: MY });
+  mv(PASK1, '10:03', '10:11', [[4870, 4650]], 270, { state: 'marching', src: MY, confidence: E }, { src: MY });
+  clash('10:12', UFA, [4850, 4515], B('30e', 1), null, { src: MY, note: ['The Ufa battalion and the jäger storm back into the battery with the bayonet', undefined] });
+  clash('10:12', JAG19, [4700, 4350], B('30e', 3), null, { src: MY, confidence: E });
+  clash('10:12', PASK1, [4850, 4650], B('30e', 2), null, { src: MY, confidence: E, note: ["Paskevich's regiments fall on the flank", 'Bonamy is taken, wounded by many bayonet thrusts'] });
+  clash('10:19', UFA, null, B('30e', 1), null, { src: MY, confidence: E, men: [1650, 120] });
+  clash('10:19', JAG19, null, B('30e', 3), null, { src: MY, confidence: E, men: [1550, 180] });
+  clash('10:19', PASK1, null, B('30e', 2), null, { src: MY, confidence: E, men: [1750, 110] });
+  // 10:20-10:34 the remnant of the 30e is driven back down the slope; Morand's other brigades fall back with it
+  const r30: [string, Vec][] = [[B('30e', 1), [4250, 4640]], [B('30e', 2), [4250, 4720]], [B('30e', 3), [4260, 4560]], [B('30e', 4), [4260, 4480]], [B('30e', 5), [4330, 4400]]];
+  for (const [id, p] of r30) mv(id, '10:20', '10:34', [p], 85, { state: 'rallying', morale: 25, src: MLY, confidence: E, men: Math.min(b.last(id)!.men, 260) }, { state: 'wavering', src: MLY });
+  mv('fr-i-1div-1bde', '10:22', '10:34', [[4250, 4840]], 80, { state: 'holding', morale: 60, src: ML, confidence: E }, { src: ML });
+  mv('fr-i-1div-2bde', '10:20', '10:28', [[4150, 4600]], 80, { state: 'holding', morale: 60, src: ML, confidence: E }, { src: ML });
+  // the Russians re-occupy the battery; Likhachev's 24th Division takes it over
+  go(UFA, '10:20', null, null, { state: 'engaged', src: MY, confidence: E });
+  go(JAG19, '10:20', null, null, { state: 'engaged', src: MY, confidence: E });
+  go(PASK1, '10:20', null, null, { state: 'engaged', src: MY, confidence: E });
+  go(UFA, '10:27', red, 270, { state: 'engaged', src: MY, note: 'The battery is retaken' });
+  go(JAG19, '10:30', [4630, 4460], 270, { formation: 'open-order', state: 'engaged', src: MY, confidence: E });
+  go(PASK1, '10:30', [4900, 4680], 270, { state: 'engaged', src: MY, confidence: E });
+  // the Ufa battalion holds the battery; its wrecked company re-forms behind the 26th Division (re-armed in phase 3)
+  mv(UFA, '10:32', '10:38', [[4850, 4600]], 270, { state: 'holding', src: MY, confidence: E });
+  mv(PASK1, '10:32', '10:38', [[4940, 4720]], 270, { state: 'holding', src: MY, confidence: E });
+  mv('ru-vi-24div-2bde', '10:20', '10:50', [[5250, 4380], [5070, 4380]], 260, { state: 'holding', src: MIK, confidence: E, note: "Likhachev's 24th Division takes over the defence of the battery" }, { src: MIK });
+}
+
+// ---------------------------------------------------------------------------------------------- Eugène's support
+function eugene(c: Ctx): void {
+  const { mv, w } = c;
+  // Gérard's division crosses the Kolocha behind Morand by the western bridge and forms on his right
+  const gPath: Vec[] = [[2900, 4100], [3150, 4100], [3500, 4110], [3800, 4170], w.g.at('kolocha-bridge-w'), [3920, 4600], [3980, 4880]];
+  const ger: [string, string, string, Vec][] = [
+    ['fr-i-3div-3bde', '09:00', '09:45', [4380, 5040]],
+    ['fr-i-3div-2bde', '09:07', '09:52', [4250, 5000]],
+    ['fr-i-3div-1bde', '09:14', '09:59', [4120, 4960]],
+  ];
+  for (const [id, t0, t1, to] of ger) mv(id, t0, t1, [...gPath, to], 90, { state: 'holding', src: ML, confidence: E, note: id === 'fr-i-3div-3bde' ? "Gérard's division crosses the Kolocha and forms on Morand's right" : undefined }, { src: ML });
+  // Broussier's division crosses after it by the eastern bridge and stands in reserve behind Morand
+  const bPath: Vec[] = [[3650, 4050], [3950, 4060], [4020, 4120], w.g.at('kolocha-bridge-e'), [4050, 4450]];
+  const bro: [string, string, string, Vec][] = [
+    ['fr-iv-14div-1bde', '09:40', '10:20', [3990, 4820]],
+    ['fr-iv-14div-2bde', '10:00', '10:40', [3980, 4620]],
+  ];
+  for (const [id, t0, t1, to] of bro) mv(id, t0, t1, [...bPath, to], 90, { state: 'holding', src: ML, confidence: E, note: id === 'fr-iv-14div-1bde' ? "Broussier's division crosses the Kolocha in support" : undefined }, { src: ML });
+}
+
+// ---------------------------------------------------------------------------------------------- Utitsa
+function utitsa(c: Ctx): void {
+  const { go, mv, w } = c;
+  const { b } = w;
+  // the rest of V Corps comes out of the forest and deploys in the clearing before Utitsa
+  const dep: [string, string, string, Vec, number][] = [
+    ['fr-v-16div-art', '08:00', '08:25', [5620, 7960], 75],
+    ['fr-v-art', '08:00', '08:30', [5900, 7900], 75],
+    ['fr-v-18div-1bde', '08:00', '08:30', [5250, 8380], 70],
+    ['fr-v-18div-2bde', '08:00', '08:32', [5080, 8440], 70],
+    ['fr-v-18div-art', '08:00', '08:40', [5340, 8010], 75],
+    ['fr-v-cav-19bde', '08:00', '08:45', [4900, 8560], 70],
+    ['fr-v-cav-18bde', '08:00', '08:45', [4760, 8610], 70],
+  ];
+  for (const [id, t0, t1, to, f] of dep) {
+    const arty = b.node(id).arm === 'artillery';
+    mv(id, t0, t1, [to], f, { state: arty ? 'engaged' : 'holding', src: MIK, confidence: E }, { src: OFR });
+  }
+  // 08:30-09:00 the 16th Division attacks Utitsa; Shakhovsky's jäger fire the village and fall back to the kurgan
+  mv('fr-v-16div-1bde', '08:30', '08:52', [[5700, 8130], [5850, 8090]], 75, { state: 'engaged', src: MIK, note: "Poniatowski's 16th Division attacks Utitsa" }, { src: MIK });
+  mv('fr-v-16div-2bde', '08:32', '08:55', [[5600, 8250], [5780, 8330]], 75, { state: 'engaged', src: MIK, confidence: E }, { src: MIK });
+  b.hold(SHAKH, '08:40', { state: 'engaged', src: MIK });
+  mv(SHAKH, '08:50', '09:05', [[6320, 7960]], 235, { state: 'engaged', src: MIK, note: 'The jäger set Utitsa on fire and fall back on the kurgan' }, { state: 'marching', src: MIK });
+  mv('ru-karpov', '08:50', '09:15', [[6900, 8200]], 250, { state: 'holding', src: MIK, confidence: E }, { src: ORU });
+  mv('fr-v-16div-1bde', '09:05', '09:20', [[6100, 8080]], 55, { state: 'engaged', src: MIK, confidence: E, note: 'Beyond the burning village, facing the kurgan' }, { src: MIK });
+  mv('fr-v-16div-2bde', '09:08', '09:25', [[5950, 8340], [6100, 8280]], 50, { state: 'engaged', src: MIK, confidence: E }, { src: MIK });
+  mv('fr-v-cav-20bde', '09:00', '09:20', [[5700, 8480]], 60, { state: 'holding', src: MIK, confidence: E }, { src: OFR });
+  // Tuchkov, weakened by Konovnitsyn's departure, closes up on the kurgan with the 1st Grenadier Division
+  mv('ru-iii-1grdiv-1bde', '08:20', '08:45', [[6650, 7600]], 235, { state: 'holding', src: MIK, confidence: E, note: "Tuchkov closes up on the kurgan with Stroganov's 1st Grenadier Division" }, { src: MIK });
+  mv('ru-iii-1grdiv-2bde', '08:22', '08:48', [[6720, 7860]], 235, { state: 'holding', src: MIK, confidence: E }, { src: MIK });
+  b.hold('ru-iii-3div-art', '09:00', { state: 'engaged', src: MIK });
+  go('fr-v-16div-art', '09:00', null, null, { state: 'engaged', src: MIK, note: 'The Polish guns open on the kurgan; an artillery duel follows' });
+}
+
+// ---------------------------------------------------------------------------------------------- reserves
+function reserves(c: Ctx): void {
+  const { mv, w } = c;
+  // Friant's division comes up behind the great batteries opposite the flèches
+  FRIANT.forEach((id, i) => mv(id, `10:${10 + i * 4}`, `10:${30 + i * 4}`, [[3850, 6200 + i * 130]], 90, { state: 'holding', src: MIK, confidence: E, note: i === 0 ? "Friant's division is brought up behind the flèches" : undefined }, { src: MIK }));
+  // Junot's VIII Corps moves up into the ground Ney's corps has left
+  const ju: [string, Vec][] = [['fr-viii-23div-1bde', [3300, 5560]], ['fr-viii-23div-2bde', [3300, 5705]], ['fr-viii-24div-bde', [3300, 5845]]];
+  ju.forEach(([id, p], i) => mv(id, `10:${30 + i * 6}`, `10:${50 + i * 4}`, [[2780, 5860], p], 95, { state: 'holding', src: MIK, confidence: E, note: i === 0 ? "Junot's VIII Corps is ordered forward to close the gap between Davout and Poniatowski" : undefined }, { src: MIK }));
+
+  // Baggovut's II Corps leaves the right wing for the left by the road behind the line (its guns follow later)
+  const road: Vec[] = [[7280, 1200], [7280, 2350], [7310, 3300], [7300, 4150]];
+  const onto = (id: string, t0: string, t1: string, s: number) => {
+    const { p } = along(road, s);
+    mv(id, t0, t1, [p], 180, { state: 'marching', formation: 'column', src: MIK, confidence: E, }, { formation: 'column', src: MIK });
+  };
+  // the jäger brigades go round the south end of their gun lines
+  mv('ru-ii-4div-3bde', '09:10', '09:22', [[6940, 2490], [7280, 2500]], 180, { state: 'marching', formation: 'column', src: MIK, confidence: E, note: "Kutuzov orders Baggovut's II Corps from the right wing to the left" }, { formation: 'column', src: MIK });
+  onto('ru-ii-4div-2bde', '09:15', '09:22', 1160);
+  onto('ru-ii-4div-1bde', '09:15', '09:23', 1030);
+  w.columnMarch(road, '09:25', '11:00', [['ru-ii-4div-3bde', 1300], ['ru-ii-4div-2bde', 1160], ['ru-ii-4div-1bde', 1030]], 1600, { state: 'marching', confidence: E, src: MIK }, { src: MIK });
+  mv('ru-ii-17div-3bde', '09:55', '10:07', [[6920, 1780], [7280, 1760]], 180, { state: 'marching', formation: 'column', src: MIK, confidence: E }, { formation: 'column', src: MIK });
+  onto('ru-ii-17div-2bde', '10:00', '10:07', 420);
+  onto('ru-ii-17div-1bde', '10:00', '10:08', 290);
+  w.columnMarch(road, '10:10', '11:00', [['ru-ii-17div-3bde', 560], ['ru-ii-17div-2bde', 420], ['ru-ii-17div-1bde', 290]], 1100, { state: 'marching', confidence: E, src: MIK }, { src: MIK });
+  // Guard regiments sent towards Semyonovskoye
+  mv('ru-v-gddiv-2bde', '10:15', '11:00', [[6400, 5050], [6000, 5130], [5850, 5200], [5800, 5420]], 250, { state: 'marching', src: MIK, confidence: E, note: 'The Izmailovsky and Lithuanian Guard regiments are sent to Semyonovskoye' }, { src: MIK });
+  mv('ru-lg-finland', '10:20', '11:00', [[6450, 5380], [6320, 5420]], 250, { state: 'marching', src: MIK, confidence: E }, { src: MIK });
+  // Duka's second brigade stands behind Semyonovskoye
+}
+
+// ---------------------------------------------------------------------------------------------- events
+function events(c: Ctx): void {
+  const { b } = c.w;
+  b.event('08:00', "Third attack on the flèches: Ney sends Ledru's division against the northern and middle flèches with Razout's division in support, Davout the last fresh battalions of Compans' division against the southern; Marchand's Württembergers follow on the left. Bagration calls Konovnitsyn's 3rd Division from Tuchkov's corps.", [L3, L2, L24, RAZ2, B('61e', 4), B('61e', 5), WUR, KON1, KON2], 'reconstructed', MIK);
+  b.event('08:21', 'The French storm all three flèches and fight hand to hand with Neverovsky\'s battalions and the gunners; by about 08:30 the flèches are theirs again.', [L3, L2, L24, B('61e', 4), B('61e', 5), NEV('odessa', 1), NEV('odessa', 3), NEV('vilna', 1), NEV('vilna', 3), ART_M], 'reconstructed', MIK);
+  b.event('08:30', "Poniatowski attacks Utitsa. Shakhovsky's jäger set the village on fire and fall back on the kurgan, where Tuchkov stands with the 1st Grenadier Division; an artillery duel follows.", ['fr-v-16div-1bde', 'fr-v-16div-2bde', SHAKH, 'ru-iii-1grdiv-1bde'], 'reconstructed', MIK);
+  b.event('08:52', "Konovnitsyn's 3rd Division and Neverovsky's Tarnopol Regiment counter-attack with the bayonet and retake the flèches; the French are thrown back to their guns.", [KON1, KON2, NEV('tarnopol', 1), NEV('tarnopol', 3), CG('24-1'), L3, L2, L24, B('61e', 4), B('61e', 5)], 'reconstructed', MIK);
+  b.event('08:55', "Duka's cuirassiers charge the French north of the flèches. Murat, nearly taken, escapes into a square of the Württemberg infantry; the cuirassiers twice pull up short of the square under its fire and go back across the Semyonovka.", [DUKA1, WUR], 'reconstructed', MIK);
+  b.event('09:00', "Eugène's guns open on the Kurgan battery; Gérard's and then Broussier's divisions cross the Kolocha below Borodino to support Morand.", ['fr-iv-art', 'fr-i-3div-1bde', 'fr-iv-14div-1bde'], 'reconstructed', ML);
+  b.event('09:15', "Kutuzov orders Baggovut's II Corps from the quiet right wing to the left; the 4th Division marches first, the 17th follows.", ['ru-ii-4div-1bde', 'ru-ii-17div-1bde'], 'reconstructed', MIK);
+  b.event('09:40', 'Ney and Davout storm the flèches a fourth time and take them.', [L3, L2, RAZ3, B('25e', 1), B('25e', 2), NEV('tarnopol', 1), KON1, KON2], 'reconstructed', MIK);
+  b.event('09:49', "Morand's division attacks the Kurgan battery. Bonamy's 30e Ligne, far ahead of the rest, storms it with the bayonet and takes the guns.", [B('30e', 1), B('30e', 2), KURGAN_ART, PASKJ], 'documented', MLY);
+  b.event('10:01', "Bagration leads the 2nd Grenadier Division and the remnants of his army in a general counter-attack on the flèches. He is struck in the left leg by a shell fragment and carried from the field (the accounts put the wound anywhere between 9 and 11 a.m.); he dies of it on 24 September. The attack falters.", [GR(1), GR(2), KON1, RAZ2], 'reconstructed', MIK);
+  b.event('10:12', "Yermolov, passing on his way to the left, rallies the troops behind the battery and leads the 3rd Battalion of the Ufa Regiment and the 19th and 40th Jäger back into it with the bayonet while Paskevich's regiments fall on the flanks. The 30e is destroyed; Bonamy is taken, wounded by many bayonet thrusts. Kutaisov, chief of the 1st Army's artillery, is killed.", [UFA, JAG19, PASK1, B('30e', 1), B('30e', 2), B('30e', 3)], 'documented', MY);
+  b.event('10:15', 'Konovnitsyn takes command of the 2nd Army and withdraws it behind the Semyonovka ravine to Semyonovskoye. The flèches remain in French hands.', [GR(1), KON1, NEV('tarnopol', 1), NEV('odessa', 1)], 'reconstructed', MIK);
+  b.event('10:15', "Kutuzov sends the Izmailovsky, Lithuanian and Finland Guard regiments towards Semyonovskoye. Likhachev's 24th Division takes over the Kurgan battery.", ['ru-v-gddiv-2bde', 'ru-lg-finland', 'ru-vi-24div-2bde'], 'reconstructed', MIK);
+  b.event('10:30', "Friant's division is brought up behind the flèches and Junot's Westphalian corps is ordered forward to close the gap between Davout and Poniatowski.", [...FRIANT, 'fr-viii-23div-1bde'], 'reconstructed', MIK);
+}
+
+export function phase2(w: Borodino): void {
+  const c = ctx(w);
+  fleches(c);
+  kurgan(c);
+  eugene(c);
+  utitsa(c);
+  reserves(c);
+  events(c);
+  w.b.holdAll('11:00');
+}
+
+/** Phase 2 adds no new rolled-up parents (phase 1 already lists every parent whose children are all tracked). */
+export const PHASE2_ROLLUPS: string[] = [];
