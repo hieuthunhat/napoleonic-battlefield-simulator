@@ -37,6 +37,11 @@ export const TERRAIN = {
   roofSlate: ['#6c7480', '#5d6570'],
   roofSlateRidge: '#8a929c',
   eave: '#5a2016',
+  /** Earthwork (redoubt, flèche): lit parapet face, inner slope, ditch. */
+  earthBank: '#c9ae7c',
+  earthBankHi: '#d8c08e',
+  earthSlope: '#9a7f55',
+  earthDitch: '#5a4630',
   shadow: '#00000040',
 } as const;
 
@@ -68,6 +73,11 @@ export interface Uniform {
 
 const FR_FLAG: [string, string, string] = ['#2b4fa8', '#f2f2f2', '#d23a2a'];
 const BR_FLAG: [string, string, string] = ['#c2241f', '#1b2f6e', '#f2f2f2'];
+const RU_FLAG: [string, string, string] = ['#f2f2f2', '#2b4fa8', '#c2241f'];
+const AU_FLAG: [string, string, string] = ['#e3c34a', '#151515', '#e3c34a'];
+const PR_FLAG: [string, string, string] = ['#f2f2f2', '#151515', '#f2f2f2'];
+const SAXON_FLAG: [string, string, string] = ['#f2f2f2', '#2f8a3a', '#f2f2f2'];
+const PL_FLAG: [string, string, string] = ['#f2f2f2', '#a3243f', '#f2f2f2'];
 
 /** Keys match the OOB `uniform` field. */
 export const UNIFORMS: Record<string, Uniform> = {
@@ -130,6 +140,104 @@ export const UNIFORMS: Record<string, Uniform> = {
   pr: { coat: '#2c3448', facing: '#c2241f', pants: '#5a5e66', hat: '#151515', flag: ['#f2f2f2', '#151515', '#f2f2f2'], side: 'Prussian' },
   ru: { coat: '#24402c', facing: '#c2241f', pants: '#e6e6e6', hat: '#151515', flag: ['#f2f2f2', '#2b4fa8', '#c2241f'], side: 'Russian' },
   au: { coat: '#ecebe4', facing: '#a3242a', pants: '#e6e6e6', hat: '#151515', flag: ['#e3c34a', '#151515', '#e3c34a'], side: 'Austrian' },
+
+  // ---------- Austerlitz, Borodino, Leipzig ----------
+
+  /** Russian Imperial Guard foot. */
+  'ru-guard': { coat: '#1d3624', facing: '#c2241f', pants: '#e6e6e6', hat: '#0a0a0a', flag: RU_FLAG, side: 'Russian' },
+  /** Jäger regiments: green facings and green trousers. */
+  'ru-jager': { coat: '#24402c', facing: '#2f5a34', pants: '#24402c', hat: '#151515', flag: RU_FLAG, side: 'Russian' },
+  /** Moscow militia (opolchenie), Borodino: grey kaftan and cap. */
+  'ru-opolchenie': { coat: '#7d7a70', facing: '#6e6b62', pants: '#7d7a70', hat: '#5e5b54', flag: RU_FLAG, side: 'Russian' },
+  /** Cuirassiers and Chevaliers Gardes: white coat, black helmet and cuirass, black-maned horse. */
+  'ru-cuirassier': {
+    coat: '#ecebe4', facing: '#c2241f', pants: '#e6e6e6', hat: '#151515', horse: '#2a1e14', cuirass: '#1c1c1c',
+    flag: RU_FLAG, side: 'Russian',
+  },
+  'ru-dragoon': {
+    coat: '#24402c', facing: '#c2241f', pants: '#e6e6e6', hat: '#151515', horse: '#4a2f18',
+    flag: RU_FLAG, side: 'Russian',
+  },
+  /** Hussar regiments varied; one representative dress. */
+  'ru-hussar': {
+    coat: '#1b2f6e', facing: '#c2241f', pants: '#c2241f', hat: '#151515', horse: '#5a3a1e',
+    flag: RU_FLAG, side: 'Russian',
+  },
+  'ru-uhlan': {
+    coat: '#1b2f6e', facing: '#c2241f', pants: '#1b2f6e', hat: '#1b2f6e', horse: '#4a2f18', pennon: 1,
+    flag: RU_FLAG, side: 'Russian',
+  },
+  /** Cossack polks: small dark horses, lances. */
+  cossack: {
+    coat: '#1b2f6e', facing: '#c2241f', pants: '#1b2f6e', hat: '#151515', horse: '#3a2614', pennon: 1,
+    flag: RU_FLAG, side: 'Russian',
+  },
+  'ru-artillery': {
+    coat: '#24402c', facing: '#151515', pants: '#e6e6e6', hat: '#151515', horse: '#4a2f18',
+    flag: RU_FLAG, side: 'Russian',
+  },
+  'au-grenadier': { coat: '#ecebe4', facing: '#c2241f', pants: '#e6e6e6', hat: '#0a0a0a', flag: AU_FLAG, side: 'Austrian' },
+  /** Grenzer: brown coat, light blue Hungarian trousers. */
+  'au-grenz': { coat: '#6b4a2e', facing: '#c2241f', pants: '#7fa6c9', hat: '#151515', flag: AU_FLAG, side: 'Austrian' },
+  'au-cuirassier': {
+    coat: '#ecebe4', facing: '#c2241f', pants: '#e6e6e6', hat: '#151515', horse: '#4a2f18', cuirass: '#1c1c1c',
+    flag: AU_FLAG, side: 'Austrian',
+  },
+  /** Chevaulegers 1805 and 1813. */
+  'au-chevauleger': {
+    coat: '#2f5a34', facing: '#c2241f', pants: '#e6e6e6', hat: '#151515', horse: '#5a3a1e',
+    flag: AU_FLAG, side: 'Austrian',
+  },
+  'au-hussar': {
+    coat: '#7fa6c9', facing: '#e3c34a', pants: '#c2241f', hat: '#151515', horse: '#5a3a1e',
+    flag: AU_FLAG, side: 'Austrian',
+  },
+  'au-uhlan': {
+    coat: '#2f5a34', facing: '#c2241f', pants: '#c2241f', hat: '#e3c34a', horse: '#4a2f18', pennon: 1,
+    flag: AU_FLAG, side: 'Austrian',
+  },
+  'au-artillery': {
+    coat: '#6b4a2e', facing: '#c2241f', pants: '#7fa6c9', hat: '#151515', horse: '#4a2f18',
+    flag: AU_FLAG, side: 'Austrian',
+  },
+  /** 1813 Landwehr: dark blue litewka, grey trousers, dark blue cap. */
+  'pr-landwehr': { coat: '#2c3448', facing: '#c2241f', pants: '#5a5e66', hat: '#2c3448', flag: PR_FLAG, side: 'Prussian' },
+  /** Prussian dragoons, uhlans and hussars 1813. */
+  'pr-cav': {
+    coat: '#2c3448', facing: '#c2241f', pants: '#5a5e66', hat: '#151515', horse: '#4a2f18',
+    flag: PR_FLAG, side: 'Prussian',
+  },
+  'pr-artillery': {
+    coat: '#2c3448', facing: '#151515', pants: '#5a5e66', hat: '#151515', horse: '#4a2f18',
+    flag: PR_FLAG, side: 'Prussian',
+  },
+  /** Swedish army, Leipzig. */
+  swe: { coat: '#1b2f6e', facing: '#e3c34a', pants: '#e6e6e6', hat: '#151515', flag: ['#1b5aa8', '#e3c34a', '#1b5aa8'], side: 'Swedish' },
+  /** Saxon infantry 1813. */
+  saxon: { coat: '#ecebe4', facing: '#c2241f', pants: '#e6e6e6', hat: '#151515', flag: SAXON_FLAG, side: 'Saxon' },
+  /** Saxon Garde du Corps and Zastrow cuirassiers, Borodino. */
+  'saxon-cav': {
+    coat: '#ecebe4', facing: '#c2241f', pants: '#e6e6e6', hat: '#151515', horse: '#3a2614', cuirass: '#1c1c1c',
+    flag: SAXON_FLAG, side: 'Saxon',
+  },
+  /** Duchy of Warsaw infantry: dark blue, crimson facings, czapka. */
+  pl: { coat: '#1b2f6e', facing: '#a3243f', pants: '#1b2f6e', hat: '#151515', flag: PL_FLAG, side: 'Polish' },
+  /** Polish uhlans: crimson czapka, pennons. */
+  'pl-cav': {
+    coat: '#1b2f6e', facing: '#a3243f', pants: '#1b2f6e', hat: '#a3243f', horse: '#5a3a1e', pennon: 1,
+    flag: PL_FLAG, side: 'Polish',
+  },
+  /** Kingdom of Italy (Eugène's IV Corps), Borodino. */
+  it: { coat: '#2f5a34', facing: '#d23a2a', pants: '#e6e6e6', hat: '#151515', flag: ['#2f8a3a', '#f2f2f2', '#d23a2a'], side: 'Italian' },
+  /** Westphalian VIII Corps, Borodino. */
+  westph: { coat: '#ecebe4', facing: '#1b2f6e', pants: '#e6e6e6', hat: '#151515', flag: ['#f2f2f2', '#1b2f6e', '#f2f2f2'], side: 'Westphalian' },
+  /** Württemberg: dark blue with black facings. */
+  wurt: { coat: '#1b2f6e', facing: '#151515', pants: '#1b2f6e', hat: '#151515', flag: ['#151515', '#c2241f', '#e3c34a'], side: 'Württemberg' },
+  /** Carabiniers à cheval 1812: white coat, light blue facings, brass helmet and cuirass. */
+  'fr-carabinier': {
+    coat: '#ecebe4', facing: '#6aa0d0', pants: '#e6e6e6', hat: '#c9a646', horse: '#4a2f18', cuirass: '#c9a646',
+    flag: FR_FLAG, side: 'French',
+  },
 };
 
 /** State colours for block icons. Prototype `STCOL`; `melee` is new (darker than engaged). */

@@ -1,5 +1,6 @@
 import type { BattleData, Keyframe, OobNode } from './schema';
 import { parseLocalIso } from './isoTime';
+import { UNIFORMS } from '../render/palette';
 
 export interface ValidationIssue {
   level: 'error' | 'warn';
@@ -63,6 +64,9 @@ function checkOob(d: BattleData, issues: Issues): void {
       warn(issues, `oob.${id}.men`, `children's men (${sum}) exceed parent men (${node.men}) by more than 10%`);
     }
     node.sourceRefs.forEach((r, i) => checkRef(d, issues, `oob.${id}.sourceRefs[${i}]`, r));
+    if (!Object.hasOwn(UNIFORMS, node.uniform)) {
+      err(issues, `oob.${id}.uniform`, `'${id}' has unknown uniform '${node.uniform}' (not a UNIFORMS key; it would render grey)`);
+    }
   }
 }
 
@@ -112,6 +116,10 @@ function checkTrack(d: BattleData, issues: Issues, unit: string, kfs: Keyframe[]
     const ms = parseLocalIso(kf.t);
     if (i > 0 && ms < parseLocalIso(kfs[i - 1].t)) sorted = false;
     if (segmentIndex(d, ms) < 0) err(issues, `${path}.t`, `keyframe t ${kf.t} is outside every segment`);
+    const [x, y] = kf.pos;
+    if (x < 0 || y < 0 || x > d.meta.extent.widthM || y > d.meta.extent.heightM) {
+      warn(issues, `${path}.pos`, `pos [${x}, ${y}] is outside the map (${d.meta.extent.widthM} x ${d.meta.extent.heightM} m)`);
+    }
     if (kf.men > entry.node.men) warn(issues, `${path}.men`, `keyframe men ${kf.men} > OOB men ${entry.node.men}`);
     kf.sourceRefs.forEach((r, j) => checkRef(d, issues, `${path}.sourceRefs[${j}]`, r));
     checkMelee(d, issues, unit, kf, path, oob);

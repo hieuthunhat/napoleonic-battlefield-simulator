@@ -75,6 +75,10 @@ const C = {
   roofSlate: TERRAIN.roofSlate.map(hexRgb),
   roofSlateRidge: hexRgb(TERRAIN.roofSlateRidge),
   eave: hexRgb(TERRAIN.eave),
+  earthBank: hexRgb(TERRAIN.earthBank),
+  earthBankHi: hexRgb(TERRAIN.earthBankHi),
+  earthSlope: hexRgb(TERRAIN.earthSlope),
+  earthDitch: hexRgb(TERRAIN.earthDitch),
 };
 const SHADOW_ALPHA = parseInt(TERRAIN.shadow.slice(7, 9), 16) / 255;
 
@@ -143,11 +147,15 @@ const bbox = (rings: Pt[][]): [number, number, number, number] => {
 };
 
 /**
- * Paint every pixel whose centre lies within `radius` of the polyline; fn gets the distance.
+ * Paint every pixel whose centre lies within `radius` of the polyline; fn gets the distance and the
+ * side of the nearest segment (-1 left, 1 right, 0 on it; left = counter-clockwise of the direction of
+ * travel on screen, y south: a line drawn east has its left to the north).
  * Pixels are visited once (the minimum distance over all segments).
  */
-function strokePolyline(r: Raster, pts: Pt[], radius: number, fn: (x: number, y: number, d: number) => void): void {
-  const best = new Map<number, number>();
+function strokePolyline(
+  r: Raster, pts: Pt[], radius: number, fn: (x: number, y: number, d: number, side: -1 | 0 | 1) => void,
+): void {
+  const best = new Map<number, { d: number; side: -1 | 0 | 1 }>();
   for (let s = 0; s + 1 < pts.length; s++) {
     const [ax, ay] = pts[s], [bx, by] = pts[s + 1];
     const xs = Math.max(0, Math.floor(Math.min(ax, bx) - radius)), xe = Math.min(r.w - 1, Math.ceil(Math.max(ax, bx) + radius));
@@ -158,11 +166,14 @@ function strokePolyline(r: Raster, pts: Pt[], radius: number, fn: (x: number, y:
         if (d >= radius) continue;
         const k = y * r.w + x;
         const prev = best.get(k);
-        if (prev === undefined || d < prev) best.set(k, d);
+        if (prev === undefined || d < prev.d) {
+          const cross = (bx - ax) * (y + 0.5 - ay) - (by - ay) * (x + 0.5 - ax);
+          best.set(k, { d, side: cross < 0 ? -1 : cross > 0 ? 1 : 0 });
+        }
       }
     }
   }
-  for (const [k, d] of best) fn(k % r.w, Math.floor(k / r.w), d);
+  for (const [k, { d, side }] of best) fn(k % r.w, Math.floor(k / r.w), d, side);
 }
 
 /** The prototype's DDA walk: one point per pixel of length, integer-truncated. */
@@ -276,6 +287,28 @@ export function paintWater(r: Raster, pts: Pt[], widthPx: number): void {
   strokePolyline(r, pts, core + 1, (x, y, d) => {
     if (d < core) set(r, x, y, hash2(x * 7, y * 5) < 0.1 ? C.waterLight : C.water);
     else set(r, x, y, C.waterEdge);
+  });
+}
+
+/** Pond, lake or wide river reach (polygon): water fill, 1-px darker shore, a few light glints. */
+export function paintWaterArea(r: Raster, rings: Pt[][]): void {
+  fillPolygon(rings, r.w, r.h, (x, y) => {
+    if (ringsDist(rings, x + 0.5, y + 0.5) < 1) set(r, x, y, C.waterEdge);
+    else set(r, x, y, hash2(x * 7, y * 5) < 0.1 ? C.waterLight : C.water);
+  });
+}
+
+/**
+ * Earthwork (redoubt, flèche, entrenchment) along a polyline, `widthPx` wide: the parapet's lit face in a
+ * light earth tone on the line's left (draw the line so its left faces the enemy), the inner slope in a
+ * darker earth on the right, and a 1-px dark ditch line beyond it.
+ */
+export function paintEarthwork(r: Raster, pts: Pt[], widthPx: number): void {
+  const hw = Math.max(1, widthPx) / 2;
+  strokePolyline(r, pts, hw + 1, (x, y, d, side) => {
+    if (side <= 0 && d < hw) set(r, x, y, hash2(x * 5, y * 3) < 0.15 ? C.earthBankHi : C.earthBank);
+    else if (side > 0 && d < hw) set(r, x, y, C.earthSlope);
+    else if (side > 0) set(r, x, y, C.earthDitch);
   });
 }
 

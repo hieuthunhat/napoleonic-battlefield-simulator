@@ -33,7 +33,7 @@ export function minimal() {
         nation: 'France',
         side: 'fr',
         arm: 'infantry',
-        uniform: 'french-line',
+        uniform: 'fr-line',
         men: 800,
         sourceRefs: ['s1'],
         children: [
@@ -43,7 +43,7 @@ export function minimal() {
             nation: 'France',
             side: 'fr',
             arm: 'infantry',
-            uniform: 'french-line',
+            uniform: 'fr-line',
             men: 800,
             sourceRefs: ['s1'],
           },

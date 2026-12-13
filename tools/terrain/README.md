@@ -6,7 +6,8 @@
 - `z{0..N}/{tx}_{ty}.png`: 256-px tiles. `zN` is 2.5 m/px, each lower level is 2× coarser,
   `z0` is a single tile. Edge tiles are padded with transparent pixels.
 - `obstacles.json`: `{rects: [x0,y0,x1,y1][], polys: [x,y][][]}` in metres (x east, y south of
-  the NW origin). Buildings, walled-farm perimeter walls, free-standing walls and rivers.
+  the NW origin). Buildings, walled-farm perimeter walls, free-standing walls, rivers and `water`
+  polygons (ponds, lakes, wide river reaches).
 - `meta.json`: `{maxZoom, metresPerPixelAtMax: 2.5, widthPx, heightPx}`.
 
 Inputs:
@@ -84,8 +85,10 @@ ignored. Polygons may be `Polygon` or `MultiPolygon` (holes are respected); line
 | `sunken-lane` | line | lane with dark banks and hedges (e.g. the Ohain road) | no |
 | `stream` | line | `widthM` (default 4) | no |
 | `river` | line | `widthM` (default 10) | yes (buffered by `widthM`) |
+| `water` | polygon | pond, lake or wide river reach (e.g. the Satschan ponds, the Pleisse/Elster at Leipzig): water fill with a darker shore | yes (each ring as a poly, so an island inside is blocked too) |
 | `marsh` | polygon | | no |
 | `field` | polygon | `crop`: `wheat`, `rye`, `plowed`, `clover` or `pasture` (default `pasture`) | no |
+| `earthwork` | line | redoubt, flèche or entrenchment bank, `widthM` (default 6). Draw it so the line's **left** faces the enemy: light earth parapet face on the left, darker inner slope and a dark ditch line on the right. For a closed redoubt, trace the ring clockwise (as seen on the map) so the parapet face is outward | no (a garrison stands on it, a storming column reaches it) |
 | `dem-fix` | polygon | `elevation` (m): flattens the DEM inside, to undo modern earthworks such as the Lion's Mound | no |
 | `place` | polygon | not painted; only its `name` becomes a map label (a village or hamlet with no single outline) | no |
 
@@ -97,6 +100,6 @@ Optional on every feature:
 - `confidence`: `high` | `medium` | `low`, how sure the geometry is, for review. Not used by the bake.
 - `name`: a map label (`places.json`), at the bbox centre of a polygon or halfway along a line.
 
-Paint order: elevation bands + hillshade, fields, hedges, marsh, streams/rivers, roads, woods/orchards,
-walled farms/walls, buildings. Modern features (the Lion's Mound, motorways, modern buildings) must
+Paint order: elevation bands + hillshade, fields, hedges, marsh, water polygons, streams/rivers, roads,
+earthworks, woods/orchards, walled farms/walls, buildings. Modern features (the Lion's Mound, motorways, modern buildings) must
 not be traced.

@@ -61,4 +61,25 @@ describe('time model', () => {
     expect(clockText(single, 330.9)).toBe('16:30');
     expect(clockText(multi, toMinutes(multi, '1813-10-18T16:30'))).toBe('18 Oct 16:30');
   });
+
+  it('Leipzig: four segments with 6-hour nights; a 17→18 night minute clamps to the 18 Oct start', () => {
+    const leipzig = mk([
+      { start: '1813-10-16T07:00', end: '1813-10-16T23:00' },
+      { start: '1813-10-17T05:00', end: '1813-10-17T23:00' },
+      { start: '1813-10-18T05:00', end: '1813-10-18T23:00' },
+      { start: '1813-10-19T05:00', end: '1813-10-19T14:00' },
+    ]);
+    const tl = buildTimeline(leipzig);
+    expect(tl.length).toBe(960 + 1080 + 1080 + 540);
+    expect(tl.gaps.map((g) => g.label)).toEqual(['Night 16–17 Oct', 'Night 17–18 Oct', 'Night 18–19 Oct']);
+    const night = toMinutes(leipzig, '1813-10-18T02:00');
+    const day3 = toMinutes(leipzig, '1813-10-18T05:00');
+    const p = tl.toPlayable(night);
+    expect(p).toBe(960 + 1080);
+    expect(p).toBe(tl.gaps[1]!.at);
+    expect(tl.toBattle(p)).toBe(day3);
+    expect(clockText(leipzig, tl.toBattle(p))).toBe('18 Oct 05:00');
+    // late on the 17th, before midnight, also lands on the 18th
+    expect(clockText(leipzig, tl.toBattle(tl.toPlayable(toMinutes(leipzig, '1813-10-17T23:30'))))).toBe('18 Oct 05:00');
+  });
 });

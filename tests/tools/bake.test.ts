@@ -3,6 +3,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { PNG } from 'pngjs';
 import { afterAll, describe, expect, it } from 'vitest';
+import { TERRAIN } from '../../src/render/palette';
+import { getPx, hexRgb } from '../../tools/terrain/raster';
 import {
   bakeTerrain, checkFeatureIds, checkNoData, conditionDsm, DEM_MARGIN, demWindow, featurePlaces, featuresToObstacles, inRings,
   paintTerrain, type MetreFeature,
@@ -212,5 +214,61 @@ describe('feature ids', () => {
   });
   it('refuses duplicate ids, naming them', () => {
     expect(() => checkFeatureIds({ features: [f('a'), f('b'), f('a'), f('b'), f('c')] })).toThrow(/duplicate feature id\(s\): a, b/);
+  });
+});
+
+describe('water and earthwork features', () => {
+  const w = 80, h = 60; // 200 m x 150 m
+  const elev = new Float32Array(w * h).fill(100);
+  const pond: MetreFeature = {
+    kind: 'water', geom: 'polygon', parts: [[[50, 50], [110, 50], [110, 90], [50, 90]]], props: { id: 'pond' },
+  };
+  const bank: MetreFeature = {
+    kind: 'earthwork', geom: 'line', parts: [[[20, 120], [180, 120]]], props: { id: 'redoubt' },
+  };
+  const grass = new Set(TERRAIN.grass.map((c) => hexRgb(c).join(',')));
+  const rgb = (r: ReturnType<typeof paintTerrain>, x: number, y: number) => getPx(r, x, y).slice(0, 3).join(',');
+
+  it('water: a polygon obstacle in polys, painted in the water colour', () => {
+    const ob = featuresToObstacles([pond]);
+    expect(ob.rects).toEqual([]);
+    expect(ob.polys).toEqual([[[50, 50], [110, 50], [110, 90], [50, 90]]]);
+    const r = paintTerrain(elev, w, h, [pond]);
+    // centre of the pond: (80, 70) m = (32, 28) px
+    const water = new Set([TERRAIN.water, TERRAIN.waterLight].map((c) => hexRgb(c).join(',')));
+    let wet = 0;
+    for (let y = 22; y < 34; y++) for (let x = 22; x < 42; x++) if (water.has(rgb(r, x, y))) wet++;
+    expect(wet).toBeGreaterThan(12 * 20 * 0.8);
+    expect(grass.has(rgb(r, 5, 5))).toBe(true); // outside untouched
+  });
+
+  it('water: a closing vertex is dropped from the obstacle ring', () => {
+    const closed: MetreFeature = { ...pond, parts: [[[50, 50], [110, 50], [110, 90], [50, 90], [50, 50]]] };
+    expect(featuresToObstacles([closed]).polys).toEqual([[[50, 50], [110, 50], [110, 90], [50, 90]]]);
+  });
+
+  it('earthwork: paints a non-grass bank and is not an obstacle', () => {
+    expect(featuresToObstacles([bank])).toEqual({ rects: [], polys: [] });
+    const r = paintTerrain(elev, w, h, [bank]);
+    // line at y = 120 m = 48 px; default 6 m wide = 2.4 px each side
+    let painted = 0;
+    for (let y = 45; y < 52; y++) for (let x = 10; x < 70; x++) if (!grass.has(rgb(r, x, y))) painted++;
+    expect(painted).toBeGreaterThan(60 * 2.5); // bank, inner slope and ditch rows
+    // the line runs east, so its left (enemy side) is north: light bank north, dark ditch south
+    const north = rgb(r, 40, 47), south = rgb(r, 40, 49);
+    expect(north).not.toBe(south);
+    const lum = (c: string) => c.split(',').map(Number).reduce((a, b) => a + b, 0);
+    expect(lum(north)).toBeGreaterThan(lum(south));
+    expect(grass.has(rgb(r, 40, 30))).toBe(true);
+  });
+
+  it('earthwork widthM widens the bank', () => {
+    const count = (f: MetreFeature) => {
+      const r = paintTerrain(elev, w, h, [f]);
+      let n = 0;
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (!grass.has(rgb(r, x, y))) n++;
+      return n;
+    };
+    expect(count({ ...bank, props: { widthM: 15 } })).toBeGreaterThan(count(bank));
   });
 });

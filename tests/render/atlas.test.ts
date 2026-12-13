@@ -103,6 +103,33 @@ describe('buildAtlas', () => {
     expect(atlas.marker('wavering')).not.toEqual(atlas.marker('routed'));
   });
 
+  it('Austerlitz/Borodino/Leipzig keys build frames; every cavalry key has a horse', () => {
+    const cavalry = [
+      'ru-cuirassier', 'ru-dragoon', 'ru-hussar', 'ru-uhlan', 'cossack', 'au-cuirassier', 'au-chevauleger',
+      'au-hussar', 'au-uhlan', 'pr-cav', 'saxon-cav', 'pl-cav', 'fr-carabinier',
+    ];
+    const foot = [
+      'ru-guard', 'ru-jager', 'ru-opolchenie', 'ru-artillery', 'au-grenadier', 'au-grenz', 'au-artillery',
+      'pr-landwehr', 'pr-artillery', 'swe', 'saxon', 'pl', 'it', 'westph', 'wurt',
+    ];
+    const { atlas, rects } = build();
+    for (const key of [...cavalry, ...foot]) {
+      expect(UNIFORMS[key], key).toBeDefined();
+      for (const arm of ARMS) {
+        const f = atlas.frame(key, arm, 'stand', 0, 1);
+        expect(rects.some((r) => inside(r, f)), `${key}/${arm}`).toBe(true);
+      }
+    }
+    for (const key of cavalry) expect(UNIFORMS[key].horse, key).toMatch(/^#[0-9a-f]{6}$/);
+    for (const key of ['ru-uhlan', 'cossack', 'au-uhlan', 'pl-cav']) expect(UNIFORMS[key].pennon, key).toBe(1);
+    for (const key of ['ru-cuirassier', 'au-cuirassier', 'saxon-cav', 'fr-carabinier']) {
+      expect(UNIFORMS[key].cuirass, key).toMatch(/^#[0-9a-f]{6}$/);
+    }
+    // a new key is not drawn with the grey fallback
+    const ru = atlas.frame('ru-guard', 'infantry', 'stand', 0, 0);
+    expect(rects.filter((r) => inside(r, ru)).map((r) => r.style)).toContain(UNIFORMS['ru-guard'].coat);
+  });
+
   it('unknown uniform falls back instead of throwing', () => {
     const { atlas } = build();
     expect(atlas.frame('no-such', 'infantry', 'stand', 0, 0).width).toBeGreaterThan(0);

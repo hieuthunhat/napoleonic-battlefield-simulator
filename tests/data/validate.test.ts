@@ -112,3 +112,33 @@ describe('duplicate OOB ids', () => {
     expect(msgs(d, 'error').some((i) => /duplicate/.test(i.message))).toBe(true);
   });
 });
+
+describe('uniform keys', () => {
+  it('error: unknown uniform key, naming the node id', () => {
+    const d = base();
+    d.oob[0].children![0].uniform = 'ru-gaurd';
+    const e = msgs(d, 'error').filter((i) => /uniform/.test(i.message));
+    expect(e).toHaveLength(1);
+    expect(e[0].path).toBe('oob.bde-1.uniform');
+    expect(e[0].message).toMatch(/bde-1/);
+    expect(e[0].message).toMatch(/ru-gaurd/);
+  });
+});
+
+describe('off-map positions', () => {
+  it('warn (not error): keyframe pos outside the extent', () => {
+    const d = base();
+    d.tracks['bde-1'][0].pos = [-500, 100];
+    expect(msgs(d, 'error')).toEqual([]);
+    const w = msgs(d, 'warn').filter((i) => i.path === 'tracks.bde-1[0].pos');
+    expect(w).toHaveLength(1);
+    expect(w[0].message).toMatch(/outside the map/);
+  });
+
+  it('positions on the edge are fine', () => {
+    const d = base();
+    d.tracks['bde-1'][0].pos = [0, 0];
+    d.tracks['bde-1'][1].pos = [d.meta.extent.widthM, d.meta.extent.heightM];
+    expect(validateBattle(d)).toEqual([]);
+  });
+});

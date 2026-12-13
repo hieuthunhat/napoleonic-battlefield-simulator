@@ -16,7 +16,8 @@ import { hashString } from '../../src/sim/hash';
 import type { Obstacles } from '../../src/sim/overlap';
 import {
   applyDemFix, buildPyramid, createRaster, cutTiles, paintBands, paintBuilding, paintField, paintHedge,
-  paintMarsh, paintOrchard, paintRoad, paintWall, paintWalledFarm, paintWater, paintWood, type Pt, type Raster,
+  paintEarthwork, paintMarsh, paintOrchard, paintRoad, paintWall, paintWalledFarm, paintWater, paintWaterArea, paintWood,
+  type Pt, type Raster,
 } from './raster';
 import { battleProjection } from './projection';
 
@@ -25,12 +26,18 @@ export const M_PER_PX = 2.5;
 const WALL_THICK_M = 1;
 const STREAM_WIDTH_M = 4;
 const RIVER_WIDTH_M = 10;
+/** Earthwork (redoubt, flèche) bank width when the feature has no `widthM`. */
+const EARTHWORK_WIDTH_M = 6;
 
 export type FeatureKind =
   | 'building' | 'walled-farm' | 'wall'
   | 'wood' | 'orchard' | 'hedge'
   | 'road' | 'lane' | 'sunken-lane'
   | 'stream' | 'river' | 'marsh'
+  /** pond, lake or wide river reach as a polygon: painted as water, an obstacle */
+  | 'water'
+  /** redoubt / flèche bank (line, left side faces the enemy): painted, passable */
+  | 'earthwork'
   | 'field' | 'dem-fix'
   /** label only: not painted, not an obstacle; its name goes to places.json */
   | 'place';
@@ -110,13 +117,16 @@ function bufferLine(pts: Pt[], width: number, closed = false): [number, number][
 
 /**
  * Buildings → rect/poly footprints. Walled farms → their perimeter walls only (thin polys),
- * so a garrison can stand inside. Walls → thin polys. Rivers → buffered polys.
- * Woods, hedges, streams, marsh, fields and roads are passable.
+ * so a garrison can stand inside. Walls → thin polys. Rivers → buffered polys. Water polygons (ponds,
+ * wide rivers) → their rings as polys. Woods, hedges, streams, marsh, fields, roads and earthworks
+ * (a garrison stands on them and a storming column reaches it) are passable.
  */
 export function featuresToObstacles(features: MetreFeature[]): Obstacles {
   const ob: Obstacles = { rects: [], polys: [] };
   for (const f of features) {
-    if (f.kind === 'building' && f.geom === 'polygon') {
+    if (f.kind === 'water' && f.geom === 'polygon') {
+      for (const ring of f.parts) ob.polys.push(openRing(ring).map(([x, y]) => [x, y]));
+    } else if (f.kind === 'building' && f.geom === 'polygon') {
       for (const ring of f.parts) {
         const rc = asRect(ring);
         if (rc) ob.rects.push(rc);
@@ -228,11 +238,17 @@ export function paintTerrain(
   });
   each(['hedge'], ({ px }) => px.forEach((p) => paintHedge(r, p)));
   each(['marsh'], ({ f, seed, px }) => { if (f.geom === 'polygon') paintMarsh(r, px, seed); });
+  each(['water'], ({ f, px }) => { if (f.geom === 'polygon') paintWaterArea(r, px); });
   each(['stream', 'river'], ({ f, px }) => {
     const wm = num(f.props.widthM, f.kind === 'river' ? RIVER_WIDTH_M : STREAM_WIDTH_M);
     px.forEach((p) => paintWater(r, p, wm / M_PER_PX));
   });
   each(['road', 'lane', 'sunken-lane'], ({ f, px }) => px.forEach((p) => paintRoad(r, p, f.kind as 'road')));
+  each(['earthwork'], ({ f, px }) => {
+    if (f.geom !== 'line') return;
+    const wm = num(f.props.widthM, EARTHWORK_WIDTH_M);
+    px.forEach((p) => paintEarthwork(r, p, wm / M_PER_PX));
+  });
   each(['wood', 'orchard'], ({ f, seed, px }) => {
     if (f.geom !== 'polygon') return;
     if (f.kind === 'wood') paintWood(r, px, seed);
