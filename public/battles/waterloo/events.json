@@ -536,5 +536,355 @@
     "sourceRefs": [
       "siborne"
     ]
+  },
+  {
+    "t": "1815-06-18T15:00",
+    "text": "Hougoumont burns: shells from a howitzer battery set fire to the great barn, the outbuildings and the château. Many wounded perish in the flames; the fire stops at the feet of the crucifix in the chapel. The garrison does not give up a yard.",
+    "units": [
+      "br-1div-2bde-ltcoys",
+      "br-1div-2bde-coldstream-2",
+      "nl-2div-2bde-nassau2-1"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne"
+    ]
+  },
+  {
+    "t": "1815-06-18T15:13",
+    "text": "Bachelu's column, marching across towards Hougoumont, is struck by Cleeves' battery: three rounds a gun at the point laid in advance scatter it. A second attempt fares no better, and Bachelu takes post on the right of Foy.",
+    "units": [
+      "fr-ii-5div-1bde",
+      "br-3div-art-cleeves"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne"
+    ]
+  },
+  {
+    "t": "1815-06-18T15:14",
+    "text": "Hepburn's battalion of the 3rd Guards rushes the great orchard from the hollow way and lines its front hedge; Saltoun, with hardly a man of his own left, rejoins Maitland.",
+    "units": [
+      "br-1div-2bde-3gds-2",
+      "br-1div-1bde-ltcoys"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne"
+    ]
+  },
+  {
+    "t": "1815-06-18T15:45",
+    "text": "Napoleon turns to his cavalry against Wellington's right centre. Under a furious cannonade Ney forms Milhaud's twenty-four squadrons of cuirassiers in the hollow west of La Haye Sainte, with Lefebvre-Desnouettes' Guard lancers and chasseurs behind.",
+    "units": [
+      "fr-ivcav-14div-1bde",
+      "fr-ivcav-14div-2bde",
+      "fr-ivcav-13div-1bde",
+      "fr-ivcav-13div-2bde",
+      "fr-guard-lcav-lanc",
+      "fr-guard-lcav-chass"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne"
+    ]
+  },
+  {
+    "t": "1815-06-18T15:58",
+    "text": "The Allied infantry between the high roads forms squares en échiquier on the interior slope: Maitland, the Brunswickers, Halkett, Kielmansegge, Ompteda.",
+    "units": [
+      "br-1div-1bde-1gds-2",
+      "br-1div-1bde-1gds-3",
+      "bw-2bde",
+      "bw-1bde",
+      "br-3div-5bde",
+      "br-3div-1hanbde-main",
+      "br-3div-2kglbde-5line",
+      "br-3div-2kglbde-8line"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne"
+    ]
+  },
+  {
+    "t": "1815-06-18T16:02",
+    "text": "Two columns of Donzelot's division attack La Haye Sainte. They seize the rifles through the loopholes; seventeen dead form a rampart at the open door of the great barn.",
+    "units": [
+      "fr-i-2div-2bde",
+      "br-3div-2kglbde-2lt"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne"
+    ]
+  },
+  {
+    "t": "1815-06-18T16:08",
+    "text": "The first cavalry attack: the cuirassiers crown the ridge and take the guns, whose crews run to the squares. The horsemen open out before each square's fire and flow round its flanks to the squares behind; no square is broken.",
+    "units": [
+      "fr-ivcav-14div-1bde",
+      "fr-ivcav-14div-2bde",
+      "fr-guard-lcav-lanc",
+      "br-1div-art-kuhlmann",
+      "br-3div-art-lloyd",
+      "br-3div-art-cleeves",
+      "br-1div-art-sandham",
+      "al-cav-art-webbersmith"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne"
+    ]
+  },
+  {
+    "t": "1815-06-18T16:14",
+    "text": "The Allied cavalry charges the disordered French: the 23rd Light Dragoons and Trip's 1st Carabiniers drive a column of cuirassiers back across the crest, the Brunswick and KGL light horse the lancers.",
+    "units": [
+      "br-cav-3bde",
+      "bw-cav",
+      "fr-ivcav-14div-1bde",
+      "fr-guard-lcav-lanc"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne"
+    ]
+  },
+  {
+    "t": "1815-06-18T16:30",
+    "text": "Half past four: the 15th and 16th Prussian Brigades debouch from the Wood of Paris against the French right flank, Blücher having decided not to wait for the rest of the corps.",
+    "units": [
+      "pr-iv-15bde",
+      "pr-iv-16bde"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne",
+      "hofschroer"
+    ]
+  },
+  {
+    "t": "1815-06-18T16:30",
+    "text": "Napoleon sends Lobau's VI Corps to the right to meet the Prussians, with Domon's cavalry in support.",
+    "units": [
+      "fr-vi-19div-1bde",
+      "fr-vi-19div-2bde",
+      "fr-vi-20div-1bde",
+      "fr-vi-20div-2bde"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne"
+    ]
+  },
+  {
+    "t": "1815-06-18T16:40",
+    "text": "The second cavalry attack: part of the French horse charges the squares again while the rest stays formed against the Allied cavalry. Somerset, the 23rd LD, the Brunswickers and the KGL light dragoons meet them; after a desperate struggle the French go about.",
+    "units": [
+      "fr-ivcav-13div-1bde",
+      "fr-ivcav-13div-2bde",
+      "fr-guard-lcav-lanc",
+      "br-cav-1bde",
+      "br-cav-3bde",
+      "bw-cav"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne"
+    ]
+  },
+  {
+    "t": "1815-06-18T16:45",
+    "text": "At La Haye Sainte the attackers draw off. Baring finds his ammunition down to less than half and sends for more.",
+    "units": [
+      "br-3div-2kglbde-2lt",
+      "fr-i-2div-2bde"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne"
+    ]
+  },
+  {
+    "t": "1815-06-18T16:47",
+    "text": "Domon sends a regiment of chasseurs at the Prussian column; the 2nd Silesian Hussars and 2nd Neumark Landwehr Cavalry drive it back, then retire before Domon's whole line under cover of their guns.",
+    "units": [
+      "fr-3cavdiv-2bde",
+      "fr-3cavdiv-1bde",
+      "pr-iv-cav-sydow"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne",
+      "hofschroer"
+    ]
+  },
+  {
+    "t": "1815-06-18T17:10",
+    "text": "Kellermann's corps and Guyot's Guard heavy cavalry join the attack: some 80 squadrons in all. Mercer's troop is ordered into the front line before the Brunswickers.",
+    "units": [
+      "fr-iiicav-12div-1bde",
+      "fr-iiicav-12div-2bde",
+      "fr-iiicav-11div-1bde",
+      "fr-iiicav-11div-2bde",
+      "fr-guard-hcav-gren",
+      "fr-guard-hcav-drag",
+      "al-cav-art-mercer"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne"
+    ]
+  },
+  {
+    "t": "1815-06-18T17:22",
+    "text": "A column of Horse Grenadiers and cuirassiers rides at Mercer's guns and recoils from their case shot in confusion; re-formed, it comes on again at a walk and is shattered once more.",
+    "units": [
+      "fr-guard-hcav-gren",
+      "al-cav-art-mercer"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne"
+    ]
+  },
+  {
+    "t": "1815-06-18T17:22",
+    "text": "Grant, back from the extreme right, launches the 13th Light Dragoons at French dragoons coming up by Hougoumont and the 15th Hussars at a mass of cuirassiers, driving both some 300 yards.",
+    "units": [
+      "br-cav-5bde",
+      "fr-iiicav-11div-2bde"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne"
+    ]
+  },
+  {
+    "t": "1815-06-18T17:22",
+    "text": "La Haye Sainte attacked again; the barn is set on fire and put out with the camp kettles of the Nassauers. Baring's second request for ammunition goes unanswered. The light company of the 5th Line is sent in, and two flank companies of the 1st Nassau (not shown entering: no room in the farm's footprint for a third garrison leaf).",
+    "units": [
+      "fr-i-2div-1bde",
+      "br-3div-2kglbde-2lt",
+      "br-3div-2kglbde-5line-ltcoy",
+      "na-bde-1-lhs"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne"
+    ]
+  },
+  {
+    "t": "1815-06-18T17:29",
+    "text": "The 3rd Hussars KGL charge a line of cuirassiers and dragoons, break through, and are cut up: two weak squadrons remain.",
+    "units": [
+      "br-cav-7bde",
+      "fr-iiicav-12div-2bde"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne"
+    ]
+  },
+  {
+    "t": "1815-06-18T17:30",
+    "text": "Half past five: Prussian battalions debouch from Smohain at right angles to the French right; driven back to the hedges, they keep up a skirmish. Lobau and Bülow's guns, 64 Prussian pieces by now, are in full action.",
+    "units": [
+      "pr-iv-15bde",
+      "fr-i-4div-2bde",
+      "fr-vi-19div-1bde",
+      "fr-vi-19div-2bde",
+      "fr-vi-20div-1bde",
+      "fr-vi-20div-2bde"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne",
+      "hofschroer"
+    ]
+  },
+  {
+    "t": "1815-06-18T17:36",
+    "text": "The Cumberland Hussars, posted to fill the gap left by Somerset and Ponsonby, leave the field under Colonel Hake and ride off towards Brussels.",
+    "units": [
+      "br-cav-1hanbde"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne"
+    ]
+  },
+  {
+    "t": "1815-06-18T17:42",
+    "text": "Ney sends a column of Bachelu's infantry with cavalry against the centre of the right wing. Somerset's weakened brigade checks it but cannot break it; Trip's carabiniers refuse to follow Uxbridge and flee.",
+    "units": [
+      "fr-ii-5div-2bde",
+      "br-cav-1bde",
+      "nl-cavdiv-hvbde"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne"
+    ]
+  },
+  {
+    "t": "1815-06-18T17:45",
+    "text": "Bülow's left wing bears down on Plancenoit, in the French right rear; Lobau, outflanked, falls back en échiquier towards the chaussée.",
+    "units": [
+      "pr-iv-16bde",
+      "pr-iv-14bde",
+      "fr-vi-19div-1bde",
+      "fr-vi-19div-2bde",
+      "fr-vi-20div-1bde",
+      "fr-vi-20div-2bde"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne"
+    ]
+  },
+  {
+    "t": "1815-06-18T17:47",
+    "text": "Du Plat's KGL brigade comes into the front line by the great orchard, with Sympher's horse battery (whose move is not drawn). Its squares beat off three charges of cuirassiers; Du Plat is mortally wounded by the skirmishers' fire.",
+    "units": [
+      "br-2div-1kglbde",
+      "fr-iiicav-11div-2bde"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne"
+    ]
+  },
+  {
+    "t": "1815-06-18T17:47",
+    "text": "The 5th and 8th Line KGL are ordered to charge a French column above La Haye Sainte; cuirassiers catch the 8th in flank, cut down its right wing and take its colour. Somerset comes up in time to save the 5th.",
+    "units": [
+      "br-3div-2kglbde-8line",
+      "br-3div-2kglbde-5line",
+      "fr-ivcav-14div-2bde"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne"
+    ]
+  },
+  {
+    "t": "1815-06-18T17:52",
+    "text": "The great cavalry attacks are spent: not one square has been broken. The French horsemen re-form below the ridge and the Allied guns reopen.",
+    "units": [
+      "fr-iiicav-12div-1bde",
+      "fr-iiicav-12div-2bde",
+      "fr-iiicav-11div-1bde",
+      "fr-iiicav-11div-2bde",
+      "fr-guard-hcav-gren",
+      "fr-ivcav-14div-1bde",
+      "fr-ivcav-14div-2bde"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne"
+    ]
   }
 ]
