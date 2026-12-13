@@ -1,0 +1,156 @@
+import { describe, expect, it } from 'vitest';
+import type { Figure } from '../../src/sim/figures';
+import { meleeKey, resolveOverlap, type Obstacles, type UnitInfo } from '../../src/sim/overlap';
+
+const none: Obstacles = { rects: [], polys: [] };
+const fig = (unitId: string, idx: number, x: number, y: number): Figure => ({
+  unitId, idx, x, y, pose: 'stand', frame: 0,
+});
+/** Grid of figures, `n` x `n`, spacing 7.5 m, top-left at (x0, y0). */
+const block = (unitId: string, x0: number, y0: number, n: number): Figure[] => {
+  const out: Figure[] = [];
+  for (let i = 0; i < n * n; i++) out.push(fig(unitId, i, x0 + (i % n) * 7.5, y0 + Math.floor(i / n) * 7.5));
+  return out;
+};
+const info = (side: string, arm: UnitInfo['arm'], facing = 0): UnitInfo => ({ side, arm, facing });
+const inBox = (f: Figure, x0: number, y0: number, x1: number, y1: number): boolean =>
+  f.x > x0 && f.x < x1 && f.y > y0 && f.y < y1;
+
+describe('resolveOverlap', () => {
+  // Square occupies 100..137.5 square; box grown by 5 m => 95..142.5.
+  const square = block('sq', 100, 100, 6);
+  const units = new Map<string, UnitInfo>([
+    ['sq', info('B', 'infantry')],
+    ['cav', info('A', 'cavalry', 0)], // facing north: recoils south (+y)
+  ]);
+
+  it("cavalry figure inside an enemy square's box is moved outside it, backwards", () => {
+    const cav = [fig('cav', 0, 120, 110)];
+    const out = resolveOverlap([...square, ...cav], units, none, new Set());
+    const c = out.find((f) => f.unitId === 'cav')!;
+    expect(inBox(c, 95, 95, 142.5, 142.5)).toBe(false);
+    expect(c.x).toBeCloseTo(120, 6);
+    expect(c.y).toBeGreaterThanOrEqual(142.5);
+  });
+
+  it('does not mutate the input and returns new objects', () => {
+    const cav = fig('cav', 0, 120, 110);
+    const out = resolveOverlap([cav], new Map(units), none, new Set());
+    expect(cav.y).toBe(110);
+    expect(out[0]).not.toBe(cav);
+  });
+
+  it('infantry square is not pushed by overlapping enemy cavalry', () => {
+    const cav = block('cav', 110, 110, 3);
+    const out = resolveOverlap([...square, ...cav], units, none, new Set());
+    for (const s of square) {
+      const o = out.find((f) => f.unitId === 'sq' && f.idx === s.idx)!;
+      expect([o.x, o.y]).toEqual([s.x, s.y]);
+    }
+    for (const c of out.filter((f) => f.unitId === 'cav')) {
+      expect(inBox(c, 95, 95, 142.5, 142.5)).toBe(false);
+    }
+  });
+
+  it('falls back to the nearest edge when the unit facing is degenerate', () => {
+    const u = new Map(units);
+    u.set('cav', info('A', 'cavalry', Number.NaN));
+    const out = resolveOverlap([...square, fig('cav', 0, 98, 120)], u, none, new Set());
+    const c = out.find((f) => f.unitId === 'cav')!;
+    expect(inBox(c, 95, 95, 142.5, 142.5)).toBe(false);
+    expect(c.x).toBeLessThan(95);
+  });
+
+  it('boxes are oriented in the unit frame, not world axis-aligned', () => {
+    // Line facing east (90deg), width along y. A world AABB of a diagonal line would be huge;
+    // here the line is axis-aligned in its own frame, so a point 20 m off to the side is outside.
+    const line: Figure[] = [];
+    for (let i = 0; i < 10; i++) line.push(fig('ln', i, 500, 500 + i * 7.5));
+    const u = new Map<string, UnitInfo>([['ln', info('B', 'infantry', 90)], ['cav', info('A', 'cavalry', 0)]]);
+    const probe = fig('cav', 0, 530, 520);
+    const out = resolveOverlap([...line, probe], u, none, new Set());
+    const c = out.find((f) => f.unitId === 'cav')!;
+    expect([c.x, c.y]).toEqual([530, 520]);
+  });
+
+  it('melee pair leaves figures mixed', () => {
+    const cav = [fig('cav', 0, 120, 110)];
+    const out = resolveOverlap([...square, ...cav], units, none, new Set([meleeKey('cav', 'sq')]));
+    const c = out.find((f) => f.unitId === 'cav')!;
+    expect([c.x, c.y]).toEqual([120, 110]);
+  });
+
+  it('meleeKey is order independent', () => {
+    expect(meleeKey('b', 'a')).toBe('a|b');
+    expect(meleeKey('a', 'b')).toBe('a|b');
+  });
+
+  it('friendly overlap is untouched', () => {
+    const u = new Map(units);
+    u.set('cav', info('B', 'cavalry', 0));
+    const out = resolveOverlap([...square, fig('cav', 0, 120, 110)], u, none, new Set());
+    const c = out.find((f) => f.unitId === 'cav')!;
+    expect([c.x, c.y]).toEqual([120, 110]);
+  });
+
+  it('figure inside a building rect is moved outside', () => {
+    const obs: Obstacles = { rects: [[200, 200, 220, 210]], polys: [] };
+    const out = resolveOverlap([fig('sq', 0, 202, 205)], units, obs, new Set());
+    const f = out[0];
+    expect(inBox(f, 200, 200, 220, 210)).toBe(false);
+    expect(f.x).toBeCloseTo(199.5, 6);
+    expect(f.y).toBe(205);
+  });
+
+  it('figure inside a polygon obstacle is moved outside', () => {
+    const tri: [number, number][] = [[0, 0], [40, 0], [0, 40]];
+    const out = resolveOverlap([fig('sq', 0, 5, 10)], units, { rects: [], polys: [tri] }, new Set());
+    const f = out[0];
+    expect(f.x).toBeCloseTo(-0.5, 6);
+    expect(f.y).toBe(10);
+  });
+
+  it('obstacles apply even to units in melee', () => {
+    const obs: Obstacles = { rects: [[200, 200, 220, 210]], polys: [] };
+    const out = resolveOverlap([fig('cav', 0, 210, 205)], units, obs, new Set([meleeKey('cav', 'sq')]));
+    expect(inBox(out[0], 200, 200, 220, 210)).toBe(false);
+  });
+
+  it('cavalry pushed out of the box is then pushed out of a building behind it', () => {
+    const obs: Obstacles = { rects: [[100, 142, 140, 150]], polys: [] };
+    const out = resolveOverlap([...square, fig('cav', 0, 120, 110)], units, obs, new Set());
+    const c = out.find((f) => f.unitId === 'cav')!;
+    expect(inBox(c, 100, 142, 140, 150)).toBe(false);
+  });
+
+  it('8,000 figures resolve in < 8 ms (performance guard)', () => {
+    const us = new Map<string, UnitInfo>();
+    const figs: Figure[] = [];
+    // 40 units, 200 figures each = 8,000; two sides facing each other, cavalry beside enemy squares.
+    for (let k = 0; k < 40; k++) {
+      const id = `u${k}`;
+      const side = k < 20 ? 'A' : 'B';
+      const cav = k % 5 === 0;
+      us.set(id, info(side, cav ? 'cavalry' : 'infantry', side === 'A' ? 0 : 180));
+      const col = k % 20;
+      const bx = col * 120;
+      const by = side === 'A' ? 1000 : 1000 + (cav ? 20 : 150);
+      for (let i = 0; i < 200; i++) figs.push(fig(id, i, bx + (i % 20) * 4, by + Math.floor(i / 20) * 7.5));
+    }
+    const obs: Obstacles = {
+      rects: Array.from({ length: 60 }, (_, i) => [i * 40, 1100, i * 40 + 10, 1110] as [number, number, number, number]),
+      polys: [],
+    };
+    const melee = new Set<string>();
+    resolveOverlap(figs, us, obs, melee);
+    let best = Infinity;
+    for (let r = 0; r < 5; r++) {
+      const t0 = performance.now();
+      resolveOverlap(figs, us, obs, melee);
+      best = Math.min(best, performance.now() - t0);
+    }
+    console.log(`overlap best of 5: ${best.toFixed(2)} ms`);
+    expect(figs.length).toBe(8000);
+    expect(best).toBeLessThan(8);
+  });
+});
