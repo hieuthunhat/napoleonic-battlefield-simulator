@@ -230,5 +230,299 @@
     "sourceRefs": [
       "stutterheim"
     ]
+  },
+  {
+    "t": "1805-12-02T09:00",
+    "text": "\"The sun of Austerlitz\": the mist in the valleys thins and a bright winter sun breaks over the Pratzen. From the Žuráň Napoleon sends Soult forward; Saint-Hilaire's and Vandamme's columns climb out of the bottom below Pratzen, at a slow pace and without firing.",
+    "units": [
+      "fr-iv-sthilaire",
+      "fr-iv-vandamme"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "duffy",
+      "goetz"
+    ]
+  },
+  {
+    "t": "1805-12-02T09:00",
+    "text": "Kutuzov, at the head of the 4th column with the Tsar, sees a massive French column suddenly appear in the bottom in front of Pratzen. Monakhtin's advance guard occupies the village and the little bridge beyond it before the French skirmishers and posts a battalion on a hill in front of the village. Kutuzov orders the column to show a front and sends to Liechtenstein for cavalry.",
+    "units": [
+      "ru-col4-advgd",
+      "au-col4-advgd-drag",
+      "ru-col4",
+      "au-col4"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "stutterheim"
+    ]
+  },
+  {
+    "t": "1805-12-02T09:04",
+    "text": "At Telnitz, as the 108e pushes on in the fog, General Nostitz charges it with two squadrons of the Hessen-Homburg Hussars. The French infantry is checked and some hundreds of them are taken prisoner.",
+    "units": [
+      "au-kien-nostitz",
+      "fr-iii-friant-3bde"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "stutterheim"
+    ]
+  },
+  {
+    "t": "1805-12-02T09:12",
+    "text": "Bernadotte crosses the Goldbach at Girschikowitz by a bad, narrow bridge a few musket shots from the enemy, Rivaud's division on the left and Drouet's on the right, and takes the direction of the heights of Blasowitz. Murat's cavalry forms in several lines on his left; Lannes moves forward on each side of the Olmütz causeway, Caffarelli on the right and Suchet on the left.",
+    "units": [
+      "fr-i-corps",
+      "fr-cav-reserve",
+      "fr-v-corps",
+      "fr-i-rivaud-2bde"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "stutterheim"
+    ]
+  },
+  {
+    "t": "1805-12-02T09:24",
+    "text": "Kamensky's brigade (Ryazan and Fanagoria Grenadiers), at the tail of Langeron's column, turns back up the heights to face Soult's right. Stutterheim has these two regiments sent by Kutuzov to reinforce a brigade 'under Kamensky'; Duffy treats them as Kamensky's own brigade.",
+    "units": [
+      "ru-col2-2bde",
+      "ru-col2-ryazan",
+      "ru-col2-fanagoria"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "stutterheim",
+      "duffy"
+    ]
+  },
+  {
+    "t": "1805-12-02T09:24",
+    "text": "Attacked by superior numbers, Morand's 10e Léger in front, the Russian advance guard abandons its hill in front of Pratzen after a very short resistance.",
+    "units": [
+      "ru-col4-advgd",
+      "fr-iv-10leg-2"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "stutterheim"
+    ]
+  },
+  {
+    "t": "1805-12-02T09:36",
+    "text": "At Telnitz the fog disperses, the Allies move forward again and the French abandon the village: Telnitz is retaken.",
+    "units": [
+      "au-kien-szekler2"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "stutterheim"
+    ]
+  },
+  {
+    "t": "1805-12-02T09:46",
+    "text": "Dokhturov's 1st column deploys in several lines on the hill east of Telnitz; Telnitz and the defile are held by some battalions with artillery, and a cannonade follows.",
+    "units": [
+      "ru-col1-yaroslavl",
+      "ru-col1-vladimir",
+      "ru-col1-bryansk"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "stutterheim"
+    ]
+  },
+  {
+    "t": "1805-12-02T09:50",
+    "text": "North of Pratzen Miloradovich's Russians open fire at too great a distance; the French columns come on without firing and at about a hundred paces open a general and very destructive fire. The Russians are shaken.",
+    "units": [
+      "fr-iv-10leg-1",
+      "fr-iv-vandamme-3bde",
+      "ru-col4-1bde",
+      "ru-col4-2bde"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "stutterheim"
+    ]
+  },
+  {
+    "t": "1805-12-02T09:50",
+    "text": "The Russian Guard reaches the heights by Blasowitz to form the reserve of the right and finds itself in first line, facing Rivaud's skirmishers and Kellermann's light cavalry. The Grand Duke Constantine hastens to put the Guard Jäger battalion into Blasowitz.",
+    "units": [
+      "ru-guard",
+      "ru-guard-jager"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "stutterheim"
+    ]
+  },
+  {
+    "t": "1805-12-02T09:56",
+    "text": "Sokolnitz falls to Langeron's and Przhebishevsky's columns after a long cannonade has set it on fire: the two battalions of the 26e Léger give up the village and the castle without much resistance. The two columns cross each other in the village and some confusion follows.",
+    "units": [
+      "fr-iv-26leg-1",
+      "fr-iv-26leg-2",
+      "ru-col2-8jag",
+      "ru-col3-7jag"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "stutterheim"
+    ]
+  },
+  {
+    "t": "1805-12-02T10:08",
+    "text": "The French open out their masses into several lines and march rapidly up the height, their left on the church of Pratzen and their right on the highest point of the heights. Thiébault's brigade forms at an angle facing south, against Kamensky's brigade on the Pratzeberg.",
+    "units": [
+      "fr-iv-10leg-1",
+      "fr-iv-10leg-2",
+      "fr-iv-14lig",
+      "fr-iv-36lig-1",
+      "fr-iv-36lig-2"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "stutterheim"
+    ]
+  },
+  {
+    "t": "1805-12-02T10:10",
+    "text": "Bagration's horse batteries come forward and cannonade the Santon and Suchet's columns; Claparède's 17e Léger holds the hill (positions estimated).",
+    "units": [
+      "ru-bag-horse-art",
+      "fr-v-suchet-1bde"
+    ],
+    "confidence": "estimated",
+    "sourceRefs": [
+      "duffy",
+      "goetz"
+    ]
+  },
+  {
+    "t": "1805-12-02T10:13",
+    "text": "The Grand Duke Constantine Uhlans, the first of Liechtenstein's regiments to deploy, charge without waiting for the rest of the line, led by General Essen. Kellermann's light horse retires through the intervals of the infantry and the uhlans pursue it through the battalions.",
+    "units": [
+      "ru-col5-gladkov",
+      "fr-cav-kellermann-1bde"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "stutterheim"
+    ]
+  },
+  {
+    "t": "1805-12-02T10:16",
+    "text": "Friant's Lochet brigade (48e, 111e) storms back into Sokolnitz; Kister's brigade and the division's guns support it from the west bank. Stutterheim does not record this counter-attack; Duffy and Goetz do.",
+    "units": [
+      "fr-iii-friant-2bde",
+      "fr-iii-friant-1bde"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "duffy",
+      "goetz"
+    ]
+  },
+  {
+    "t": "1805-12-02T10:20",
+    "text": "The uhlans reach Kellermann's second line in disorder and are received with determination, taken between the fire of Caffarelli's division on their right and Rivaud's on their left. They lose above 400 men; Essen is mortally wounded. Routed, they ride back and re-form behind Bagration's corps.",
+    "units": [
+      "ru-col5-gladkov",
+      "fr-cav-kellermann-2bde",
+      "fr-v-caffarelli-3bde",
+      "fr-i-rivaud-1bde"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "stutterheim"
+    ]
+  },
+  {
+    "t": "1805-12-02T10:20",
+    "text": "Kollowrat sends the Austrian brigades of Jurczik and Rottermund against the heights. These new levies fall with coolness on the French regiment first on the crest and force it back, but the French are reinforced and quickly regain the ground.",
+    "units": [
+      "au-col4-jurczik",
+      "au-col4-rottermund",
+      "fr-iv-10leg-1",
+      "fr-iv-sthilaire-3bde"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "stutterheim"
+    ]
+  },
+  {
+    "t": "1805-12-02T10:25",
+    "text": "The Austrian cavalry brigades of Moritz Liechtenstein and Stutterheim pass the Telnitz defile without opposition and draw up beyond it. The French have abandoned the plain between Telnitz and Turas but are not followed up: the link with the 2nd column is not yet made.",
+    "units": [
+      "au-kien-mliechtenstein"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "stutterheim"
+    ]
+  },
+  {
+    "t": "1805-12-02T10:41",
+    "text": "Caramelli charges with the Lorraine Cuirassiers the French infantry coming through the vineyards between Girschikowitz and Pratzen to take the Russians in flank. He has his horse shot under him and the regiment's major, Count Auersperg, is killed; the charge checks the French for a moment.",
+    "units": [
+      "au-col5-caramelli",
+      "fr-iv-vandamme-1bde"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "stutterheim"
+    ]
+  },
+  {
+    "t": "1805-12-02T10:46",
+    "text": "The last effort on the Pratzen: the Austrian brigades and Kamensky's charge with the bayonet, the Russians shouting, while Miloradovich advances on the right. The French receive them with a steady fire that makes a dreadful carnage in the compact ranks. Berg and Repnin are wounded and their men lose heart; the Austrian General Jurczik is severely wounded.",
+    "units": [
+      "au-col4-jurczik",
+      "au-col4-rottermund",
+      "ru-col2-ryazan",
+      "ru-col2-fanagoria",
+      "ru-col4-1bde",
+      "ru-col4-2bde"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "stutterheim"
+    ]
+  },
+  {
+    "t": "1805-12-02T10:48",
+    "text": "Blasowitz is attacked and carried by Bernadotte's corps; the Guard Jäger battalion falls back on the Guard.",
+    "units": [
+      "fr-i-rivaud-2bde",
+      "ru-guard-jager"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "stutterheim"
+    ]
+  },
+  {
+    "t": "1805-12-02T10:52",
+    "text": "The French attack in turn and the 4th column loses the heights of Pratzen beyond recovery, with most of its artillery, which is stuck in the deep clay. Miloradovich's Russians fall back towards Krzenowitz, Kollowrat's Austrians towards Waschan. The action on the Pratzen has lasted about two hours. Kamensky's brigade still holds the Pratzeberg.",
+    "units": [
+      "ru-col4",
+      "au-col4",
+      "ru-col4-1bde",
+      "ru-col4-2bde",
+      "au-col4-jurczik",
+      "au-col4-rottermund",
+      "ru-col4-art",
+      "fr-iv-vandamme-3bde",
+      "fr-iv-4lig-1"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "stutterheim"
+    ]
   }
 ]
