@@ -1,0 +1,45 @@
+{
+  "id": "austerlitz",
+  "name": "Austerlitz",
+  "date": "1805-12-02",
+  "belligerents": [
+    { "id": "fr", "name": "French", "colour": "#2b4fa8" },
+    { "id": "ru", "name": "Russian", "colour": "#24402c" },
+    { "id": "au", "name": "Austrian", "colour": "#ecebe4" }
+  ],
+  "start": "1805-12-02T07:00",
+  "end": "1805-12-02T17:00",
+  "segments": [{ "start": "1805-12-02T07:00", "end": "1805-12-02T17:00" }],
+  "extent": {
+    "widthM": 14000,
+    "heightM": 14500,
+    "utmZone": 33,
+    "originLatLon": [49.212, 16.692]
+  },
+  "outcome": "Decisive French victory",
+  "sources": [
+    {
+      "id": "kataster",
+      "citation": "Stabilní katastr (Franziszeischer Kataster) of Moravia, cadastral maps 1:2,880, surveyed 1824–1836; imperial imprints (Císařské povinné otisky) of the cadastral communes of Telnice, Sokolnice, Kobylnice, Prace, Újezd, Žatčany and their neighbours. Archive of the Czech Office for Surveying, Mapping and Cadastre (ČÚZK), Prague.",
+      "url": "https://archivnimapy.cuzk.cz/"
+    },
+    {
+      "id": "duffy",
+      "citation": "Christopher Duffy, Austerlitz 1805, London: Seeley Service, 1977 (the ground, the Goldbach and its villages, the Satschan and Mönitz ponds, the Pratzen plateau)."
+    },
+    {
+      "id": "goetz",
+      "citation": "Robert Goetz, 1805: Austerlitz. Napoleon and the Destruction of the Third Coalition, London: Greenhill Books, 2005 (maps of the battlefield, Telnitz, Sokolnitz and the pheasantry, the Santon and the Žuráň)."
+    },
+    {
+      "id": "copernicus-dem",
+      "citation": "Copernicus GLO-30 Digital Elevation Model, tile N49 E016, © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA; distributed by ESA, 2021, doi:10.5270/ESA-c5d3d65.",
+      "url": "https://doi.org/10.5270/ESA-c5d3d65"
+    },
+    {
+      "id": "osm",
+      "citation": "OpenStreetMap contributors, map data © OpenStreetMap contributors, available under the Open Database Licence (ODbL), extract of 14 December 2026 (positions of surviving villages, churches, the Sokolnitz castle, park and pheasantry, roads, streams and woods; generator tools/data/austerlitz/features.ts).",
+      "url": "https://www.openstreetmap.org/copyright"
+    }
+  ]
+}
