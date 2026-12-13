@@ -81,6 +81,31 @@ export const UNIFORMS: Record<string, Uniform> = {
     coat: '#c8323a', facing: '#2b4fa8', pants: '#2b4fa8', hat: '#c8323a', horse: '#3f2815', pennon: 1,
     flag: FR_FLAG, side: 'French',
   },
+  /** Chasseurs à cheval and hussars (Waterloo OOB): dark green coat, red facings, colback/shako. */
+  'fr-light-cav': {
+    coat: '#2f5a34', facing: '#d23a2a', pants: '#2f5a34', hat: '#151515', horse: '#5a3a1e',
+    flag: FR_FLAG, side: 'French',
+  },
+  /** Line chevau-légers lanciers: green coat (the Guard's red lancers keep `fr-lancer`). */
+  'fr-line-lancer': {
+    coat: '#2f5a34', facing: '#d23a2a', pants: '#2f5a34', hat: '#151515', horse: '#4a2f18', pennon: 1,
+    flag: FR_FLAG, side: 'French',
+  },
+  /** Dragoons: green coat, brass helmet. */
+  'fr-dragoon': {
+    coat: '#2f5a34', facing: '#d23a2a', pants: '#e6e6e6', hat: '#c9a646', horse: '#4a2f18',
+    flag: FR_FLAG, side: 'French',
+  },
+  /** Guard heavy cavalry (Grenadiers à cheval): dark blue, bearskin, black horse. */
+  'fr-guard-cav': {
+    coat: '#1e3577', facing: '#e6e6e6', pants: '#e6e6e6', hat: '#0a0a0a', horse: '#1e1a16',
+    flag: FR_FLAG, side: 'French',
+  },
+  /** Foot and horse artillery: dark blue coat and trousers, red facings. */
+  'fr-artillery': {
+    coat: '#1e3577', facing: '#d23a2a', pants: '#1e3577', hat: '#151515', horse: '#5a3a1e',
+    flag: FR_FLAG, side: 'French',
+  },
   'br-line': { coat: '#c2241f', facing: '#e3c34a', pants: '#4f5560', hat: '#151515', flag: BR_FLAG, side: 'Allied' },
   'br-rifles': { coat: '#23402a', facing: '#151515', pants: '#23402a', hat: '#151515', flag: BR_FLAG, side: 'Allied' },
   'br-heavy-cav': {
@@ -89,6 +114,11 @@ export const UNIFORMS: Record<string, Uniform> = {
   },
   'br-light-cav': {
     coat: '#2a3a6e', facing: '#e6e6e6', pants: '#8a8f99', hat: '#151515', horse: '#5a3a1e',
+    flag: BR_FLAG, side: 'Allied',
+  },
+  /** Royal Artillery / RHA and KGL / Hanoverian batteries: dark blue coat, red facings, grey trousers. */
+  'br-artillery': {
+    coat: '#1b2f6e', facing: '#c2241f', pants: '#4f5560', hat: '#151515', horse: '#4a2f18',
     flag: BR_FLAG, side: 'Allied',
   },
   kgl: { coat: '#c2241f', facing: '#1b2f6e', pants: '#4f5560', hat: '#151515', flag: ['#f2f2f2', '#26472e', '#e3c34a'], side: 'Allied' },
