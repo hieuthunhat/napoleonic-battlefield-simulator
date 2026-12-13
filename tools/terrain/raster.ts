@@ -176,12 +176,21 @@ function walk(pts: Pt[], fn: (x: number, y: number) => void): void {
 
 // ---------- elevation ----------
 
-/** Height span (normalised) the map's relief is stretched over: bands 2..6 like the prototype. */
+/**
+ * Height span (normalised) the map's main relief (BAND_LO..BAND_HI percentiles) is stretched over:
+ * bands 2..6 like the prototype; ground below BAND_LO (deep side valleys) falls to the darker bands 0..1.
+ */
 const H_SPAN = 1.5;
+/**
+ * Elevation percentiles that define the main relief, so a deep side valley or a high corner does not
+ * flatten the battlefield into one band (Waterloo: p30 ≈ 108 m valley floor, p95 ≈ 134 m crests).
+ */
+const BAND_LO = 0.3;
+const BAND_HI = 0.95;
 /** Relief below this (m) is not stretched to the full band range. */
 const MIN_RELIEF_M = 10;
 /** Metres of elevation per normalised unit for the hillshade term. */
-const SLOPE_UNIT_M = 6.5;
+const SLOPE_UNIT_M = 5;
 
 /**
  * The prototype's band formula, verbatim: floor(2 + h*2.6 + light*55 + dither), clamped to the palette.
@@ -196,11 +205,12 @@ export function bandIndex(h: number, light: number, x: number, y: number): numbe
 /**
  * Paint elevation bands + hillshade, prototype direction: a pixel whose NE neighbour is higher
  * gets lighter, so SW-facing slopes are lit and NE-facing slopes are darker.
- * Heights are normalised over the map's own relief.
+ * Heights are normalised over the map's own typical relief (BAND_LO..BAND_HI percentiles).
  */
 export function paintBands(r: Raster, elev: Float32Array, w: number, h: number): void {
-  let mn = Infinity, mx = -Infinity;
-  for (let i = 0; i < w * h; i++) { const e = elev[i]; if (e < mn) mn = e; if (e > mx) mx = e; }
+  const sorted = Float32Array.from(elev.subarray(0, w * h)).sort();
+  const pct = (p: number): number => sorted[Math.min(sorted.length - 1, Math.floor(p * sorted.length))];
+  const mn = pct(BAND_LO), mx = pct(BAND_HI);
   const scale = H_SPAN / Math.max(mx - mn, MIN_RELIEF_M);
   for (let y = 0; y < h; y++) {
     for (let x = 0; x < w; x++) {

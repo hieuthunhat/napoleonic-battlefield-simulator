@@ -31,7 +31,9 @@ export type FeatureKind =
   | 'wood' | 'orchard' | 'hedge'
   | 'road' | 'lane' | 'sunken-lane'
   | 'stream' | 'river' | 'marsh'
-  | 'field' | 'dem-fix';
+  | 'field' | 'dem-fix'
+  /** label only: not painted, not an obstacle; its name goes to places.json */
+  | 'place';
 
 /**
  * A feature in battle metres (x east, y south of the NW origin). `parts` are polygon rings
@@ -269,6 +271,115 @@ export function bakeTerrain(opts: {
   return meta;
 }
 
+// ---------- DEM preparation ----------
+
+/** DEM georeferencing: origin, resolution (deg), sample-centre offset (0 PixelIsPoint, 0.5 PixelIsArea), size. */
+export interface DemGeo {
+  ox: number; oy: number; rx: number; ry: number; half: number; dw: number; dh: number;
+}
+/** A window of DEM samples: [i0, i0+w) × [j0, j0+h). */
+export interface DemWindow {
+  i0: number; j0: number; w: number; h: number;
+}
+
+/** Extra samples read around the extent so the smoothing and the bilinear edge have neighbours. */
+const DEM_MARGIN = 8;
+
+/**
+ * The DEM samples covering the extent's corners (lon/lat), plus a margin clamped to the raster.
+ * Throws if the extent itself is not inside the DEM, e.g. the wrong tile was downloaded.
+ */
+export function demWindow(corners: Pt[], g: DemGeo): DemWindow {
+  const fis = corners.map(([lon]) => (lon - g.ox) / g.rx - g.half);
+  const fjs = corners.map(([, lat]) => (lat - g.oy) / g.ry - g.half);
+  const a = Math.floor(Math.min(...fis)), b = Math.ceil(Math.max(...fis));
+  const c = Math.floor(Math.min(...fjs)), d = Math.ceil(Math.max(...fjs));
+  if (a < 0 || c < 0 || b > g.dw - 1 || d > g.dh - 1) {
+    const lons = corners.map((p) => p[0]), lats = corners.map((p) => p[1]);
+    const lon0 = g.ox + g.half * g.rx, lat0 = g.oy + g.half * g.ry;
+    const lon1 = lon0 + (g.dw - 1) * g.rx, lat1 = lat0 + (g.dh - 1) * g.ry;
+    const f = (v: number): string => v.toFixed(4);
+    throw new Error(
+      `battle extent (lon ${f(Math.min(...lons))}..${f(Math.max(...lons))}, lat ${f(Math.min(...lats))}..${f(Math.max(...lats))}) ` +
+      `falls outside the DEM (lon ${f(Math.min(lon0, lon1))}..${f(Math.max(lon0, lon1))}, ` +
+      `lat ${f(Math.min(lat0, lat1))}..${f(Math.max(lat0, lat1))}): download or merge a tile that covers it`,
+    );
+  }
+  const i0 = Math.max(0, a - DEM_MARGIN), j0 = Math.max(0, c - DEM_MARGIN);
+  const i1 = Math.min(g.dw - 1, b + DEM_MARGIN), j1 = Math.min(g.dh - 1, d + DEM_MARGIN);
+  return { i0, j0, w: i1 - i0 + 1, h: j1 - j0 + 1 };
+}
+
+/** Throws if any sample in the window is nodata (the GDAL nodata value, NaN, or below -1000 m). */
+export function checkNoData(grid: ArrayLike<number>, win: DemWindow, noData: number | null, g: Omit<DemGeo, 'dw' | 'dh'>): void {
+  let bad = 0, first = -1;
+  for (let k = 0; k < grid.length; k++) {
+    const v = grid[k];
+    if (!Number.isFinite(v) || v === noData || v < -1000) {
+      bad++;
+      if (first < 0) first = k;
+    }
+  }
+  if (bad === 0) return;
+  const i = win.i0 + (first % win.w), j = win.j0 + Math.floor(first / win.w);
+  const lon = g.ox + (i + g.half) * g.rx, lat = g.oy + (j + g.half) * g.ry;
+  throw new Error(
+    `DEM has ${bad} nodata sample(s) in the battle extent (first at lon ${lon.toFixed(4)}, lat ${lat.toFixed(4)}): ` +
+    'fill the void or use another tile',
+  );
+}
+
+/** Even-odd point-in-polygon over all rings. */
+export function inRings(rings: Pt[][], x: number, y: number): boolean {
+  let ins = false;
+  for (const ring of rings) {
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const [xi, yi] = ring[i], [xj, yj] = ring[j];
+      if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) ins = !ins;
+    }
+  }
+  return ins;
+}
+
+/** Separable square min/max/mean filter of radius r (edge samples are clamped). */
+function filter2d(src: Float32Array, w: number, h: number, r: number, op: 'min' | 'max' | 'mean'): Float32Array {
+  const pass = (a: Float32Array, horiz: boolean): Float32Array => {
+    const out = new Float32Array(w * h);
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        let acc = op === 'min' ? Infinity : op === 'max' ? -Infinity : 0;
+        for (let d = -r; d <= r; d++) {
+          const v = horiz ? a[y * w + Math.max(0, Math.min(w - 1, x + d))] : a[Math.max(0, Math.min(h - 1, y + d)) * w + x];
+          acc = op === 'min' ? Math.min(acc, v) : op === 'max' ? Math.max(acc, v) : acc + v;
+        }
+        out[y * w + x] = op === 'mean' ? acc / (2 * r + 1) : acc;
+      }
+    }
+    return out;
+  };
+  return pass(pass(src, true), false);
+}
+
+/** Opening radius (samples): bumps narrower than ~(2r+1)×30 m ≈ 210 m (houses, tree belts, copses) are removed. */
+const DSM_OPEN_R = 3;
+/** Closing radius (samples): pits narrower than ~90 m (road cuttings) are filled. */
+const DSM_CLOSE_R = 1;
+/** Box-blur passes of radius 1 afterwards (≈ Gaussian σ 42 m): rounds the square filter's corners. */
+const DSM_BLUR_PASSES = 3;
+
+/**
+ * Surface model → bare-earth approximation at the DEM's own resolution: a grey-scale opening strips
+ * houses and tree belts, a closing fills narrow cuttings, a light blur removes the 30 m staircase.
+ * Broad landforms (ridges, valleys a few hundred metres wide) are kept.
+ */
+export function conditionDsm(grid: Float32Array, w: number, h: number): Float32Array {
+  if (grid.length !== w * h) throw new Error(`grid length ${grid.length} != ${w}x${h}`);
+  let g = filter2d(filter2d(grid, w, h, DSM_OPEN_R, 'min'), w, h, DSM_OPEN_R, 'max');
+  g = filter2d(filter2d(g, w, h, DSM_CLOSE_R, 'max'), w, h, DSM_CLOSE_R, 'min');
+  for (let k = 0; k < DSM_BLUR_PASSES; k++) g = filter2d(g, w, h, 1, 'mean');
+  return g;
+}
+
 // ---------- CLI ----------
 
 type Ring = [number, number][];
@@ -309,7 +420,7 @@ export async function main(battleId: string): Promise<void> {
   };
   const features = geojsonToMetres(JSON.parse(readFileSync(join(battleDir, 'features.geojson'), 'utf8')), project);
 
-  // DEM (EPSG:4326 for Copernicus GLO-30) → bilinear onto the 2.5 m grid.
+  // DEM (EPSG:4326 for Copernicus GLO-30, clipped or the whole 1° tile) → bilinear onto the 2.5 m grid.
   const tiff = await fromFile(resolve('data-src', battleId, 'dem.tif'));
   const img = await tiff.getImage();
   const [ox, oy] = img.getOrigin();
@@ -317,14 +428,29 @@ export async function main(battleId: string): Promise<void> {
   const dw = img.getWidth(), dh = img.getHeight();
   // PixelIsArea (1, default): sample i sits at origin + (i + 0.5) * res; PixelIsPoint (2): at origin + i * res.
   const half = (img.getGeoKeys() as { GTRasterTypeGeoKey?: number } | null)?.GTRasterTypeGeoKey === 2 ? 0 : 0.5;
-  const band = (await img.readRasters({ samples: [0] }))[0] as ArrayLike<number>;
-  const at = (i: number, j: number): number =>
-    band[Math.max(0, Math.min(dh - 1, j)) * dw + Math.max(0, Math.min(dw - 1, i))];
   const w = Math.ceil(widthM / M_PER_PX), h = Math.ceil(heightM / M_PER_PX);
+  const lonLatOf = (x: number, y: number): Pt => utm.inverse([e0 + x * M_PER_PX, n0 - y * M_PER_PX]) as Pt;
+  const win = demWindow([lonLatOf(0, 0), lonLatOf(w, 0), lonLatOf(0, h), lonLatOf(w, h)], { ox, oy, rx, ry, half, dw, dh });
+  const band = (await img.readRasters({ samples: [0], window: [win.i0, win.j0, win.i0 + win.w, win.j0 + win.h] }))[0] as ArrayLike<number>;
+  const grid = Float32Array.from(band);
+  checkNoData(grid, win, img.getGDALNoData(), { ox, oy, rx, ry, half });
+  // Copernicus GLO-30 is a surface model: undo modern earthworks first, then strip trees and houses.
+  const sampleMetres = (i: number, j: number): Pt =>
+    project([ox + (win.i0 + i + half) * rx, oy + (win.j0 + j + half) * ry]);
+  for (const f of features) {
+    if (f.kind === 'dem-fix' && f.geom === 'polygon' && typeof f.props.elevation === 'number') {
+      for (let j = 0; j < win.h; j++) {
+        for (let i = 0; i < win.w; i++) if (inRings(f.parts, ...sampleMetres(i, j))) grid[j * win.w + i] = f.props.elevation;
+      }
+    }
+  }
+  const dem = conditionDsm(grid, win.w, win.h);
+  const at = (i: number, j: number): number =>
+    dem[Math.max(0, Math.min(win.h - 1, j - win.j0)) * win.w + Math.max(0, Math.min(win.w - 1, i - win.i0))];
   const elev = new Float32Array(w * h);
   for (let y = 0; y < h; y++) {
     for (let x = 0; x < w; x++) {
-      const [lon, lat] = utm.inverse([e0 + (x + 0.5) * M_PER_PX, n0 - (y + 0.5) * M_PER_PX]);
+      const [lon, lat] = lonLatOf(x + 0.5, y + 0.5);
       const fi = (lon - ox) / rx - half, fj = (lat - oy) / ry - half;
       const i0 = Math.floor(fi), j0 = Math.floor(fj), u = fi - i0, v = fj - j0;
       elev[y * w + x] =

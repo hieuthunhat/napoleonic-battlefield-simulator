@@ -3,7 +3,9 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { PNG } from 'pngjs';
 import { afterAll, describe, expect, it } from 'vitest';
-import { bakeTerrain, featurePlaces, featuresToObstacles, type MetreFeature } from '../../tools/terrain/bake';
+import {
+  bakeTerrain, checkNoData, conditionDsm, demWindow, featurePlaces, featuresToObstacles, inRings, type MetreFeature,
+} from '../../tools/terrain/bake';
 
 const feats: MetreFeature[] = [
   { kind: 'building', geom: 'polygon', parts: [[[10, 10], [30, 10], [30, 20], [10, 20]]], props: {} },
@@ -128,5 +130,57 @@ describe('bakeTerrain', () => {
     const first = readFileSync(join(dir, 'z1', '0_0.png'));
     bakeTerrain({ elev, w, h, features: feats, outDir: dir });
     expect(readFileSync(join(dir, 'z1', '0_0.png')).equals(first)).toBe(true);
+  });
+});
+
+describe('DEM preparation (CLI)', () => {
+  // A 1° tile of 3600x3600 PixelIsPoint samples with its NW corner at 51N 4E, like Copernicus GLO-30.
+  const geo = { ox: 4, oy: 51, rx: 1 / 3600, ry: -1 / 3600, half: 0, dw: 3600, dh: 3600 };
+
+  it('takes a window round the extent, with a margin clamped to the tile', () => {
+    const win = demWindow([[4.377, 50.696], [4.4706, 50.696], [4.377, 50.651], [4.4706, 50.651]], geo);
+    expect(win.i0).toBe(Math.floor(0.377 * 3600) - 8);
+    expect(win.j0).toBe(Math.floor((51 - 50.696) * 3600) - 8);
+    expect(win.i0 + win.w).toBeGreaterThan(0.4706 * 3600 + 8);
+    expect(win.j0 + win.h).toBeGreaterThan((51 - 50.651) * 3600 + 8);
+    const edge = demWindow([[4.0, 51.0], [4.01, 50.99]], geo);
+    expect([edge.i0, edge.j0]).toEqual([0, 0]);
+  });
+
+  it('refuses an extent outside the DEM with a clear message', () => {
+    expect(() => demWindow([[3.99, 50.7], [4.05, 50.65]], geo)).toThrow(/falls outside the DEM \(lon 4\.0000\.\.4\.9997/);
+    expect(() => demWindow([[4.4, 51.01], [4.5, 50.9]], geo)).toThrow(/download or merge a tile/);
+  });
+
+  it('refuses nodata in the window', () => {
+    const win = { i0: 100, j0: 200, w: 3, h: 2 };
+    expect(() => checkNoData([1, 2, 3, 4, 5, 6], win, -32767, geo)).not.toThrow();
+    expect(() => checkNoData([1, 2, 3, 4, -32767, 6], win, -32767, geo)).toThrow(/1 nodata sample\(s\).*lon 4\.0281, lat 50\.9442/);
+    expect(() => checkNoData([1, NaN, 3, 4, 5, -9999], win, null, geo)).toThrow(/2 nodata sample/);
+  });
+
+  it('point in polygon (even-odd, holes)', () => {
+    const outer: [number, number][] = [[0, 0], [10, 0], [10, 10], [0, 10]];
+    const hole: [number, number][] = [[4, 4], [6, 4], [6, 6], [4, 6]];
+    expect(inRings([outer], 2, 2)).toBe(true);
+    expect(inRings([outer, hole], 5, 5)).toBe(false);
+    expect(inRings([outer], 11, 5)).toBe(false);
+  });
+
+  it('strips narrow bumps (houses, trees) and pits (cuttings) but keeps a broad ridge', () => {
+    const w = 60, h = 40;
+    const ridge = (x: number) => 100 + 20 * Math.exp(-(((x - 30) / 12) ** 2));
+    const g = new Float32Array(w * h);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) g[y * w + x] = ridge(x);
+    g[20 * w + 10] += 25; // a house / tree clump on the slope
+    for (let y = 0; y < h; y++) g[y * w + 45] -= 8; // a narrow road cutting
+    const clean = new Float32Array(w * h);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) clean[y * w + x] = ridge(x);
+    const c = conditionDsm(g, w, h), c0 = conditionDsm(clean, w, h);
+    expect(Math.abs(c[20 * w + 10] - c0[20 * w + 10])).toBeLessThan(0.5); // bump gone
+    expect(Math.abs(c[20 * w + 45] - c0[20 * w + 45])).toBeLessThan(2); // most of the 8 m cutting filled (it sits on a slope)
+    expect(c0[20 * w + 30]).toBeGreaterThan(ridge(30) - 3); // crest kept within a few metres
+    expect(Math.abs(c0[20 * w + 15] - ridge(15))).toBeLessThan(1.5); // slopes barely move
+    expect(() => conditionDsm(g, w, h + 1)).toThrow(/grid length/);
   });
 });
