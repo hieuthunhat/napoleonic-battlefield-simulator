@@ -6,6 +6,7 @@ import type { BattleMeta, OobNode } from '../../src/data/schema';
 import { validateBattle } from '../../src/data/validate';
 import { TrackSource } from '../../src/sim/track';
 import { ESTIMATED, splitPath, TrackBuilder } from '../../tools/data/lib/builder';
+import { sanityCheck } from '../../tools/data/lib/check';
 import { Geo } from '../../tools/data/lib/geo';
 import { BATTLE_DIR, loadInputs } from '../../tools/data/waterloo/common';
 import { checkGenerated, generate } from '../../tools/data/waterloo/generate';
@@ -164,6 +165,26 @@ describe('TrackBuilder', () => {
     expect(p.pos[0]).toBeCloseTo(20);
     expect(p.men).toBe(500);
     expect(p.state).toBe('holding');
+  });
+});
+
+describe('sanityCheck', () => {
+  const noObstacles = { rects: [], polys: [] };
+  const overlapping = (melee: boolean) => {
+    const b = new TrackBuilder(meta, oob);
+    b.kf('a1', '11:00', { pos: [0, 0], facing: 0, formation: 'line', state: 'holding', src: SRC });
+    b.kf('a2', '11:00', { pos: [10, 0], facing: 0, formation: 'line', state: 'holding', src: SRC });
+    b.kf('b', '11:00', { pos: [0, -40], facing: 180, formation: 'line', state: 'holding', src: SRC });
+    if (melee) {
+      b.kf('a1', '11:10', { meleeWith: ['b'] });
+      b.kf('a2', '11:10', { meleeWith: ['b'] });
+      b.kf('b', '11:10', { meleeWith: ['a1', 'a2'] });
+    }
+    return sanityCheck(b.data(), noObstacles, 10, 10, 1);
+  };
+  it('flags friends on top of each other, unless both are in melee with a common enemy', () => {
+    expect(overlapping(false).some((i) => i.kind === 'friendly-overlap')).toBe(true);
+    expect(overlapping(true).filter((i) => i.kind === 'friendly-overlap')).toEqual([]);
   });
 });
 

@@ -15,7 +15,7 @@ const R1: Vec[] = [[2680, 2960], [3000, 2800], [3400, 2600], [3800, 2380], [4180
 /** Reille's line, from La Belle Alliance west and round Hougoumont at 300-440 yards to the Nivelles road. */
 const R2: Vec[] = [[2540, 3010], [2200, 3130], [1850, 3330], [1550, 3420], [1250, 3350], [1050, 3180], [950, 2950]];
 /** The intervening ridge east of the Charleroi road, 600-800 yards from the Allied line (Siborne). */
-const GB_RIDGE: Vec[] = [[2560, 2350], [3300, 2290], [3890, 2150]];
+export const GB_RIDGE: Vec[] = [[2560, 2350], [3300, 2290], [3890, 2150]];
 
 /** The Grand Battery, from the left (on the Charleroi road) to the right. 12-pdrs on the left (Siborne). */
 export const GRAND_BATTERY = [
@@ -23,11 +23,24 @@ export const GRAND_BATTERY = [
   'fr-guard-art-12pdr1', 'fr-guard-art-12pdr2', 'fr-guard-art-12pdr3',
   'fr-i-1div-art', 'fr-i-2div-art', 'fr-i-3div-art', 'fr-i-4div-art',
 ];
-const GB_START = 80; // first battery's centre, metres along GB_RIDGE from the chaussée
-const GB_SPACING = 135;
-const GB_SECOND_LINE = 40;
+/**
+ * Layout: 80 guns at the renderer's 20 m a gun need 1,600 m and the ridge has ~1,350, so the ten batteries stand
+ * in five pairs, one battery on the crest and its partner GB_SECOND_LINE metres behind it. The pairs leave four
+ * ~110 m intervals (and the east end) through which d'Erlon's columns advance, as they did through the guns.
+ */
+const GB_START = 80; // first pair's centre, metres along GB_RIDGE from the chaussée
+const GB_PAIR_SPACING = 270;
+const GB_SECOND_LINE = 40; // metres behind the crest for the second battery of each pair
+/** Centres (metres along GB_RIDGE) of the intervals between the pairs, west to east, plus the east end. */
+export const GB_GAPS = [215, 485, 755, 1025, 1294];
 /** Time of the "Grand Battery in position" event: every battery's march must end by then. */
-const GB_IN_POSITION = '12:45'; // metres behind the crest for alternate batteries
+const GB_IN_POSITION = '12:45';
+
+/** A point `back` metres behind the Grand Battery ridge at `s` metres along it (towards the French side). */
+export function behindGb(s: number, back: number): Vec {
+  const { p } = along(GB_RIDGE, s);
+  return [p[0] + back * 0.17, p[1] + back * 0.985];
+}
 
 /** Point and facing on a deployment line: facing is the line's left (`left`) or right normal. */
 function onLine(poly: Vec[], s: number, side: 'left' | 'right'): { p: Vec; f: number } {
@@ -81,16 +94,16 @@ function allied(w: Waterloo): void {
     { id: 'al-cav-art-ramsay', pos: [2250, 1400], facing: 180, formation: 'battery' },
     // Picton's division and Bylandt east of the chaussée (Siborne: Bylandt deployed on the exterior slope)
     { id: 'al-reserve-art-ross', pos: [2500, 1690], facing: 175, formation: 'battery', confidence: ESTIMATED },
-    { id: 'br-5div-8bde', pos: [2720, 1615], facing: 170, formation: 'line', note: 'Kempt: line of battalion columns just behind the hedge of the Wavre road, right on the Charleroi road; 95th in the sandpit' },
+    { id: 'br-5div-8bde', pos: [2650, 1610], facing: 170, formation: 'line', note: 'Kempt: line of battalion columns just behind the hedge of the Wavre road, right on the Charleroi road; 95th in the sandpit' },
     { id: 'nl-2div-1bde', pos: [2800, 1720], facing: 170, formation: 'line', morale: 65, note: "Bylandt deployed on the exterior slope (Siborne; some modern accounts have it already behind the hedge)" },
-    { id: 'br-5div-art-rogers', pos: [2800, 1665], facing: 170, formation: 'battery', confidence: ESTIMATED },
+    { id: 'br-5div-art-rogers', pos: [2660, 1668], facing: 170, formation: 'battery', confidence: ESTIMATED },
     { id: 'nl-2div-art-bijleveld', pos: [2960, 1630], facing: 170, formation: 'battery', note: 'Half the battery with Bylandt behind the hedge, half with the Nassauers west of the Papelotte lane' },
-    { id: 'br-5div-9bde', pos: [2950, 1410], facing: 170, formation: 'line', note: 'Pack: 200 yards behind the Wavre road, left on the knoll behind Best' },
-    { id: 'br-6div-4hanbde', pos: [3180, 1475], facing: 165, formation: 'column', morale: 70, note: 'Best: Landwehr battalions of Lüneburg, Verden and Osterode in front line, Münden in reserve, behind the knoll' },
+    { id: 'br-5div-9bde', pos: [3010, 1430], facing: 170, formation: 'line', note: 'Pack: 200 yards behind the Wavre road, left on the knoll behind Best' },
+    { id: 'br-6div-4hanbde', pos: [3265, 1460], facing: 165, formation: 'column', morale: 70, note: 'Best: Landwehr battalions of Lüneburg, Verden and Osterode in front line, Münden in reserve, behind the knoll' },
     { id: 'br-4div-art-rettberg', pos: [3140, 1610], facing: 165, formation: 'battery', note: 'On the knoll, a natural fieldwork' },
-    { id: 'br-5div-5hanbde', pos: [3330, 1480], facing: 160, formation: 'column', morale: 70, note: 'Vincke: the left of the infantry, behind the junction of the Papelotte lane with the Wavre road' },
-    { id: 'br-5div-art-braun', pos: [3330, 1580], facing: 160, formation: 'battery', confidence: ESTIMATED },
-    { id: 'br-cav-2bde', pos: [2850, 1280], facing: 175, formation: 'line', note: 'Union Brigade left of the Charleroi road, in rear of Picton' },
+    { id: 'br-5div-5hanbde', pos: [3420, 1470], facing: 160, formation: 'column', morale: 70, note: 'Vincke: the left of the infantry, behind the junction of the Papelotte lane with the Wavre road' },
+    { id: 'br-5div-art-braun', pos: [3420, 1600], facing: 160, formation: 'battery', confidence: ESTIMATED },
+    { id: 'br-cav-2bde', pos: [2620, 1290], facing: 175, formation: 'line', note: 'Union Brigade left of the Charleroi road, in rear of Picton' },
     { id: 'al-cav-art-whinyates', pos: [2550, 1400], facing: 175, formation: 'battery', confidence: ESTIMATED },
     { id: 'br-cav-4bde', pos: [3500, 1330], facing: 165, formation: 'column', note: 'Vandeleur in columns of squadrons, right on a hedged lane' },
     { id: 'br-cav-6bde', pos: [3800, 1100], facing: 150, formation: 'line', note: 'Vivian on the extreme left, in rear of the Wavre road; picquet in Smohain' },
@@ -420,14 +433,13 @@ function grandBatteryAndDerlon(w: Waterloo): void {
     'fr-vi-art-12pdr': { start: '11:46', end: '12:16', via: [[2440, 3470], [2600, 3470], ...fromRoad(3440)] },
     'fr-guard-art-12pdr2': { start: '11:42', end: '12:30', via: road },
     'fr-guard-art-12pdr3': { start: '11:48', end: '12:36', via: road },
-    'fr-guard-art-12pdr1': { start: '11:55', end: '12:43', via: [[2400, 4262], ...road] },
+    'fr-guard-art-12pdr1': { start: '11:55', end: '12:43', via: [[2400, 4262], ...road, [2700, 2420]] },
     'fr-i-art-12pdr': { start: '12:02', end: '12:28', via: [] },
     'fr-ii-art-12pdr': { start: '12:02', end: '12:34', via: [[2250, 2930], [2470, 2760]] },
   };
-  // 80 guns at the renderer's 20 m a gun need 1,600 m; the ridge has ~1,350. Batteries alternate between the
-  // crest line and a second line just behind it, so neighbours overlap in frontage but not on the ground.
+  // five pairs (crest + second line), intervals between them for the infantry (see GB_PAIR_SPACING)
   GRAND_BATTERY.forEach((id, i) => {
-    const s = GB_START + GB_SPACING * i;
+    const s = GB_START + GB_PAIR_SPACING * Math.floor(i / 2);
     const { p: crest } = along(GB_RIDGE, s);
     const f = bearing(crest, [crest[0] - 60, 1650]);
     const p = i % 2 ? local(crest, f, 0, GB_SECOND_LINE) : crest;
@@ -444,26 +456,26 @@ function grandBatteryAndDerlon(w: Waterloo): void {
 
   // d'Erlon forms his divisions in columns and moves them up to the inner brow behind the guns: the first
   // brigade of each division leads, the second follows ten minutes later so the columns never telescope
-  const col = (s: number, back: number): Vec => {
-    const { p } = along(GB_RIDGE, s);
-    return [p[0] + back * 0.17, p[1] + back * 0.985];
-  };
+  // each column stands behind an interval of the Grand Battery (Marcognet's 25e/45e brigade leads, Siborne)
+  const col = behindGb;
   const forming: [string, Vec, number, boolean][] = [
     ['fr-i-1div-1bde', [2545, 2495], 350, true],
-    ['fr-i-1div-2bde', col(300, 150), 350, false],
-    ['fr-i-2div-1bde', col(560, 140), 350, true],
-    ['fr-i-2div-2bde', col(560, 262), 350, false],
-    ['fr-i-3div-1bde', col(850, 140), 355, true],
-    ['fr-i-3div-2bde', col(850, 255), 355, false],
-    ['fr-i-4div-1bde', col(1150, 150), 10, true],
-    ['fr-i-4div-2bde', col(1150, 265), 10, false],
+    ['fr-i-1div-2bde', col(GB_GAPS[0]!, 150), 350, false],
+    ['fr-i-2div-1bde', col(GB_GAPS[1]!, 140), 350, true],
+    ['fr-i-2div-2bde', col(GB_GAPS[1]!, 262), 350, false],
+    // the 21e/46e (first line) move first to the rear slot; the 25e/45e pass north of them to the front slot
+    ['fr-i-3div-1bde', col(GB_GAPS[2]!, 255), 355, true],
+    ['fr-i-3div-2bde', col(GB_GAPS[2]!, 140), 355, false],
+    ['fr-i-4div-1bde', col(GB_GAPS[3]!, 150), 5, true],
+    ['fr-i-4div-2bde', col(GB_GAPS[4]!, 150), 10, true],
   ];
   for (const [id, pos, f, lead] of forming) {
     if (lead) {
-      // forms column a little ahead, clear of the second line
       const k = b.last(id)!;
       b.hold(id, '12:35', { state: 'forming-up', src: sib });
-      b.kf(id, '12:38', { pos: local(k.pos as Vec, k.facing, 0, -50), formation: 'column', state: 'marching', confidence: ESTIMATED, src: sib });
+      // a first-line brigade forms column a little ahead, clear of the second line
+      const front = id.endsWith('-1bde');
+      b.kf(id, '12:38', { pos: front ? local(k.pos as Vec, k.facing, 0, -50) : (k.pos as Vec), formation: 'column', state: 'marching', confidence: ESTIMATED, src: sib });
     } else {
       b.hold(id, '12:45', { state: 'forming-up', formation: 'column', src: sib });
       b.hold(id, '12:50', { state: 'marching', src: sib });

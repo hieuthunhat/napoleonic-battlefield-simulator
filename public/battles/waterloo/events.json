@@ -294,5 +294,247 @@
     "sourceRefs": [
       "siborne"
     ]
+  },
+  {
+    "t": "1815-06-18T13:35",
+    "text": "D'Erlon's four divisions advance through the intervals of the Grand Battery, more than 16,000 men in heavy columns, to shouts of \"Vive l'Empereur!\". Bachelu's division moves up to the height by the chaussée in reserve.",
+    "units": [
+      "fr-i-corps",
+      "fr-ii-5div"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne"
+    ]
+  },
+  {
+    "t": "1815-06-18T13:45",
+    "text": "Quiot's brigade attacks the orchard of La Haye Sainte; after a stiff fight Major Baring falls back on the buildings.",
+    "units": [
+      "fr-i-1div-1bde",
+      "br-3div-2kglbde-2lt"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne"
+    ]
+  },
+  {
+    "t": "1815-06-18T13:50",
+    "text": "Bylandt's Dutch-Belgian brigade, deployed on the exterior slope, fires a ragged volley and breaks, streaming back through the British line and over the ridge (Siborne; modern research has the brigade already behind the hedge and the flight less general).",
+    "units": [
+      "nl-2div-1bde",
+      "nl-2div-art-bijleveld"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne"
+    ]
+  },
+  {
+    "t": "1815-06-18T13:54",
+    "text": "Dubois' and Travers' cuirassiers ride down the KGL skirmishers and the Lüneburg battalion sent to reinforce La Haye Sainte; Lt-Col Klencke is wounded and the battalion all but destroyed.",
+    "units": [
+      "fr-ivcav-13div-1bde",
+      "fr-ivcav-13div-2bde",
+      "br-3div-2kglbde-1lt-det",
+      "br-3div-1hanbde"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne"
+    ]
+  },
+  {
+    "t": "1815-06-18T13:58",
+    "text": "Picton launches Kempt's brigade at the hedge: a volley into the deploying column, then the bayonet charge. Sir Thomas Picton is shot through the head and killed.",
+    "units": [
+      "br-5div-8bde",
+      "fr-i-1div-2bde"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne"
+    ]
+  },
+  {
+    "t": "1815-06-18T13:58",
+    "text": "Pack orders the 92nd to charge the head of Marcognet's column as it crosses the hedge.",
+    "units": [
+      "br-5div-9bde",
+      "fr-i-3div-2bde"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne"
+    ]
+  },
+  {
+    "t": "1815-06-18T13:59",
+    "text": "Uxbridge launches the heavy cavalry: the Household Brigade against the cuirassiers west of the chaussée, the Union Brigade through Picton's infantry into d'Erlon's columns.",
+    "units": [
+      "br-cav-1bde",
+      "br-cav-2bde"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne"
+    ]
+  },
+  {
+    "t": "1815-06-18T14:00",
+    "text": "The Royals break Bourgeois' brigade; Captain Clark and Corporal Stiles take the eagle of the 105e de Ligne.",
+    "units": [
+      "br-cav-2bde",
+      "fr-i-1div-2bde"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne",
+      "adkin"
+    ]
+  },
+  {
+    "t": "1815-06-18T14:02",
+    "text": "The Scots Greys ride through the 92nd into Marcognet's division; Sergeant Ewart takes the eagle of the 45e de Ligne.",
+    "units": [
+      "br-cav-2bde",
+      "fr-i-3div-2bde",
+      "br-5div-9bde"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne",
+      "adkin"
+    ]
+  },
+  {
+    "t": "1815-06-18T14:05",
+    "text": "The Greys and Inniskillings plunge on into the supporting columns, which collapse: some 3,000 prisoners are taken in all.",
+    "units": [
+      "br-cav-2bde",
+      "fr-i-3div-1bde",
+      "fr-i-2div-2bde"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne"
+    ]
+  },
+  {
+    "t": "1815-06-18T14:07",
+    "text": "The Household Brigade drives the cuirassiers off the ridge and down past La Haye Sainte, until fire from Bachelu's light troops on the banks of the chaussée turns it back.",
+    "units": [
+      "br-cav-1bde",
+      "fr-ivcav-13div-1bde",
+      "fr-ivcav-13div-2bde",
+      "fr-ii-5div-1bde"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne"
+    ]
+  },
+  {
+    "t": "1815-06-18T14:12",
+    "text": "Out of control, the Union Brigade gallops across the valley into the Grand Battery and rides along the line of guns, sabring gunners and horses.",
+    "units": [
+      "br-cav-2bde",
+      "fr-i-1div-art",
+      "fr-i-2div-art"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne"
+    ]
+  },
+  {
+    "t": "1815-06-18T14:15",
+    "text": "Reinforced, the Nassauers retake Papelotte from Durutte's skirmishers.",
+    "units": [
+      "nl-2div-2bde-nassau2-3",
+      "fr-i-4div-2bde"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne"
+    ]
+  },
+  {
+    "t": "1815-06-18T14:17",
+    "text": "Farine's cuirassiers and Jacquinot's lancers counter-attack the blown British dragoons.",
+    "units": [
+      "fr-ivcav-14div-1bde",
+      "fr-i-1cavdiv-2bde",
+      "br-cav-2bde"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "siborne",
+      "adkin"
+    ]
+  },
+  {
+    "t": "1815-06-18T14:19",
+    "text": "Vandeleur's light dragoons come down to cover the retreat: the 12th charge through Durutte's column and into the lancers' flank, the 16th charge them in front. Lt-Col Frederick Ponsonby is left for dead.",
+    "units": [
+      "br-cav-4bde",
+      "fr-i-4div-1bde",
+      "fr-i-1cavdiv-2bde"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne"
+    ]
+  },
+  {
+    "t": "1815-06-18T14:20",
+    "text": "Lambert's brigade comes up in column behind the Fifth Division, left of the chaussée.",
+    "units": [
+      "br-6div-10bde"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne"
+    ]
+  },
+  {
+    "t": "1815-06-18T14:22",
+    "text": "Major-General Sir William Ponsonby, his horse stuck in a ploughed field, is caught and killed by the lancers.",
+    "units": [
+      "br-cav-2bde",
+      "fr-i-1cavdiv-2bde"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne"
+    ]
+  },
+  {
+    "t": "1815-06-18T14:40",
+    "text": "The attack has failed: about 3,000 prisoners and two eagles taken, thirty to forty guns out of action. The Union Brigade has lost about half its strength. The British cavalry re-forms on the ridge; Pack and Best close up on Kempt.",
+    "units": [
+      "br-cav-2bde",
+      "br-cav-1bde",
+      "br-cav-4bde",
+      "br-5div-9bde",
+      "br-6div-4hanbde",
+      "br-5div-8bde"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne"
+    ]
+  },
+  {
+    "t": "1815-06-18T14:45",
+    "text": "D'Erlon's broken divisions re-form behind the Grand Battery.",
+    "units": [
+      "fr-i-corps"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "siborne"
+    ]
   }
 ]

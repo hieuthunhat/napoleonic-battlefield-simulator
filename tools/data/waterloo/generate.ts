@@ -18,9 +18,13 @@ import { TrackSource } from '../../../src/sim/track';
 import { sanityCheck, type SanityIssue } from '../lib/check';
 import { BATTLE_DIR, loadInputs, Waterloo, type Inputs } from './common';
 import { phase1, PHASE1_ROLLUPS } from './phase1';
+import { phase2 } from './phase2';
 
 /** Phase scripts in order, with the end of the time span each covers. */
-export const PHASES = [{ name: 'phase 1', end: '13:30', run: phase1, rollUps: PHASE1_ROLLUPS }];
+export const PHASES = [
+  { name: 'phase 1', end: '13:30', run: phase1, rollUps: PHASE1_ROLLUPS },
+  { name: 'phase 2', end: '15:00', run: phase2, rollUps: [] as string[] },
+];
 
 export function generate(inp: Inputs = loadInputs()): { tracks: Tracks; events: BattleEvent[]; w: Waterloo } {
   const w = new Waterloo(inp);

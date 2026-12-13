@@ -38,7 +38,10 @@ export interface SanityIssue {
 
 /**
  * Data-level look at what the renderer will draw, before anti-overlap: figures of one leaf inside another
- * leaf's oriented box (friendly or enemy; melee pairs exempt) and figures inside buildings or walls.
+ * leaf's oriented box (friendly or enemy) and figures inside buildings or walls. Exempt, as in the renderer's
+ * resolveOverlap: the two sides of a melee pair (`meleeWith`, either direction, a parent standing for its
+ * leaves). Also exempt: two friendly leaves in melee with a common enemy at that moment (intermixed in the
+ * same melee) — the renderer never separates friends, so this only relaxes the data check.
  * Samples every `stepM` battle-minutes over [fromM, toM].
  */
 export function sanityCheck(data: BattleData, obstacles: Obstacles, fromM: number, toM: number, stepM = 5): SanityIssue[] {
@@ -65,6 +68,12 @@ export function sanityCheck(data: BattleData, obstacles: Obstacles, fromM: numbe
     const snaps = src.at(m);
     const figsBy = new Map<string, Figure[]>();
     const melee = new Set<string>();
+    /** leaf -> the leaves it is in melee with (both directions, parents expanded to their leaves) */
+    const foes = new Map<string, Set<string>>();
+    const addFoe = (a: string, b: string) => {
+      if (!foes.has(a)) foes.set(a, new Set());
+      foes.get(a)!.add(b);
+    };
     for (const [id, node] of leaves) {
       const s = snaps.get(id);
       if (!s) continue;
@@ -75,7 +84,14 @@ export function sanityCheck(data: BattleData, obstacles: Obstacles, fromM: numbe
         const os = snaps.get(o) ?? [...snaps.values()].find((x) => flat.get(x.id)?.parentId === o);
         if (os && !enemy) enemy = os.pos;
         melee.add(meleeKey(id, o));
-        for (const [lid, e] of flat) if (e.parentId === o) melee.add(meleeKey(id, lid));
+        addFoe(id, o);
+        addFoe(o, id);
+        for (const [lid, e] of flat) {
+          if (e.parentId !== o) continue;
+          melee.add(meleeKey(id, lid));
+          addFoe(id, lid);
+          addFoe(lid, id);
+        }
       }
       figsBy.set(id, placeFigures(node, s, m, Array.from({ length: n }, (_, i) => i), s.state === 'melee' ? enemy : undefined));
     }
@@ -109,8 +125,11 @@ export function sanityCheck(data: BattleData, obstacles: Obstacles, fromM: numbe
         }
       }
       if (inObst >= (garrison ? 4 : 2)) note('obstacle', id, garrison ? 'garrison' : undefined, m, inObst);
+      const myFoes = foes.get(id);
       for (const b of boxes) {
         if (b.id === id || melee.has(meleeKey(id, b.id))) continue;
+        // friends fighting the same enemy are intermixed in that melee: not an overlap
+        if (b.side === side && myFoes && [...myFoes].some((f) => foes.get(b.id)?.has(f))) continue;
         let c = 0;
         for (const f of figs) {
           const u = f.x * b.rx + f.y * b.ry;
