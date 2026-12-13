@@ -260,6 +260,13 @@ describe('water and earthwork features', () => {
     const lum = (c: string) => c.split(',').map(Number).reduce((a, b) => a + b, 0);
     expect(lum(north)).toBeGreaterThan(lum(south));
     expect(grass.has(rgb(r, 40, 30))).toBe(true);
+    // the ditch is in front of the parapet (enemy side): darker than the bank face
+    expect(lum(rgb(r, 40, 46))).toBeLessThan(lum(north));
+  });
+
+  it('water: passable (frozen) ponds are painted but not obstacles', () => {
+    const ice: MetreFeature = { ...pond, props: { id: 'ice', passable: true } };
+    expect(featuresToObstacles([ice])).toEqual({ rects: [], polys: [] });
   });
 
   it('earthwork widthM widens the bank', () => {

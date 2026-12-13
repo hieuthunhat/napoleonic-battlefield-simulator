@@ -85,10 +85,10 @@ ignored. Polygons may be `Polygon` or `MultiPolygon` (holes are respected); line
 | `sunken-lane` | line | lane with dark banks and hedges (e.g. the Ohain road) | no |
 | `stream` | line | `widthM` (default 4) | no |
 | `river` | line | `widthM` (default 10) | yes (buffered by `widthM`) |
-| `water` | polygon | pond, lake or wide river reach (e.g. the Satschan ponds, the Pleisse/Elster at Leipzig): water fill with a darker shore | yes (each ring as a poly, so an island inside is blocked too) |
+| `water` | polygon | pond, lake or wide river reach (e.g. the Satschan ponds, the Pleisse/Elster at Leipzig): water fill with a darker shore; `passable: true` for a frozen pond crossed on the ice | yes, unless `passable` (each ring as a poly, so an island inside is blocked too) |
 | `marsh` | polygon | | no |
 | `field` | polygon | `crop`: `wheat`, `rye`, `plowed`, `clover` or `pasture` (default `pasture`) | no |
-| `earthwork` | line | redoubt, flèche or entrenchment bank, `widthM` (default 6). Draw it so the line's **left** faces the enemy: light earth parapet face on the left, darker inner slope and a dark ditch line on the right. For a closed redoubt, trace the ring clockwise (as seen on the map) so the parapet face is outward | no (a garrison stands on it, a storming column reaches it) |
+| `earthwork` | line | redoubt, flèche or entrenchment bank, `widthM` (default 6). Draw it so the line's **left** faces the enemy: dark ditch line and light earth parapet face on the left, darker inner slope on the right. For a closed redoubt, trace the ring clockwise (as seen on the map) so the parapet face is outward | no (a garrison stands on it, a storming column reaches it) |
 | `dem-fix` | polygon | `elevation` (m): flattens the DEM inside, to undo modern earthworks such as the Lion's Mound | no |
 | `place` | polygon | not painted; only its `name` becomes a map label (a village or hamlet with no single outline) | no |
 

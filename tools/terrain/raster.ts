@@ -307,8 +307,8 @@ export function paintEarthwork(r: Raster, pts: Pt[], widthPx: number): void {
   const hw = Math.max(1, widthPx) / 2;
   strokePolyline(r, pts, hw + 1, (x, y, d, side) => {
     if (side <= 0 && d < hw) set(r, x, y, hash2(x * 5, y * 3) < 0.15 ? C.earthBankHi : C.earthBank);
-    else if (side > 0 && d < hw) set(r, x, y, C.earthSlope);
-    else if (side > 0) set(r, x, y, C.earthDitch);
+    else if (side <= 0) set(r, x, y, C.earthDitch); // ditch dug in front of the parapet, enemy side
+    else if (d < hw) set(r, x, y, C.earthSlope);
   });
 }
 

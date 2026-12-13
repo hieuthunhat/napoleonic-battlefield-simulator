@@ -118,13 +118,14 @@ function bufferLine(pts: Pt[], width: number, closed = false): [number, number][
 /**
  * Buildings → rect/poly footprints. Walled farms → their perimeter walls only (thin polys),
  * so a garrison can stand inside. Walls → thin polys. Rivers → buffered polys. Water polygons (ponds,
- * wide rivers) → their rings as polys. Woods, hedges, streams, marsh, fields, roads and earthworks
+ * wide rivers) → their rings as polys, unless `passable: true` (ice). Woods, hedges, streams, marsh, fields, roads and earthworks
  * (a garrison stands on them and a storming column reaches it) are passable.
  */
 export function featuresToObstacles(features: MetreFeature[]): Obstacles {
   const ob: Obstacles = { rects: [], polys: [] };
   for (const f of features) {
     if (f.kind === 'water' && f.geom === 'polygon') {
+      if (f.props.passable === true) continue; // frozen pond crossed on the ice (Austerlitz)
       for (const ring of f.parts) ob.polys.push(openRing(ring).map(([x, y]) => [x, y]));
     } else if (f.kind === 'building' && f.geom === 'polygon') {
       for (const ring of f.parts) {

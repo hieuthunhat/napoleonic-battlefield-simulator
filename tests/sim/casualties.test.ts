@@ -92,7 +92,7 @@ describe('Casualties', () => {
   });
   it('inherited children lose figures with their parent', () => {
     const d = minimal() as unknown as BattleData;
-    const kid = (id: string, men: number) => ({ id, name: id, nation: 'France', side: 'fr', arm: 'infantry' as const, uniform: 'french-line', men, sourceRefs: ['s1'] });
+    const kid = (id: string, men: number) => ({ id, name: id, nation: 'France', side: 'fr', arm: 'infantry' as const, uniform: 'fr-line', men, sourceRefs: ['s1'] });
     d.oob[0]!.children = [kid('b1', 400), kid('b2', 400)] as never;
     d.tracks = { 'army-fr': [kf(0, 800), kf(30, 400)] };
     const c = new Casualties(d, new TrackSource(d));
