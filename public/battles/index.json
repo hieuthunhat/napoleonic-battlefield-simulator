@@ -47,7 +47,8 @@
       68810,
       17545
     ],
-    "outcome": "Decisive French victory"
+    "outcome": "Decisive French victory",
+    "dev": true
   },
   {
     "id": "borodino",
@@ -62,7 +63,8 @@
       130360,
       156570
     ],
-    "outcome": "French tactical victory; Russian army withdraws intact"
+    "outcome": "French tactical victory; Russian army withdraws intact",
+    "dev": true
   },
   {
     "id": "leipzig",
@@ -83,6 +85,7 @@
       120206,
       18942
     ],
-    "outcome": "Decisive Coalition victory"
+    "outcome": "Decisive Coalition victory",
+    "dev": true
   }
 ]
