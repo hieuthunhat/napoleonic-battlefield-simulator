@@ -18,11 +18,10 @@ export interface Body {
 /** One continuous stretch during which a given death-rank is dead. */
 interface Interval {
   rank: number;
-  /** death time: the men curve crossed (rank+0.5)*25 here (or the unit first appeared already depleted) */
+  /** death time: the men curve crossed (rank+0.5)*25 here  */
   t: number;
-  /** dead for t < m < end (or t <= m < end when `initial`) */
+  /** dead for t < m < end */
   end: number;
-  initial: boolean;
   /** lazily computed body position */
   pos?: [number, number];
 }
@@ -46,8 +45,7 @@ interface UnitCas {
  * Figure idx is alive at m iff the unit is present and rank[idx] < round(men(m)/25), where rank is a
  * seeded permutation (Fisher-Yates over hash2 keyed by the unit id). Everything is a pure function of
  * m; the position cache only memoises values that are themselves pure functions of the data.
- * A unit that first appears already depleted has its missing figures as bodies from its first
- * appearance (death time = first appearance).
+ * Figures missing when a unit first appears died off-map: they are neither alive nor bodies.
  */
 export class Casualties {
   private units = new Map<string, UnitCas>();
@@ -80,22 +78,22 @@ export class Casualties {
     const intervals: Interval[] = [];
     for (let r = 0; r < maxFigures; r++) {
       const T = (r + 0.5) * MEN_PER_FIGURE; // dead iff men < T  <=>  round(men/25) <= r
+      // Figures missing at first appearance died off-map: neither alive nor bodies (they may be revived).
+      let dead = men[0]! < T;
       let open: Interval | null = null;
-      if (men[0]! < T) {
-        open = { rank: r, t: bps[0]!, end: Infinity, initial: true };
-        intervals.push(open);
-      }
       for (let i = 0; i + 1 < bps.length; i++) {
         const a = men[i]!;
         const b = men[i + 1]!;
         const m0 = bps[i]!;
         const m1 = bps[i + 1]!;
-        if (!open && b < T) {
-          open = { rank: r, t: m0 + ((a - T) / (a - b)) * (m1 - m0), end: Infinity, initial: false };
+        if (!dead && b < T) {
+          open = { rank: r, t: m0 + ((a - T) / (a - b)) * (m1 - m0), end: Infinity };
           intervals.push(open);
-        } else if (open && b >= T) {
-          open.end = m0 + ((T - a) / (b - a)) * (m1 - m0);
+          dead = true;
+        } else if (dead && b >= T) {
+          if (open) open.end = m0 + ((T - a) / (b - a)) * (m1 - m0);
           open = null;
+          dead = false;
         }
       }
     }
@@ -118,7 +116,7 @@ export class Casualties {
       const u = this.units.get(id)!;
       if (m < u.first) continue;
       for (const iv of u.intervals) {
-        if (m >= iv.end || (iv.initial ? m < iv.t : m <= iv.t)) continue;
+        if (m >= iv.end || m <= iv.t) continue;
         const pos = this.position(u, iv);
         out.push({ x: pos[0], y: pos[1], uniform: u.node.uniform, arm: u.node.arm, unitId: id, idx: u.perm[iv.rank]! });
       }
@@ -134,9 +132,7 @@ export class Casualties {
     const snap = snaps.get(id);
     let pos: [number, number] = [0, 0];
     if (snap) {
-      const count = iv.initial
-        ? Math.max(0, Math.round(this.track.menAt(id, iv.t) / MEN_PER_FIGURE))
-        : iv.rank + 1;
+      const count = iv.rank + 1;
       const self = u.perm[iv.rank]!;
       const alive: number[] = [];
       for (let idx = 0; idx < u.maxFigures; idx++) if (u.rank[idx]! < count || idx === self) alive.push(idx);

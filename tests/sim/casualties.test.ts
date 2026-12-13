@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { BattleData, Keyframe } from '../../src/data/schema';
 import { Casualties } from '../../src/sim/casualties';
+import { placeFigures } from '../../src/sim/figures';
 import { TrackSource } from '../../src/sim/track';
 import { minimal } from '../data/fixture';
 
@@ -99,5 +100,59 @@ describe('Casualties', () => {
     expect(c.aliveAt('b1', 30)).toHaveLength(8);
     expect(c.bodiesAt(30).filter((b) => b.unitId === 'b1')).toHaveLength(8);
     expect(c.bodiesAt(30).filter((b) => b.unitId === 'army-fr')).toHaveLength(0);
+  });
+
+  it('unit first appearing depleted: no bodies at arrival, bodies only from later drops', () => {
+    const { c } = make([kf(10, 400), kf(20, 400), kf(30, 200)]);
+    expect(c.aliveAt('bde-1', 10)).toHaveLength(16);
+    expect(c.bodiesAt(10)).toEqual([]);
+    expect(c.bodiesAt(20)).toEqual([]);
+    expect(c.bodiesAt(30)).toHaveLength(8);
+    expect(c.bodiesAt(30).length + c.aliveAt('bde-1', 30).length).toBe(16);
+  });
+  it('first keyframe 0 men shows nothing; reinforcement revives without bodies', () => {
+    const { c } = make([kf(0, 0), kf(10, 0), kf(20, 400)]);
+    expect(c.bodiesAt(5)).toEqual([]);
+    expect(c.aliveAt('bde-1', 5)).toEqual([]);
+    expect(c.bodiesAt(20)).toEqual([]);
+    expect(c.aliveAt('bde-1', 20)).toHaveLength(16);
+  });
+  it('death uses the alive set just before it (dying figure included)', () => {
+    const { d, track, c } = make([kf(0, 800), kf(30, 400)]);
+    const r = 20; // men=(20.5)*25=512.5 → t = 30*(800-512.5)/400
+    const t = (30 * (800 - 512.5)) / 400;
+    const before = c.aliveAt('bde-1', t - 0.01);
+    const after = c.aliveAt('bde-1', t + 0.01);
+    expect(before).toHaveLength(r + 1);
+    const dying = before.filter((i) => !after.includes(i));
+    expect(dying).toHaveLength(1);
+    const body = c.bodiesAt(t + 0.01).find((b) => b.idx === dying[0])!;
+    const node = d.oob[0]!.children![0]!;
+    const fig = placeFigures(node, track.at(t).get('bde-1')!, t, before).find((f) => f.idx === dying[0])!;
+    expect(body.x).toBeCloseTo(fig.x, 6);
+    expect(body.y).toBeCloseTo(fig.y, 6);
+  });
+  it('death in melee lies in the contact zone ellipse about the midpoint', () => {
+    const d = minimal() as unknown as BattleData;
+    const sib = { ...(d.oob[0]!.children![0]!), id: 'bde-2', side: 'al' };
+    d.oob[0]!.children!.push(sib as never);
+    const a = (min: number, men: number): Keyframe => ({ ...kf(min, men, 0), pos: [0, 100], state: 'melee', meleeWith: ['bde-2'] });
+    const b = (min: number): Keyframe => ({ ...kf(min, 800, 0), pos: [40, 100], state: 'melee', meleeWith: ['bde-1'] });
+    d.tracks = { 'bde-1': [a(0, 800), a(30, 400)], 'bde-2': [b(0), b(30)] };
+    const c = new Casualties(d, new TrackSource(d));
+    const bodies = c.bodiesAt(31).filter((x) => x.unitId === 'bde-1');
+    expect(bodies).toHaveLength(16);
+    for (const x of bodies) expect(((x.x - 20) / 30) ** 2 + ((x.y - 100) / 20) ** 2).toBeLessThanOrEqual(1 + 1e-9);
+  });
+  it('equal-t keyframes and flat segments give no NaN and no spurious deaths', () => {
+    const { c } = make([kf(0, 800), kf(10, 800), kf(10, 800), kf(20, 800), kf(30, 800)]);
+    for (const m of [0, 10, 15, 30, 50]) {
+      expect(c.bodiesAt(m)).toEqual([]);
+      expect(c.aliveAt('bde-1', m)).toHaveLength(32);
+    }
+    const f = make([kf(0, 800), kf(10, 400), kf(10, 400), kf(20, 400)]).c;
+    const bs = f.bodiesAt(25);
+    expect(bs).toHaveLength(16);
+    expect(bs.every((x) => Number.isFinite(x.x) && Number.isFinite(x.y))).toBe(true);
   });
 });
