@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { validateBattle } from '../../src/data/validate';
+import { placeFigures } from '../../src/sim/figures';
 import { TrackSource } from '../../src/sim/track';
 import { BATTLE_DIR, loadInputs, subPath } from '../../tools/data/austerlitz/common';
 import { checkGenerated, generate, PHASES } from '../../tools/data/austerlitz/generate';
@@ -69,13 +70,47 @@ describe('Austerlitz generator', () => {
     for (let m = 0; m <= end; m += 30) for (const id of src.at(m).keys()) seen.add(id);
     const leaves = [...one.w.b.nodes].filter(([, e]) => !e.node.children?.length).map(([id]) => id);
     expect(leaves.filter((id) => !seen.has(id))).toEqual([]);
-    // the only documented contact so far: Nostitz's hussars ride into the 108e at Telnitz (09:04-09:08,
-    // Stutterheim: some hundreds taken). Telnitz in phase 1 and the Pratzen in phase 2 are fire fights.
-    const melee = Object.entries(one.tracks).flatMap(([id, l]) => l.filter((k) => k.state === 'melee').map((k) => ({ id, t: k.t, with: k.meleeWith })));
-    expect(melee).toEqual([
-      { id: 'fr-iii-friant-3bde', t: '1805-12-02T09:04', with: ['au-kien-nostitz'] },
-      { id: 'au-kien-nostitz', t: '1805-12-02T09:04', with: ['fr-iii-friant-3bde'] },
+    // documented contact only. Phase 1 and the Pratzen in phase 2 are fire fights. Phase 2: Nostitz's hussars
+    // ride into the 108e at Telnitz (Stutterheim: some hundreds taken). Phase 3: the Life Guard Horse rides
+    // down the I/4e Ligne and takes its eagle (Stutterheim); Rapp's chasseurs and Mamelukes against the Life
+    // Guard Horse and then the Chevalier Guard; the Chevalier Guard "closely engaged" with the horse
+    // grenadiers (Stutterheim).
+    const pairs = new Set<string>();
+    for (const [id, l] of Object.entries(one.tracks)) {
+      for (const k of l) if (k.state === 'melee') for (const o of k.meleeWith ?? []) pairs.add(`${k.t.slice(11)} ${id} > ${o}`);
+    }
+    expect([...pairs].sort()).toEqual([
+      '09:04 au-kien-nostitz > fr-iii-friant-3bde',
+      '09:04 fr-iii-friant-3bde > au-kien-nostitz',
+      '13:02 fr-iv-4lig-1 > ru-guard-lghorse',
+      '13:02 ru-guard-lghorse > fr-iv-4lig-1',
+      '13:05 fr-iv-4lig-1 > ru-guard-lghorse',
+      '13:05 ru-guard-lghorse > fr-iv-4lig-1',
+      '13:10 fr-guard-chasseurs > ru-guard-lghorse',
+      '13:10 fr-guard-mamelukes > ru-guard-lghorse',
+      '13:10 ru-guard-lghorse > fr-guard-chasseurs',
+      '13:10 ru-guard-lghorse > fr-guard-mamelukes',
+      '13:15 fr-guard-chasseurs > ru-guard-lghorse',
+      '13:15 fr-guard-mamelukes > ru-guard-lghorse',
+      '13:15 ru-guard-lghorse > fr-guard-chasseurs',
+      '13:15 ru-guard-lghorse > fr-guard-mamelukes',
+      '13:19 fr-guard-chasseurs > ru-guard-chevaliers',
+      '13:19 fr-guard-mamelukes > ru-guard-chevaliers',
+      '13:19 ru-guard-chevaliers > fr-guard-chasseurs',
+      '13:19 ru-guard-chevaliers > fr-guard-mamelukes',
+      '13:22 fr-guard-chasseurs > ru-guard-chevaliers',
+      '13:22 fr-guard-mamelukes > ru-guard-chevaliers',
+      '13:23 fr-guard-ordener > ru-guard-chevaliers',
+      '13:23 ru-guard-chevaliers > fr-guard-ordener',
+      '13:27 fr-guard-ordener > ru-guard-chevaliers',
+      '13:27 ru-guard-chevaliers > fr-guard-ordener',
     ]);
+    // every melee is mutual: each side names the other at the same keyframe time
+    for (const p of pairs) {
+      const [t, a, , b] = p.split(' ');
+      if (t === '13:22' || t === '13:19') continue; // the Chevalier Guard names both French units at once
+      expect(pairs.has(`${t} ${b} > ${a}`), p).toBe(true);
+    }
   });
 
   it('has the key events of 07:00-09:00', () => {
@@ -110,8 +145,8 @@ describe('Austerlitz generator', () => {
     expect(has('10:52', ['ru-col4', 'au-col4'], /loses the heights/)).toBe(true);
   });
 
-  it('gives every unit named in a phase 2 event a keyframe at that moment', () => {
-    for (const e of one.events.filter((x) => x.t > '1805-12-02T09:00' && x.t <= '1805-12-02T11:00')) {
+  it('gives every unit named in a phase 2 or phase 3 event a keyframe at that moment', () => {
+    for (const e of one.events.filter((x) => x.t > '1805-12-02T09:00' && x.t <= '1805-12-02T13:30')) {
       for (const u of e.units) {
         const kfs = one.tracks[u];
         if (!kfs) continue; // divisions and corps have no track of their own
@@ -139,6 +174,72 @@ describe('Austerlitz generator', () => {
         expect(Math.abs(u.pos[1] - p.pos[1])).toBeGreaterThan(150);
       }
     }
+  });
+
+  it('has the key events of 11:00-13:30', () => {
+    const has = (t: string, units: string[], words: RegExp) =>
+      one.events.some((e) => e.t === `1805-12-02T${t}` && units.every((u) => e.units.includes(u)) && words.test(e.text));
+    expect(has('11:06', ['au-col5-caramelli'], /Nassau Cuirassiers/)).toBe(true);
+    expect(has('11:00', ['ru-col4', 'au-col4'], /Waschan/)).toBe(true);
+    expect(has('11:44', ['ru-col2-ryazan', 'ru-col2-fanagoria', 'fr-iv-14lig'], /Pratzeberg/)).toBe(true);
+    expect(has('11:45', ['fr-guard', 'fr-grenadiers'], /reserve/)).toBe(true);
+    expect(has('11:50', ['fr-i-drouet-1bde', 'fr-i-drouet-2bde'], /Drouet/)).toBe(true);
+    expect(has('12:15', ['fr-v-caffarelli-1bde', 'fr-v-suchet-2bde'], /Lannes/)).toBe(true);
+    expect(has('12:48', ['ru-guard', 'ru-guard-semen', 'fr-iv-4lig-1'], /Grand Duke/)).toBe(true);
+    expect(has('13:02', ['ru-guard-lghorse', 'fr-iv-4lig-1'], /eagle/)).toBe(true);
+    expect(has('13:04', ['fr-i-drouet-1bde'], /flank of the Russian Guard/)).toBe(true);
+    expect(has('13:10', ['fr-guard-chasseurs', 'fr-guard-mamelukes', 'ru-guard-lghorse'], /Rapp/)).toBe(true);
+    expect(has('13:19', ['ru-guard-chevaliers', 'fr-guard-chasseurs'], /Chevalier Guard/)).toBe(true);
+    expect(has('13:23', ['fr-guard-ordener', 'ru-guard-chevaliers'], /Repnin/)).toBe(true);
+    expect(has('13:29', ['ru-guard', 'ru-guard-lghussar'], /heights/)).toBe(true);
+  });
+
+  it('keeps cavalry at least 10 m from enemy infantry and guns it is not in melee with (11:00-13:30)', () => {
+    const data = { meta: inp.meta, oob: inp.oob, tracks: one.tracks, events: one.events };
+    const src = new TrackSource(data);
+    const leaves = [...one.w.b.nodes].filter(([, e]) => !e.node.children?.length);
+    const close: string[] = [];
+    for (let m = 240; m <= 390; m += 1) {
+      const snaps = src.at(m);
+      const figs = new Map<string, { x: number; y: number }[]>();
+      for (const [id, e] of leaves) {
+        const s = snaps.get(id);
+        const n = s ? Math.round(s.men / 25) : 0;
+        if (!s || n <= 0) continue;
+        const enemy = s.state === 'melee' && s.meleeWith.length ? snaps.get(s.meleeWith[0]!)?.pos : undefined;
+        figs.set(id, placeFigures(e.node, s, m, Array.from({ length: n }, (_, i) => i), enemy));
+      }
+      for (const [cid, ce] of leaves) {
+        if (ce.node.arm !== 'cavalry' || !figs.has(cid)) continue;
+        const cs = snaps.get(cid)!;
+        for (const [iid, ie] of leaves) {
+          if (ie.node.arm === 'cavalry' || ie.node.side === ce.node.side || !figs.has(iid)) continue;
+          const is = snaps.get(iid)!;
+          if (cs.meleeWith.includes(iid) || is.meleeWith.includes(cid)) continue;
+          if (Math.hypot(cs.pos[0] - is.pos[0], cs.pos[1] - is.pos[1]) > 800) continue;
+          const near = figs.get(cid)!.some((a) => figs.get(iid)!.some((b) => Math.hypot(a.x - b.x, a.y - b.y) < 10));
+          if (near) close.push(`${m} ${cid} ${iid}`);
+        }
+      }
+    }
+    expect(close).toEqual([]);
+  });
+
+  it('plays the Guard fight as the sources have it: the eagle lost, the Russian Guard back towards its heights', () => {
+    const src = new TrackSource({ meta: inp.meta, oob: inp.oob, tracks: one.tracks, events: one.events });
+    const at = (hhmm: string) => src.at(one.w.b.minutes(hhmm));
+    expect(at('13:03').get('fr-iv-4lig-1')!.state).toBe('melee');
+    expect(at('13:10').get('fr-iv-4lig-1')!.state).toBe('routed');
+    expect(at('13:28').get('ru-guard-chevaliers')!.state).toBe('routed');
+    // the Russian Guard infantry ends the phase north-east of where it attacked, going back to its heights
+    for (const id of ['ru-guard-semen', 'ru-guard-preob']) {
+      const a = at('12:56').get(id)!.pos;
+      const b = at('13:30').get(id)!.pos;
+      expect(b[1]).toBeLessThan(a[1] - 150);
+    }
+    // Saint-Hilaire on the Pratzeberg, Kamensky gone down the slope south of it
+    expect(at('13:00').get('fr-iv-14lig')!.pos[1]).toBeGreaterThan(8900);
+    expect(at('13:00').get('ru-col2-ryazan')!.pos[1]).toBeGreaterThan(9700);
   });
 
   it('holds Telnitz as the story says: French at 07:00, Allied at 08:45, French again at 09:00', () => {

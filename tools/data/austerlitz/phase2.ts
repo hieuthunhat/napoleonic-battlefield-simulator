@@ -547,8 +547,14 @@ function sokolnitz(w: Austerlitz): void {
 // Parents whose children all have their own tracks from 09:00: keep the parent's (undrawn) track with them
 // ---------------------------------------------------------------------------------------------------------
 
-/** Keyframes for `parent` every `step` minutes over (from, to]: men-weighted centre of its children. */
-function follow(w: Austerlitz, parent: string, from: Time, to: Time, step = 10): void {
+/**
+ * Keyframes for `parent` every `step` minutes over (from, to]: men-weighted centre of its children. The first
+ * one carries `firstNote` (pass undefined for none).
+ */
+export function follow(
+  w: Austerlitz, parent: string, from: Time, to: Time, step = 10,
+  firstNote: string | undefined = 'Its battalions have their own tracks from 09:00; this is their centre',
+): void {
   const { b } = w;
   const kids = (b.node(parent).children ?? []).map((k) => k.id);
   const srcData = new TrackSource(b.data());
@@ -575,7 +581,7 @@ function follow(w: Austerlitz, parent: string, from: Time, to: Time, step = 10):
       morale: ss.reduce((a, s) => a + s.morale * s.men, 0) / men,
       confidence: big.confidence,
       src: [...new Set(ss.flatMap((s) => s.sourceRefs))].sort(),
-      note: m === m0 + step ? 'Its battalions have their own tracks from 09:00; this is their centre' : undefined,
+      note: m === m0 + step ? firstNote : undefined,
     });
   }
 }

@@ -524,5 +524,242 @@
     "sourceRefs": [
       "stutterheim"
     ]
+  },
+  {
+    "t": "1805-12-02T11:00",
+    "text": "The 4th column falls back off the plateau: Miloradovich's Russians on Krzenowitz, Kollowrat's Austrians on Waschan, to collect their battalions at Hodiegitz and Herspitz. Once masters of the heights, the French do not disturb the retreat and wait near Pratzen on the movements of the Allied left.",
+    "units": [
+      "ru-col4",
+      "au-col4",
+      "ru-col4-1bde",
+      "ru-col4-2bde",
+      "au-col4-jurczik",
+      "au-col4-rottermund"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "stutterheim"
+    ]
+  },
+  {
+    "t": "1805-12-02T11:06",
+    "text": "As the 4th column is put to the rout, Prince John Liechtenstein has the Nassau Cuirassiers charge the French infantry. He flies to the help of the infantry with what is left of his cavalry, tries to rally the retreating battalions under a fire of grape, and has his horse killed under him. His cavalry holds the bottom of the heights between Pratzen and Krzenowitz until night.",
+    "units": [
+      "au-col5-caramelli",
+      "au-col5"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "stutterheim"
+    ]
+  },
+  {
+    "t": "1805-12-02T11:30",
+    "text": "Bagration, stopped before Posoritz, sends almost all his cavalry to Uvarov on his left, who now has about thirty squadrons near Holubitz.",
+    "units": [
+      "ru-bag-wittgenstein",
+      "ru-bag-voropaitzky",
+      "ru-col5-uvarov"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "stutterheim"
+    ]
+  },
+  {
+    "t": "1805-12-02T11:40",
+    "text": "Vandamme's division holds the Staré Vinohrady, the highest point of the plateau, its left towards Krzenowitz.",
+    "units": [
+      "fr-iv-vandamme-3bde",
+      "fr-iv-4lig-1",
+      "fr-iv-28lig"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "duffy",
+      "goetz"
+    ]
+  },
+  {
+    "t": "1805-12-02T11:44",
+    "text": "Saint-Hilaire, with Varé's brigade brought round on the right of Thiébault, drives Kamensky's brigade off the Pratzeberg with the bayonet. Kamensky falls back towards Augezd; Saint-Hilaire takes the crest by the chapel of St Anthony, looking down on the rear of the Allied left. Clock time after Duffy.",
+    "units": [
+      "ru-col2-ryazan",
+      "ru-col2-fanagoria",
+      "fr-iv-14lig",
+      "fr-iv-sthilaire-3bde"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "duffy",
+      "goetz"
+    ]
+  },
+  {
+    "t": "1805-12-02T11:45",
+    "text": "Napoleon moves up onto the plateau and brings the reserve after him: the Guard and Oudinot's grenadiers climb the slope north of Pratzen behind Vandamme and Saint-Hilaire. Stutterheim has the reserve stay on the heights between Schlapanitz and Kobelnitz; both agree that its infantry fires no shot all day.",
+    "units": [
+      "fr-guard",
+      "fr-grenadiers",
+      "fr-gren-1bde",
+      "fr-gren-2bde",
+      "fr-gren-3bde"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "stutterheim",
+      "duffy"
+    ]
+  },
+  {
+    "t": "1805-12-02T11:50",
+    "text": "Bernadotte sends Drouet's division (27e Léger, 94e and 95e Ligne) forward into the gap between Blasowitz and Vandamme's left.",
+    "units": [
+      "fr-i-drouet-1bde",
+      "fr-i-drouet-2bde"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "duffy",
+      "goetz"
+    ]
+  },
+  {
+    "t": "1805-12-02T12:00",
+    "text": "In the south the three Allied columns stand in Sokolnitz and before Telnitz. Fifty-five battalions face Legrand and Friant, but they no longer act together: once the French have taken the centre, \"all concert ceased\" on the Allied left.",
+    "units": [
+      "ru-col1",
+      "ru-col2",
+      "ru-col3",
+      "fr-iii-friant",
+      "fr-iv-legrand"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "stutterheim"
+    ]
+  },
+  {
+    "t": "1805-12-02T12:15",
+    "text": "Lannes advances in column on Bagration's left, Caffarelli south of the Olmütz causeway and Suchet north of it, and puts a stop to the march of the Allied right. A heavy cannonade opens on Bagration's left; Murat's heavy cavalry covers the advance.",
+    "units": [
+      "fr-v-caffarelli-1bde",
+      "fr-v-caffarelli-2bde",
+      "fr-v-caffarelli-3bde",
+      "fr-v-suchet-2bde",
+      "fr-v-suchet-3bde"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "stutterheim"
+    ]
+  },
+  {
+    "t": "1805-12-02T12:48",
+    "text": "The Grand Duke Constantine leaves the commanding heights behind Blasowitz and advances in line upon Vandamme's left. A sharp fire of musketry follows; the French skirmishers are driven in by a bayonet charge, and the grape makes a dreadful carnage. Clock time after Duffy; Stutterheim gives none.",
+    "units": [
+      "ru-guard",
+      "ru-guard-semen",
+      "ru-guard-preob",
+      "fr-iv-4lig-1"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "stutterheim"
+    ]
+  },
+  {
+    "t": "1805-12-02T12:56",
+    "text": "North of the causeway Uvarov's hussars charge Murat's cavalry; Nansouty's cuirassiers counter-charge and the Russians go back to re-form. Stutterheim records \"some fine charges\" on both sides.",
+    "units": [
+      "ru-bag-wittgenstein",
+      "fr-cav-nansouty-3bde"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "stutterheim"
+    ]
+  },
+  {
+    "t": "1805-12-02T13:02",
+    "text": "The Life Guard Horse rides round the Guard infantry's left into the I/4e Ligne (Major Bigarré) and takes its eagle; the 24e Léger gives way as well. The fugitives run back towards Drouet's division.",
+    "units": [
+      "ru-guard-lghorse",
+      "fr-iv-4lig-1"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "stutterheim",
+      "duffy"
+    ]
+  },
+  {
+    "t": "1805-12-02T13:04",
+    "text": "Drouet's battalions open their ranks to let the fugitives of Vandamme's left through, then the 27e Léger and the division's guns fire into the flank of the Russian Guard.",
+    "units": [
+      "fr-i-drouet-1bde",
+      "fr-i-drouet-art"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "duffy",
+      "goetz"
+    ]
+  },
+  {
+    "t": "1805-12-02T13:10",
+    "text": "Napoleon sends Bessières to restore the fight. Rapp charges with the chasseurs à cheval of the Guard and the Mamelukes and overthrows the Life Guard Horse. Duffy's order of the charges is followed; Stutterheim puts the French Guard cavalry's charge on the Russian infantry first.",
+    "units": [
+      "fr-guard-chasseurs",
+      "fr-guard-mamelukes",
+      "ru-guard-lghorse",
+      "fr-guard-morland"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "stutterheim",
+      "duffy"
+    ]
+  },
+  {
+    "t": "1805-12-02T13:19",
+    "text": "The Chevalier Guard counter-charges and drives Rapp's chasseurs and Mamelukes back.",
+    "units": [
+      "ru-guard-chevaliers",
+      "fr-guard-chasseurs",
+      "fr-guard-mamelukes"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "duffy",
+      "goetz"
+    ]
+  },
+  {
+    "t": "1805-12-02T13:23",
+    "text": "The horse grenadiers of the Guard come in and are closely engaged with the Russian horse-guards. The Chevalier Guard is broken; its colonel, Prince Repnin, is wounded and taken with some of his officers.",
+    "units": [
+      "fr-guard-ordener",
+      "ru-guard-chevaliers"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "stutterheim"
+    ]
+  },
+  {
+    "t": "1805-12-02T13:29",
+    "text": "Without support, the Russian Guard goes back to re-form on the heights it had left; its hussars check the French cavalry as it is about to charge the retreating infantry. The French stay on the heights in front of Blasowitz. The Guard has suffered severely but lost few prisoners.",
+    "units": [
+      "ru-guard",
+      "ru-guard-semen",
+      "ru-guard-preob",
+      "ru-guard-lghussar",
+      "fr-guard-ordener"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "stutterheim"
+    ]
   }
 ]
