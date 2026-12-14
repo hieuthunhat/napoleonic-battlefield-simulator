@@ -166,4 +166,39 @@ describe('Leipzig generator', () => {
       for (const kf of list) if (kf.t.startsWith('1813-10-18T0') || kf.t.startsWith('1813-10-18T11')) expect(kf.state).not.toBe('melee');
     }
   });
+
+  it('has the afternoon of the 18th: Schönefeld, the defections near Paunsdorf, Bülow, Probstheida', () => {
+    const on = (iso: string, word: string) => one.events.some((e) => e.t === iso && e.text.includes(word));
+    expect(on('1813-10-18T13:25', 'Normann')).toBe(true);
+    expect(on('1813-10-18T15:05', 'Bogue')).toBe(true);
+    expect(on('1813-10-18T16:20', 'Saxon')).toBe(true);
+    expect(on('1813-10-18T17:00', 'Schönefeld')).toBe(true);
+    expect(on('1813-10-18T18:00', 'Night')).toBe(true);
+    const src = new TrackSource({ meta: inp.meta, oob: inp.oob, tracks: one.tracks, events: one.events });
+    const at = (iso: string) => src.at(one.w.b.minutes(iso));
+    // Schönefeld: taken to the centre by Langeron, retaken by the French, taken again, retaken by Ney's reserve
+    // (melee named on both sides)
+    expect(at('1813-10-18T14:35').get('ru-langeron-x-22div-1bde-vyatka')?.meleeWith).toContain('fr-vi-21div-buquet-3-2m');
+    expect(at('1813-10-18T14:35').get('fr-vi-21div-buquet-3-2m')?.meleeWith).toContain('ru-langeron-x-22div-1bde-vyatka');
+    expect(at('1813-10-18T16:05').get('ru-langeron-viii-11div-1bde-yelets')?.state).toBe('melee');
+    expect(at('1813-10-18T17:10').get('ru-langeron-x-8div-1bde-oldingerm')?.state).toBe('melee');
+    // Paunsdorf stormed by the Prussians; Probstheida entered twice and Eugen driven off
+    expect(at('1813-10-18T15:10').get('pr-iii-3bde')?.meleeWith).toContain('fr-vii-32div-jarry-fr');
+    expect(at('1813-10-18T14:15').get('pr-ii-12bde-2sil')?.state).toBe('melee');
+    expect(at('1813-10-18T15:20').get('pr-ii-12bde-11res')?.state).toBe('melee');
+    expect(at('1813-10-18T17:15').get('ru-witt-ii-3div-1bde-revel')?.state).toBe('melee');
+    // the units that went over keep side 'fr' (side never changes), say so in their notes, and stand by the east edge
+    const night = at('1813-10-18T18:00');
+    for (const g of ['fr-vi-25lcb', 'fr-vii-26lcb', 'fr-vii-24div-brause', 'fr-vii-24div-ryssel']) {
+      const ids = [...night.keys()].filter((id) => id.startsWith(`${g}-`));
+      expect(ids.length, g).toBeGreaterThan(0);
+      for (const id of ids) {
+        const u = night.get(id)!;
+        expect(u.pos[0], id).toBeGreaterThan(15500);
+        expect(one.w.b.node(id).side).toBe('fr');
+        const notes = one.tracks[id]!.filter((k) => k.t >= '1813-10-18T12:00' && k.note).map((k) => k.note!);
+        expect(notes.some((n) => n.includes('went over to the Allies')), id).toBe(true);
+      }
+    }
+  });
 });

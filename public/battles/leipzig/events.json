@@ -911,5 +911,281 @@
     "sourceRefs": [
       "petre-1912"
     ]
+  },
+  {
+    "t": "1813-10-18T12:00",
+    "text": "Bubna, after bombarding Paunsdorf for two hours, ventures an assault at noon. His first attack fails.",
+    "units": [
+      "au-poland",
+      "fr-vii-24div"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-18T12:45",
+    "text": "Bubna's second attack sends Reynier back on Sellerhausen (time estimated).",
+    "units": [
+      "au-bubna-zechmeister",
+      "fr-vii-24div"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-18T13:00",
+    "text": "About 1 P.M. Charpentier, attacked from the south and east by very superior forces, retreats from Holzhausen in some disorder; Marchand has to give up Zuckelhausen, in good order. As the Austrians and Russians advance on either side of burning Holzhausen, Sebastiani and Walther's Guard cavalry charge them and are driven off by the allied cavalry. Gérard retires; Macdonald falls back towards Zweinaundorf, under the fire of Austrian guns on the Steinberg. Yorck is called up in support of Sacken.",
+    "units": [
+      "fr-xi",
+      "au-iv",
+      "pr-ii-11bde",
+      "fr-iicav"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-18T13:15",
+    "text": "Reynier, coming down on Bubna's left, compels him to evacuate Paunsdorf again (time estimated).",
+    "units": [
+      "fr-vii-32div",
+      "au-bubna-zechmeister"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-18T13:25",
+    "text": "Platov, near the Heiterer Blick farm, gets between Normann's Württemberg cavalry and the French. Normann goes over to the Allies, saying he cannot fight the French without orders from his king; Von Fabrice's Saxon cavalry soon follows. (In this replay a unit's side never changes: the units that went over keep their French colours and march through the Allied rear to the east edge of the map, where they stand; their notes say they went over to the Allies.)",
+    "units": [
+      "fr-vi-25lcb",
+      "fr-vii-26lcb",
+      "ru-platov"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-18T13:30",
+    "text": "Between 1 and 2 P.M. Langeron's artillery opens on Schönefeld, which Marmont, drawn back by Ney between Schönefeld and Paunsdorf, defends with Lagrange's division and Friederichs' on its right. The village is very strong: the marshes of the Parthe cover it, its few entrances are barricaded, and there are ditches and walls. Part of Langeron's corps is already over the Parthe.",
+    "units": [
+      "fr-vi",
+      "ru-langeron"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-18T14:00",
+    "text": "At 2 P.M. the Allies have gained no substantial success: they have driven the French from Dölitz, Dösen, Zuckelhausen, Holzhausen and Baalsdorf, but Napoleon still holds Lössnig, Probstheida, Mölkau, Zweinaundorf, Paunsdorf and Schönefeld. Bennigsen dares not advance further until Bernadotte is up; Bülow, marching since 9 A.M., is nearly up to the line Plaussig - Heiterer Blick, facing west.",
+    "units": [
+      "fr-army",
+      "pr-iii",
+      "ru-poland"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-18T14:10",
+    "text": "The Tsar insists on an immediate attack on Probstheida, the key of the French position. Two Prussian brigades, supported by the 2nd Russian corps, face an overwhelming rain of projectiles and get partly into the south of the village, whence they are driven again with awful loss by Victor's reserves. On the east, where there is a gap in the wall, the Prussians make more progress at first; then, under the fire of a 15-gun battery and charged by cavalry, they fall back (time estimated).",
+    "units": [
+      "pr-ii-12bde",
+      "pr-ii-9bde",
+      "ru-witt-ii",
+      "fr-ii"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-18T14:30",
+    "text": "Bülow's leading troops are really up at 2.30 P.M. With Bernadotte it is agreed that Bennigsen's right shall not reach beyond Paunsdorf, the Army of the North taking post from there to the Parthe. Langeron's Russians force their way into Schönefeld and up to the centre of the village (time estimated).",
+    "units": [
+      "pr-iii",
+      "ru-langeron-x"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-18T15:00",
+    "text": "The French counter-attack drives the Russians back from the centre of Schönefeld to its outskirts (time estimated).",
+    "units": [
+      "fr-vi-21div",
+      "ru-langeron-x"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-18T15:05",
+    "text": "The Prussians advance on Paunsdorf under a tremendous artillery fire and the rockets of Bogue's brigade, which have a demoralising effect on the defenders, and storm the village. Bogue, charging at the head of the squadron of dragoons escorting his rockets, is killed. Driven back, the French are forced again, largely by rocket fire, to retire on Sellerhausen (time estimated).",
+    "units": [
+      "pr-iii-3bde",
+      "sw-rockets",
+      "fr-vii-32div"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-18T15:15",
+    "text": "Again the Prussians advance on Probstheida, this time right up to the centre of the village; again they are driven out by infantry, this time in disorder, though Ziethen sends reinforcements from Zuckelhausen (time estimated; the reinforcements are not drawn moving, and the fight is drawn at the southern houses).",
+    "units": [
+      "pr-ii-12bde",
+      "pr-ii-11bde",
+      "fr-ii"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-18T16:00",
+    "text": "At 4 P.M. the Swedes cross the Parthe at Plaussig (off the map to the north-east; not drawn). Napoleon orders the 1st, 3rd and 5th cavalry corps to the heights beyond Lindenau and the artillery park to follow (they go in the evening; on the map they stand till nightfall). At Schönefeld, Durutte's retreat having opened its right flank, St Priest attacks it there while Kaptsevich renews the frontal attack; Marmont's guns are silenced by an overwhelming force.",
+    "units": [
+      "ru-langeron-viii",
+      "ru-langeron-x",
+      "fr-icav",
+      "fr-vcav"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-18T16:15",
+    "text": "About 4.30 P.M. Marmont withdraws Lagrange and Friederichs to Reudnitz (Lagrange is drawn falling back towards Reudnitz; Friederichs, already on the line towards Reudnitz, is drawn where he stands).",
+    "units": [
+      "fr-vi-21div",
+      "fr-vi-22div"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-18T16:20",
+    "text": "A little before 5 P.M. the two Saxon brigades abandon their French allies. The Saxon officers had decided on it in the morning; the king's answer, brought back at 2 P.M., they held to be ambiguous. When Reynier orders the Saxon 12-pounder battery back, it marches off to the enemy, followed by the two infantry brigades; De France's cavalry, thinking they are going to attack the Prussians, cheers them as they pass. Von Zeschau's authority recalls only 24 officers and 593 men (not drawn separately). With Normann's cavalry the defection probably does not exceed 4,000 men and 20 guns. The Saxons keep their French colours in this replay; they march through the Allied rear to the east edge of the map.",
+    "units": [
+      "fr-vii-24div"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-18T16:45",
+    "text": "Nansouty, with the French Guard cavalry, issuing from between Stünz and Stötteritz on Napoleon's personal order, attacks the gap between Bubna and the rest of Bennigsen's army. The attack never gets beyond the line Paunsdorf - Zweinaundorf. (Not drawn as a charge: its course and the squadrons in it are not recorded; the Guard cavalry divisions are marked engaged where they stand.)",
+    "units": [
+      "fr-guard-cav"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-18T16:50",
+    "text": "After Durutte's flight from Paunsdorf Sellerhausen is stormed, but the captors cannot get beyond it; Durutte and Delmas fall back to the fork of the roads to Wurzen and Taucha (time estimated).",
+    "units": [
+      "pr-iii-5bde",
+      "fr-vii-32div",
+      "fr-iii-9div"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-18T17:00",
+    "text": "Ney sends Ricard and Brayer, his last reserve of about 7,000 men and 40 guns, to retake Schönefeld; Ney and Souham are both wounded reconnoitring it. Langeron's artillery ammunition gives out and he has to retire again; the French burst into Schönefeld and are masters of it once more.",
+    "units": [
+      "fr-iii-8div",
+      "fr-iii-11div",
+      "ru-langeron"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-18T17:05",
+    "text": "Bennigsen, seeing the Army of the North at last up, moves forward: Klenau, after getting into Zweinaundorf and being expelled again, finally takes it; Bubna storms Mölkau; the Russian cavalry fights Sebastiani and Walther north of Zweinaundorf. Klenau then fails before Stötteritz, strongly defended and flanked by guns from Probstheida; a French counter-attack on Zweinaundorf is repulsed before dark. (These evening moves are not drawn: Klenau and Bubna stand where the afternoon left them.)",
+    "units": [
+      "au-iv",
+      "au-bubna-neipperg",
+      "fr-v"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-18T17:10",
+    "text": "After 5 P.M. Eugen of Württemberg, with 1,400 men, all he has left, attacks Probstheida once more from the south; Napoleon has replaced Victor's exhausted troops by Lauriston's, and Eugen's feeble force is driven off in disorder. The monarchs forbid any further attack on Probstheida. Vial has fallen at the head of his brigade; Rochambeau is killed.",
+    "units": [
+      "ru-witt-ii",
+      "fr-v-19div"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-18T17:35",
+    "text": "Bernadotte replaces Langeron's guns with 60 of Winzingerode's and 20 Swedish guns (not drawn). Brayer is wounded and his men fall back in disorder on Reudnitz with Ricard's, to a position between Reudnitz and Schönefeld. Lössnig has been taken at last; from Connewitz the Allies are repulsed by Augereau and Poniatowski. Sacken, renewing his attacks on the Rosenthal and the Pfaffendorf farm, has failed again.",
+    "units": [
+      "fr-iii-8div",
+      "fr-iii-11div",
+      "au-i",
+      "ru-sacken"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-18T18:00",
+    "text": "Night falls on the 18th. The Allies bivouac with Colloredo behind Lössnig, Dölitz and Dösen, Barclay before Probstheida, Bennigsen on the line Zuckelhausen - Zweinaundorf - Mölkau, Bernadotte about Stünz, Sellerhausen and Paunsdorf, Langeron at Schönefeld, Sacken between Gohlis and the Parthe. The French line runs from Connewitz by Probstheida, Stötteritz, Crottendorf and Reudnitz to the Halle suburb. Napoleon, waking at the tobacco mill, dictates the orders for the retreat.",
+    "units": [
+      "fr-army"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
   }
 ]

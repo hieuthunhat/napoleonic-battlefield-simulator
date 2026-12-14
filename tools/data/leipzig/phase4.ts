@@ -42,7 +42,7 @@ export const END = T('12:00');
 type Lay = Map<string, { pos: Vec; formation: Formation }>;
 
 /** A group's leaf places in `pose`, each nudged (within 60 m) clear of the houses where it would stand in them. */
-function lay(w: Leipzig, group: string, pose: Pose, except: string[] = []): Lay {
+export function lay(w: Leipzig, group: string, pose: Pose, except: string[] = []): Lay {
   const l = w.layout(group, pose, except);
   for (const [id, v] of l) {
     if (w.obstacleHits(id, v.pos, pose.facing, v.formation) > 0) v.pos = w.spot(id, v.pos, pose.facing, v.formation, 60);
@@ -89,7 +89,7 @@ function dep(w: Leipzig, id: string, at: Vec, facing: number, formation: Formati
  * place, by `via` offset to it): it wheels to the way it goes in the first quarter-minute, marches in column
  * (batteries limbered, guns along the way), and takes up its formation and front in the last half-minute.
  */
-function move(w: Leipzig, group: string, t0: string, t1: string, pose: Pose, k: Kf & { via?: Vec[] } = {}): void {
+export function move(w: Leipzig, group: string, t0: string, t1: string, pose: Pose, k: Kf & { via?: Vec[] } = {}): void {
   const m0 = w.b.minutes(t0);
   const m1 = w.b.minutes(t1);
   let first = true;
@@ -120,7 +120,7 @@ function enter(w: Leipzig, group: string, t: string, via: Vec[], pose: Pose, spe
 }
 
 /** Leaves (or every leaf of the groups) take `state` at `t` where they stand. */
-function state(w: Leipzig, groups: string[], t: string, st: UnitState, note?: string): void {
+export function state(w: Leipzig, groups: string[], t: string, st: UnitState, note?: string): void {
   let first = true;
   for (const g of groups) {
     for (const id of w.leaves(g)) {

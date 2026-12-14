@@ -29,7 +29,7 @@ const M = (w: Leipzig, t: string): number => w.b.minutes(t);
  * A leaf crosses a river by `xmarch` (see Leipzig.xmarch) to its place in a group pose. Leaves of one group go in
  * the order given, `gap` minutes apart.
  */
-function xgroup(w: Leipzig, group: string, depart: string, via: Vec[], pose: Pose, speed: number, k: { state?: UnitState; morale?: number; confidence?: Confidence; note?: string; except?: string[]; order?: string[]; gap?: number; menFrac?: number; burst?: number; farFirst?: boolean; artLast?: boolean } = {}): number {
+export function xgroup(w: Leipzig, group: string, depart: string, via: Vec[], pose: Pose, speed: number, k: { state?: UnitState; morale?: number; confidence?: Confidence; note?: string; except?: string[]; order?: string[]; gap?: number; menFrac?: number; burst?: number; farFirst?: boolean; artLast?: boolean } = {}): number {
   const lay = w.layout(group, pose, k.except, k.menFrac ?? 1);
   const endV = via[via.length - 1]!;
   const ids = k.order ?? (k.farFirst
@@ -204,13 +204,13 @@ export function outOfVillage(w: Leipzig, id: string, t: string | number, to: Vec
 }
 
 /** A leaf stands until `t0` and is at `p` by `t1` (one straight move). */
-function mv(w: Leipzig, id: string, t0: string, t1: string, p: Vec, facing: number, formation: Formation, k: { state?: UnitState; morale?: number; men?: number; note?: string; confidence?: Confidence; via?: Vec[] } = {}): void {
+export function mv(w: Leipzig, id: string, t0: string, t1: string, p: Vec, facing: number, formation: Formation, k: { state?: UnitState; morale?: number; men?: number; note?: string; confidence?: Confidence; via?: Vec[] } = {}): void {
   w.holdUntil(id, t0, 0);
   w.b.kf(id, t1, { pos: p, facing, formation, state: k.state ?? 'marching', morale: k.morale, men: k.men, confidence: k.confidence ?? ESTIMATED, src: src('petre'), note: k.note, waypoints: k.via });
 }
 
 /** Leaves move together by the same offset (keeping their places relative to one another). */
-function shift(w: Leipzig, ids: string[], t0: string, t1: string, d: Vec, k: { state?: UnitState; morale?: number; note?: string; confidence?: Confidence; facing?: number; formation?: Formation; via?: Vec[] } = {}): void {
+export function shift(w: Leipzig, ids: string[], t0: string, t1: string, d: Vec, k: { state?: UnitState; morale?: number; note?: string; confidence?: Confidence; facing?: number; formation?: Formation; via?: Vec[] } = {}): void {
   ids.forEach((id, i) => {
     const p = pos(w, id);
     const last = w.b.last(id)!;
@@ -226,7 +226,7 @@ function shift(w: Leipzig, ids: string[], t0: string, t1: string, d: Vec, k: { s
  * there for two minutes under its fire, and goes back to `back` (by `via`) by `t2`. The square re-forms in column at `t2`.
  * (Large squares split into sub-squares about 45 m a side: `stop` leaves room for them.)
  */
-function charge(w: Leipzig, cav: string, target: string, t: string, t2: string, from: number, back: Vec, k: { stop?: number; note?: string; noteT?: string; menCav?: number; morale?: number; confidence?: Confidence; reform?: boolean; via?: Vec[] } = {}): void {
+export function charge(w: Leipzig, cav: string, target: string, t: string, t2: string, from: number, back: Vec, k: { stop?: number; note?: string; noteT?: string; menCav?: number; morale?: number; confidence?: Confidence; reform?: boolean; via?: Vec[] } = {}): void {
   const m = M(w, t);
   const tp = w.b.last(target, w.isoAtMin(m))!.pos as Vec;
   const conf = k.confidence ?? ESTIMATED;
