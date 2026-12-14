@@ -4,25 +4,26 @@ import type { Body } from '../sim/casualties';
 import type { Figure, Pose } from '../sim/figures';
 import { gunPositions } from '../sim/formation';
 import type { UnitSnapshot } from '../sim/snapshot';
-import { CELL_H, CELL_W, METRES_PER_TEXEL, quadrantOf, type Atlas, type Quadrant } from './atlas';
+import { quadrantOf, type Atlas, type Quadrant } from './atlas';
 import type { Camera } from './camera';
+import { DETAIL_MPP } from './detailAtlas';
 
-const S = METRES_PER_TEXEL;
-/** Prototype markers sit 12 px above the topmost figure of the unit. */
-const MARKER_ABOVE = 12 * S;
+/** Prototype markers sit 12 px (30 m) above the topmost figure of the unit; detailed ones 11 m. */
+const MARKER_ABOVE_COARSE = 30;
+const MARKER_ABOVE_DETAIL = 11;
 const BODY_MARGIN = 50;
 const POSE_INDEX: Record<Pose, number> = { stand: 0, walk: 1, fire: 2, 'hands-up': 3, fallen: 4 };
 
-/** Snap to the 2.5 m texel grid, as the prototype rounds figure positions to whole pixels. */
-const snap = (v: number): number => Math.round(v / S) * S;
-
-/** A pool of particles in one ParticleContainer; grows, never shrinks, no per-frame allocation. */
+/**
+ * A pool of particles in one ParticleContainer; grows, never shrinks, no per-frame allocation. Each
+ * particle takes its anchor from its texture's defaultAnchor (set per frame by the atlas).
+ */
 class Pool {
   readonly pc: ParticleContainer;
   private items: Particle[] = [];
   private used = 0;
 
-  constructor(texture: Texture, private anchor: [number, number]) {
+  constructor(texture: Texture, private scale: number) {
     this.pc = new ParticleContainer({
       texture,
       dynamicProperties: { position: true, vertex: true, uvs: true, color: true, rotation: false },
@@ -33,17 +34,17 @@ class Pool {
     this.used = 0;
   }
 
-  add(tex: Texture, x: number, y: number, anchor = this.anchor): void {
+  add(tex: Texture, x: number, y: number): void {
     let p = this.items[this.used];
     if (!p) {
-      p = new Particle({ texture: tex, scaleX: S, scaleY: S });
+      p = new Particle({ texture: tex, scaleX: this.scale, scaleY: this.scale });
       this.items.push(p);
     }
     p.texture = tex;
     p.x = x;
     p.y = y;
-    p.anchorX = anchor[0];
-    p.anchorY = anchor[1];
+    p.anchorX = tex.defaultAnchor?.x ?? 0;
+    p.anchorY = tex.defaultAnchor?.y ?? 0;
     this.used++;
   }
 
@@ -64,58 +65,95 @@ interface UnitAcc {
   bearer: number;
 }
 
-/**
- * Near-zoom figures in the prototype's pixel style: bodies, guns, y-sorted soldiers, then flags and
- * state markers on top. All sprites come from the one atlas texture via pooled Particles.
- */
-export class FigureLayer {
-  private bodies: Pool;
-  private guns: Pool;
-  private figs: Pool;
-  private top: Pool;
-  private order: number[] = [];
-  private figCache = new Map<OobNode, Texture[]>();
-  private texOf: (Texture | null)[] = [];
-  private acc = new Map<string, UnitAcc>();
-  private figAnchor: [number, number];
-  private gunAnchor: [number, number];
-  private markerAnchor: [number, number];
+/** One atlas with its own pools (a ParticleContainer draws from a single texture source). */
+class PoolSet {
+  readonly bodies: Pool;
+  readonly guns: Pool;
+  readonly figs: Pool;
+  readonly top: Pool;
+  readonly figCache = new Map<OobNode, Texture[]>();
+  readonly texel: number;
+  readonly markerAbove: number;
 
-  constructor(
-    bodiesLayer: Container,
-    figuresLayer: Container,
-    private atlas: Atlas,
-    private nodes: ReadonlyMap<string, OobNode>,
-  ) {
-    const a = (o: [number, number]): [number, number] => [o[0] / CELL_W, o[1] / CELL_H];
-    this.figAnchor = a(atlas.origin.figure);
-    this.gunAnchor = a(atlas.origin.gun);
-    this.markerAnchor = a(atlas.origin.marker);
-    this.bodies = new Pool(atlas.texture, this.figAnchor);
-    this.guns = new Pool(atlas.texture, this.gunAnchor);
-    this.figs = new Pool(atlas.texture, this.figAnchor);
-    this.top = new Pool(atlas.texture, this.figAnchor);
+  constructor(readonly atlas: Atlas, bodiesLayer: Container, figuresLayer: Container, markerAbove: number) {
+    this.texel = atlas.metresPerTexel;
+    this.markerAbove = markerAbove;
+    const mk = () => new Pool(atlas.texture, this.texel);
+    this.bodies = mk();
+    this.guns = mk();
+    this.figs = mk();
+    this.top = mk();
     bodiesLayer.addChild(this.bodies.pc);
     figuresLayer.addChild(this.guns.pc, this.figs.pc, this.top.pc);
   }
 
-  set alpha(a: number) {
-    for (const p of [this.bodies, this.guns, this.figs, this.top]) {
-      p.pc.alpha = a;
-      p.pc.visible = a > 0;
-    }
+  get all(): Pool[] {
+    return [this.bodies, this.guns, this.figs, this.top];
   }
 
-  private tex(r: Rectangle): Texture {
+  /** Snap to the texel grid, as the prototype rounds figure positions to whole pixels. */
+  snap(v: number): number {
+    return Math.round(v / this.texel) * this.texel;
+  }
+
+  tex(r: Rectangle): Texture {
     return this.atlas.sub(r);
   }
 
   /** Figure texture via a per-unit cache (the atlas lookup builds a string key per call). */
-  private figTex(node: OobNode, pose: Pose, frame: 0 | 1, q: Quadrant): Texture {
+  figTex(node: OobNode, pose: Pose, frame: 0 | 1, q: Quadrant): Texture {
     let c = this.figCache.get(node);
     if (!c) this.figCache.set(node, (c = []));
     const k = POSE_INDEX[pose] * 8 + frame * 4 + q;
     return (c[k] ??= this.tex(this.atlas.frame(node.uniform, node.arm, pose, frame, q)));
+  }
+
+  clear(): void {
+    for (const p of this.all) {
+      p.begin();
+      p.end();
+    }
+  }
+}
+
+/**
+ * Near-zoom figures in the prototype's pixel style: bodies, guns, y-sorted soldiers, then flags and
+ * state markers on top. Two atlases: the prototype's (2.5 m per texel) and, when one is given and the
+ * camera is at or below DETAIL_MPP, the detailed one (0.5 m per texel). Sprites come from the active
+ * atlas via pooled Particles; the other atlas's pools are emptied.
+ */
+export class FigureLayer {
+  private coarse: PoolSet;
+  private detail: PoolSet | null;
+  private order: number[] = [];
+  private texOf: (Texture | null)[] = [];
+  private acc = new Map<string, UnitAcc>();
+  private active: PoolSet | null = null;
+
+  constructor(
+    bodiesLayer: Container,
+    figuresLayer: Container,
+    atlas: Atlas,
+    private nodes: ReadonlyMap<string, OobNode>,
+    detail?: Atlas,
+  ) {
+    this.coarse = new PoolSet(atlas, bodiesLayer, figuresLayer, MARKER_ABOVE_COARSE);
+    this.detail = detail ? new PoolSet(detail, bodiesLayer, figuresLayer, MARKER_ABOVE_DETAIL) : null;
+  }
+
+  set alpha(a: number) {
+    for (const set of [this.coarse, this.detail]) {
+      if (!set) continue;
+      for (const p of set.all) {
+        p.pc.alpha = a;
+        p.pc.visible = a > 0;
+      }
+    }
+  }
+
+  /** The atlas for a camera scale (m per CSS px). */
+  usesDetail(metresPerPixel: number): boolean {
+    return !!this.detail && metresPerPixel <= DETAIL_MPP;
   }
 
   /**
@@ -129,20 +167,24 @@ export class FigureLayer {
     camera: Camera,
     animTime = 0,
   ): void {
+    const set = this.usesDetail(camera.metresPerPixel) ? this.detail! : this.coarse;
+    if (this.active && this.active !== set) this.active.clear();
+    this.active = set;
+    const atlas = set.atlas;
     const tick = Math.floor(animTime * 60); // prototype frame counter
     // bodies
-    this.bodies.begin();
+    set.bodies.begin();
     if (bodies) {
       const [x0, y0] = camera.screenToWorld(0, 0);
       const [x1, y1] = camera.screenToWorld(camera.viewW, camera.viewH);
       for (const b of bodies) {
         if (b.x < x0 - BODY_MARGIN || b.x > x1 + BODY_MARGIN || b.y < y0 - BODY_MARGIN || b.y > y1 + BODY_MARGIN) continue;
         const node = this.nodes.get(b.unitId);
-        const t = node ? this.figTex(node, 'fallen', 0, 0) : this.tex(this.atlas.frame(b.uniform, b.arm, 'fallen', 0, 0));
-        this.bodies.add(t, snap(b.x), snap(b.y));
+        const t = node ? set.figTex(node, 'fallen', 0, 0) : set.tex(atlas.frame(b.uniform, b.arm, 'fallen', 0, 0));
+        set.bodies.add(t, set.snap(b.x), set.snap(b.y));
       }
     }
-    this.bodies.end();
+    set.bodies.end();
 
     // per-unit accumulators (centroid, bbox, bearer: a stable slot flagged by placeFigures)
     const acc = this.acc;
@@ -171,8 +213,9 @@ export class FigureLayer {
       }
       if (node && s) {
         let q = q0;
-        if (node.arm === 'cavalry' && (q === 0 || q === 2)) q = f.idx % 2 === 1 ? 3 : 1;
-        texOf[i] = this.figTex(node, f.pose, f.frame, q);
+        // the coarse atlas has no end-on horses: N/S-facing cavalry alternate heads by figure
+        if (set === this.coarse && node.arm === 'cavalry' && (q === 0 || q === 2)) q = f.idx % 2 === 1 ? 3 : 1;
+        texOf[i] = set.figTex(node, f.pose, f.frame, q);
       } else texOf[i] = null;
       if (!a) continue;
       if (a.n === 0) {
@@ -187,37 +230,37 @@ export class FigureLayer {
       if (f.y < a.minY) a.minY = f.y;
     }
     // guns: every artillery unit on the field (also when it has no living crew on screen)
-    this.guns.begin();
+    set.guns.begin();
     for (const [id, s] of snapshots) {
       const node = this.nodes.get(id);
       if (!node || node.arm !== 'artillery' || node.children?.length) continue;
       const a = acc.get(id);
       if (!a || a.n === 0) continue; // off-screen / not near
       const q = quadrantOf(s.facing);
-      const t = this.tex(this.atlas.gun(q));
+      const t = set.tex(atlas.gun(q, node.uniform));
       const rx = Math.cos(s.facing), ry = Math.sin(s.facing);
       const guns = node.guns ?? Math.max(1, Math.ceil(a.n / 2));
-      for (const [lx] of gunPositions(guns)) this.guns.add(t, snap(s.pos[0] + rx * lx), snap(s.pos[1] + ry * lx), this.gunAnchor);
+      for (const [lx] of gunPositions(guns)) set.guns.add(t, set.snap(s.pos[0] + rx * lx), set.snap(s.pos[1] + ry * lx));
     }
-    this.guns.end();
+    set.guns.end();
 
     // soldiers, y-sorted (indices, not objects)
     const order = this.order;
     order.length = figs.length;
     for (let i = 0; i < figs.length; i++) order[i] = i;
     order.sort((p, q) => figs[p].y - figs[q].y);
-    this.figs.begin();
+    set.figs.begin();
     for (let k = 0; k < order.length; k++) {
       const i = order[k];
       const t = texOf[i];
       if (!t) continue;
       const f = figs[i];
-      this.figs.add(t, snap(f.x), snap(f.y));
+      set.figs.add(t, set.snap(f.x), set.snap(f.y));
     }
-    this.figs.end();
+    set.figs.end();
 
     // flags and markers
-    this.top.begin();
+    set.top.begin();
     const wave = ((tick >> 4) & 1) as 0 | 1;
     const blink = ((tick >> 4) & 1) === 1;
     for (const [id, a] of acc) {
@@ -227,15 +270,15 @@ export class FigureLayer {
       if (!node || !s) continue;
       if (node.arm !== 'artillery' && a.bearer >= 0 && s.state !== 'routed') {
         const b = figs[a.bearer];
-        const r = this.atlas.flag(node.uniform, wave, s.state === 'surrendered', node.arm === 'cavalry');
-        this.top.add(this.tex(r), snap(b.x), snap(b.y), this.figAnchor);
+        const r = atlas.flag(node.uniform, wave, s.state === 'surrendered', node.arm === 'cavalry');
+        if (r) set.top.add(set.tex(r), set.snap(b.x), set.snap(b.y));
       }
-      const cx = snap((a.minX + a.maxX) / 2);
-      const ty = snap(a.minY - MARKER_ABOVE);
-      if (s.state === 'wavering') this.top.add(this.tex(this.atlas.marker('wavering')), cx, ty, this.markerAnchor);
-      else if (s.state === 'routed' && blink) this.top.add(this.tex(this.atlas.marker('routed')), cx, ty, this.markerAnchor);
+      const cx = set.snap((a.minX + a.maxX) / 2);
+      const ty = set.snap(a.minY - set.markerAbove);
+      if (s.state === 'wavering') set.top.add(set.tex(atlas.marker('wavering')), cx, ty);
+      else if (s.state === 'routed' && blink) set.top.add(set.tex(atlas.marker('routed')), cx, ty);
     }
-    this.top.end();
+    set.top.end();
     if (acc.size > 4 * Math.max(64, snapshots.size)) {
       for (const [id, a] of acc) if (a.n === 0) acc.delete(id);
     }
