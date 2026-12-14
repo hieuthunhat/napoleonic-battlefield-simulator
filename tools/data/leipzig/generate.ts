@@ -21,11 +21,13 @@ import { sanityCheck, type SanityIssue } from '../lib/check';
 import { BATTLE_DIR, loadInputs, Leipzig, type Inputs } from './common';
 import { phase1 } from './phase1';
 import { phase2 } from './phase2';
+import { phase3 } from './phase3';
 
 /** Phase scripts in order, with the end of the time span each covers. */
 export const PHASES = [
   { name: 'phase 1', end: '12:00', run: phase1 },
   { name: 'phase 2', end: '18:00', run: phase2 },
+  { name: 'phase 3', end: '+1d 17:00', run: phase3 },
 ];
 
 export function generate(inp: Inputs = loadInputs()): { tracks: Tracks; events: BattleEvent[]; w: Leipzig } {
@@ -53,8 +55,28 @@ const motionFrom = (out: ReturnType<typeof generate>): number => out.w.b.minutes
 export function checkGenerated(inp: Inputs, out: ReturnType<typeof generate>, fromM = 0, toM?: number): SanityIssue[] {
   const data = { meta: inp.meta, oob: inp.oob, tracks: out.tracks, events: out.events };
   const end = toM ?? out.w.b.minutes(PHASES[PHASES.length - 1]!.end);
-  return sanityCheck(data, inp.obstacles, fromM, end, CHECK_STEP_MIN);
+  // only the segments are played: the nights between them (where units shift to the next day's positions) are
+  // never drawn, so they are not sampled; an issue found in several segments is merged into one
+  const merged = new Map<string, SanityIssue>();
+  for (const [a, z] of segmentSpans(out)) {
+    const lo = Math.max(fromM, a);
+    const hi = Math.min(end, z);
+    if (lo > hi) continue;
+    for (const i of sanityCheck(data, inp.obstacles, lo, hi, CHECK_STEP_MIN)) {
+      const key = `${i.kind}|${i.a}|${i.b ?? ''}`;
+      const m = merged.get(key);
+      if (m) {
+        m.samples += i.samples;
+        m.worst = Math.max(m.worst, i.worst);
+      } else merged.set(key, { ...i });
+    }
+  }
+  return [...merged.values()];
 }
+
+/** The battle's segments as [start, end] battle-minutes. */
+export const segmentSpans = (out: ReturnType<typeof generate>): [number, number][] =>
+  out.w.inp.meta.segments.map((s) => [out.w.b.minutes(s.start), out.w.b.minutes(s.end)]);
 
 /** Fastest believable keyframe-to-keyframe rate (m/min) by arm; xmarch's bridge bursts are exempt. */
 export const MAX_RATE = { infantry: 200, artillery: 200, cavalry: 450 } as const;
@@ -93,7 +115,10 @@ export function meleePartnerIssues(inp: Inputs, out: ReturnType<typeof generate>
   const src = new TrackSource({ meta: inp.meta, oob: inp.oob, tracks: out.tracks, events: out.events });
   const end = out.w.b.minutes(PHASES[PHASES.length - 1]!.end);
   const seen = new Map<string, string>();
+  const spans = segmentSpans(out);
   for (let m = motionFrom(out); m <= end + 1e-9; m += step) {
+    // (nights are never played)
+    if (!spans.some(([a, z]) => m >= a - 1e-9 && m <= z + 1e-9)) continue;
     const snaps = src.at(m);
     for (const s of snaps.values()) {
       if (s.state !== 'melee') continue;

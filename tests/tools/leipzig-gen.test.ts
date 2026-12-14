@@ -114,4 +114,18 @@ describe('Leipzig generator', () => {
     expect(inMelee('10:55', 'fr-v-16div-mandeville-1-152')).toBe(true); // Liebertwolkwitz
     expect(inMelee('11:15', 'au-iii-phhomburg-csollich-kottulinsky')).toBe(true); // Klein Zschocher
   });
+  it('has the lull of 17 October: the council of war, Reynier at Paunsdorf, Sacken before Gohlis', () => {
+    const on = (iso: string, word: string) => one.events.some((e) => e.t === iso && e.text.includes(word));
+    expect(on('1813-10-17T14:00', 'council of war')).toBe(true);
+    expect(on('1813-10-17T13:00', 'Parthe')).toBe(true);
+    expect(on('1813-10-17T15:00', 'Paunsdorf')).toBe(true);
+    const src = new TrackSource({ meta: inp.meta, oob: inp.oob, tracks: one.tracks, events: one.events });
+    const at13 = src.at(one.w.b.minutes('1813-10-17T13:00'));
+    const at17 = src.at(one.w.b.minutes('1813-10-17T17:00'));
+    expect(at13.get('ru-sacken-10div-sass-crimea')).toBeDefined();
+    const saxon = at17.get('fr-vii-24div-brause-lecoq')!;
+    expect(Math.hypot(saxon.pos[0] - 10839, saxon.pos[1] - 5733)).toBeLessThan(700);
+    // no keyframe of the 17th is in melee: the sources record no contact that afternoon
+    for (const list of Object.values(one.tracks)) for (const k of list) if (k.t.startsWith('1813-10-17')) expect(k.state).not.toBe('melee');
+  });
 });
