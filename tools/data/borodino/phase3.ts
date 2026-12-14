@@ -242,7 +242,7 @@ const BOROZDIN = 'ru-v-1cuir-2bde';
 const KRETOV = 'ru-2cuir-1bde';
 /** where the cuirassiers cross the Semyonovka, below the village */
 const XING: Vec = [5260, 5870];
-const HOME: Record<string, Vec> = { [GDC]: [5440, 5690], [ZAS]: [5380, 5820], [PL14]: [5480, 5880], [WESTPH]: [5560, 5960] };
+const HOME: Record<string, Vec> = { [GDC]: [5440, 5690], [ZAS]: [5380, 5820], [PL14]: [5490, 5900], [WESTPH]: [5560, 5960] };
 /** where each charge pulls up short of the squares' fire (110-160 m from the nearest square's centre) */
 const STOP: Record<string, Vec> = { [GDC]: [5580, 5590], [ZAS]: [5600, 5720], [PL14]: [5560, 5560], [WESTPH]: [5600, 5720] };
 /** the third charge: the Garde du Corps rides at the squares again, Zastrow follows in support on its left */
@@ -293,7 +293,7 @@ function semyonovskoye(c: Ctx): void {
   fight('11:35', BN('33e', 2), GR(1), 'reconstructed', undefined, undefined, 'The grenadiers meet the 33e with the bayonet on the edge of the village');
   fight('11:37', BN('48e', 2), GR(2), E);
   fight('11:37', BN('48e', 1), GR(3), E);
-  fight('11:43', BN('33e', 2), GR(1), E, 330, 1500);
+  fight('11:43', BN('33e', 2), GR(1), E, 330, 1200);
   fight('11:43', BN('48e', 2), GR(2), E, 340, 1150);
   fight('11:43', BN('48e', 1), GR(3), E, 350, 1500);
   for (const id of [BN('33e', 2), BN('48e', 1), BN('48e', 2)]) go(id, '11:44', null, null, { state: 'engaged', src: MIK, confidence: E });

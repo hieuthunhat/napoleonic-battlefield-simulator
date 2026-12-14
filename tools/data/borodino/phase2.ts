@@ -423,7 +423,7 @@ function kurgan(c: Ctx): void {
   clash('10:12', UFA, [4850, 4515], B('30e', 1), null, { src: MY, note: ['The Ufa battalion and the jäger storm back into the battery with the bayonet', undefined] });
   clash('10:12', JAG19, [4700, 4350], B('30e', 3), null, { src: MY, confidence: E });
   clash('10:12', PASK1, [4850, 4650], B('30e', 2), null, { src: MY, confidence: E, note: ["Paskevich's regiments fall on the flank", 'Bonamy is taken, wounded by many bayonet thrusts'] });
-  clash('10:19', UFA, null, B('30e', 1), null, { src: MY, confidence: E, men: [1650, 120] });
+  clash('10:19', UFA, null, B('30e', 1), null, { src: MY, confidence: E, men: [1652, 120] });
   clash('10:19', JAG19, null, B('30e', 3), null, { src: MY, confidence: E, men: [1550, 180] });
   clash('10:19', PASK1, null, B('30e', 2), null, { src: MY, confidence: E, men: [1750, 110] });
   // 10:20-10:34 the remnant of the 30e is driven back down the slope; Morand's other brigades fall back with it

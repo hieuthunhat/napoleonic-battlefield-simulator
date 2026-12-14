@@ -543,8 +543,8 @@ function fleches(w: Borodino): void {
   // 07:57-08:00 the French are thrown out of both flèches
   fr2.forEach((id, i) => b.kf(id, '08:00', { pos: [4600, 6020 + i * 120], state: 'wavering', morale: 40, confidence: 'reconstructed', src: MIK, note: i === 0 ? 'Thrown out of the flèche' : undefined }));
   b.kf(LEDRU[2]!, '07:57', { state: 'engaged', confidence: E, src: MIK });
-  fr3.forEach((id, i) => b.kf(id, '08:00', { pos: [4600, 6400 + i * 85], state: 'wavering', morale: 40, confidence: 'reconstructed', src: MIK }));
   b.kf(fr3[2]!, '07:57', { state: 'engaged', men: 330, confidence: E, src: MIK });
+  fr3.forEach((id, i) => b.kf(id, '08:00', { pos: [4600, 6400 + i * 85], state: 'wavering', morale: 40, confidence: 'reconstructed', src: MIK }));
   nevN.forEach((id, i) => b.kf(id, '07:57', { pos: [4905, 6000 + i * 90], facing: 260, state: 'engaged', confidence: E, src: MIK }));
   nevS.forEach((id, i) => b.kf(id, '07:57', { pos: [4905, 6430 + i * 80], facing: 265, state: 'engaged', confidence: E, src: MIK }));
   b.kf(ART_N, '07:57', { state: 'rallying', confidence: E, src: MIK });

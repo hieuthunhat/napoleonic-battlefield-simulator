@@ -8,6 +8,10 @@
  * (centre inside a features.geojson wood polygon; open order and garrisons excepted) other than where a phase
  * allows it, sampled every minute.
  *
+ * Losses: after the phases, losses.ts brings the day's totals to the sourced figures. At 19:00 the French have
+ * lost about 30,000 killed, wounded and taken (Denniée's return 28,086; Mikaberidze 2007: 75,000-80,000 for both
+ * armies) and the Russians about 45,000 (Mikaberidze 2007, from the Russian returns).
+ *
  * Reads battle.json, oob.json and the baked terrain places/obstacles only. Deterministic: every run regenerates
  * all phases written so far from scratch, so the output depends only on this code and those inputs.
  */
@@ -20,6 +24,7 @@ import { TrackSource } from '../../../src/sim/track';
 import { sanityCheck, type SanityIssue } from '../lib/check';
 import { loadWoods, woodCheck, type WoodAllowance, type WoodIssue } from '../lib/woods';
 import { BATTLE_DIR, loadInputs, Borodino, type Inputs } from './common';
+import { losses } from './losses';
 import { phase1, PHASE1_ROLLUPS, PHASE1_WOODS } from './phase1';
 import { phase2, PHASE2_ROLLUPS, phase2Woods } from './phase2';
 import { phase3, PHASE3_ROLLUPS, phase3Woods } from './phase3';
@@ -38,6 +43,7 @@ export const PHASES: { name: string; end: string; run: (w: Borodino) => void; ro
 export function generate(inp: Inputs = loadInputs()): { tracks: Tracks; events: BattleEvent[]; w: Borodino } {
   const w = new Borodino(inp);
   for (const p of PHASES) p.run(w);
+  losses(w);
   w.b.fillGaps();
   for (const p of PHASES) for (const id of p.rollUps) w.b.rollUp(id);
   return { ...w.b.build(), w };

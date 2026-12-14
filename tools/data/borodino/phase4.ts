@@ -351,7 +351,7 @@ function cavalry(c: Ctx): void {
   // ---- 14:34-14:44 Caulaincourt leads Watier's cuirassiers round the south of the battery
   go2(c, C8, '14:32', [[3900, 4990], ...CAV_WAY, WAIT[C8]!], 220, 30, { state: 'holding', src: ML, confidence: E, note: "Caulaincourt leads Watier's cuirassiers round the south of the battery" }, { src: ML });
   go2(c, C5, '14:34', [[3900, 4990], ...CAV_WAY, [4890, 4690]], 220, 330, { state: 'engaged', src: ML, confidence: E }, { src: ML });
-  go2(c, C10, '14:33', [[2950, 5300], [3870, 5300], ...CAV_WAY, WAIT[C10]!], 220, 30, { state: 'holding', src: ML, confidence: E }, { src: ML });
+  go2(c, C10, '14:33', [[2950, 5300], [3100, 5470], [3600, 5470], [3870, 5300], ...CAV_WAY, WAIT[C10]!], 220, 30, { state: 'holding', src: ML, confidence: E }, { src: ML });
   // ---- 14:45 the 5e Cuirassiers wheel and ride in through the gorge: Caulaincourt is killed
   go(SHI1, '14:43', null, 110, { state: 'engaged', src: ML, confidence: E });
   clash(c, '14:45', C5, [4850, 4605], SHI1, null, { src: ML, note: ['The 5e Cuirassiers ride into the battery through its gorge. Caulaincourt, at their head, is shot dead', 'The Shirvan battalion in the battery is ridden into from behind'] });
@@ -367,7 +367,7 @@ function cavalry(c: Ctx): void {
   go(GDC, '14:20', null, null, { state: 'holding', morale: 60, src: MIK, confidence: E });
   const sax: Vec[] = [[4820, 5600], [4800, 5300], [4690, 5050], [4700, 4920], [4950, 4840]];
   go2(c, ZAS, '14:41', [...sax, [5000, 4700], [4990, 4600], [4955, 4522]], 180, 300, { state: 'engaged', src: MIK, confidence: E }, { src: MIK });
-  go2(c, GDC, '14:44', [[4810, 5800], ...sax, WAIT[GDC]!], 180, 30, { state: 'holding', src: MIK, confidence: E }, { src: MIK });
+  go2(c, GDC, '14:44', [[4810, 5800], ...sax.slice(0, -1), [4930, 4770], [4990, 4700], WAIT[GDC]!], 180, 30, { state: 'holding', src: MIK, confidence: E }, { src: MIK });
   go(SHI3, '14:46', null, 60, { state: 'engaged', src: MIK, confidence: E });
   const zt = b.minutes(b.last(ZAS)!.t);
   clash(c, hm(zt + 1), ZAS, null, SHI3, null, { src: MIK, note: ['The Saxon Zastrow Cuirassiers come in on the rear of the battery', 'The Shirvan battalion behind the gorge is caught between the cuirassiers'] });

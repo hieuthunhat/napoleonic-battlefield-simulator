@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { flattenOob, validateBattle } from '../../src/data/validate';
+import { TrackSource } from '../../src/sim/track';
 import { BATTLE_DIR, borodinoGeo, loadInputs } from '../../tools/data/borodino/common';
 import { checkGenerated, checkWoods, generate } from '../../tools/data/borodino/generate';
 import { battleProjection } from '../../tools/terrain/projection';
@@ -140,5 +141,25 @@ describe('Borodino generator', () => {
     const kurgan = borodinoGeo(inp).at('utitsa-kurgan');
     for (const id of ['fr-pl2-1', 'fr-pl8-1']) expect(Math.hypot(at(id)[0] - kurgan[0], at(id)[1] - kurgan[1]), id).toBeLessThan(200);
     for (const id of ['ru-pavlovsk-1', 'ru-yekaterinoslav-3']) expect(kurgan[1] - at(id)[1], id).toBeGreaterThan(200);
+  });
+
+  it('brings the losses to the sourced totals at 19:00', () => {
+    // men on the field per side as the forces bar counts them: the sum over the leaves (inherited children carry
+    // their share), at 05:30 and at 19:00
+    const src = new TrackSource({ meta: inp.meta, oob: inp.oob, tracks: one.tracks, events: one.events });
+    const s0 = src.at(0);
+    const s1 = src.at(one.w.b.minutes('19:00'));
+    const lost: Record<string, number> = {};
+    for (const [id, e] of flattenOob(inp.oob)) {
+      if (e.node.children?.length) continue;
+      lost[e.node.side] = (lost[e.node.side] ?? 0) + (s0.get(id)?.men ?? 0) - (s1.get(id)?.men ?? 0);
+    }
+    // French about 30,000 (Denniée's return 28,086; others to 35,000), Russians about 45,000 (Mikaberidze 2007)
+    expect(lost.fr!).toBeGreaterThanOrEqual(29000);
+    expect(lost.fr!).toBeLessThanOrEqual(31000);
+    expect(lost.ru!).toBeGreaterThanOrEqual(44000);
+    expect(lost.ru!).toBeLessThanOrEqual(46000);
+    // men never rise along a track
+    for (const [id, l] of Object.entries(one.tracks)) for (let i = 1; i < l.length; i++) expect(l[i]!.men, `${id} ${l[i]!.t}`).toBeLessThanOrEqual(l[i - 1]!.men);
   });
 });
