@@ -167,7 +167,7 @@ describe('playlist', () => {
   it('leaves out tunes later than the battle (but never leaves a nation silent)', () => {
     const ids = (ns: Parameters<typeof playlistFor>[1], y?: number): string[] => playlistFor(TUNES, ns, y).map((t) => t.id);
     expect(ids(['prussia'], 1815)).toEqual(['hohenfriedberger', 'yorckscher', 'praesentiermarsch']);
-    expect(ids(['prussia'], 1805)).toEqual(['hohenfriedberger']);
+    expect(ids(['prussia'], 1805)).toEqual(['hohenfriedberger', 'praesentiermarsch']);
     expect(ids(['prussia'])).toEqual(['hohenfriedberger', 'yorckscher', 'praesentiermarsch']);
     expect(ids(['austria', 'britain'], 1805)).toEqual(['kaiserhymne', 'british-grenadiers']);
     const late = TUNES.filter((t) => t.id === 'praesentiermarsch');
