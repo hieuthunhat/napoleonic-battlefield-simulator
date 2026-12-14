@@ -316,7 +316,10 @@ const frIV = grp(
           uniform: 'westph',
         }),
       ]),
-      fi('fr-iv-14div-2bde', '2nd Brigade (9e, 35e Ligne)', 8, { commander: 'GdB Alméras', guns: 4 }),
+      grp('fr-iv-14div-2bde', '2nd Brigade (9e, 35e Ligne)', 'GdB Alméras', [
+        frRegt('fr-9e', '9e Ligne', undefined, 4, 2),
+        frRegt('fr-35e', '35e Ligne', undefined, 4, 2),
+      ], { arm: 'infantry' }),
       fa('fr-iv-14div-art', 'Divisional artillery (7/2e Foot, 3/4e Horse)', 14, { commander: 'Chef de bataillon Hermann' }),
     ]),
     grp('fr-iv-itg', 'Italian Royal Guard', 'GdB Lechi', [
@@ -581,7 +584,13 @@ const ruVI = grp('ru-vi-corps', 'VI Infantry Corps', 'General Dmitry Dokhturov',
     ra('ru-vi-7div-art', '7th Artillery Brigade (7th Position, 12th and 13th Light Batteries)', 36, { commander: 'Lt.Col. Danil Devel' }),
   ]),
   grp('ru-vi-24div', '24th Division', 'MG Peter Likhachev I', [
-    ri('ru-vi-24div-1bde', '1st Brigade (Ufa, Shirvan)', 4, { commander: 'MG Ivan Tsybulsky' }),
+    // the Kurgan battery's last garrison, by battalion for phase 4 (the 1st and 3rd field battalions of each regiment)
+    grp('ru-vi-24div-1bde', '1st Brigade (Ufa, Shirvan)', 'MG Ivan Tsybulsky', [
+      ri('ru-ufa-1', '1st Battalion, Ufa Infantry Regiment', 1),
+      ri('ru-ufa-3', '3rd Battalion, Ufa Infantry Regiment', 1),
+      ri('ru-shirvan-1', '1st Battalion, Shirvan Infantry Regiment', 1),
+      ri('ru-shirvan-3', '3rd Battalion, Shirvan Infantry Regiment', 1),
+    ], { arm: 'infantry' }),
     ri('ru-vi-24div-2bde', '2nd Brigade (Butyrsk, Tomsk)', 4, { commander: 'Col. Peter Denisyev' }),
     ri('ru-vi-24div-3bde', '3rd Brigade (19th, 40th Jäger)', 4, { commander: 'Col. Nikolay Vuich', ...J }),
     ra('ru-vi-24div-art', '24th Artillery Brigade (24th Battery, 45th and 46th Light Batteries)', 36, { commander: 'Lt.Col. Ivan Yefremov' }),

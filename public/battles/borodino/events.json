@@ -668,5 +668,150 @@
     "sourceRefs": [
       "mikaberidze"
     ]
+  },
+  {
+    "t": "1812-09-07T14:00",
+    "text": "Eugène, back from his threatened left, brings Broussier's division over the Kolocha again. Napoleon orders a general assault on the Kurgan battery by Eugène's three infantry divisions, with the cavalry of the II and IV Corps on their right.",
+    "units": [
+      "fr-9e-1",
+      "fr-35e-1",
+      "fr-i-3div-3bde",
+      "fr-iicav-2cuir-1bde"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "mikaberidze",
+      "labaume"
+    ]
+  },
+  {
+    "t": "1812-09-07T14:05",
+    "text": "Raevsky's corps, wrecked in the morning, goes back into the second line. Likhachev's 24th Division holds the battery; Ostermann-Tolstoy's IV Corps comes up behind it.",
+    "units": [
+      "ru-vii-26div-1bde",
+      "ru-ufa-1",
+      "ru-shirvan-1",
+      "ru-iv-11div-1bde"
+    ],
+    "confidence": "estimated",
+    "sourceRefs": [
+      "mikaberidze"
+    ]
+  },
+  {
+    "t": "1812-09-07T14:30",
+    "text": "The French guns open on the battery from three sides; the 24th Division stands in the open under the fire.",
+    "units": [
+      "ru-ufa-1",
+      "ru-ufa-3",
+      "fr-iv-art"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "mikaberidze"
+    ]
+  },
+  {
+    "t": "1812-09-07T14:34",
+    "text": "Auguste de Caulaincourt, who has taken over the II Cavalry Corps after Montbrun's death, leads Watier's cuirassiers round the south of the battery.",
+    "units": [
+      "fr-iicav-2cuir-1bde",
+      "fr-iicav-2cuir-2bde",
+      "fr-iicav-2cuir-3bde"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "mikaberidze",
+      "labaume"
+    ]
+  },
+  {
+    "t": "1812-09-07T14:45",
+    "text": "Caulaincourt wheels the 5e Cuirassiers into the battery through its open gorge and is killed at their head. The Saxon Zastrow Cuirassiers break in from the rear beside them.",
+    "units": [
+      "fr-iicav-2cuir-1bde",
+      "fr-saxon-zastrow",
+      "ru-shirvan-3",
+      "ru-shirvan-1"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "mikaberidze",
+      "labaume"
+    ]
+  },
+  {
+    "t": "1812-09-07T14:50",
+    "text": "Broussier's 9e and 35e Ligne climb into the battery through the embrasures. The Ufa and Shirvan Regiments fight it out among the guns.",
+    "units": [
+      "fr-9e-1",
+      "fr-35e-1",
+      "ru-ufa-1",
+      "ru-ufa-3"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "mikaberidze",
+      "labaume"
+    ]
+  },
+  {
+    "t": "1812-09-07T15:00",
+    "text": "The Kurgan battery is taken. Likhachev, wounded, is made prisoner; his 24th Division is all but destroyed. Ostermann-Tolstoy forms squares behind the Ognik.",
+    "units": [
+      "ru-ufa-1",
+      "fr-9e-1",
+      "ru-iv-11div-1bde",
+      "ru-iv-23div-1bde"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "mikaberidze",
+      "labaume"
+    ]
+  },
+  {
+    "t": "1812-09-07T15:00",
+    "text": "About three o'clock Uvarov withdraws his cavalry across the Kolocha; Platov's Cossacks go back over the Voina.",
+    "units": [
+      "ru-1cav-1bde",
+      "ru-1cav-2bde",
+      "ru-1cav-3bde",
+      "ru-platov-sep"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "mikaberidze",
+      "foord"
+    ]
+  },
+  {
+    "t": "1812-09-07T15:06",
+    "text": "The French cuirassiers push on beyond the battery towards the Russian guns and squares.",
+    "units": [
+      "fr-saxon-zastrow",
+      "fr-saxon-gdc",
+      "fr-iicav-2cuir-2bde",
+      "fr-iicav-2cuir-3bde"
+    ],
+    "confidence": "estimated",
+    "sourceRefs": [
+      "mikaberidze"
+    ]
+  },
+  {
+    "t": "1812-09-07T15:26",
+    "text": "The Chevalier Guard and the Life Guard Horse charge the Saxon cuirassiers; Sievers's dragoons fall on Watier's cuirassiers. After a confused fight both sides draw off, the French behind the battery, the Russians behind their squares.",
+    "units": [
+      "ru-v-1cuir-1bde",
+      "fr-saxon-gdc",
+      "fr-saxon-zastrow",
+      "ru-4cav-1bde",
+      "fr-iicav-2cuir-2bde"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "mikaberidze"
+    ]
   }
 ]
