@@ -2,6 +2,8 @@
 
 Watch real Napoleonic battles unfold minute by minute, on their real terrain, in pixel art.
 
+**[Open the live replay →](https://hieuthunhat.github.io/napoleonic-battlefield-simulator/)**
+
 ![Waterloo, 16:12: allied squares and French cavalry around La Haye Sainte](docs/images/waterloo.jpg)
 
 Pick a battle and watch the armies deploy, march, fight, waver, rout and surrender, as historians have reconstructed it. You can pause, scrub the timeline, zoom from the whole field down to individual soldiers, and click any unit to see who it is and what it is doing.
