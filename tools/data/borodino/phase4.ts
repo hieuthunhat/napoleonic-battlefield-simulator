@@ -358,8 +358,8 @@ function cavalry(c: Ctx): void {
   clash(c, '14:53', C5, null, SHI1, null, { src: ML, confidence: E, men: [260, 60] });
   go(SHI1, '14:54', null, null, { state: 'surrendered', morale: 0, src: ML, confidence: E });
   go(SHI1, '15:06', null, null, { men: 0, src: ML, confidence: E });
-  go(C5, '14:54', null, null, { state: 'wavering', src: ML, confidence: E });
-  go2(c, C5, '14:56', [[4890, 4690], [4900, 4830]], 80, 90, { state: 'rallying', morale: 45, src: ML, confidence: E, note: 'The 5e, its general dead, rallies behind the battery' }, { state: 'wavering', src: ML });
+  go(C5, '14:54', [4862, 4640], null, { state: 'wavering', src: ML, confidence: E });
+  go2(c, C5, '14:54', [[4890, 4690], [4900, 4830]], 80, 90, { state: 'rallying', morale: 45, src: ML, confidence: E, note: 'The 5e, its general dead, rallies behind the battery' }, { state: 'wavering', src: ML });
   go(C5, '15:20', null, null, { state: 'holding', morale: 60, src: ML, confidence: E });
 
   // ---- 14:36-14:50 Lorge's Saxons come up from Semyonovskoye; the Zastrow Cuirassiers ride in from the rear

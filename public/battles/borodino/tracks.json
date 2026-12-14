@@ -137247,10 +137247,27 @@
     {
       "t": "1812-09-07T14:54",
       "pos": [
-        4850,
-        4605
+        4862,
+        4640
       ],
       "facing": 289.2,
+      "formation": "column",
+      "state": "wavering",
+      "men": 260,
+      "morale": 85,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "mikaberidze",
+        "labaume"
+      ]
+    },
+    {
+      "t": "1812-09-07T14:55",
+      "pos": [
+        4862,
+        4640
+      ],
+      "facing": 150.8,
       "formation": "column",
       "state": "wavering",
       "men": 260,
@@ -137263,40 +137280,6 @@
     },
     {
       "t": "1812-09-07T14:56",
-      "pos": [
-        4850,
-        4605
-      ],
-      "facing": 289.2,
-      "formation": "column",
-      "state": "wavering",
-      "men": 260,
-      "morale": 85,
-      "confidence": "estimated",
-      "sourceRefs": [
-        "mikaberidze",
-        "labaume"
-      ]
-    },
-    {
-      "t": "1812-09-07T14:57",
-      "pos": [
-        4850,
-        4605
-      ],
-      "facing": 154.8,
-      "formation": "column",
-      "state": "wavering",
-      "men": 260,
-      "morale": 85,
-      "confidence": "estimated",
-      "sourceRefs": [
-        "mikaberidze",
-        "labaume"
-      ]
-    },
-    {
-      "t": "1812-09-07T14:58",
       "pos": [
         4890,
         4690
@@ -137313,7 +137296,7 @@
       ]
     },
     {
-      "t": "1812-09-07T15:00",
+      "t": "1812-09-07T14:58",
       "pos": [
         4900,
         4830
@@ -137330,7 +137313,7 @@
       ]
     },
     {
-      "t": "1812-09-07T15:01",
+      "t": "1812-09-07T14:59",
       "pos": [
         4900,
         4830
