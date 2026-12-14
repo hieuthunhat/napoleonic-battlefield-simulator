@@ -4,7 +4,9 @@
  *   npm run gen:leipzig            write public/battles/leipzig/{tracks,events}.json
  *   npm run gen:leipzig -- --check write nothing; exit 1 if the committed files differ or a sanity issue exists
  *
- * Generation fails (exit 1, nothing written) on any overlap / obstacle issue, sampled every minute.
+ * Generation fails (exit 1, nothing written) on any overlap / obstacle / clearance issue, sampled every minute (every
+ * 15 s for active cavalry), and from phase 2 on on any keyframe segment too fast
+ * for its arm (MAX_RATE) or any melee partner that does not answer (meleePartnerIssues).
  *
  * Reads battle.json, oob.json and the baked terrain places/obstacles only. Deterministic: every run regenerates
  * all phases written so far from scratch, so the output depends only on this code and those inputs.
@@ -40,10 +42,70 @@ const toJsonText = (v: unknown): string => `${JSON.stringify(v, null, 2)}\n`;
 /** Sanity-check sampling step (battle-minutes): every minute, so short pass-throughs are caught. */
 export const CHECK_STEP_MIN = 1;
 
-/** Overlap / obstacle issues over the phases written so far (empty when clean). */
-export function checkGenerated(inp: Inputs, out: ReturnType<typeof generate>): SanityIssue[] {
+/** Start (battle-minutes) of the span the motion checks below cover: phase 2 on (phase 1 predates them). */
+const motionFrom = (out: ReturnType<typeof generate>): number => out.w.b.minutes(PHASES[0]!.end);
+
+/**
+ * Overlap / obstacle / clearance / out-of-bounds issues over the phases written so far (empty when clean): every
+ * minute for every leaf, and every quarter-minute (sanityCheck's cavalry sub-step) for the cavalry leaves on the
+ * move or fighting.
+ */
+export function checkGenerated(inp: Inputs, out: ReturnType<typeof generate>, fromM = 0, toM?: number): SanityIssue[] {
+  const data = { meta: inp.meta, oob: inp.oob, tracks: out.tracks, events: out.events };
+  const end = toM ?? out.w.b.minutes(PHASES[PHASES.length - 1]!.end);
+  return sanityCheck(data, inp.obstacles, fromM, end, CHECK_STEP_MIN);
+}
+
+/** Fastest believable keyframe-to-keyframe rate (m/min) by arm; xmarch's bridge bursts are exempt. */
+export const MAX_RATE = { infantry: 200, artillery: 200, cavalry: 450 } as const;
+
+/** Keyframe segments (phase 2 on) faster than MAX_RATE for the leaf's arm, as readable lines. */
+export function speedIssues(out: ReturnType<typeof generate>): string[] {
+  const { b } = out.w;
+  const from = motionFrom(out);
+  const issues: string[] = [];
+  for (const [id, list] of Object.entries(out.tracks)) {
+    const node = b.node(id);
+    if (node.children?.length) continue;
+    const bursts = out.w.bursts.get(id) ?? [];
+    for (let i = 1; i < list.length; i++) {
+      const p = list[i - 1]!;
+      const k = list[i]!;
+      const m0 = b.minutes(p.t);
+      const m1 = b.minutes(k.t);
+      if (m0 < from) continue;
+      if (bursts.some(([x, y]) => m0 >= x - 1 / 60 && m1 <= y + 1 / 60)) continue;
+      const pts = [p.pos, ...(k.waypoints ?? []), k.pos];
+      let d = 0;
+      for (let j = 1; j < pts.length; j++) d += Math.hypot(pts[j]![0] - pts[j - 1]![0], pts[j]![1] - pts[j - 1]![1]);
+      const v = d / (m1 - m0);
+      if (v > MAX_RATE[node.arm]) issues.push(`${id} (${node.arm}): ${Math.round(d)} m from ${p.t.slice(11)} to ${k.t.slice(11)}, ${Math.round(v)} m/min`);
+    }
+  }
+  return issues;
+}
+
+/**
+ * Melee partners that do not match, sampled every quarter-minute from phase 2 on: a unit in melee whose partner is
+ * not in melee with it, or stands more than 150 m off.
+ */
+export function meleePartnerIssues(inp: Inputs, out: ReturnType<typeof generate>, step = 0.25): string[] {
+  const src = new TrackSource({ meta: inp.meta, oob: inp.oob, tracks: out.tracks, events: out.events });
   const end = out.w.b.minutes(PHASES[PHASES.length - 1]!.end);
-  return sanityCheck({ meta: inp.meta, oob: inp.oob, tracks: out.tracks, events: out.events }, inp.obstacles, 0, end, CHECK_STEP_MIN);
+  const seen = new Map<string, string>();
+  for (let m = motionFrom(out); m <= end + 1e-9; m += step) {
+    const snaps = src.at(m);
+    for (const s of snaps.values()) {
+      if (s.state !== 'melee') continue;
+      for (const o of s.meleeWith) {
+        const os = snaps.get(o);
+        const bad = !os ? 'not on the map' : os.state !== 'melee' || !os.meleeWith.includes(s.id) ? 'not in melee with it' : Math.hypot(os.pos[0] - s.pos[0], os.pos[1] - s.pos[1]) > 150 ? `${Math.round(Math.hypot(os.pos[0] - s.pos[0], os.pos[1] - s.pos[1]))} m off` : '';
+        const key = `${s.id}|${o}`;
+        if (bad && !seen.has(key)) seen.set(key, `${s.id} in melee with ${o} at ${out.w.isoAtMin(m)}: ${o} ${bad}`);
+      }
+    }
+  }
+  return [...seen.values()];
 }
 
 function main(): void {
@@ -67,8 +129,15 @@ function main(): void {
   for (const i of issues.sort((a, b) => a.kind.localeCompare(b.kind) || a.a.localeCompare(b.a))) {
     console.log(`${i.kind}: ${i.a}${i.b ? ` / ${i.b}` : ''} from ${i.first}, ${i.samples} samples, up to ${i.worst} figures`);
   }
-  console.log(`sanity (every ${CHECK_STEP_MIN} min): ${issues.length} issues`);
+  console.log(`sanity (every ${CHECK_STEP_MIN} min, every 15 s for active cavalry): ${issues.length} issues`);
   if (issues.length) failed = true;
+  const fast = speedIssues(out);
+  for (const f of fast) console.log(`too fast: ${f}`);
+  console.log(`speed (phase 2 on, by arm): ${fast.length} issues`);
+  const partners = meleePartnerIssues(inp, out);
+  for (const p of partners) console.log(`melee: ${p}`);
+  console.log(`melee partners (every 15 s, phase 2 on): ${partners.length} issues`);
+  if (fast.length || partners.length) failed = true;
 
   const files: [string, string][] = [['tracks.json', toJsonText(tracks)], ['events.json', toJsonText(events)]];
   if (checkOnly) {

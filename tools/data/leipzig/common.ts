@@ -112,6 +112,31 @@ export class Leipzig {
       const ys = p.map((q) => q[1]);
       return { p, bb: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)] };
     });
+    // the polygons by 100 m cell of their boxes, for point look-ups
+    this.polys.forEach((o, i) => {
+      for (let cx = Math.floor(o.bb[0] / 100); cx <= Math.floor(o.bb[2] / 100); cx++) {
+        for (let cy = Math.floor(o.bb[1] / 100); cy <= Math.floor(o.bb[3] / 100); cy++) {
+          const k = cx * 100000 + cy;
+          const list = this.cells.get(k) ?? [];
+          list.push(i);
+          this.cells.set(k, list);
+        }
+      }
+    });
+  }
+
+  private cells = new Map<number, number[]>();
+
+  /** True when `q` lies inside a building, wall or river polygon (by the cell index). */
+  private inside(q: Vec): boolean {
+    const list = this.cells.get(Math.floor(q[0] / 100) * 100000 + Math.floor(q[1] / 100));
+    if (!list) return false;
+    for (const i of list) {
+      const o = this.polys[i]!;
+      if (q[0] < o.bb[0] || q[0] > o.bb[2] || q[1] < o.bb[1] || q[1] > o.bb[3]) continue;
+      if (inPoly(o.p, q[0], q[1])) return true;
+    }
+    return false;
   }
 
   /** Keyframe at `hhmm` for each deployment entry (defaults: holding, reconstructed, Petre). */
@@ -493,15 +518,22 @@ export class Leipzig {
     };
     for (const [a, z] of merged) {
       goTo(a, speed);
-      const k = Math.ceil(m - 0.03);
-      const start = k + 0.03;
+      // cavalry is sampled every quarter-minute while it moves (lib/check CAVALRY_STEP_MIN): it trots over between
+      // two quarter-minutes (from 1 s past one to 1 s short of the next); foot and guns between two whole minutes
+      const g = node.arm === 'cavalry' ? 0.25 : 1;
+      const lag = node.arm === 'cavalry' ? 1 / 60 : 0.03;
+      const k = Math.ceil((m - lag) / g - 1e-9) * g;
+      const start = k + lag;
       if (start > m + 1e-6) {
         m = start;
         marks.push({ s, m });
       }
-      const need = (z - a) / 0.94;
+      const need = (z - a) / (node.arm === 'cavalry' ? g - 2 * lag : 0.94);
       if (need > burst) console.warn(`xmarch ${id}: crossing of ${Math.round(z - a)} m needs ${Math.round(need)} m/min`);
+      const b0 = m;
       goTo(z, need);
+      // the quickening over the bridge is exempt from the per-arm speed limit (see generate.speedIssues)
+      this.bursts.set(id, [...(this.bursts.get(id) ?? []), [b0, m]]);
     }
     goTo(total, speed);
     const moveF = arty ? 'battery' : 'column';
@@ -525,19 +557,148 @@ export class Leipzig {
     return m;
   }
 
-  /** Figures of a leaf (in `formation`, at `p`, facing `facing`) that would stand inside a building or river. */
-  obstacleHits(id: string, p: Vec, facing: number, formation: Formation, men?: number): number {
-    const node = this.b.node(id);
-    const n = Math.round((men ?? node.men) / MEN_PER_FIGURE);
-    let hits = 0;
-    for (const [lx, ly] of slotLayout(node.arm, formation, n, node.guns)) {
-      const q = local(p, facing, lx, ly);
-      for (const o of this.polys) {
-        if (q[0] < o.bb[0] || q[0] > o.bb[2] || q[1] < o.bb[1] || q[1] > o.bb[3]) continue;
-        if (inPoly(o.p, q[0], q[1])) { hits++; break; }
+  /**
+   * A way for a leaf in `formation` (facing `facing`) from `from` to `to` that keeps its figures out of the houses:
+   * the cheapest path over a 10 m grid (within 120 m of the straight line's box), each step costing its length
+   * plus the figures that would stand in buildings there (steeply past one short of what the sanity check flags). Returns
+   * the corners of the path, `from` and `to` included (the straight line when that is clear).
+   */
+  route(id: string, from: Vec, to: Vec, facing: number, formation: Formation, men?: number, margin = 6): Vec[] {
+    // short of what the sanity check flags (garrison order 4, otherwise 2), for a margin
+    const lim = formation === 'garrison' ? 2 : 1;
+    const flag = formation === 'garrison' ? 4 : 2;
+    // and with room to spare: the most figures in the houses with the leaf where it is or `margin` m to any side
+    // (between the corners of the grid below; and the figures of a shaken or routed battalion stray from their places)
+    const fat = (q: Vec) => this.obstacleHits(id, q, facing, formation, men, margin);
+    const d = dist(from, to);
+    let straight = true;
+    for (let e = 0; e <= d && straight; e += 5) {
+      const q: Vec = [from[0] + ((to[0] - from[0]) * e) / (d || 1), from[1] + ((to[1] - from[1]) * e) / (d || 1)];
+      if (fat(q) >= lim) straight = false;
+    }
+    if (straight) return [from, to];
+    const C = 10;
+    const x0 = Math.min(from[0], to[0]) - 120;
+    const y0 = Math.min(from[1], to[1]) - 120;
+    const nx = Math.ceil((Math.max(from[0], to[0]) + 120 - x0) / C) + 1;
+    const ny = Math.ceil((Math.max(from[1], to[1]) + 120 - y0) / C) + 1;
+    const cell = (p: Vec) => Math.round((p[1] - y0) / C) * nx + Math.round((p[0] - x0) / C);
+    const ptOf = (i: number): Vec => [x0 + (i % nx) * C, y0 + Math.floor(i / nx) * C];
+    const hits = new Map<number, number>();
+    const pen = (i: number) => {
+      let h = hits.get(i);
+      if (h === undefined) {
+        const q = ptOf(i);
+        h = fat(q);
+        // (where it would stand with as many figures in the houses as the sanity check flags: dearer still, so that
+        // it goes round by the open ground if there is a way within reach)
+        if (h >= flag) h += 60;
+        hits.set(i, h);
+      }
+      // houses cost the more the more figures stand in them; past the limit steeply, but never so much that a
+      // battalion goes the long way round a village rather than through a lane of it
+      return h >= lim ? 20 + h * 8 : h * 3;
+    };
+    const s0 = cell(from);
+    const goal = cell(to);
+    const cost = new Map<number, number>([[s0, 0]]);
+    const prev = new Map<number, number>();
+    const heap: [number, number][] = [[0, s0]];
+    const push = (e: [number, number]) => {
+      heap.push(e);
+      let i = heap.length - 1;
+      while (i > 0) {
+        const p = (i - 1) >> 1;
+        if (heap[p]![0] <= heap[i]![0]) break;
+        [heap[p], heap[i]] = [heap[i]!, heap[p]!];
+        i = p;
+      }
+    };
+    const pop = (): [number, number] => {
+      const top = heap[0]!;
+      const last = heap.pop()!;
+      if (heap.length) {
+        heap[0] = last;
+        let i = 0;
+        for (;;) {
+          const l = 2 * i + 1;
+          const r = l + 1;
+          let m = i;
+          if (l < heap.length && heap[l]![0] < heap[m]![0]) m = l;
+          if (r < heap.length && heap[r]![0] < heap[m]![0]) m = r;
+          if (m === i) break;
+          [heap[m], heap[i]] = [heap[i]!, heap[m]!];
+          i = m;
+        }
+      }
+      return top;
+    };
+    while (heap.length) {
+      const [c, i] = pop();
+      if (c > (cost.get(i) ?? Infinity)) continue;
+      if (i === goal) break;
+      const ix = i % nx;
+      const iy = Math.floor(i / nx);
+      for (let dx = -1; dx <= 1; dx++) {
+        for (let dy = -1; dy <= 1; dy++) {
+          if (!dx && !dy) continue;
+          const jx = ix + dx;
+          const jy = iy + dy;
+          if (jx < 0 || jy < 0 || jx >= nx || jy >= ny) continue;
+          const j = jy * nx + jx;
+          const nc = c + C * Math.hypot(dx, dy) + (j === goal ? 0 : pen(j));
+          if (nc < (cost.get(j) ?? Infinity)) {
+            cost.set(j, nc);
+            prev.set(j, i);
+            push([nc, j]);
+          }
+        }
       }
     }
-    return hits;
+    const cells: number[] = [goal];
+    while (cells[cells.length - 1] !== s0) {
+      const p = prev.get(cells[cells.length - 1]!);
+      if (p === undefined) return [from, to];
+      cells.push(p);
+    }
+    cells.reverse();
+    // the fewest corners: from each point straight on to the farthest point of the path still in clear sight
+    const ok = (p: Vec, q: Vec) => {
+      const n = Math.ceil(dist(p, q) / 5);
+      for (let j = 1; j < n; j++) {
+        const r: Vec = [p[0] + ((q[0] - p[0]) * j) / n, p[1] + ((q[1] - p[1]) * j) / n];
+        if (fat(r) >= lim) return false;
+      }
+      return true;
+    };
+    const all: Vec[] = [from, ...cells.slice(1, -1).map(ptOf), to];
+    const pts: Vec[] = [from];
+    let i = 0;
+    while (i < all.length - 1) {
+      let j = all.length - 1;
+      while (j > i + 1 && !ok(all[i]!, all[j]!)) j--;
+      pts.push(all[j]!);
+      i = j;
+    }
+    return pts;
+  }
+
+  /** Figures of a leaf (in `formation`, at `p`, facing `facing`) that would stand inside a building or river. */
+  obstacleHits(id: string, p: Vec, facing: number, formation: Formation, men?: number, margin = 0): number {
+    const node = this.b.node(id);
+    const n = Math.round((men ?? node.men) / MEN_PER_FIGURE);
+    const slots = slotLayout(node.arm, formation, n, node.guns);
+    // with a margin: the most, the leaf where it is or `margin` m off it to any side
+    const shifts: Vec[] = margin ? [[0, 0], [margin, 0], [-margin, 0], [0, margin], [0, -margin]] : [[0, 0]];
+    let most = 0;
+    for (const [ox, oy] of shifts) {
+      let hits = 0;
+      for (const [lx, ly] of slots) {
+        if (this.inside(local([p[0] + ox, p[1] + oy], facing, lx, ly))) hits++;
+      }
+      most = Math.max(most, hits);
+    }
+    return most;
   }
 
   /** Points of a 34 x 24 m ellipse round `c` (a melee contact zone plus margin) inside buildings or rivers. */
@@ -556,8 +717,22 @@ export class Leipzig {
     return hits;
   }
 
+  /** Battle-minute windows in which a leaf crosses a bridge or ford at a burst (Leipzig.xmarch), per leaf. */
+  readonly bursts = new Map<string, [number, number][]>();
+
+  private spots = new Map<string, Vec>();
+
   /** A clear point within `radius` of `near` for a melee contact zone (fewest building points, nearest first). */
   meleeSpot(near: Vec, radius = 80): Vec {
+    const key = `${near[0]},${near[1]},${radius}`;
+    const hit = this.spots.get(key);
+    if (hit) return hit;
+    const v = this.meleeSpotOf(near, radius);
+    this.spots.set(key, v);
+    return v;
+  }
+
+  private meleeSpotOf(near: Vec, radius: number): Vec {
     const R = radius + 40;
     const polys = this.polys.filter((o) => o.bb[2] >= near[0] - R && o.bb[0] <= near[0] + R && o.bb[3] >= near[1] - R && o.bb[1] <= near[1] + R);
     let best: Vec = near;
@@ -584,7 +759,7 @@ export class Leipzig {
    * The point within `radius` of `near` (5 m grid) where a leaf in `formation` has the fewest figures inside
    * buildings, nearest first: used to set a village garrison among the houses rather than on them.
    */
-  spot(id: string, near: Vec, facing: number, formation: Formation, radius = 40, men?: number): Vec {
+  spot(id: string, near: Vec, facing: number, formation: Formation, radius = 40, men?: number, quiet = false): Vec {
     let best: Vec = near;
     let bestHits = this.obstacleHits(id, near, facing, formation, men);
     let bestD = 0;
@@ -601,7 +776,7 @@ export class Leipzig {
         }
       }
     }
-    if (bestHits >= (formation === 'garrison' ? 3 : 1)) console.warn(`spot ${id} near ${near.map(Math.round)}: ${bestHits} figures in buildings`);
+    if (!quiet && bestHits >= (formation === 'garrison' ? 3 : 1)) console.warn(`spot ${id} near ${near.map(Math.round)}: ${bestHits} figures in buildings`);
     return best;
   }
 }

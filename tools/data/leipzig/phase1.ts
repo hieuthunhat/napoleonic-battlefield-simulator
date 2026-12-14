@@ -426,7 +426,8 @@ function frenchReserves(w: Leipzig): void {
   ], [[10250, 10500], [10150, 10980], [9000, 10980], [9000, 12150]], '10:05', 65, { confidence: 'reconstructed' });
   // Letort's Guard cavalry supports the Poles
   w.ghold('fr-guard-cav-3div-letort', '10:00', { src: s });
-  w.gmarch('fr-guard-cav-3div-letort', '10:05', '10:30', [], P(6950, 12300, 190, 'column'), { state: 'holding', src: s, confidence: 'reconstructed', note: "Letort's Guard cavalry supports the Poles" });
+  // (by the west of Pajol's V Cavalry Corps, not through its last regiment)
+  w.gmarch('fr-guard-cav-3div-letort', '10:05', '10:30', [], P(6950, 12300, 190, 'column'), { state: 'holding', src: s, confidence: 'reconstructed', waypoints: [[7220, 11850]], note: "Letort's Guard cavalry supports the Poles" });
 }
 
 // ---------------------------------------------------------------------------------------------------------
@@ -511,7 +512,7 @@ function macdonald(w: Leipzig): void {
     'fr-iicav-2hcd': P(...at(-2150, -350), F, 'column'),
     'fr-iicav-art': P(...at(-2050, 180), F, 'battery'),
   };
-  column(w, sb.map((g) => ({ g, to: tosb[g]!, note: g === 'fr-iicav-art' ? "Sebastiani's cavalry on Macdonald's left, marching on Seifertshain" : undefined })), [[15250, 4800], [15250, 6200], [15100, 7400], [14600, 8800], [14050, 9450]], '08:40', 55, {});
+  column(w, sb.map((g) => ({ g, to: tosb[g]!, note: g === 'fr-iicav-art' ? "Sebastiani's cavalry on Macdonald's left, marching on Seifertshain" : undefined })), [[15250, 4800], [15250, 6200], [15100, 7400], [14600, 8800], [14350, 9300]], '08:40', 55, {});
 }
 
 // ---------------------------------------------------------------------------------------------------------
@@ -565,6 +566,8 @@ function lindenau(w: Leipzig): void {
   b.hold(CH[1]!, '10:50', { src: s });
   b.kf(CH[1]!, '11:00', { pos: home(CH[1]!), facing: 75, formation: 'column', state: 'holding', morale: 75, confidence: ESTIMATED, src: s, note: 'Re-formed' });
   b.hold(CH[0]!, '11:00', { src: s });
+  // it forms column of route before it goes back, so its line does not sweep over the second regiment
+  b.kf(CH[0]!, '11:01', { formation: 'column', state: 'rallying', confidence: ESTIMATED, src: s });
   b.kf(CH[0]!, '11:10', { pos: home(CH[0]!), facing: 75, formation: 'column', state: 'holding', morale: 75, confidence: ESTIMATED, src: s, note: 'Re-formed' });
   w.ghold('au-iii-crenneville-hecht', '10:55', { except: CH, state: 'holding', src: s });
   // Klein Zschocher taken after a desperate struggle; its garrison retires on Plagwitz

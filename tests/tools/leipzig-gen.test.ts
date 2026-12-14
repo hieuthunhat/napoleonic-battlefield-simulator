@@ -5,11 +5,13 @@ import { validateBattle } from '../../src/data/validate';
 import { TrackSource } from '../../src/sim/track';
 import { Geo } from '../../tools/data/lib/geo';
 import { BATTLE_DIR, loadInputs } from '../../tools/data/leipzig/common';
-import { checkGenerated, generate } from '../../tools/data/leipzig/generate';
+import { checkGenerated, generate, meleePartnerIssues, speedIssues } from '../../tools/data/leipzig/generate';
 import { battleProjection } from '../../tools/terrain/projection';
 
 const inp = loadInputs();
 const SLOW = 240_000;
+// the overlap check samples every minute, and every quarter-minute for active cavalry
+const SLOWER = 1_200_000;
 
 describe('Leipzig projection', () => {
   it('matches the bake: a village projected by the generator lands on the baked place', () => {
@@ -56,9 +58,16 @@ describe('Leipzig generator', () => {
     expect(readFileSync(join(BATTLE_DIR, 'events.json'), 'utf8')).toBe(text(one.events));
   });
 
-  // Skipped on the partial merge (16 Oct only): 19 cavalry overlap/obstacle issues under the stricter checks, fixed on hieuthunhat/battle-leipzig.
-  it.skip('has no overlap or obstacle issues at 1-minute sampling', () => {
+  it('has no overlap, obstacle or clearance issues (every minute, every 15 s for active cavalry)', () => {
     expect(checkGenerated(inp, one)).toEqual([]);
+  }, SLOWER);
+
+  it('moves no leaf faster than its arm can, from phase 2 on (xmarch bridge bursts aside)', () => {
+    expect(speedIssues(one)).toEqual([]);
+  });
+
+  it('has every melee partner in melee with the unit and within 150 m, every 15 s from phase 2 on', () => {
+    expect(meleePartnerIssues(inp, one)).toEqual([]);
   }, SLOW);
 
   it('cites only sources listed in battle.json, with honest confidence values', () => {

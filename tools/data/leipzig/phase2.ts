@@ -29,12 +29,14 @@ const M = (w: Leipzig, t: string): number => w.b.minutes(t);
  * A leaf crosses a river by `xmarch` (see Leipzig.xmarch) to its place in a group pose. Leaves of one group go in
  * the order given, `gap` minutes apart.
  */
-function xgroup(w: Leipzig, group: string, depart: string, via: Vec[], pose: Pose, speed: number, k: { state?: UnitState; morale?: number; confidence?: Confidence; note?: string; except?: string[]; order?: string[]; gap?: number; menFrac?: number; burst?: number; farFirst?: boolean } = {}): number {
+function xgroup(w: Leipzig, group: string, depart: string, via: Vec[], pose: Pose, speed: number, k: { state?: UnitState; morale?: number; confidence?: Confidence; note?: string; except?: string[]; order?: string[]; gap?: number; menFrac?: number; burst?: number; farFirst?: boolean; artLast?: boolean } = {}): number {
   const lay = w.layout(group, pose, k.except, k.menFrac ?? 1);
   const endV = via[via.length - 1]!;
   const ids = k.order ?? (k.farFirst
     ? [...lay.keys()].sort((a, b) => dist(lay.get(b)!.pos, endV) - dist(lay.get(a)!.pos, endV))
     : [...lay.keys()].sort((a, b) => dist(w.b.last(a)!.pos as Vec, via[0]!) - dist(w.b.last(b)!.pos as Vec, via[0]!)));
+  // guns standing behind the infantry come up last, so no battalion goes through them to its place
+  if (k.artLast) ids.sort((a, b) => Number(w.b.node(a).arm === 'artillery') - Number(w.b.node(b).arm === 'artillery'));
   let m = M(w, depart);
   let end = m;
   ids.forEach((id, i) => {
@@ -70,16 +72,135 @@ function intoVillage(w: Leipzig, id: string, t: string | number, spot: Vec, faci
       break;
     }
   }
-  w.holdUntil(id, m - 3, 0);
+  // it comes up to the edge at a walk (two minutes at least), and goes in in the last minute
+  w.holdUntil(id, m - 1 - Math.max(2, dist(from, out) / PACE.infantry), 0);
   w.b.kfAt(id, m - 1, { pos: out, facing: bearing(out, spot), formation: 'garrison', state: 'marching', confidence: ESTIMATED, src: src('petre') });
   w.b.kfAt(id, m, { pos: spot, facing, formation: 'garrison', state: k.state ?? 'holding', morale: k.morale, men: k.men, confidence: k.confidence ?? 'reconstructed', src: src('petre'), note: k.note });
 }
 
-/** A leaf leaves a village it holds (or a melee in one): out to `to` in the minute after `t`, then on in `formation`. */
-function outOfVillage(w: Leipzig, id: string, t: string | number, to: Vec, facing: number, formation: Formation, k: { state?: UnitState; morale?: number; men?: number; note?: string; confidence?: Confidence } = {}): void {
+/** Marching rates (m/min) after a melee or out of a village: a battalion walking back, routed men, horse. */
+const PACE = { infantry: 130, routed: 170, cavalry: 350, artillery: 60 } as const;
+const paceOf = (w: Leipzig, id: string, state?: UnitState): number => {
+  const arm = w.b.node(id).arm;
+  return arm === 'infantry' && state === 'routed' ? PACE.routed : PACE[arm];
+};
+const along = (p: Vec, q: Vec, e: number): Vec => {
+  const d = dist(p, q);
+  return d ? [p[0] + ((q[0] - p[0]) * e) / d, p[1] + ((q[1] - p[1]) * e) / d] : p;
+};
+
+/** `q`, or (with figures in the houses: two in loose order) the nearest point within 20 m where the leaf in `formation` has fewest. */
+const clear = (w: Leipzig, id: string, q: Vec, facing: number, formation: Formation, men?: number, radius = 20): Vec =>
+  w.obstacleHits(id, q, facing, formation, men) >= (formation === 'garrison' ? 2 : 1) ? w.spot(id, q, facing, formation, radius, men, true) : q;
+
+/**
+ * A leaf walks from where it stands at minute `m0` to `to` at `v` m/min, in `formation`, by a way clear of the
+ * houses (Leipzig.route: a battalion picking its way through a village), keyframed at each turn, facing the way
+ * it goes (a garrison in loose order, or with `face`, facing `k.facing` all the way). It takes `k.form` (else
+ * `formation`) on arriving. Fields in `k` are taken at the end (it turns to `k.facing` in a quarter-minute). Returns that minute.
+ */
+function walk(w: Leipzig, id: string, m0: number, to: Vec, v: number, formation: Formation, k: { facing?: number; face?: boolean; form?: Formation; by?: number; margin?: number; state?: UnitState; morale?: number; men?: number; note?: string; confidence?: Confidence } = {}): number {
+  let l = w.b.last(id, w.isoAtMin(m0))!;
+  // from a garrison into column: it goes out among the houses in loose order, keeping its front, to the first open
+  // ground on its way where a column stands clear of them, and forms column there in a quarter-minute
+  if (l.formation === 'garrison' && formation !== 'garrison' && !k.face) {
+    const p0 = l.pos as Vec;
+    const dd = dist(p0, to);
+    let exit: Vec | undefined;
+    for (let e = 10; e < dd - 10 && !exit; e += 10) {
+      const q = along(p0, to, e);
+      if (!w.obstacleHits(id, q, bearing(q, to), formation, k.men ?? l.men, k.margin ?? 6)) exit = q;
+    }
+    if (exit) {
+      m0 = walk(w, id, m0, exit, v, 'garrison', { facing: l.facing, margin: k.margin });
+      m0 += 0.25;
+      w.b.kfAt(id, m0, { facing: bearing(exit, to), formation, confidence: ESTIMATED, src: src('petre') });
+      l = w.b.last(id, w.isoAtMin(m0))!;
+    }
+  }
+  const from = l.pos as Vec;
+  const d = dist(from, to);
+  // a column faces the way it goes; a garrison in loose order (or a unit closing on a melee, `face`) keeps the
+  // front it will take up, turning to it where it starts
+  const keep = k.facing !== undefined && (k.face || formation === 'garrison');
+  const head = keep ? k.facing! : d > 1 ? bearing(from, to) : l.facing;
+  const men = k.men ?? l.men;
+  if (w.b.minutes(l.t) < m0 - 1 / 60) w.b.kfAt(id, m0, { facing: keep ? head : undefined, formation, confidence: ESTIMATED });
+  // a column wheels to the way it goes where it stands, in a quarter-minute, before it sets off
+  if (!keep && Math.abs(((head - l.facing + 540) % 360) - 180) > 20 && w.b.minutes(w.b.last(id, w.isoAtMin(m0))!.t) <= m0 + 1e-6) {
+    m0 += 0.25;
+    w.b.kfAt(id, m0, { facing: head, formation, confidence: ESTIMATED, src: src('petre') });
+  }
+  const path = w.route(id, from, to, head, formation, men, k.margin);
+  // the times of the corners, each to the whole second and never faster than the pace; with `by`, quicker if need
+  // be so as to be there by then
+  const timesAt = (pace: number) => {
+    const ts: number[] = [];
+    let t = m0;
+    for (let i = 1; i < path.length; i++) {
+      t = Math.ceil((t + Math.max(1 / 60, dist(path[i - 1]!, path[i]!) / pace)) * 60 - 1e-6) / 60;
+      ts.push(t);
+    }
+    return ts;
+  };
+  let pace = v;
+  let ts = timesAt(pace);
+  for (let n = 0; k.by !== undefined && ts[ts.length - 1]! > k.by + 1e-6 && n < 20; n++) ts = timesAt((pace *= 1.05));
+  let m = m0;
+  for (let i = 1; i < path.length; i++) {
+    m = ts[i - 1]!;
+    const last = i === path.length - 1;
+    if (last) w.b.kfAt(id, m, { pos: to, facing: k.form === 'garrison' && k.facing !== undefined ? k.facing : head, formation: k.form ?? formation, state: k.state, morale: k.morale, men: k.men, note: k.note, confidence: k.confidence ?? ESTIMATED, src: src('petre') });
+    else w.b.kfAt(id, m, { pos: path[i], facing: head, formation, confidence: ESTIMATED, src: src('petre') });
+  }
+  // it turns to its front where it halts
+  if (k.facing !== undefined && k.form !== 'garrison' && Math.abs(((k.facing - head + 540) % 360) - 180) > 1) {
+    m += 0.25;
+    w.b.kfAt(id, m, { facing: k.facing, confidence: ESTIMATED, src: src('petre') });
+  }
+  return m;
+}
+
+/**
+ * A leaf leaves a village it holds (or a melee in one) at `t` (or from its last keyframe, if later): it forms a
+ * column in the first half-minute, goes out through the lanes and on to `to` at a walk (routed men at a run,
+ * horse at a trot), and forms `formation` there. Returns the minute it has formed.
+ */
+function outOfVillage(w: Leipzig, id: string, t: string | number, to: Vec, facing: number, formation: Formation, k: { state?: UnitState; morale?: number; men?: number; note?: string; confidence?: Confidence; via?: Vec[] } = {}): number {
   const m = typeof t === 'number' ? t : M(w, t);
-  w.b.kfAt(id, m + 1, { pos: to, facing, formation: 'garrison', state: k.state ?? 'rallying', morale: k.morale, men: k.men, confidence: k.confidence ?? ESTIMATED, src: src('petre'), note: k.note });
-  w.b.kfAt(id, m + 2, { formation, confidence: ESTIMATED, src: src('petre') });
+  const l = w.b.last(id)!;
+  const lm = w.b.minutes(l.t);
+  if (lm > m + 3) throw new Error(`outOfVillage ${id}: already has a keyframe at ${l.t}`);
+  const m0 = Math.max(m, lm);
+  if (lm < m0 - 1 / 60) w.b.kfAt(id, m0, { confidence: ESTIMATED });
+  const from = l.pos as Vec;
+  const v = paceOf(w, id, k.state);
+  const state = k.state ?? 'rallying';
+  // (a battalion going out to rally goes out in order, and rallies where it halts)
+  const going: UnitState = state === 'rallying' ? 'marching' : state;
+  // it goes out among the houses in loose order, keeping its front, to the first open ground on its way where a
+  // column will stand clear of them; forms column there in half a minute, goes on and takes up `formation` where
+  // it halts
+  const men = k.men ?? l.men;
+  // (routed men scatter: they keep the further from the houses)
+  const margin = state === 'routed' ? 25 : 6;
+  const first = (k.via ?? [])[0] ?? to;
+  const d1 = dist(from, first);
+  let exit: Vec | undefined;
+  for (let e = 40; e < d1 - 20 && !exit; e += 10) {
+    const q = along(from, first, e);
+    if (!w.obstacleHits(id, q, bearing(q, first), 'column', men, margin) && !w.obstacleHits(id, along(from, first, e + 15), bearing(q, first), 'column', men, margin)) exit = q;
+  }
+  w.b.kfAt(id, m0 + 0.5, { pos: clear(w, id, from, l.facing, 'garrison', men, 40), formation: 'garrison', state: going, morale: k.morale, men: k.men, confidence: k.confidence ?? ESTIMATED, src: src('petre'), note: k.note });
+  let mm = m0 + 0.5;
+  if (exit) {
+    mm = walk(w, id, mm, exit, v, 'garrison', { facing: l.facing, margin });
+    w.b.kfAt(id, mm + 0.5, { facing: bearing(exit, first), formation: 'column', confidence: ESTIMATED, src: src('petre') });
+    mm += 0.5;
+  }
+  for (const p of [...(k.via ?? []), to]) mm = walk(w, id, mm, p, v, exit ? 'column' : 'garrison', { facing: exit ? undefined : l.facing, margin });
+  w.b.kfAt(id, mm + 0.5, { facing, formation, state, confidence: ESTIMATED, src: src('petre') });
+  return mm + 0.5;
 }
 
 /** A leaf stands until `t0` and is at `p` by `t1` (one straight move). */
@@ -102,10 +223,10 @@ function shift(w: Leipzig, ids: string[], t0: string, t1: string, d: Vec, k: { s
 /**
  * A cavalry charge that does not get home: the target forms square two minutes before `t`; the cavalry rides
  * from where it stands to `stop` metres short of the square's centre (on the bearing `from` the target), checks
- * there for two minutes under its fire, and goes back to `back` by `t2`. The square re-forms in column at `t2`.
+ * there for two minutes under its fire, and goes back to `back` (by `via`) by `t2`. The square re-forms in column at `t2`.
  * (Large squares split into sub-squares about 45 m a side: `stop` leaves room for them.)
  */
-function charge(w: Leipzig, cav: string, target: string, t: string, t2: string, from: number, back: Vec, k: { stop?: number; note?: string; noteT?: string; menCav?: number; morale?: number; confidence?: Confidence; reform?: boolean } = {}): void {
+function charge(w: Leipzig, cav: string, target: string, t: string, t2: string, from: number, back: Vec, k: { stop?: number; note?: string; noteT?: string; menCav?: number; morale?: number; confidence?: Confidence; reform?: boolean; via?: Vec[] } = {}): void {
   const m = M(w, t);
   const tp = w.b.last(target, w.isoAtMin(m))!.pos as Vec;
   const conf = k.confidence ?? ESTIMATED;
@@ -115,43 +236,150 @@ function charge(w: Leipzig, cav: string, target: string, t: string, t2: string, 
   const at: Vec = [tp[0] + Math.sin((from * Math.PI) / 180) * stop, tp[1] - Math.cos((from * Math.PI) / 180) * stop];
   w.b.kfAt(cav, m, { pos: at, facing: (from + 180) % 360, formation: 'column', state: 'engaged', confidence: conf, src: src('petre'), note: k.note });
   w.b.kfAt(cav, m + 2, { state: 'engaged', confidence: conf, src: src('petre') });
-  w.b.kf(cav, t2, { pos: back, facing: (from + 180) % 360, formation: 'column', state: 'rallying', men: k.menCav, morale: k.morale, confidence: conf, src: src('petre') });
+  w.b.kf(cav, t2, { pos: back, waypoints: k.via, facing: (from + 180) % 360, formation: 'column', state: 'rallying', men: k.menCav, morale: k.morale, confidence: conf, src: src('petre') });
   if (k.reform !== false) w.b.kf(target, t2, { formation: 'column', state: 'holding', confidence: conf, src: src('petre') });
 }
 
+/** Rates (m/min) at which a leaf closes the last distance to a melee: the pace of the approach, and the most it
+ * may cover in the last 50 s (a rush with the bayonet, a charge). */
+const CLOSE = { infantry: [100, 180], cavalry: [300, 400], artillery: [60, 60] } as const;
+
 /**
- * Two units in melee (phase1.melee), the attacker `a` standing where it was until it has just time enough to
- * reach the contact zone at about 80 m/min (so it does not drift there from its last keyframe).
+ * A leaf closes on its place `target` in a melee at minute `m` at a believable rate. Within a rush of it,
+ * phase1.melee keeps it where it is until 50 s before and it rushes in; from farther off it walks up (rides up)
+ * so as to be a rush away 50 s before.
  */
-function melee(w: Leipzig, a: string, b: string, t: string, t2: string, near: Vec, fromA: number, k: Parameters<typeof melee1>[7] & { aBack?: Vec; bBack?: Vec; aInto?: Vec; bInto?: Vec; aEnter?: boolean } = {}): Vec {
+function closeOn(w: Leipzig, id: string, target: Vec, m: number, facing: number): void {
+  const l = w.b.last(id, w.isoAtMin(m - 0.01));
+  if (!l) return;
+  const lm = w.b.minutes(l.t);
+  const [v, rush] = CLOSE[w.b.node(id).arm];
+  const lead = 50 / 60;
+  const d = dist(l.pos as Vec, target);
+  // the rush goes in loose order where it goes in among houses (storming the edge of a village)
+  const dirty = (p: Vec) => {
+    if (l.formation === 'garrison' || w.b.node(id).arm !== 'infantry') return false;
+    const n = Math.ceil(dist(p, target) / 5);
+    for (let j = 0; j <= n; j++) if (w.obstacleHits(id, along(p, target, j * 5), facing, l.formation, l.men)) return true;
+    return false;
+  };
+  if (d <= rush * lead || d <= 10) {
+    const e = m - lead - 2 / 60;
+    if (dirty(l.pos as Vec) && lm < e - 1 / 60) w.b.kfAt(id, e, { facing, formation: 'garrison', confidence: ESTIMATED, src: src('petre') });
+    return;
+  }
+  // it goes up by a way clear of the houses, at the pace of the approach (faster if it has not the time), to a
+  // rush away from its place 50 s before the contact (a garrison: to its place among the houses)
+  const stop = l.formation === 'garrison' ? along(target, l.pos as Vec, Math.min(10, d)) : along(target, l.pos as Vec, Math.min(d, v * lead));
+  // where the edge of the houses comes before that, it goes in in loose order from the last open ground short of it
+  let edge: Vec | undefined;
+  if (dirty(stop) && w.obstacleHits(id, stop, facing, l.formation, l.men)) {
+    for (let e = dist(target, stop) + 10; e < d - 10 && !edge; e += 10) {
+      const q = along(target, l.pos as Vec, e);
+      if (!w.obstacleHits(id, q, facing, l.formation, l.men)) edge = q;
+    }
+  }
+  const inLoose = edge ? dist(edge, stop) / PACE.infantry : 0;
+  const goal = edge ?? stop;
+  const way = w.route(id, l.pos as Vec, goal, facing, l.formation, l.men);
+  let len = 0;
+  for (let i = 1; i < way.length; i++) len += dist(way[i - 1]!, way[i]!);
+  // (a couple of seconds early: the walk keeps to whole seconds, and phase1.melee holds it from 50 s before)
+  const end = m - lead - 2 / 60 - inLoose;
+  const st = end - len / v;
+  if (lm < st - 1 / 60) w.b.kfAt(id, st, { confidence: ESTIMATED });
+  let from = Math.max(st, lm);
+  if (from >= end - 1 / 60) return;
+  // (a battalion rallying when it is sent in again goes in in order)
+  if (l.state === 'rallying') {
+    if (from <= lm + 1e-9) from = lm + 1 / 60;
+    w.b.kfAt(id, from, { state: 'engaged', confidence: ESTIMATED, src: src('petre') });
+  }
+  const mm = walk(w, id, from, goal, len / (end - from), l.formation, { men: l.men, facing, face: true, by: end, form: edge || dirty(stop) ? 'garrison' : undefined });
+  if (edge) walk(w, id, mm, stop, PACE.infantry, 'garrison', { men: l.men, facing, by: m - lead - 1 / 60 });
+}
+
+/**
+ * Two units in melee (phase1.melee). Each closes on the contact zone at a believable rate (closeOn). Half a
+ * minute after the melee each has drawn off a few paces; one with a place to go to (`aBack`/`bBack`, a village
+ * it goes into or back into) then goes there at a walk (horse at a trot). `bOut`: b, driven from its village,
+ * does not go back into it (outOfVillage takes it away from the contact zone), and a goes into it by way of `aVia`
+ * (clear of a friend there). Whatever each does next starts from there.
+ */
+function melee(w: Leipzig, a: string, b: string, t: string, t2: string, near: Vec, fromA: number, k: Parameters<typeof melee1>[7] & { aBack?: Vec; bBack?: Vec; aInto?: Vec; bInto?: Vec; aEnter?: boolean; bOut?: boolean; aVia?: Vec[] } = {}): Vec {
   const m = M(w, t);
   // a unit holding a village goes back to its place in it after the melee; one that takes it goes in
-  const back = new Map<string, { pos: Vec; garrison: boolean }>();
+  const back = new Map<string, { pos: Vec; garrison: boolean; facing: number }>();
   for (const [id, into, bk] of [[a, k.aInto, k.aBack], [b, k.bInto, k.bBack]] as [string, Vec | undefined, Vec | undefined][]) {
     const l = w.b.last(id, w.isoAtMin(m - 0.01));
-    if (into) back.set(id, { pos: into, garrison: true });
-    else if (bk) back.set(id, { pos: bk, garrison: false });
-    else if (l && l.formation === 'garrison') back.set(id, { pos: l.pos as Vec, garrison: true });
+    if (into) back.set(id, { pos: into, garrison: true, facing: l?.facing ?? 0 });
+    else if (bk) back.set(id, { pos: bk, garrison: false, facing: l?.facing ?? 0 });
+    else if (l && l.formation === 'garrison' && !(id === b && k.bOut)) back.set(id, { pos: l.pos as Vec, garrison: true, facing: l.facing });
   }
-  const la = w.b.last(a, w.isoAtMin(m - 0.01));
-  if (la) {
-    const need = Math.max(1, Math.ceil(dist(la.pos as Vec, near) / 80));
-    if (w.b.minutes(la.t) < m - need) w.holdUntil(a, m - need, 0);
-  }
+  // the places phase1.melee gives the two, 45 m either side of the contact zone
+  const mid = w.meleeSpot(near);
+  const off = (bear: number): Vec => [mid[0] + Math.sin((bear * Math.PI) / 180) * 45, mid[1] - Math.cos((bear * Math.PI) / 180) * 45];
   // strengths given from the sources are scaled down to the OOB strength where they exceed it
   const fit = (id: string, men?: number[]) => {
     const oob = w.b.node(id).men;
     if (!men?.length || men[0]! <= oob) return men?.map((v) => Math.min(v, oob));
     return men.map((v) => Math.round((v * oob) / men[0]!));
   };
-  const mid = melee1(w, a, b, t, t2, near, fromA, { ...k, menA: fit(a, k.menA), menB: fit(b, k.menB) });
-  // out of the melee half a minute after it ends (whatever each does next starts from there)
+  const menA = fit(a, k.menA);
+  const menB = fit(b, k.menB);
+  const posA = off(fromA);
+  const posB = off(fromA + 180);
+  closeOn(w, a, posA, m, (fromA + 180) % 360);
+  closeOn(w, b, posB, m, fromA);
+  melee1(w, a, b, t, t2, near, fromA, { ...k, menA, menB });
   const m2 = M(w, t2);
+  const conf = k.conf ?? 'reconstructed';
   for (const id of [a, b]) {
     const bk = back.get(id);
-    w.b.kfAt(id, m2 + 0.5, { pos: bk?.pos, formation: bk ? (bk.garrison ? 'garrison' : 'column') : id === a && k.aEnter ? 'garrison' : undefined, state: 'engaged', confidence: k.conf ?? 'reconstructed', src: src('petre') });
+    if (!bk) {
+      const lk0 = w.b.last(id, w.isoAtMin(m2))!;
+      const g = id === a && k.aEnter ? 'garrison' : lk0.formation === 'garrison' ? 'garrison' : undefined;
+      // (one still among the houses is moved off only if it would stand in them as much as the sanity check flags)
+      const p0 = lk0.pos as Vec;
+      w.b.kfAt(id, m2 + 0.5, { pos: g && w.obstacleHits(id, p0, lk0.facing, 'garrison', lk0.men) >= 4 ? clear(w, id, p0, lk0.facing, 'garrison', lk0.men, 40) : undefined, formation: g, state: 'engaged', confidence: conf, src: src('petre') });
+      continue;
+    }
+    const lk = w.b.last(id, w.isoAtMin(m2))!;
+    const here = lk.pos as Vec;
+    const form: Formation = bk.garrison ? 'garrison' : 'column';
+    const d = dist(here, bk.pos);
+    if (d <= 30) {
+      w.b.kfAt(id, m2 + 0.5, { pos: bk.pos, formation: form, state: 'engaged', confidence: conf, src: src('petre') });
+      continue;
+    }
+    // a few paces off in the first half-minute, then on at a walk (a short way back into a village: facing the enemy);
+    // a unit taking a village waits two minutes for the one driven out of it to clear the way
+    const far = d > 150;
+    if (id === a && bk.garrison && k.bOut) {
+      w.b.kfAt(id, m2 + 0.5, { pos: clear(w, id, here, lk.facing, 'garrison', lk.men, 40), formation: 'garrison', state: 'engaged', confidence: conf, src: src('petre') });
+      let mw = m2 + 2.5;
+      for (const p of k.aVia ?? []) mw = walk(w, id, mw, p, PACE.infantry, 'garrison', { facing: lk.facing });
+      walk(w, id, mw, bk.pos, PACE.infantry, 'garrison', { facing: lk.facing, state: 'engaged' });
+      continue;
+    }
+    // (back into a village in loose order, facing the way it will hold it)
+    // (one that stormed in loose order draws off so, and forms column once clear of the houses: walk)
+    const f1: Formation = lk.formation === 'garrison' ? 'garrison' : form;
+    const f0 = bk.garrison || f1 === 'garrison' ? (bk.garrison ? bk.facing : lk.facing) : bearing(here, bk.pos);
+    w.b.kfAt(id, m2 + 0.5, { pos: clear(w, id, along(here, bk.pos, 30), f0, f1, lk.men), facing: f0, formation: f1, state: 'engaged', confidence: conf, src: src('petre') });
+    walk(w, id, m2 + 0.5, bk.pos, paceOf(w, id), form, { facing: far || bk.garrison ? bk.facing : lk.facing, state: 'engaged' });
   }
   return mid;
+}
+
+/**
+ * A leaf, at the end of whatever it was last given (a walk into a village...), takes up `k` where it stands: at
+ * `t`, or half a minute after its last keyframe if that is later.
+ */
+function settle(w: Leipzig, id: string, t: string, k: { facing?: number; formation?: Formation; state?: UnitState; morale?: number; note?: string }): number {
+  const m = Math.max(M(w, t), w.b.minutes(w.b.last(id)!.t) + 0.5);
+  w.b.kfAt(id, m, { ...k, confidence: ESTIMATED, src: src('petre') });
+  return m;
 }
 
 /** The present position of a leaf (its last keyframe). */
@@ -192,7 +420,7 @@ function moeckern(w: Leipzig): void {
   column(w, [
     { g: 'pr-i-2bde', to: P(1950, 1300, 130, 'column', { cavBack: 140 }), note: "Prince Karl of Mecklenburg's 2nd Brigade" },
     { g: 'pr-i-1bde', to: P(1500, 1150, 130, 'column', { cavBack: 140 }), note: "Steinmetz's 1st Brigade" },
-  ], [[60, 900], [500, 880], [1000, 950]], '12:20', 65, { enter: true, confidence: ESTIMATED });
+  ], [[60, 900], [500, 880], [1000, 950], [1350, 960]], '12:20', 65, { enter: true, confidence: ESTIMATED });
   column(w, [
     { g: 'pr-i-rescav', to: P(1350, 2050, 120, 'column'), note: "Jürgass' reserve cavalry" },
     { g: 'pr-i-resart', to: P(1250, 1700, 120, 'battery') },
@@ -239,7 +467,7 @@ function moeckern(w: Leipzig): void {
   };
   /** an attacking battalion goes back from the village (at `t2`, the end of its melee) to its place in the advanced guard */
   const fallBack = (id: string, t2: string, t: string, morale: number) => {
-    b.kf(id, w.isoAtMin(M(w, t2) + 1), { pos: staged.get(id)!, facing: 300, formation: 'column', state: 'rallying', morale, confidence: ESTIMATED, src: s });
+    walk(w, id, M(w, t2) + 0.5, staged.get(id)!, PACE.infantry, 'column', { facing: 300, state: 'rallying', morale });
     b.kf(id, t, { pos: agSlot(id), facing: 125, formation: 'column', state: 'rallying', confidence: ESTIMATED, src: s, waypoints: [...(vias.get(id) ?? [])].reverse() });
     b.hold(id, w.isoAtMin(M(w, t) + 6), { state: 'holding', morale: morale + 10, src: s });
   };
@@ -266,32 +494,39 @@ function moeckern(w: Leipzig): void {
   stage('pr-i-advgd-1-brand', '14:59', '15:13', [2850, 2855]);
   stage('pr-i-advgd-2-14lw', '14:58', '15:14', [2870, 2965]);
   stage('pr-i-advgd-4-15lw', '14:49', '15:13', [3150, 2770], [[2600, 2560], [2950, 2700]]);
-  melee(w, 'pr-i-advgd-1-brand', V1, '15:15', '15:25', [2990, 2905], 300, { menA: [530, 440], menB: [310, 260], note: 'The village is partially taken and retaken again and again', aEnter: true });
-  melee(w, 'pr-i-advgd-2-14lw', V2, '15:16', '15:26', [3045, 2990], 285, { menA: [299, 240], menB: [330, 290], aEnter: true });
-  melee(w, 'pr-i-advgd-4-15lw', V4, '15:17', '15:27', [3140, 3040], 345, { menA: [408, 340], menB: [338, 300], aEnter: true });
+  melee(w, 'pr-i-advgd-1-brand', V1, '15:15', '15:25', [2990, 2905], 300, { bOut: true, menA: [530, 440], menB: [310, 260], note: 'The village is partially taken and retaken again and again', aEnter: true });
+  melee(w, 'pr-i-advgd-2-14lw', V2, '15:16', '15:26', [3045, 2990], 285, { bOut: true, menA: [299, 240], menB: [330, 290], aEnter: true });
+  melee(w, 'pr-i-advgd-4-15lw', V4, '15:17', '15:27', [3140, 3040], 345, { bOut: true, menA: [408, 340], menB: [338, 300], aEnter: true });
   const OUT37: Vec[] = [[3520, 2900], [3500, 2985], [3560, 3060]];
-  MOCK_37.forEach((id, i) => outOfVillage(w, id, `15:2${5 + i}`, OUT37[i]!, 290, 'column', { morale: 40 }));
+  // (the middle battalion goes out by the north side, clear of the Prussians coming in at the east end)
+  MOCK_37.forEach((id, i) => outOfVillage(w, id, `15:2${5 + i}`, OUT37[i]!, 290, 'column', { morale: 40, via: i === 1 ? [[3150, 2870]] : undefined }));
   ['pr-i-advgd-1-brand', 'pr-i-advgd-2-14lw', 'pr-i-advgd-4-15lw'].forEach((id, i) => {
-    b.kf(id, `15:${29 + i}`, { pos: w.spot(id, ([[2990, 2905], [3045, 2990], [3140, 3040]] as Vec[])[i]!, 120, 'garrison', 40), facing: 120, formation: 'garrison', state: 'engaged', morale: 55, confidence: ESTIMATED, src: s, note: i === 0 ? 'The Prussians in Möckern' : undefined });
+    // into the houses once the French are out of them
+    const m0 = Math.max(M(w, `15:${27 + i}`), b.minutes(b.last(id)!.t) + 0.5);
+    walk(w, id, m0, w.spot(id, ([[2990, 2905], [3045, 2990], [3140, 3040]] as Vec[])[i]!, 120, 'garrison', 40), PACE.infantry, 'garrison', { facing: 120, state: 'engaged', morale: 55, note: i === 0 ? 'The Prussians in Möckern' : undefined });
   });
   // the French counter-attack with the 4e Marine: the Prussians are thrown out again
   for (const id of MOCK_4M) b.hold(id, '15:29', { src: s });
   stage(MOCK_4M[0]!, '15:30', '15:43', [3200, 2790]);
-  stage(MOCK_4M[1]!, '15:30', '15:44', [3300, 2800]);
+  stage(MOCK_4M[1]!, '15:30', '15:44', [3300, 2930]);
   stage(MOCK_4M[2]!, '15:31', '15:45', [3330, 2960]);
-  melee(w, MOCK_4M[0]!, 'pr-i-advgd-1-brand', '15:46', '15:55', [3020, 2920], 70, { menA: [467, 400], menB: [440, 360], note: 'The 4e Marine retakes the village', aInto: vs(MOCK_4M[0]!, 0, 300) });
-  melee(w, MOCK_4M[1]!, 'pr-i-advgd-2-14lw', '15:47', '15:56', [3080, 2995], 60, { menA: [468, 410], menB: [240, 190], aInto: vs(MOCK_4M[1]!, 1, 300) });
-  melee(w, MOCK_4M[2]!, 'pr-i-advgd-4-15lw', '15:48', '15:57', [3145, 3060], 75, { menA: [448, 390], menB: [340, 280], aInto: vs(MOCK_4M[2]!, 2, 300) });
+  melee(w, MOCK_4M[0]!, 'pr-i-advgd-1-brand', '15:46', '15:55', [3020, 2920], 70, { bOut: true, menA: [467, 400], menB: [440, 360], note: 'The 4e Marine retakes the village', aInto: vs(MOCK_4M[0]!, 0, 300) });
+  melee(w, MOCK_4M[1]!, 'pr-i-advgd-2-14lw', '15:47', '15:56', [3080, 2995], 100, { bOut: true, menA: [468, 410], menB: [240, 190], aInto: vs(MOCK_4M[1]!, 1, 300) });
+  melee(w, MOCK_4M[2]!, 'pr-i-advgd-4-15lw', '15:48', '15:57', [3145, 3060], 75, { bOut: true, menA: [448, 390], menB: [340, 280], aInto: vs(MOCK_4M[2]!, 2, 300) });
   // these three rally in the open ground west of the village, by the bend of the Elster
   const RALLY: Vec[] = [[2640, 2600], [2560, 2700], [2800, 2560]];
   ['pr-i-advgd-1-brand', 'pr-i-advgd-2-14lw', 'pr-i-advgd-4-15lw'].forEach((id, i) => {
     const out: Vec = i === 2 ? [2950, 2700] : staged.get(id)!;
-    b.kf(id, `15:5${6 + i}`, { pos: out, facing: 300, formation: 'column', state: 'rallying', morale: 40, confidence: ESTIMATED, src: s });
+    // (the first goes out by the north side of the village, clear of the fight of the second; the third by the
+    // open ground north-east of it, clear of the 4e Marine in the houses)
+    const exit: Vec | undefined = i === 0 ? [3000, 2860] : i === 2 ? [3170, 2830] : undefined;
+    const m1 = exit ? walk(w, id, M(w, `15:5${5 + i}`) + 0.5, exit, PACE.infantry, 'column') : M(w, `15:5${5 + i}`) + 0.5;
+    walk(w, id, m1, out, PACE.infantry, 'column', { facing: 300, state: 'rallying', morale: 40 });
     b.kf(id, `16:0${5 + i}`, { pos: RALLY[i]!, facing: 120, formation: 'column', state: 'rallying', confidence: ESTIMATED, src: s });
     b.hold(id, `16:3${i}`, { state: 'holding', morale: 50, src: s });
   });
   MOCK_4M.forEach((id, i) => {
-    b.kf(id, `15:5${6 + i}`, { pos: vs(id, i, 300), facing: 300, formation: 'garrison', state: 'engaged', morale: 60, confidence: ESTIMATED, src: s, note: i === 0 ? 'Möckern held again by the French' : undefined });
+    settle(w, id, `15:5${6 + i}`, { facing: 300, formation: 'garrison', state: 'engaged', morale: 60, note: i === 0 ? 'Möckern held again by the French' : undefined });
   });
   MOCK_37.forEach((id) => b.hold(id, '15:50', { state: 'holding', morale: 50, src: s }));
 
@@ -318,7 +553,7 @@ function moeckern(w: Leipzig): void {
   // 5 P.M. Steinmetz (1st Brigade) goes forward with his right on Möckern; his first line, within 100 yards of the
   // enemy, breaks; the second holds. The advanced guard, rallied, drives the French out of Möckern for good
   const STEIN: [string, Vec][] = [['pr-i-1bde-13lw', [3450, 2400]], ['pr-i-1bde-silgren', [3250, 2250]], ['pr-i-1bde-1epgren', [3170, 2370]], ['pr-i-1bde-5lw', [3090, 2490]]];
-  STEIN.forEach(([id, p], i) => mv(w, id, `16:5${4 + i}`, `17:${15 + i}`, p, 120, 'column', { state: 'engaged', confidence: 'reconstructed', via: id.endsWith('5lw') ? [[2150, 1850], [2640, 1930]] : [[2640, 1930]], note: i === 0 ? "Steinmetz's brigade goes forward with its right on Möckern" : undefined }));
+  STEIN.forEach(([id, p], i) => mv(w, id, id.endsWith('silgren') ? '16:59' : `16:5${4 + i}`, `17:${15 + i}`, p, 120, 'column', { state: 'engaged', confidence: 'reconstructed', via: id.endsWith('5lw') ? [[2150, 1850], [2640, 1930]] : id.endsWith('silgren') ? [[2360, 1590], [2760, 1880]] : [[2640, 1930]], note: i === 0 ? "Steinmetz's brigade goes forward with its right on Möckern (the Silesian grenadiers once the East Prussian grenadiers have passed)" : undefined }));
   b.kf('pr-i-1bde-13lw', '17:22', { pos: [3300, 2600], facing: 300, formation: 'column', state: 'routed', morale: 20, confidence: ESTIMATED, src: s, note: 'The first line flees within 100 yards of the enemy; the second holds' });
   b.kf('pr-i-1bde-13lw', '17:36', { pos: [2800, 2650], facing: 120, formation: 'column', state: 'rallying', morale: 30, confidence: ESTIMATED, src: s });
   const ret: [string, string, Vec][] = [
@@ -328,9 +563,9 @@ function moeckern(w: Leipzig): void {
   ];
   ret.forEach(([a, f, near], i) => {
     mv(w, a, `16:5${i * 2}`, `17:0${2 + i}`, ([[2820, 2830], [2870, 2965], [3170, 2850]] as Vec[])[i]!, 120, 'column', { note: i === 0 ? 'The advanced guard, rallied, goes for Möckern once more' : undefined });
-    melee(w, a, f, `17:0${5 + i}`, `17:1${5 + i}`, near, i === 2 ? 355 : 290, { menA: i === 0 ? [430, 360] : i === 1 ? [580, 500] : [490, 420], menB: i === 0 ? [390, 300] : i === 1 ? [400, 320] : [380, 300], note: i === 0 ? 'Möckern carried at last: the French driven out of the village' : undefined, aInto: vs(a, i, 120) });
+    melee(w, a, f, `17:0${5 + i}`, `17:1${5 + i}`, near, i === 2 ? 355 : 290, { bOut: true, menA: i === 0 ? [430, 360] : i === 1 ? [580, 500] : [490, 420], menB: i === 0 ? [390, 300] : i === 1 ? [400, 320] : [380, 300], aVia: i === 1 ? [[3004, 2980]] : undefined, note: i === 0 ? 'Möckern carried at last: the French driven out of the village' : undefined, aInto: vs(a, i, 120) });
     outOfVillage(w, f, `17:1${5 + i}`, ([[3420, 2900], [3460, 2985], [3480, 3080]] as Vec[])[i]!, 120, 'column', { morale: 30 });
-    b.kf(a, `17:1${6 + i}`, { pos: vs(a, i, 120), facing: 120, formation: 'garrison', state: 'holding', morale: 50, confidence: ESTIMATED, src: s });
+    settle(w, a, `17:1${6 + i}`, { facing: 120, formation: 'garrison', state: 'holding', morale: 50 });
   });
 
   // Marmont himself leads infantry forward; Yorck launches his whole cavalry. Two battalions are ridden over,
@@ -340,6 +575,8 @@ function moeckern(w: Leipzig): void {
   // the reserve cavalry comes through the gap between Möckern and Steinmetz
   mv(w, 'pr-i-rescav-lithdr', '17:06', '17:22', [3600, 2120], 150, 'column', { state: 'forming-up', via: [[2300, 1850], [2600, 1900], [2900, 2080]] });
   mv(w, 'pr-i-rescav-1wprdr', '17:08', '17:24', [3720, 2050], 150, 'column', { state: 'forming-up', via: [[2300, 1850], [2600, 1900], [2900, 2080]] });
+  // (the Lithuanian dragoons go round the north end of the 21st Division's guns, not through them)
+  b.kf('pr-i-rescav-lithdr', '17:25:20', { pos: [3850, 2220], facing: 175, formation: 'column', state: 'forming-up', confidence: ESTIMATED, src: s });
   melee(w, 'pr-i-rescav-lithdr', 'fr-vi-20div-joubert-3-47', '17:27', '17:34', [3880, 2580], 330, { menA: [430, 390], menB: [420, 200], note: "Yorck's whole cavalry charges: two battalions are ridden over" });
   melee(w, 'pr-i-rescav-1wprdr', 'fr-vi-20div-joubert-3-86', '17:28', '17:35', [3970, 2520], 330, { menA: [290, 260], menB: [410, 190] });
   b.kf('pr-i-rescav-lithdr', '17:41', { pos: [3800, 2200], facing: 150, formation: 'column', state: 'rallying', morale: 55, confidence: ESTIMATED, src: s });
@@ -391,14 +628,14 @@ function wiederitzsch(w: Leipzig): void {
   mv(w, 'ru-langeron-advgd-inf-7j', '13:52', '14:02', [5560, 380], 120, 'column', { state: 'engaged' });
   mv(w, 'ru-langeron-advgd-inf-12j', '14:08', '14:20', [5520, 470], 110, 'column', { state: 'engaged' });
   mv(w, 'ru-langeron-advgd-inf-48j', '14:28', '14:38', [5520, 330], 120, 'column', { state: 'engaged' });
-  melee(w, 'ru-langeron-advgd-inf-7j', z, '14:05', '14:18', [5700, 470], 300, { menA: [489, 380], menB: [1300, 1170], note: 'The fighting between the Poles and their hereditary enemies is of the most desperate character' });
+  melee(w, 'ru-langeron-advgd-inf-7j', z, '14:05', '14:18', [5660, 440], 300, { menA: [489, 380], menB: [1300, 1170], note: 'The fighting between the Poles and their hereditary enemies is of the most desperate character' });
   b.kf('ru-langeron-advgd-inf-7j', '14:26', { pos: [5450, 300], facing: 120, formation: 'column', state: 'rallying', morale: 45, confidence: ESTIMATED, src: s });
   melee(w, 'ru-langeron-advgd-inf-12j', z, '14:24', '14:40', [5700, 500], 280, { menA: [505, 400], menB: [1170, 1050] });
-  melee(w, 'ru-langeron-advgd-inf-48j', z, '14:48', '15:00', [5720, 480], 330, { menA: [913, 800], menB: [1050, 900], note: 'About 3 P.M. Dombrowski is driven back on Eutritzsch', aInto: w.spot('ru-langeron-advgd-inf-48j', WD, 150, 'garrison', 60) });
+  melee(w, 'ru-langeron-advgd-inf-48j', z, '14:48', '15:00', [5720, 480], 330, { bOut: true, menA: [913, 800], menB: [1050, 900], note: 'About 3 P.M. Dombrowski is driven back on Eutritzsch', aInto: w.spot('ru-langeron-advgd-inf-48j', WD, 150, 'garrison', 60) });
   b.kf('ru-langeron-advgd-inf-12j', '14:47', { pos: [5400, 540], facing: 120, formation: 'column', state: 'rallying', morale: 50, confidence: ESTIMATED, src: s });
   outOfVillage(w, z, '15:00', [5900, 690], 150, 'column', { state: 'marching', morale: 35 });
   b.kf(z, '15:14', { pos: [5800, 1550], facing: 330, formation: 'column', state: 'rallying', confidence: ESTIMATED, src: s });
-  b.kf('ru-langeron-advgd-inf-48j', '15:01', { pos: w.spot('ru-langeron-advgd-inf-48j', WD, 150, 'garrison', 60), facing: 150, formation: 'garrison', state: 'holding', confidence: ESTIMATED, src: s });
+  settle(w, 'ru-langeron-advgd-inf-48j', '15:01', { facing: 150, formation: 'garrison', state: 'holding' });
 
   // Fournier's cavalry and half of Defrance's division charge: Kapzewitch's battalions in the open form square
   const X1 = 'ru-langeron-x-22div-1bde-vyatka';
@@ -415,18 +652,19 @@ function wiederitzsch(w: Leipzig): void {
   const [f0, f1] = west(F) as [string, string];
   const a0 = west(A)[0]!;
   charge(w, f0, X1, '15:06', '15:15', 120, pos(w, f0), { note: "Fournier's cavalry charges; Kapzewitch's battalions form square", noteT: 'Square against Fournier' });
-  charge(w, f1, X2, '15:07', '15:20', 100, pos(w, f1));
+  // (the second comes back round the south of the first, already back in its place)
+  charge(w, f1, X2, '15:07', '15:20', 100, pos(w, f1), { via: [[5960, 1080], [6085, 1070]] });
   charge(w, a0, X2, '15:09', '15:19', 140, pos(w, a0));
   // the rallied Poles retake Wiederitzsch
-  melee(w, z, 'ru-langeron-advgd-inf-48j', '15:22', '15:32', [5730, 500], 150, { menA: [900, 820], menB: [800, 690], note: 'The rallied Poles eject Kapzewitch from Wiederitzsch', aInto: w.spot(z, WD, 330, 'garrison', 60), bBack: [5560, 470] });
+  melee(w, z, 'ru-langeron-advgd-inf-48j', '15:22', '15:32', [5650, 580], 150, { menA: [900, 820], menB: [800, 690], note: 'The rallied Poles eject Kapzewitch from Wiederitzsch', aInto: w.spot(z, WD, 330, 'garrison', 60), bBack: [5560, 470] });
   b.kf('ru-langeron-advgd-inf-48j', '15:40', { pos: [5330, 320], facing: 120, formation: 'column', state: 'rallying', morale: 40, confidence: ESTIMATED, src: s });
-  b.kf(z, '15:33', { pos: w.spot(z, WD, 330, 'garrison', 60), facing: 330, formation: 'garrison', state: 'engaged', morale: 50, confidence: ESTIMATED, src: s });
+  settle(w, z, '15:33', { facing: 330, formation: 'garrison', state: 'engaged', morale: 50 });
   // again Kapzewitch takes it and drives the Poles in disorder on Eutritzsch
   mv(w, X1, '15:20', '15:38', [5480, 520], 110, 'column', { state: 'engaged' });
-  melee(w, X1, z, '15:42', '15:54', [5720, 500], 290, { menA: [800, 700], menB: [820, 700], note: 'Kapzewitch takes Wiederitzsch again', aInto: w.spot(X1, WD, 150, 'garrison', 60) });
-  outOfVillage(w, z, '15:54', [5950, 780], 150, 'column', { state: 'routed', morale: 20 });
+  melee(w, X1, z, '15:42', '15:54', [5720, 500], 290, { bOut: true, menA: [800, 700], menB: [820, 700], note: 'Kapzewitch takes Wiederitzsch again', aInto: w.spot(X1, WD, 150, 'garrison', 60) });
+  outOfVillage(w, z, '15:54', [5950, 780], 150, 'column', { state: 'routed', morale: 20, via: [[5797, 649]] });
   b.kf(z, '16:20', { pos: [6400, 2450], facing: 330, waypoints: [[5850, 1100]], formation: 'column', state: 'rallying', morale: 30, confidence: ESTIMATED, src: s, note: 'The Poles driven in disorder on Eutritzsch' });
-  b.kf(X1, '15:55', { pos: w.spot(X1, WD, 150, 'garrison', 60), facing: 150, formation: 'garrison', state: 'holding', confidence: ESTIMATED, src: s });
+  settle(w, X1, '15:55', { facing: 150, formation: 'garrison', state: 'holding' });
   w.ghold('fr-27div', '16:15', { src: s, except: [z] });
   w.gmarch('fr-27div', '16:20', '16:40', [], P(6600, 2250, 330, 'column', { gap: 40, artAhead: -80 }), { state: 'rallying', src: s, except: [z] }, false);
   for (const id of [...F, ...A]) b.hold(id, '15:50', { src: s });
@@ -476,8 +714,8 @@ function lindenau(w: Leipzig): void {
   mv(w, j1, '12:01', '12:12', [2700, 6200], 160, 'column', { state: 'engaged', confidence: 'reconstructed', via: [[2650, 5920]], note: 'Hessen-Homburg attacks Lindenau again, through the ditches and branches of the Luppe' });
   b.hold(pv, '12:08', { src: s });
   b.kf(pv, '12:10', { formation: 'column', confidence: ESTIMATED, src: s });
-  melee(w, j1, pv, '12:16', '12:28', [2790, 6390], 330, { menA: [850, 700], menB: [1942, 1800], note: 'The Austrians capture two guns, but must abandon them, after spiking them, as they are once more forced from the village', bBack: [2650, 6400] });
-  b.kf(j1, '12:45', { pos: [2450, 5700], facing: 160, formation: 'column', state: 'marching', morale: 35, confidence: ESTIMATED, src: s, waypoints: [[2720, 5950]] });
+  melee(w, j1, pv, '12:16', '12:28', [2720, 6520], 330, { menA: [850, 700], menB: [1942, 1800], note: 'The Austrians capture two guns, but must abandon them, after spiking them, as they are once more forced from the village', aBack: [2720, 5950], bBack: [2560, 6560] });
+  b.kf(j1, '12:45', { pos: [2450, 5700], facing: 160, formation: 'column', state: 'marching', morale: 35, confidence: ESTIMATED, src: s });
   b.kf(pv, '12:40', { pos: [2307, 6667], facing: 270, formation: 'column', state: 'holding', confidence: ESTIMATED, src: s });
   b.kf(pv, '12:42', { formation: 'line', confidence: ESTIMATED, src: s });
   // Hessen-Homburg retires to the heights west of Leutzsch, skirmishers in the Luppe meadows
@@ -534,7 +772,7 @@ function east(w: Leipzig): void {
   mv(w, M14, '12:00', '12:14', [13290, 11700], 160, 'column', { state: 'engaged' });
   melee(w, C22, 'au-iv-hohenlohe-splenyi-wurttemberg', '12:18', '12:28', [13320, 12000], 315, { menA: [1060, 960], menB: [1100, 900], note: 'After a moment\'s hesitation before the artillery fire, the Kolmberg is carried with a rush; Klenau narrowly escapes capture, his horse killed' });
   melee(w, M3, 'au-iv-hohenlohe-splenyi-bty', '12:19', '12:26', [13470, 12090], 345, { menA: [1050, 1000], note: 'Four guns taken in the Swedish redoubt' });
-  b.kf('au-iv-hohenlohe-splenyi-wurttemberg', '12:48', { pos: [14350, 12150], facing: 300, formation: 'column', state: 'routed', morale: 20, confidence: ESTIMATED, src: s });
+  b.kf('au-iv-hohenlohe-splenyi-wurttemberg', '12:36', { pos: [14350, 12150], facing: 300, formation: 'column', state: 'routed', morale: 20, confidence: ESTIMATED, src: s, waypoints: [[13500, 11960]] });
   b.kf('au-iv-hohenlohe-splenyi-bty', '12:45', { pos: [14250, 11900], facing: 300, formation: 'battery', state: 'marching', morale: 30, men: 120, confidence: ESTIMATED, src: s });
   b.kf(C22, '12:40', { pos: [13330, 12060], facing: 135, formation: 'column', state: 'holding', confidence: ESTIMATED, src: s, note: 'Charpentier on the Kolmberg' });
   b.kf(M3, '12:31', { pos: [13750, 11950], facing: 135, formation: 'column', state: 'engaged', confidence: ESTIMATED, src: s });
@@ -545,8 +783,9 @@ function east(w: Leipzig): void {
   // the French take guns at the southern foot of the knoll; four squadrons of Ziethen's cavalry recapture three
   melee(w, M3, 'au-iv-hohenlohe-schaffer-bty', '12:50', '12:56', [14040, 12640], 300, { menB: [150, 110] });
   const NM = 'pr-ii-11bde-neumark';
-  mv(w, NM, '12:28', '12:52', [14450, 13350], 330, 'column', { state: 'forming-up', note: "Four squadrons of Ziethen's cavalry", via: [[14700, 15720]] });
-  melee(w, NM, M3, '12:59', '13:05', [14060, 12700], 150, { menA: [600, 520], menB: [1000, 900], note: "A gallant charge by four squadrons of Ziethen's cavalry recaptures three guns taken at the southern foot of the knoll" });
+  // (from the north-east, clear of the lost guns at the foot of the knoll)
+  mv(w, NM, '12:28', '12:52', [14650, 12850], 300, 'column', { state: 'forming-up', note: "Four squadrons of Ziethen's cavalry", via: [[15350, 15780], [14700, 15720]] });
+  melee(w, NM, M3, '12:59', '13:05', [14060, 12700], 40, { menA: [600, 520], menB: [1000, 900], note: "A gallant charge by four squadrons of Ziethen's cavalry recaptures three guns taken at the southern foot of the knoll" });
   b.kf('au-iv-hohenlohe-schaffer-bty', '13:20', { pos: [14700, 13500], facing: 300, formation: 'battery', state: 'marching', morale: 35, men: 100, confidence: ESTIMATED, src: s });
   b.kf(NM, '13:22', { pos: [14550, 13750], facing: 330, formation: 'column', state: 'rallying', confidence: ESTIMATED, src: s });
   b.kf(M3, '13:15', { pos: [13560, 12200], facing: 135, formation: 'column', state: 'holding', morale: 55, confidence: ESTIMATED, src: s, waypoints: [[13600, 12450]] });
@@ -569,11 +808,11 @@ function east(w: Leipzig): void {
   const F11 = 'fr-xi-31div-fressinet-11';
   const H8 = 'fr-xi-31div-henin-8westph';
   const KO = 'au-iv-mayer-abele-koburg';
-  melee(w, F11, 'au-iv-mayer-best-kerpen', '16:05', '16:17', [15480, 11900], 300, { menA: [700, 600], menB: [600, 480], note: 'Ledru attacks Seifertshain (4 P.M.)', aInto: w.spot(F11, SF, 135, 'garrison', 60) });
+  melee(w, F11, 'au-iv-mayer-best-kerpen', '16:05', '16:17', [15480, 11900], 300, { bOut: true, menA: [700, 600], menB: [600, 480], note: 'Ledru attacks Seifertshain (4 P.M.)', aInto: w.spot(F11, SF, 135, 'garrison', 60) });
   outOfVillage(w, 'au-iv-mayer-best-kerpen', '16:17', [15700, 12250], 300, 'column', { morale: 35 });
-  melee(w, KO, F11, '16:32', '16:44', [15620, 12050], 150, { menA: [900, 780], menB: [600, 500], note: 'Seifertshain retaken', aInto: w.spot(KO, SF, 330, 'garrison', 60) });
+  melee(w, KO, F11, '16:32', '16:44', [15620, 12050], 150, { bOut: true, menA: [900, 780], menB: [600, 500], note: 'Seifertshain retaken', aInto: w.spot(KO, SF, 330, 'garrison', 60) });
   outOfVillage(w, F11, '16:44', [14900, 11960], 135, 'column', { morale: 35 });
-  melee(w, H8, KO, '16:56', '17:08', [15500, 11880], 330, { menA: [800, 680], menB: [780, 650], note: 'At 5 P.M. Seifertshain has been stormed and retaken several times' });
+  melee(w, H8, KO, '16:56', '17:08', [15500, 11880], 330, { bOut: true, menA: [800, 680], menB: [780, 650], note: 'At 5 P.M. Seifertshain has been stormed and retaken several times' });
   outOfVillage(w, KO, '17:08', [15850, 12200], 330, 'column', { morale: 35 });
   // as darkness falls Ledru retires towards Marchand on the Kolmberg
   shift(w, w.leaves('fr-xi-31div').filter((id) => !id.endsWith('art')), '17:35', '18:00', [-900, -400], { state: 'marching', facing: 300, note: 'As darkness falls Ledru retires towards Marchand on the Kolmberg' });
@@ -597,8 +836,8 @@ function lauriston(w: Leipzig): void {
   const WI = 'au-iv-mohr-paumgarten-wallachill';
   const W1 = 'au-iv-mohr-paumgarten-wallach1';
   mv(w, M153, '12:24', '12:34', [12000, 12950], 280, 'column', { state: 'engaged' });
-  melee(w, S3, WI, '12:36', '12:46', [11720, 12880], 60, { menA: [400, 340], menB: [900, 780], note: 'Lauriston retakes Liebertwolkwitz', aInto: w.spot(S3, LW, 60, 'garrison', 80, 340) });
-  melee(w, M153, W1, '12:38', '12:48', [11700, 13060], 100, { menA: [400, 340], menB: [900, 760], aInto: w.spot(M153, [11620, 13060], 280, 'garrison', 80, 340) });
+  melee(w, S3, WI, '12:36', '12:46', [11760, 12880], 60, { bOut: true, menA: [400, 340], menB: [900, 780], note: 'Lauriston retakes Liebertwolkwitz', aInto: w.spot(S3, [11760, 12880], 60, 'garrison', 40, 340) });
+  melee(w, M153, W1, '12:38', '12:48', [11700, 13060], 100, { bOut: true, menA: [400, 340], menB: [900, 760], aInto: w.spot(M153, [11620, 13060], 280, 'garrison', 80, 340) });
   outOfVillage(w, WI, '12:46', [11950, 13250], 120, 'column', { state: 'marching', morale: 35 });
   outOfVillage(w, W1, '12:48', [11800, 13400], 120, 'column', { state: 'marching', morale: 35 });
   // Mohr goes back on Gross Pösna and into the Nieder Holz
@@ -639,13 +878,13 @@ function lauriston(w: Leipzig): void {
   // can be done; he is badly wounded
   const MA = 'fr-v-16div-mandeville-1-152';
   const MB = 'fr-v-16div-mandeville-2-152';
-  melee(w, MA, 'pr-ii-10bde-2wpr', '16:02', '16:12', [10300, 15560], 20, { menA: [500, 420], menB: [1800, 1500], note: 'Maison gets into Güldengossa', aInto: w.spot(MA, GG, 200, 'garrison', 80, 420) });
-  melee(w, MB, 'pr-ii-10bde-7res', '16:04', '16:14', [10500, 15560], 30, { menA: [480, 400], menB: [1200, 1000], aInto: w.spot(MB, [10450, 15650], 200, 'garrison', 80, 400) });
+  melee(w, MA, 'pr-ii-10bde-2wpr', '16:02', '16:12', [10300, 15600], 20, { bOut: true, menA: [500, 420], menB: [1800, 1500], note: 'Maison gets into Güldengossa', aInto: w.spot(MA, GG, 200, 'garrison', 80, 420) });
+  melee(w, MB, 'pr-ii-10bde-7res', '16:04', '16:14', [10500, 15560], 30, { bOut: true, menA: [480, 400], menB: [1200, 1000], aInto: w.spot(MB, [10450, 15650], 200, 'garrison', 80, 400) });
   outOfVillage(w, 'pr-ii-10bde-2wpr', '16:12', [10000, 16050], 0, 'column', { morale: 35 });
   outOfVillage(w, 'pr-ii-10bde-7res', '16:14', [10150, 16250], 0, 'column', { morale: 35 });
-  melee(w, 'pr-guard-inf-1-1gzf', MA, '16:22', '16:34', [10300, 15900], 190, { menA: [727, 650], menB: [420, 300], note: 'Maison driven out by the Prussian Guard; he is badly wounded', aInto: w.spot('pr-guard-inf-1-1gzf', GG, 0, 'garrison', 80) });
-  melee(w, 'pr-guard-inf-2-1gzf', MB, '16:24', '16:36', [10480, 15800], 170, { menA: [685, 610], menB: [400, 290] });
-  outOfVillage(w, MA, '16:34', [10700, 15150], 20, 'column', { state: 'routed', morale: 15 });
+  melee(w, 'pr-guard-inf-1-1gzf', MA, '16:22', '16:34', [10300, 15900], 190, { bOut: true, menA: [727, 650], menB: [420, 300], note: 'Maison driven out by the Prussian Guard; he is badly wounded', aInto: w.spot('pr-guard-inf-1-1gzf', GG, 0, 'garrison', 80) });
+  melee(w, 'pr-guard-inf-2-1gzf', MB, '16:24', '16:36', [10480, 15800], 170, { bOut: true, menA: [685, 610], menB: [400, 290] });
+  outOfVillage(w, MA, '16:34', [10350, 15150], 20, 'column', { state: 'routed', morale: 15 });
   outOfVillage(w, MB, '16:36', [10800, 15250], 20, 'column', { state: 'routed', morale: 15 });
   b.kf(MA, '17:05', { pos: [11250, 14600], facing: 200, formation: 'column', state: 'rallying', morale: 25, confidence: ESTIMATED, src: s, note: 'Maison retires in disorder to the heights', waypoints: [[11150, 14950]] });
   b.kf(MB, '17:08', { pos: [11500, 14650], facing: 200, formation: 'column', state: 'rallying', morale: 25, confidence: ESTIMATED, src: s, waypoints: [[11350, 15000]] });
@@ -692,7 +931,7 @@ function centre(w: Leipzig): void {
     { g: 'ru-res-v', to: P(9900, 17350, 0, 'column', { gap: 30, artAhead: -80 }), note: 'The Russian Guard arrives in reserve south of Güldengossa' },
     { g: 'ru-res-gdcav-1cuir', to: P(9300, 17350, 0, 'column', { gap: 40 }) },
     { g: 'ru-res-gdcav-3cuir', to: P(8750, 17350, 0, 'column', { gap: 40 }) },
-  ], [[9600, 17990], [9500, 17700]], '15:10', 75, { enter: true, confidence: ESTIMATED });
+  ], [[9600, 17990], [9500, 17850]], '15:10', 75, { enter: true, confidence: ESTIMATED });
 
   // Drouot brings up the Guard artillery round the east of Liebertwolkwitz to the plateau in front of the
   // Galgenberg: with the corps batteries on either side it makes the battery of 84 guns
@@ -718,7 +957,10 @@ function centre(w: Leipzig): void {
   b.kf(SO, '14:29', { pos: DOWN, facing: 135, formation: 'column', state: 'engaged', confidence: ESTIMATED, src: s });
   melee(w, SO, 'ru-witt-ii-3div-3bde-21j', '14:33', '14:38', [10400, 14430], 110, { menA: [450, 420], menB: [600, 250], note: 'One of Eugen\'s battalions, still holding on in its old position, is carried away', aBack: [10450, 14650] });
   w.holdUntil(BE, '14:28', 0);
-  b.kfAt(BE, M(w, '14:30') + 0.5, { pos: [10870, 14060], facing: 135, formation: 'column', state: 'engaged', confidence: ESTIMATED, src: s });
+  // (by the front of Lauriston's reserve guns to the lane between them and Drouot's)
+  b.kfAt(BE, M(w, '14:30') + 0.5, { pos: [10800, 14040], facing: 135, formation: 'column', state: 'engaged', confidence: ESTIMATED, src: s, waypoints: [[10560, 14050]] });
+  // (it waits at the end of the guns until Sopransi has ridden off, so as not to go through him)
+  b.hold(BE, '14:31:30', { src: s });
   charge(w, BE, 'ru-witt-ii-4div-feodorov-34j', '14:34', '14:39', 90, [10500, 14800], { stop: 175, note: 'Another battalion has time to form square', confidence: 'reconstructed', reform: false });
   // the cuirassiers ride on, hewing right and left, to the ponds in front of the Wachtberg
   mv(w, SO, '14:39', '14:48', [9850, 15230], 200, 'column', { state: 'engaged', via: [[10420, 14850]] });
@@ -726,11 +968,14 @@ function centre(w: Leipzig): void {
   b.kf('ru-witt-ii-4div-feodorov-34j', '14:50', { formation: 'line', state: 'engaged', confidence: ESTIMATED, src: s });
   // the Cossack escort in front, 13 squadrons of Russian cuirassiers on their left flank
   mv(w, 'ru-hq-cossacks', '14:30', '14:46', [9800, 16300], 0, 'column', { state: 'engaged', via: [[10450, 16950], [10050, 16950]] });
+  // (the escort, a column 250 m deep, comes up to a full rush away and goes in at the charge)
+  b.kf('ru-hq-cossacks', '14:50:20', { pos: [9845, 15672], facing: 0, formation: 'column', state: 'engaged', confidence: ESTIMATED, src: s });
+  b.hold('ru-hq-cossacks', '14:51:08', { src: s });
   melee(w, 'ru-hq-cossacks', SO, '14:52', '15:00', [9850, 15300], 180, { menA: [2950, 2850], menB: [420, 330], note: 'The Tsar\'s Cossack escort charges the cuirassiers struggling between the ponds', aBack: [9800, 15800], bBack: [10350, 15050] });
   mv(w, 'ru-res-gdcav-2cuir-karatiev', '14:36', '14:48', [10800, 15300], 270, 'column', { state: 'engaged', via: [[11050, 15900]] });
   melee(w, 'ru-res-gdcav-2cuir-karatiev', BE, '14:53', '15:01', [10200, 15250], 90, { menA: [716, 640], menB: [430, 330], note: 'Thirteen squadrons of Russian cuirassiers take them in the left flank', aBack: [10650, 15350], bBack: [10450, 15000] });
   // driven back in confusion behind Drouot, whose grape ends the pursuit (the last are gone at 3.30)
-  b.kf(SO, '15:20', { pos: [10130, 13350], facing: 180, formation: 'column', state: 'rallying', morale: 25, confidence: 'reconstructed', src: s, note: 'The whole division is driven back in confusion behind Drouot', waypoints: [[10500, 14700], [10700, 14150], [10130, 13850]] });
+  b.kf(SO, '15:20', { pos: [10130, 13350], facing: 180, formation: 'column', state: 'rallying', morale: 25, confidence: 'reconstructed', src: s, note: 'The whole division is driven back in confusion behind Drouot', waypoints: [[10420, 14800], [10700, 14150], [10130, 13850]] });
   b.kf(BE, '15:30', { pos: [10130, 13500], facing: 180, formation: 'column', state: 'rallying', morale: 25, confidence: 'reconstructed', src: s, waypoints: [[10560, 14700], [10720, 14200], [10130, 13930]] });
   w.holdUntil(LS, '15:32', 0);
   b.kf(LS, '15:38', { pos: [10130, 13650], facing: 180, formation: 'column', state: 'rallying', morale: 45, confidence: ESTIMATED, src: s, waypoints: [[10130, 13850]] });
@@ -761,10 +1006,10 @@ function centre(w: Leipzig): void {
   shift(w, ['fr-ii-4div-art'], '14:50', '15:05', [-150, 900], { state: 'engaged', facing: 180 });
   shift(w, w.leaves('fr-ii-4div').filter((id) => !id.endsWith('art')), '15:05', '15:40', [60, 900], { state: 'engaged', facing: 180, note: 'Victor advances on Auenhain farm' });
   shift(w, w.leaves('fr-guard-yg1-1div'), '15:20', '16:00', [-150, 950], { state: 'holding', facing: 180, note: 'Oudinot\'s Young Guard follows Victor' });
-  melee(w, F1, 'pr-ii-9bde-1wpr', '15:56', '16:06', [9000, 14990], 0, { menA: [600, 500], menB: [700, 520], note: 'At 4 P.M. Victor has possession of Auenhain, except the Manor House', aInto: [9000, 15100] });
-  melee(w, F2, 'pr-ii-9bde-6res', '15:58', '16:08', [9180, 15010], 0, { menA: [600, 500], menB: [650, 480], aInto: [9180, 15130] });
-  outOfVillage(w, 'pr-ii-9bde-1wpr', '16:06', [8850, 15500], 350, 'column', { state: 'marching', morale: 30 });
-  outOfVillage(w, 'pr-ii-9bde-6res', '16:08', [8980, 15560], 350, 'column', { state: 'marching', morale: 30 });
+  melee(w, F1, 'pr-ii-9bde-1wpr', '15:56', '16:06', [9000, 14990], 0, { bOut: true, menA: [600, 500], menB: [700, 520], note: 'At 4 P.M. Victor has possession of Auenhain, except the Manor House', aInto: [9000, 15100] });
+  melee(w, F2, 'pr-ii-9bde-6res', '15:58', '16:08', [9180, 15010], 0, { bOut: true, menA: [600, 500], menB: [650, 480], aInto: [9180, 15130] });
+  outOfVillage(w, 'pr-ii-9bde-1wpr', '16:06', [8620, 15420], 350, 'column', { state: 'marching', morale: 30 });
+  outOfVillage(w, 'pr-ii-9bde-6res', '16:08', [9330, 15560], 350, 'column', { state: 'marching', morale: 30 });
   // Augereau's retreat before Bianchi compels Victor to retire from Auenhain
   outOfVillage(w, F1, '16:45', [8950, 14650], 180, 'column', { state: 'marching', morale: 45, note: 'Victor retires from Auenhain' });
   outOfVillage(w, F2, '16:47', [9120, 14650], 180, 'column', { state: 'marching', morale: 45 });
@@ -788,7 +1033,7 @@ function west(w: Leipzig): void {
   const K14 = w.leaves('ru-witt-i-14div');
   shift(w, K14, '13:15', '13:45', [-150, -650], { state: 'engaged', facing: 0, note: "Kleist, given a fresh impulse by the advance of Raevsky's grenadiers, pushes forward again to the heights between Wachau and Markkleeberg" });
   shift(w, w.leaves('fr-viii-26div-malachowski'), '14:15', '14:45', [-100, 800], { state: 'engaged', facing: 180, note: 'Poniatowski presses on Kleist' });
-  shift(w, ['fr-ix-51div-aymard', 'fr-ix-51div-lagarde'], '13:50', '14:40', [-150, 1250], { state: 'engaged', facing: 180, note: "Augereau's IX Corps advances on Poniatowski's left" });
+  shift(w, ['fr-ix-51div-aymard'], '13:50', '14:40', [-150, 1250], { state: 'engaged', facing: 180, note: "Augereau's IX Corps advances on Poniatowski's left" });
   w.routeMarch('fr-ix-51div-art', M(w, '14:20'), pos(w, 'fr-ix-51div-art'), [[8420, 12800], [8320, 13500], [8280, 13760]], 60, { facing: 180, formation: 'battery', state: 'engaged', confidence: ESTIMATED, src: s });
   mv(w, 'pr-ii-resart', '13:45', '14:25', [8400, 16380], 0, 'battery', { state: 'holding', via: [[8300, 15450]] });
   shift(w, K14, '14:05', '15:40', [400, 1450], { state: 'marching', morale: 40, facing: 0, note: 'Kleist is slowly forced back towards Cröbern; his detachment still clings to the southern part of Markkleeberg' });
@@ -809,15 +1054,21 @@ function west(w: Leipzig): void {
     ['au-cuir-klebelsberg-auersperg-hohenz', [7330, 14950]], ['au-cuir-klebelsberg-auersperg-sommariva', [7470, 14950]],
     ['au-cuir-civalart-kuttalek-albert', [7190, 14950]], ['au-cuir-civalart-kuttalek-lothringen', [7610, 14950]],
   ];
-  const NO_ORDER = [5, 3, 2, 4, 1, 0].map((i) => NO[i]!);
+  // the two regiments for Letort first (up a quarter of an hour before their charge), then the rest from the east
+  // end of the line inwards, so none rides across the front of one already up
+  const NO_ORDER = [1, 0, 5, 3, 2, 4].map((i) => NO[i]!);
+  // each regiment reaches the Gaschwitz road five minutes behind the one before it, wherever it starts from
+  let atRoad = -Infinity;
   NO_ORDER.forEach(([id, p], i) => {
-    w.xmarch(id, M(w, '13:35') + i * 5, [[5450, 16150], [5850, 16150], [6150, 16150], [6250, 15900], [6540, 15330], [p[0], p[1] + 80], p], 110, { facing: 20, formation: 'column', state: 'forming-up', confidence: ESTIMATED, src: s, note: i === 0 ? "Nostitz's cuirassiers arrive from beyond the Pleisse" : undefined });
+    const lead = dist(pos(w, id), [5450, 16150]) / 110;
+    atRoad = Math.max(atRoad + 5, M(w, '13:35') + lead);
+    w.xmarch(id, atRoad - lead, [[5450, 16150], [5850, 16150], [6150, 16150], [6250, 15900], [6540, 15330], [p[0], p[1] + 80], p], 110, { facing: 20, formation: 'column', state: 'forming-up', confidence: ESTIMATED, src: s, note: i === 0 ? "Nostitz's cuirassiers arrive from beyond the Pleisse" : undefined });
   });
   const pairs: [string, string, number][] = [[NO[0]![0], LG, 6910], [NO[1]![0], LD, 7050], [NO[2]![0], BP, 7330], [NO[3]![0], BM, 7470]];
   pairs.forEach(([a, f, x], i) => melee(w, a, f, i < 2 ? '14:32' : '14:34', i < 2 ? '14:40' : '14:42', [x, 14650], 180, { aBack: [x, 14745], bBack: [x, 14555], menA: [600, 520], menB: [500, 400], note: i === 0 ? 'Nostitz sends two regiments against Letort and two against Berckheim: in each case the French are driven back' : undefined }));
   for (const [, f, x] of pairs) b.kf(f, '14:55', { pos: [x, 14150], facing: 200, formation: 'column', state: 'rallying', morale: 45, confidence: ESTIMATED, src: s });
   // the Austrians, suffering from the fire of the infantry squares, are driven back to Cröbern
-  mv(w, 'fr-ix-51div-lagarde', '14:36', '14:41', [8240, 13990], 190, 'column', { state: 'engaged' });
+  mv(w, 'fr-ix-51div-lagarde', '13:50', '14:41', [8240, 13990], 190, 'column', { state: 'engaged' });
   for (const id of ['fr-ix-51div-aymard', 'fr-ix-51div-lagarde']) {
     b.kf(id, '14:42', { formation: 'square', state: 'engaged', confidence: ESTIMATED, src: s, note: id.endsWith('aymard') ? "Augereau's squares fire into the Austrian cuirassiers" : undefined });
     b.kf(id, '15:00', { formation: 'column', state: 'engaged', confidence: ESTIMATED, src: s });
@@ -842,8 +1093,8 @@ function west(w: Leipzig): void {
   const QD = 'au-res-bianchi-quallenberg-davidovich';
   const qe0 = pos(w, QE);
   const qd0 = pos(w, QD);
-  melee(w, QE, 'fr-ix-51div-aymard', '16:06', '16:16', [7560, 14900], 200, { menA: [1596, 1450], menB: [1400, 1150], note: 'Bianchi forces Augereau back from before Cröbern', aBack: qe0 });
-  melee(w, QD, 'fr-ix-51div-lagarde', '16:08', '16:18', [7800, 14960], 200, { menA: [2078, 1900], menB: [1300, 1100], aBack: qd0 });
+  melee(w, QE, 'fr-ix-51div-aymard', '16:06', '16:16', [7500, 14880], 200, { menA: [1596, 1450], menB: [1400, 1150], note: 'Bianchi forces Augereau back from before Cröbern', aBack: qe0 });
+  melee(w, QD, 'fr-ix-51div-lagarde', '16:08', '16:18', [7850, 15000], 200, { menA: [2078, 1900], menB: [1300, 1100], aBack: qd0 });
   shift(w, w.leaves('fr-ix-51div'), '16:20', '16:55', [250, -900], { state: 'marching', morale: 40, facing: 190, note: 'Augereau is forced back' });
   // Weissenwolf comes up, and Bianchi gets forward again to Markkleeberg and towards Dölitz
   const WW = 'au-res-weissenwolf';
@@ -855,7 +1106,7 @@ function west(w: Leipzig): void {
   shift(w, w.leaves(BI), '16:25', '17:15', [100, -1000], { state: 'engaged', facing: 0, note: 'Bianchi gets forward again to Markkleeberg' });
   shift(w, w.leaves('fr-viii-26div-malachowski'), '16:55', '17:20', [100, -350], { state: 'engaged', morale: 45, facing: 180 });
   const hi0 = pos(w, HI);
-  melee(w, HI, 'fr-viii-26div-malachowski-1-15', '17:25', '17:35', [6830, 13230], 160, { menA: [1904, 1750], menB: [700, 560], note: 'Bianchi presses on towards Dölitz', aBack: hi0 });
+  melee(w, HI, 'fr-viii-26div-malachowski-2-15', '17:25', '17:35', [6830, 13230], 160, { menA: [1904, 1750], menB: [700, 560], note: 'Bianchi presses on towards Dölitz', aBack: hi0 });
   b.kf(HI, '18:00', { pos: hi0, facing: 340, formation: 'column', state: 'holding', morale: 50, confidence: ESTIMATED, src: s, note: 'Curial and Ricard stop Bianchi between Dölitz and Markkleeberg' });
 
   // Meerveldt at last gets across the Pleisse and into Dölitz (5.30)
@@ -868,10 +1119,12 @@ function west(w: Leipzig): void {
   // Curial's Old Guard division and Ricard's division (at last up) strengthen the right
   xgroup(w, 'fr-guard-og2', '16:10', [[11500, 11300], [9300, 11040], [7150, 11040], [7150, 12450]], P(6950, 12450, 250, 'column', { gap: 40, artAhead: -80 }), 85, { state: 'engaged', confidence: 'reconstructed', farFirst: true, gap: 4, note: "Napoleon sends Curial's Old Guard division to his right" });
   const RO = 'fr-guard-og2-rousseau';
-  melee(w, RO, BG, '17:40', '17:48', [6450, 12300], 90, { menA: [3275, 3150], menB: [1400, 1000], note: 'Curial drives Meerveldt\'s troops back over the Pleisse' });
+  // Rousseau comes out past the left of Rottembourg's brigade
+  mv(w, RO, '17:38', '17:40', [6800, 12620], 280, 'column', { state: 'engaged' });
+  melee(w, RO, BG, '17:43', '17:50', [6500, 12300], 90, { menA: [3275, 3150], menB: [1400, 1000], bBack: [6380, 12300], note: 'Curial drives Meerveldt\'s troops back over the Pleisse' });
   w.xmarch(ST, M(w, '17:42'), [[5950, 12250], [5550, 12150], [5400, 12200]], 80, { facing: 80, formation: 'column', state: 'marching', morale: 40, confidence: ESTIMATED, src: s });
-  w.xmarch(BG, M(w, '17:49'), [[6250, 12310], [5950, 12250], [5550, 12150], [5480, 12050]], 120, { facing: 80, formation: 'column', state: 'routed', morale: 20, confidence: 'reconstructed', src: s, note: "Meerveldt's troops are driven back over the Pleisse" });
-  xgroup(w, 'fr-iii-11div', '15:00', [[7450, 4400], [7750, 4800], [7800, 5500], [7700, 6300], [7440, 7800], [7900, 8800], [7900, 9800], [7300, 10400]], P(6780, 11320, 200, 'column', { gap: 30, artAhead: -80 }), 80, { state: 'engaged', confidence: ESTIMATED, gap: 3, note: "Ricard's division of Souham's corps, at last up, comes to the right" });
+  w.xmarch(BG, M(w, '17:52:30'), [[6250, 12310], [5950, 12250], [5550, 12150]], 180, { facing: 80, formation: 'column', state: 'routed', morale: 20, confidence: 'reconstructed', src: s, note: "Meerveldt's troops are driven back over the Pleisse" });
+  xgroup(w, 'fr-iii-11div', '15:00', [[7450, 4400], [7750, 4800], [7800, 5500], [7700, 6300], [7440, 7800], [7900, 8800], [7900, 9800], [7300, 10400]], P(6780, 11320, 200, 'column', { gap: 30, artAhead: 90 }), 80, { state: 'engaged', confidence: ESTIMATED, gap: 3, note: "Ricard's division of Souham's corps, at last up, comes to the right" });
 }
 
 // ---------------------------------------------------------------------------------------------------------
