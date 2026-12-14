@@ -28,6 +28,11 @@ button, select { font: 12px monospace; cursor: pointer; }
 .topbar .title { font-weight: bold; color: var(--gold); }
 .topbar .back { color: #ccc; text-decoration: none; }
 .topbar .back:hover { color: #fff; text-decoration: underline; }
+.music { display: inline-flex; gap: 6px; align-items: center; min-width: 0; }
+.music button { min-width: 26px; }
+.music-toggle.on { background: var(--gold); font-weight: bold; }
+.music-vol { width: 70px; accent-color: var(--gold); }
+.music-title { font-size: 12px; max-width: 26ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .map { position: relative; flex: 1 1 auto; min-height: 200px; overflow: hidden; border: 2px solid var(--ink); background: #000; cursor: grab; }
 .map canvas { position: absolute; inset: 0; }
 

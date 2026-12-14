@@ -20,6 +20,7 @@ import { buildTimeline } from '../sim/time';
 import { TrackSource } from '../sim/track';
 import { createAbout } from '../ui/about';
 import { h } from '../ui/dom';
+import { createMusic } from '../ui/music';
 import { EventsPanel } from '../ui/events';
 import { ForcesBar } from '../ui/forces';
 import { OobTree } from '../ui/oobTree';
@@ -68,6 +69,8 @@ export interface ViewOptions {
   side(panels: ViewPanels, ctx: { meta: BattleMeta; index: UnitIndex }): HTMLElement[];
   /** Extra top-bar items, before the About button. */
   topbar?: HTMLElement[];
+  /** March-music player in the top bar, next to About. */
+  music?: boolean;
   /** Pointer down (left button) on the map: return a drag to take it over, or null for pan/click-select. */
   mapDrag?(x: number, y: number, e: PointerEvent): MapDrag | null;
   onSelect?(id: string | null): void;
@@ -132,8 +135,11 @@ export async function bootBattleView(mount: HTMLElement, root: string, battle: s
     frameUnit(id);
   });
   const panels: ViewPanels = { card, events, oob, toggles };
-  const about = createAbout(meta);
+  const about = createAbout(meta, { music: opts.music });
   const back = h('a', { class: 'back', href: opts.back.href }, opts.back.text);
+  const year = Number.parseInt(meta.date.slice(0, 4), 10);
+  const music = opts.music ? createMusic(data.oob, Number.isFinite(year) ? year : undefined) : null;
+  if (music) back.addEventListener('click', () => music.stop()); // leaving the battle
   const mapEl = h('div', { class: 'map' });
   mount.replaceChildren(
     h(
@@ -150,6 +156,7 @@ export async function bootBattleView(mount: HTMLElement, root: string, battle: s
           h('span', { class: 'muted' }, meta.date),
           h('span', { class: 'spacer' }),
           ...(opts.topbar ?? []),
+          ...(music ? [music.el] : []),
           about.button,
         ),
         mapEl,

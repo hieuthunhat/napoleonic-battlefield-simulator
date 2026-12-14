@@ -15,6 +15,7 @@ Pick a battle and watch the armies deploy, march, fight, waver, rout and surrend
 - **Formations and states.** Units form line, column, square and skirmish order, garrison buildings and unlimber batteries. Their state shows as marching, engaged, melee, wavering, routed, rallying or surrendered. Fallen soldiers stay on the field.
 - **Sourced history.** Every keyframe and event cites a source and carries a confidence level: `documented`, `reconstructed` or `estimated`. Estimates are labelled as estimates.
 - **Zoom levels.** At the far and mid zooms you see division blocks with labels. Zoom in and they become individual animated figures.
+- **March music.** An optional chiptune player in the top bar plays period marches of the armies in the battle, synthesised live in the browser.
 - **Keyframe editor.** A dev-only page on the same renderer lets you place and drag units at a given time, set formation, state and strength, and attach sources. It writes the battle JSON.
 
 ## Battles
@@ -61,6 +62,7 @@ src/
   data/      battle schema (zod), loading and validation
   sim/       replay engine: interpolation, formations, overlap rules
   render/    PixiJS renderer, terrain tiles, figures, effects
+  audio/     march melodies and the Web Audio chiptune player
   ui/ view/  timeline, unit panel, order of battle, event log
   editor/    keyframe editor
 tools/
@@ -74,6 +76,10 @@ public/battles/<id>/
 ## Accuracy and sources
 
 The orders of battle, movements and events are compiled by hand from published histories, and each battle's `battle.json` lists its sources. Where sources disagree or are silent, positions are reconstructed or estimated, and the app labels them that way. Some loss figures are estimates and have not all been checked against the primary sources. Corrections with a citation are welcome.
+
+## Music
+
+The ♪ button in the top bar (off by default) plays period marches of the nations present in the battle: Russia (Preobrazhensky March, Russian Quick Step), France (La Victoire est à nous, La Chanson de l'Oignon), Britain and its allies (The British Grenadiers), Prussia (Hohenfriedberger Marsch, Yorckscher Marsch, Preußischer Präsentiermarsch) and Austria (Gott erhalte Franz den Kaiser). Tunes composed after the battle are left out. The melodies are public domain and were taken from the MIDI files on [flutetunes.com](https://www.flutetunes.com/) and, for the Haydn, the [Mutopia Project](https://www.mutopiaproject.org/). Chords, bass and drums are generated, and everything is synthesised with Web Audio, so no recordings are used. `src/audio/tunes.ts` credits the source of each tune.
 
 ## Performance
 
