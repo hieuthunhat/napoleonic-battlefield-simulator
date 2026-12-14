@@ -58,12 +58,14 @@ export class Scene {
     private obstacles: Obstacles,
     atlas: Atlas,
     private camera: Camera,
+    /** detailed atlas for close zoom (detailAtlas.ts); optional */
+    detail?: Atlas,
   ) {
     const flat = flattenOob(data.oob);
     this.nodes = new Map([...flat].map(([id, e]) => [id, e.node]));
     this.leaves = [...flat].filter(([, e]) => !e.node.children?.length).map(([id]) => id);
     this.leafOf = leafDescendants(data.oob);
-    this.figures = new FigureLayer(layers.bodies, layers.figures, atlas, this.nodes);
+    this.figures = new FigureLayer(layers.bodies, layers.figures, atlas, this.nodes, detail);
     this.fx = new Fx(layers.fx, this.nodes);
     this.blocks = new BlockLayer(layers.blocks, blockGroups(data.oob), data.meta);
   }

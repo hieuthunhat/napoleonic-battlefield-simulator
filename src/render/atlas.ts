@@ -38,8 +38,8 @@ const ORIGIN = {
 };
 
 const QUAD_F: [number, number][] = [[0, -1], [1, 0], [0, 1], [-1, 0]];
-const FALLBACK_UNIFORM = '__fallback';
-const FALLBACK: Uniform = {
+export const FALLBACK_UNIFORM = '__fallback';
+export const FALLBACK: Uniform = {
   coat: '#7a7a7a', facing: '#5a5a5a', pants: '#cfcfcf', hat: '#151515', flag: ['#9a9a9a', '#f2f2f2', '#9a9a9a'], side: '?',
 };
 const DEFAULT_HORSE = '#5a3a1e';
@@ -64,21 +64,33 @@ export interface AtlasCanvas {
 export interface AtlasOptions {
   createCanvas?: () => AtlasCanvas;
   makeTexture?: (canvas: AtlasCanvas) => Texture;
+  /** Battle year: picks period colours and headgear (detailed atlas). Default 1815. */
+  year?: number;
 }
 
+/** What the figure layer needs from an atlas (coarse or detailed). */
 export interface Atlas {
   texture: Texture;
+  /** World metres per texture pixel. */
+  metresPerTexel: number;
   /** Figure frame. Unknown uniforms get a neutral grey fallback. */
   frame(uniform: string, arm: Arm, pose: Pose, frame: 0 | 1, facingQuadrant: Quadrant): Rectangle;
-  /** Colour on a pole, anchored like a figure at the bearer. */
-  flag(uniform: string, wave: 0 | 1, white: boolean, mounted: boolean): Rectangle;
-  gun(facingQuadrant: Quadrant): Rectangle;
+  /** Colour on a pole, anchored like a figure at the bearer; null when the unit carried no colours. */
+  flag(uniform: string, wave: 0 | 1, white: boolean, mounted: boolean): Rectangle | null;
+  /** Gun in the carriage colour of the uniform's nation. */
+  gun(facingQuadrant: Quadrant, uniform?: string): Rectangle;
   marker(kind: MarkerKind): Rectangle;
-  /** Cell-local origin per kind, in texture px. */
-  origin: typeof ORIGIN;
-  /** Cached sub-texture for a frame (shares the atlas source). */
+  /** Anchor of a frame (0..1 of its size): the point that lands on the world position. */
+  anchor(r: Rectangle): [number, number];
+  /** Cached sub-texture for a frame (shares the atlas source; defaultAnchor = anchor(r)). */
   sub(r: Rectangle): Texture;
   allFrames(): Rectangle[];
+}
+
+/** The prototype atlas: fixed cells with a per-kind origin. */
+export interface CoarseAtlas extends Atlas {
+  /** Cell-local origin per kind, in texture px. */
+  origin: typeof ORIGIN;
 }
 
 /** 0 = N, 1 = E, 2 = S, 3 = W from radians (0 = north, clockwise). */
@@ -179,7 +191,7 @@ function defaultTexture(canvas: AtlasCanvas): Texture {
   return t;
 }
 
-export function buildAtlas(opts: AtlasOptions = {}): Atlas {
+export function buildAtlas(opts: AtlasOptions = {}): CoarseAtlas {
   const uniforms: [string, Uniform][] = [...Object.entries(UNIFORMS), [FALLBACK_UNIFORM, FALLBACK]];
   const jobs: { key: string; draw: (fr: Fill, ox: number, oy: number) => void }[] = [];
   const fig = (ox: number, oy: number): [number, number] => [ox + ORIGIN.figure[0] - 1, oy + ORIGIN.figure[1] - 1];
@@ -246,10 +258,17 @@ export function buildAtlas(opts: AtlasOptions = {}): Atlas {
     ctx.fillRect(x, y, w, h);
   };
   const frames = new Map<string, Rectangle>();
+  const anchors = new Map<Rectangle, [number, number]>();
+  const anchorOf = (key: string): [number, number] => {
+    const o = key.startsWith('gun|') ? ORIGIN.gun : key.startsWith('marker|') ? ORIGIN.marker : ORIGIN.figure;
+    return [o[0] / CELL_W, o[1] / CELL_H];
+  };
   jobs.forEach((job, i) => {
     const ox = (i % COLS) * STRIDE_X, oy = Math.floor(i / COLS) * STRIDE_Y;
     job.draw(fr, ox, oy);
-    frames.set(job.key, new Rectangle(ox, oy, CELL_W, CELL_H));
+    const r = new Rectangle(ox, oy, CELL_W, CELL_H);
+    frames.set(job.key, r);
+    anchors.set(r, anchorOf(job.key));
   });
   const texture = (opts.makeTexture ?? defaultTexture)(canvas);
   const uni = (u: string): string => (u in UNIFORMS ? u : FALLBACK_UNIFORM);
@@ -258,10 +277,9 @@ export function buildAtlas(opts: AtlasOptions = {}): Atlas {
     if (!r) throw new Error(`atlas: no frame ${key}`);
     return r;
   };
-  const subs = new Map<Rectangle, Texture>();
-
   return {
     texture,
+    metresPerTexel: METRES_PER_TEXEL,
     origin: ORIGIN,
     frame(uniform, arm, pose, frame, q) {
       return isMounted(arm)
@@ -273,14 +291,26 @@ export function buildAtlas(opts: AtlasOptions = {}): Atlas {
     },
     gun: (q) => get(`gun|${q}`),
     marker: (kind) => get(`marker|${kind}`),
-    sub(r) {
-      let t = subs.get(r);
-      if (!t) {
-        t = new Texture({ source: texture.source, frame: r });
-        subs.set(r, t);
-      }
-      return t;
-    },
+    anchor: (r) => anchors.get(r) ?? [0, 0],
+    sub: subCache(texture, (r) => anchors.get(r) ?? [0, 0]),
     allFrames: () => [...frames.values()],
   };
+}
+
+/** Sub-texture cache keyed by frame rectangle; each texture carries its frame's anchor as defaultAnchor. */
+export function subCache(texture: Texture, anchor: (r: Rectangle) => [number, number]): (r: Rectangle) => Texture {
+  const subs = new Map<Rectangle, Texture>();
+  return (r) => {
+    let t = subs.get(r);
+    if (!t) {
+      const [x, y] = anchor(r);
+      t = new Texture({ source: texture.source, frame: r, defaultAnchor: { x, y } });
+      subs.set(r, t);
+    }
+    return t;
+  };
+}
+
+export function defaultCanvasAndTexture(opts: AtlasOptions): { canvas: AtlasCanvas; makeTexture: (c: AtlasCanvas) => Texture } {
+  return { canvas: (opts.createCanvas ?? defaultCanvas)(), makeTexture: opts.makeTexture ?? defaultTexture };
 }

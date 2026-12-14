@@ -69,6 +69,26 @@ export interface Uniform {
   pennon?: 1;
   flag: [string, string, string];
   side: string;
+  /** Detailed atlas: headgear (default shako) and an earlier one worn up to and including `until`. */
+  head?: Headgear;
+  headUntil?: { year: number; head: Headgear };
+  /** Detailed atlas: the period colour drawn on the bearer (see flags.ts); default from `side`. */
+  colours?: ColourPattern;
+}
+
+export type Headgear =
+  | 'shako' | 'belgic' | 'stovepipe' | 'kiwer' | 'bicorne' | 'bearskin' | 'kasket' | 'helmet' | 'czapka'
+  | 'colback' | 'cap' | 'cossack';
+
+/** Period colour patterns (flags.ts). 'none': the unit carried no colours (rifles, light battalions). */
+export type ColourPattern =
+  | 'fr' | 'br' | 'ru' | 'cossack' | 'au' | 'pr' | 'saxon' | 'pl' | 'swe' | 'nl' | 'brunswick' | 'nassau' | 'kgl'
+  | 'it' | 'westph' | 'wurt' | 'none';
+
+/** Headgear worn in `year`. */
+export function headgearOf(u: Uniform, year: number): Headgear {
+  if (u.headUntil && year <= u.headUntil.year) return u.headUntil.head;
+  return u.head ?? 'shako';
 }
 
 const FR_FLAG: [string, string, string] = ['#2b4fa8', '#f2f2f2', '#d23a2a'];
@@ -96,9 +116,9 @@ export const UNIFORMS: Record<string, Uniform> = {
     coat: '#2f5a34', facing: '#d23a2a', pants: '#2f5a34', hat: '#151515', horse: '#5a3a1e',
     flag: FR_FLAG, side: 'French',
   },
-  /** Line chevau-légers lanciers: green coat (the Guard's red lancers keep `fr-lancer`). */
+  /** Line chevau-légers lanciers: green coat, brass helmet (the Guard's red lancers keep `fr-lancer`). */
   'fr-line-lancer': {
-    coat: '#2f5a34', facing: '#d23a2a', pants: '#2f5a34', hat: '#151515', horse: '#4a2f18', pennon: 1,
+    coat: '#2f5a34', facing: '#d23a2a', pants: '#2f5a34', hat: '#c9a646', horse: '#4a2f18', pennon: 1,
     flag: FR_FLAG, side: 'French',
   },
   /** Dragoons: green coat, brass helmet. */
@@ -118,8 +138,9 @@ export const UNIFORMS: Record<string, Uniform> = {
   },
   'br-line': { coat: '#c2241f', facing: '#e3c34a', pants: '#4f5560', hat: '#151515', flag: BR_FLAG, side: 'Allied' },
   'br-rifles': { coat: '#23402a', facing: '#151515', pants: '#23402a', hat: '#151515', flag: BR_FLAG, side: 'Allied' },
+  /** Household and Union brigades: red coat, brass-fitted helmet with black crest. */
   'br-heavy-cav': {
-    coat: '#c2241f', facing: '#1b2f6e', pants: '#e6e6e6', hat: '#151515', horse: '#4a2f18',
+    coat: '#c2241f', facing: '#1b2f6e', pants: '#e6e6e6', hat: '#c9a646', horse: '#4a2f18',
     flag: BR_FLAG, side: 'Allied',
   },
   'br-light-cav': {
@@ -239,6 +260,66 @@ export const UNIFORMS: Record<string, Uniform> = {
     flag: FR_FLAG, side: 'French',
   },
 };
+
+/**
+ * Headgear and colours for the detailed atlas, by uniform key (merged into UNIFORMS below). Period picks:
+ * French line wore the bicorne until the 1806 shako; British line the stovepipe shako until the 1812
+ * "Belgic"; Russian line the 1812 kiwer (concave top) and before it the tall 1803 shako; Austrian German
+ * infantry the leather Kasket until the shako (general by 1809-1811).
+ */
+const DRESS: Record<string, Pick<Uniform, 'head' | 'headUntil' | 'colours'>> = {
+  'fr-line': { head: 'shako', headUntil: { year: 1806, head: 'bicorne' }, colours: 'fr' },
+  'fr-guard': { head: 'bearskin', colours: 'fr' },
+  'fr-cuirassier': { head: 'helmet', colours: 'fr' },
+  'fr-lancer': { head: 'czapka', colours: 'fr' },
+  'fr-light-cav': { head: 'shako', colours: 'fr' },
+  'fr-line-lancer': { head: 'helmet', colours: 'fr' },
+  'fr-dragoon': { head: 'helmet', colours: 'fr' },
+  'fr-guard-cav': { head: 'bearskin', colours: 'fr' },
+  'fr-artillery': { head: 'shako', headUntil: { year: 1806, head: 'bicorne' }, colours: 'fr' },
+  'fr-carabinier': { head: 'helmet', colours: 'fr' },
+  'br-line': { head: 'belgic', headUntil: { year: 1811, head: 'stovepipe' }, colours: 'br' },
+  'br-rifles': { head: 'belgic', headUntil: { year: 1811, head: 'stovepipe' }, colours: 'none' },
+  'br-heavy-cav': { head: 'helmet', colours: 'br' },
+  'br-light-cav': { head: 'shako', colours: 'br' },
+  'br-artillery': { head: 'belgic', headUntil: { year: 1811, head: 'stovepipe' }, colours: 'br' },
+  kgl: { head: 'belgic', headUntil: { year: 1811, head: 'stovepipe' }, colours: 'kgl' },
+  'kgl-light': { head: 'stovepipe', colours: 'none' },
+  brunswick: { head: 'shako', colours: 'brunswick' },
+  nl: { head: 'shako', colours: 'nl' },
+  nassau: { head: 'shako', colours: 'nassau' },
+  pr: { head: 'shako', colours: 'pr' },
+  'pr-landwehr': { head: 'cap', colours: 'pr' },
+  'pr-cav': { head: 'shako', colours: 'pr' },
+  'pr-artillery': { head: 'shako', colours: 'pr' },
+  ru: { head: 'kiwer', headUntil: { year: 1811, head: 'stovepipe' }, colours: 'ru' },
+  'ru-guard': { head: 'kiwer', headUntil: { year: 1811, head: 'stovepipe' }, colours: 'ru' },
+  'ru-jager': { head: 'kiwer', headUntil: { year: 1811, head: 'stovepipe' }, colours: 'ru' },
+  'ru-opolchenie': { head: 'cap', colours: 'ru' },
+  'ru-cuirassier': { head: 'helmet', colours: 'ru' },
+  'ru-dragoon': { head: 'helmet', colours: 'ru' },
+  'ru-hussar': { head: 'shako', colours: 'ru' },
+  'ru-uhlan': { head: 'czapka', colours: 'ru' },
+  cossack: { head: 'cossack', colours: 'cossack' },
+  'ru-artillery': { head: 'kiwer', headUntil: { year: 1811, head: 'stovepipe' }, colours: 'ru' },
+  au: { head: 'shako', headUntil: { year: 1808, head: 'kasket' }, colours: 'au' },
+  'au-grenadier': { head: 'bearskin', colours: 'au' },
+  'au-grenz': { head: 'shako', colours: 'au' },
+  'au-cuirassier': { head: 'helmet', colours: 'au' },
+  'au-chevauleger': { head: 'helmet', colours: 'au' },
+  'au-hussar': { head: 'shako', colours: 'au' },
+  'au-uhlan': { head: 'czapka', colours: 'au' },
+  'au-artillery': { head: 'bicorne', colours: 'au' },
+  swe: { head: 'shako', colours: 'swe' },
+  saxon: { head: 'shako', colours: 'saxon' },
+  'saxon-cav': { head: 'helmet', colours: 'saxon' },
+  pl: { head: 'czapka', colours: 'pl' },
+  'pl-cav': { head: 'czapka', colours: 'pl' },
+  it: { head: 'shako', colours: 'it' },
+  westph: { head: 'shako', colours: 'westph' },
+  wurt: { head: 'shako', colours: 'wurt' },
+};
+for (const [k, d] of Object.entries(DRESS)) Object.assign(UNIFORMS[k], d);
 
 /** State colours for block icons. Prototype `STCOL`; `melee` is new (darker than engaged). */
 export const STATE_COLOURS: Record<string, string> = {

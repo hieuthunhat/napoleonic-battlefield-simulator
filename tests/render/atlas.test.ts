@@ -93,8 +93,8 @@ describe('buildAtlas', () => {
     for (const uniform of Object.keys(UNIFORMS)) {
       for (const mounted of [false, true]) {
         for (const wave of [0, 1] as const) {
-          expect(atlas.flag(uniform, wave, false, mounted).width).toBeGreaterThan(0);
-          expect(atlas.flag(uniform, wave, true, mounted).width).toBeGreaterThan(0);
+          expect(atlas.flag(uniform, wave, false, mounted)!.width).toBeGreaterThan(0);
+          expect(atlas.flag(uniform, wave, true, mounted)!.width).toBeGreaterThan(0);
         }
       }
     }

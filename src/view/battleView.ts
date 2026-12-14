@@ -8,6 +8,7 @@ import type { BattleData, BattleMeta } from '../data/schema';
 import { stressBattle, stressTarget } from '../data/stress';
 import { createApp, type Layers } from '../render/app';
 import { buildAtlas } from '../render/atlas';
+import { buildDetailAtlas } from '../render/detailAtlas';
 import { cameraLodAlphas } from '../render/blockModel';
 import { Camera, wheelZoomFactor } from '../render/camera';
 import { Overlays } from '../render/overlays';
@@ -169,8 +170,10 @@ export async function bootBattleView(mount: HTMLElement, root: string, battle: s
   );
   const terrain = new TerrainLayer(layers.terrain, base, tmeta);
   const atlas = buildAtlas();
+  // period colours and headgear follow the battle's year
+  const detailAtlas = buildDetailAtlas({ year: Number(data.meta.date.slice(0, 4)) || undefined });
   let casualties = new Casualties(data, track);
-  const scene = new Scene(layers, data, track, casualties, obstacles, atlas, cam);
+  const scene = new Scene(layers, data, track, casualties, obstacles, atlas, cam, detailAtlas);
   const overlays = new Overlays(layers.overlay, index, track, places);
   new ResizeObserver(() => {
     cam.resize(mapEl.clientWidth, mapEl.clientHeight);
