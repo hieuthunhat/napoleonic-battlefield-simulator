@@ -120,4 +120,25 @@ describe('Borodino generator', () => {
       expect(one.tracks[id]!.some((k) => k.state === 'melee'), id).toBe(false);
     }
   });
+  it('has the key events of 16:00-19:00: the Gorki line, the Guard kept back, the cannonade and the Utitsa kurgan', () => {
+    const text = one.events.map((e) => e.text).join('\n');
+    for (const s of ['Gorki', 'Guard', 'artillery duel', 'Utitsa kurgan', 'Baggovut', 'Dusk']) expect(text).toContain(s);
+    const late = one.events.filter((e) => e.t >= '1812-09-07T16:00');
+    // every unit named in a late event has a keyframe at the event's time
+    for (const e of late) for (const u of e.units) expect(one.tracks[u]!.some((k) => k.t === e.t), `${u} @${e.t}`).toBe(true);
+    // the Guard infantry stays where it stood: no move after 16:00
+    for (const id of ['fr-guard-3div-1bde', 'fr-guard-3div-2bde', 'fr-guard-2div-1bde', 'fr-guard-berthezene']) {
+      const ks = one.tracks[id]!.filter((k) => k.t >= '1812-09-07T16:00');
+      expect(new Set(ks.map((k) => k.pos.join(','))).size, id).toBe(1);
+    }
+    // no melee after 16:00: the Utitsa kurgan changes hands without recorded contact
+    for (const [id, ks] of Object.entries(one.tracks)) {
+      expect(ks.some((k) => k.t > '1812-09-07T16:00' && k.state === 'melee'), id).toBe(false);
+    }
+    // the battalions drawn at Utitsa end on the kurgan (Poles) and on the new line north-east of it (Russians)
+    const at = (id: string) => one.tracks[id]![one.tracks[id]!.length - 1]!.pos;
+    const kurgan = borodinoGeo(inp).at('utitsa-kurgan');
+    for (const id of ['fr-pl2-1', 'fr-pl8-1']) expect(Math.hypot(at(id)[0] - kurgan[0], at(id)[1] - kurgan[1]), id).toBeLessThan(200);
+    for (const id of ['ru-pavlovsk-1', 'ru-yekaterinoslav-3']) expect(kurgan[1] - at(id)[1], id).toBeGreaterThan(200);
+  });
 });

@@ -24,6 +24,7 @@ import { phase1, PHASE1_ROLLUPS, PHASE1_WOODS } from './phase1';
 import { phase2, PHASE2_ROLLUPS, phase2Woods } from './phase2';
 import { phase3, PHASE3_ROLLUPS, phase3Woods } from './phase3';
 import { phase4, PHASE4_ROLLUPS, phase4Woods } from './phase4';
+import { phase5, PHASE5_ROLLUPS, phase5Woods } from './phase5';
 
 /** Phase scripts in order, with the end of the time span each covers and the units each allows in a wood. */
 export const PHASES: { name: string; end: string; run: (w: Borodino) => void; rollUps: string[]; woods: () => WoodAllowance[] }[] = [
@@ -31,6 +32,7 @@ export const PHASES: { name: string; end: string; run: (w: Borodino) => void; ro
   { name: 'phase 2', end: '11:00', run: phase2, rollUps: PHASE2_ROLLUPS, woods: phase2Woods },
   { name: 'phase 3', end: '14:00', run: phase3, rollUps: PHASE3_ROLLUPS, woods: phase3Woods },
   { name: 'phase 4', end: '16:00', run: phase4, rollUps: PHASE4_ROLLUPS, woods: phase4Woods },
+  { name: 'phase 5', end: '19:00', run: phase5, rollUps: PHASE5_ROLLUPS, woods: phase5Woods },
 ];
 
 export function generate(inp: Inputs = loadInputs()): { tracks: Tracks; events: BattleEvent[]; w: Borodino } {

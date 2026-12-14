@@ -814,5 +814,105 @@
     "sourceRefs": [
       "mikaberidze"
     ]
+  },
+  {
+    "t": "1812-09-07T16:00",
+    "text": "With the Kurgan battery lost, Barclay holds the 1st Army on the heights between Gorki and the Ognik; the 2nd Army stands behind Semyonovskoye towards the Psarevo heights. The Russian line is bent back but unbroken, and neither side attacks again in the centre.",
+    "units": [
+      "ru-vii-26div-1bde",
+      "ru-iv-11div-1bde",
+      "ru-v-gddiv-1bde",
+      "ru-vi-7div-1bde"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "mikaberidze",
+      "foord"
+    ]
+  },
+  {
+    "t": "1812-09-07T16:00",
+    "text": "Murat, Ney and Davout ask for the Guard to finish the Russian army. Napoleon, far from France and with no other reserve, refuses: the Old and Young Guard stay where they have stood all day by Shevardino. Only the Guard artillery has gone into the line.",
+    "units": [
+      "fr-guard-3div-2bde",
+      "fr-guard-3div-1bde",
+      "fr-guard-2div-1bde",
+      "fr-guard-art-foot"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "mikaberidze",
+      "segur"
+    ]
+  },
+  {
+    "t": "1812-09-07T16:05",
+    "text": "The artillery duel goes on along the whole front until dark. The troops of both sides stand in the open under it: the Preobrazhensky and Semenovsky Guard and Ostermann-Tolstoy's squares lose men without firing a shot, and so do the French cuirassiers behind the battery.",
+    "units": [
+      "fr-iv-art",
+      "fr-guard-art-foot",
+      "ru-viii-art",
+      "ru-v-gddiv-1bde",
+      "fr-iicav-2cuir-2bde"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "mikaberidze"
+    ]
+  },
+  {
+    "t": "1812-09-07T16:12",
+    "text": "Poniatowski prepares a last attack on the Utitsa kurgan, here with Biegański's brigade of Kniaziewicz's 18th Division, under the fire of the Polish batteries.",
+    "units": [
+      "fr-pl2-1",
+      "fr-pl8-1",
+      "fr-v-16div-art",
+      "ru-iii-3div-art"
+    ],
+    "confidence": "estimated",
+    "sourceRefs": [
+      "mikaberidze"
+    ]
+  },
+  {
+    "t": "1812-09-07T17:00",
+    "text": "Baggovut, his right uncovered since the Kurgan battery fell and the 2nd Army went back behind Semyonovskoye, takes the left back from the kurgan along the Old Smolensk road to the head of the Semyonovka, in line with the rest of the army. The jäger and Karpov's Cossacks cover the withdrawal.",
+    "units": [
+      "ru-iii-1grdiv-1bde",
+      "ru-pavlovsk-1",
+      "ru-iii-3div-art",
+      "ru-ii-17div-3bde",
+      "ru-karpov"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "mikaberidze"
+    ]
+  },
+  {
+    "t": "1812-09-07T17:25",
+    "text": "The Poles occupy the Utitsa kurgan and bring up their guns, but go no further.",
+    "units": [
+      "fr-pl2-1",
+      "fr-v-16div-art",
+      "fr-v-16div-1bde"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "mikaberidze"
+    ]
+  },
+  {
+    "t": "1812-09-07T18:30",
+    "text": "Dusk. The cannonade slackens and dies away; both armies stand on the ground they hold. Kutuzov at first means to fight on the next day.",
+    "units": [
+      "ru-v-gddiv-1bde",
+      "fr-iv-art",
+      "ru-iv-11div-1bde"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "mikaberidze"
+    ]
   }
 ]

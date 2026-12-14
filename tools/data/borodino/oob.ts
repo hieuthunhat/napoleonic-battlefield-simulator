@@ -361,7 +361,12 @@ const frV = grp(
       fa('fr-v-16div-art', '3rd and 12th Polish Foot Artillery', 12, { commander: 'Chef de bataillon Sowiński' }),
     ]),
     grp('fr-v-18div', '18th Division', 'GdD Kniaziewicz', [
-      fi('fr-v-18div-1bde', '1st Brigade (2nd, 8th Line)', 6, { guns: 3, commander: 'GdB Biegański' }),
+      // by battalion for phase 5 (the last attack on the Utitsa kurgan), with the brigade's three regimental guns
+      grp('fr-v-18div-1bde', '1st Brigade (2nd, 8th Line)', 'GdB Biegański', [
+        ...[1, 2, 3].map((n) => fi(`fr-pl2-${n}`, `${n}/2nd Polish Line Infantry`, 1)),
+        ...[1, 2, 3].map((n) => fi(`fr-pl8-${n}`, `${n}/8th Polish Line Infantry`, 1)),
+        fa('fr-v-18div-1bde-art', 'Regimental artillery of the 2nd and 8th Polish Line', 3),
+      ], { arm: 'infantry' }),
       fi('fr-v-18div-2bde', '2nd Brigade (12th Line)', 3, { guns: 2, commander: 'GdB Potocki' }),
       fa('fr-v-18div-art', '4th and 5th Polish Foot Artillery', 12),
     ]),
@@ -519,7 +524,13 @@ const ruII = grp('ru-ii-corps', 'II Infantry Corps', 'LG Karl Baggovut', [
 const ruIII = grp('ru-iii-corps', 'III Infantry Corps', 'LG Nikolay Tuchkov I', [
   grp('ru-iii-1grdiv', '1st Grenadier Division', 'MG Count Pavel Stroganov', [
     ri('ru-iii-1grdiv-1bde', '1st Brigade (Leib Grenadier, Count Arakcheyev Grenadiers)', 4, { commander: 'Col. Peter Zheltukhin II' }),
-    ri('ru-iii-1grdiv-2bde', '2nd Brigade (Pavlovsk, Yekaterinoslav Grenadiers)', 4, { commander: 'MG Alexander Tsvilenev' }),
+    // by battalion for phase 5 (Baggovut's withdrawal from the Utitsa kurgan): the 1st and 3rd field battalions
+    grp('ru-iii-1grdiv-2bde', '2nd Brigade (Pavlovsk, Yekaterinoslav Grenadiers)', 'MG Alexander Tsvilenev', [
+      ri('ru-pavlovsk-1', '1st Battalion, Pavlovsk Grenadier Regiment', 1),
+      ri('ru-pavlovsk-3', '3rd Battalion, Pavlovsk Grenadier Regiment', 1),
+      ri('ru-yekaterinoslav-1', '1st Battalion, Yekaterinoslav Grenadier Regiment', 1),
+      ri('ru-yekaterinoslav-3', '3rd Battalion, Yekaterinoslav Grenadier Regiment', 1),
+    ], { arm: 'infantry' }),
     ri('ru-iii-1grdiv-3bde', '3rd Brigade (St Petersburg, Tavrida Grenadiers)', 4, { commander: 'MG Boris Foch I' }),
   ]),
   grp('ru-iii-3div', '3rd Division', 'LG Peter Konovnitsyn', [

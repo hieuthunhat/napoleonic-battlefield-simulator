@@ -3142,7 +3142,7 @@
             "side": "fr",
             "arm": "infantry",
             "uniform": "pl",
-            "men": 4040,
+            "men": 4035,
             "guns": 18,
             "sourceRefs": [
               "mikaberidze-vovsi-ns",
@@ -3159,7 +3159,7 @@
                 "side": "fr",
                 "arm": "infantry",
                 "uniform": "pl",
-                "men": 2540,
+                "men": 2535,
                 "guns": 4,
                 "sourceRefs": [
                   "mikaberidze-vovsi-ns",
@@ -3212,7 +3212,7 @@
             "side": "fr",
             "arm": "infantry",
             "uniform": "pl",
-            "men": 4015,
+            "men": 4020,
             "guns": 17,
             "sourceRefs": [
               "mikaberidze-vovsi-ns",
@@ -3229,13 +3229,121 @@
                 "side": "fr",
                 "arm": "infantry",
                 "uniform": "pl",
-                "men": 2515,
+                "men": 2520,
                 "guns": 3,
                 "sourceRefs": [
                   "mikaberidze-vovsi-ns",
                   "nafziger-812ica",
                   "napoleonistyka-oob",
                   "wp-borodino"
+                ],
+                "children": [
+                  {
+                    "id": "fr-pl2-1",
+                    "name": "1/2nd Polish Line Infantry",
+                    "nation": "Poland",
+                    "side": "fr",
+                    "arm": "infantry",
+                    "uniform": "pl",
+                    "men": 410,
+                    "sourceRefs": [
+                      "mikaberidze-vovsi-ns",
+                      "nafziger-812ica",
+                      "napoleonistyka-oob",
+                      "wp-borodino"
+                    ]
+                  },
+                  {
+                    "id": "fr-pl2-2",
+                    "name": "2/2nd Polish Line Infantry",
+                    "nation": "Poland",
+                    "side": "fr",
+                    "arm": "infantry",
+                    "uniform": "pl",
+                    "men": 410,
+                    "sourceRefs": [
+                      "mikaberidze-vovsi-ns",
+                      "nafziger-812ica",
+                      "napoleonistyka-oob",
+                      "wp-borodino"
+                    ]
+                  },
+                  {
+                    "id": "fr-pl2-3",
+                    "name": "3/2nd Polish Line Infantry",
+                    "nation": "Poland",
+                    "side": "fr",
+                    "arm": "infantry",
+                    "uniform": "pl",
+                    "men": 410,
+                    "sourceRefs": [
+                      "mikaberidze-vovsi-ns",
+                      "nafziger-812ica",
+                      "napoleonistyka-oob",
+                      "wp-borodino"
+                    ]
+                  },
+                  {
+                    "id": "fr-pl8-1",
+                    "name": "1/8th Polish Line Infantry",
+                    "nation": "Poland",
+                    "side": "fr",
+                    "arm": "infantry",
+                    "uniform": "pl",
+                    "men": 410,
+                    "sourceRefs": [
+                      "mikaberidze-vovsi-ns",
+                      "nafziger-812ica",
+                      "napoleonistyka-oob",
+                      "wp-borodino"
+                    ]
+                  },
+                  {
+                    "id": "fr-pl8-2",
+                    "name": "2/8th Polish Line Infantry",
+                    "nation": "Poland",
+                    "side": "fr",
+                    "arm": "infantry",
+                    "uniform": "pl",
+                    "men": 410,
+                    "sourceRefs": [
+                      "mikaberidze-vovsi-ns",
+                      "nafziger-812ica",
+                      "napoleonistyka-oob",
+                      "wp-borodino"
+                    ]
+                  },
+                  {
+                    "id": "fr-pl8-3",
+                    "name": "3/8th Polish Line Infantry",
+                    "nation": "Poland",
+                    "side": "fr",
+                    "arm": "infantry",
+                    "uniform": "pl",
+                    "men": 410,
+                    "sourceRefs": [
+                      "mikaberidze-vovsi-ns",
+                      "nafziger-812ica",
+                      "napoleonistyka-oob",
+                      "wp-borodino"
+                    ]
+                  },
+                  {
+                    "id": "fr-v-18div-1bde-art",
+                    "name": "Regimental artillery of the 2nd and 8th Polish Line",
+                    "nation": "Poland",
+                    "side": "fr",
+                    "arm": "artillery",
+                    "uniform": "fr-artillery",
+                    "men": 60,
+                    "guns": 3,
+                    "sourceRefs": [
+                      "mikaberidze-vovsi-ns",
+                      "nafziger-812ica",
+                      "napoleonistyka-oob",
+                      "wp-borodino"
+                    ]
+                  }
                 ]
               },
               {
@@ -4706,7 +4814,7 @@
                 "side": "ru",
                 "arm": "infantry",
                 "uniform": "ru",
-                "men": 5250,
+                "men": 5240,
                 "sourceRefs": [
                   "mikaberidze-ns",
                   "nafziger-812icb",
@@ -4738,12 +4846,74 @@
                     "side": "ru",
                     "arm": "infantry",
                     "uniform": "ru",
-                    "men": 1750,
+                    "men": 1740,
                     "sourceRefs": [
                       "mikaberidze-ns",
                       "nafziger-812icb",
                       "mikaberidze",
                       "wp-borodino"
+                    ],
+                    "children": [
+                      {
+                        "id": "ru-pavlovsk-1",
+                        "name": "1st Battalion, Pavlovsk Grenadier Regiment",
+                        "nation": "Russia",
+                        "side": "ru",
+                        "arm": "infantry",
+                        "uniform": "ru",
+                        "men": 435,
+                        "sourceRefs": [
+                          "mikaberidze-ns",
+                          "nafziger-812icb",
+                          "mikaberidze",
+                          "wp-borodino"
+                        ]
+                      },
+                      {
+                        "id": "ru-pavlovsk-3",
+                        "name": "3rd Battalion, Pavlovsk Grenadier Regiment",
+                        "nation": "Russia",
+                        "side": "ru",
+                        "arm": "infantry",
+                        "uniform": "ru",
+                        "men": 435,
+                        "sourceRefs": [
+                          "mikaberidze-ns",
+                          "nafziger-812icb",
+                          "mikaberidze",
+                          "wp-borodino"
+                        ]
+                      },
+                      {
+                        "id": "ru-yekaterinoslav-1",
+                        "name": "1st Battalion, Yekaterinoslav Grenadier Regiment",
+                        "nation": "Russia",
+                        "side": "ru",
+                        "arm": "infantry",
+                        "uniform": "ru",
+                        "men": 435,
+                        "sourceRefs": [
+                          "mikaberidze-ns",
+                          "nafziger-812icb",
+                          "mikaberidze",
+                          "wp-borodino"
+                        ]
+                      },
+                      {
+                        "id": "ru-yekaterinoslav-3",
+                        "name": "3rd Battalion, Yekaterinoslav Grenadier Regiment",
+                        "nation": "Russia",
+                        "side": "ru",
+                        "arm": "infantry",
+                        "uniform": "ru",
+                        "men": 435,
+                        "sourceRefs": [
+                          "mikaberidze-ns",
+                          "nafziger-812icb",
+                          "mikaberidze",
+                          "wp-borodino"
+                        ]
+                      }
                     ]
                   },
                   {
@@ -4772,7 +4942,7 @@
                 "side": "ru",
                 "arm": "infantry",
                 "uniform": "ru",
-                "men": 5550,
+                "men": 5560,
                 "guns": 18,
                 "sourceRefs": [
                   "mikaberidze-ns",
@@ -4789,7 +4959,7 @@
                     "side": "ru",
                     "arm": "infantry",
                     "uniform": "ru",
-                    "men": 1955,
+                    "men": 1965,
                     "sourceRefs": [
                       "mikaberidze-ns",
                       "nafziger-812icb",

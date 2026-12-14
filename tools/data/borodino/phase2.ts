@@ -553,7 +553,7 @@ function reserves(c: Ctx): void {
   mv(D17J, '10:57', '11:00', [D17J_WOOD], 250, { state: 'holding', formation: 'open-order', src: MF, confidence: E }, { formation: 'open-order', src: MF });
   // Guard regiments sent towards Semyonovskoye
   mv('ru-v-gddiv-2bde', '10:15', '11:00', [[6400, 5050], [6000, 5130], [5850, 5200], [5800, 5420]], 250, { state: 'marching', src: MIK, confidence: E, note: 'The Izmailovsky and Lithuanian Guard regiments are sent to Semyonovskoye' }, { src: MIK });
-  mv('ru-lg-finland', '10:20', '11:00', [[6450, 5380], [6320, 5420]], 250, { state: 'marching', src: MIK, confidence: E }, { src: MIK });
+  mv('ru-lg-finland', '10:20', '11:00', [[6450, 5380], [6320, 5420]], 250, { state: 'holding', src: MIK, confidence: E }, { src: MIK });
   // Duka's second brigade stands behind Semyonovskoye
 }
 
