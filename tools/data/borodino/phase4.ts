@@ -9,7 +9,8 @@
  *   II Cavalry Corps from the dead Montbrun, leads Watier's cuirassiers round the south of the battery; the 5e
  *   Cuirassiers wheel and ride in through the gorge, where Caulaincourt is killed. Lorge's Saxon Zastrow Cuirassiers
  *   come in from the rear beside them, while Broussier's 9e and 35e Ligne (by battalion) climb through the
- *   embrasures. The garrison fights it out; Likhachev is taken, wounded, and the 24th Division is all but destroyed.
+ *   embrasures. The garrison fights it out; Likhachev is taken, wounded, and most of the 24th Division is lost:
+ *   the remnants of the Butyrsk and Tomsk Regiments and of the jäger go back behind the Ognik.
  * - The French cuirassiers push on beyond the battery and are met by the Russian horse: the Chevalier Guard and the
  *   Life Guard Horse against the Saxons, Sievers's dragoons against Watier's 8e and 10e Cuirassiers. Both sides draw
  *   off and re-form, the French behind the battery, the Russians behind Ostermann's squares.
@@ -250,9 +251,13 @@ function russianCentre(c: Ctx): void {
   // they form square as the French cavalry comes round the battery, and open out again when it has gone back
   for (const id of [SQA, SQB]) go(id, '14:56', null, 270, { formation: 'square', state: 'engaged', src: MIK, note: id === SQA ? 'IV Corps forms squares against the cuirassiers' : undefined });
   for (const id of [SQA, SQB]) go(id, '15:50', null, 270, { formation: 'column', state: 'holding', src: MIK, confidence: E });
-  go(BUT, '14:30', null, null, { state: 'engaged', src: MIK, confidence: E });
-  go(BUT, '14:56', null, 260, { formation: 'square', state: 'engaged', src: MIK, confidence: E });
-  go(BUT, '15:50', null, 260, { formation: 'column', state: 'holding', morale: 55, src: MIK, confidence: E });
+  // ---- the Butyrsk and Tomsk Regiments stand beside the battery under the guns, are shot to pieces, and go back
+  // behind the Ognik with the jäger as the battery falls (before the French cuirassiers push past their ground)
+  go(BUT, '14:30', null, null, { state: 'engaged', src: MIK, confidence: E, note: 'The Butyrsk and Tomsk Regiments stand beside the battery under the French guns' });
+  go(BUT, '14:50', null, null, { state: 'engaged', men: 1250, morale: 50, src: MIK, confidence: E });
+  go(BUT, '14:57', null, null, { state: 'wavering', men: 1000, morale: 35, src: MIK, confidence: E });
+  go2(c, BUT, '14:58', [[5250, 4330], [5420, 4270]], 60, 270, { state: 'rallying', men: 650, morale: 30, src: MIK, confidence: E, note: 'What is left of the Butyrsk and Tomsk Regiments goes back behind the Ognik' }, { state: 'wavering', src: MIK });
+  go(BUT, '15:45', null, 270, { state: 'holding', morale: 45, src: MIK, confidence: E });
   go('ru-4cav-art', '14:40', null, null, { state: 'engaged', src: MIK, confidence: E });
 
   // ---- the 19th and 40th Jäger fall back from before the battery to its north side
@@ -315,7 +320,7 @@ function eugene(c: Ctx): void {
   clash(c, '14:58', BN('9e', 1), null, UFA1, null, { src: ML, confidence: E, men: [380, 90] });
   clash(c, '14:58', BN('35e', 1), null, UFA3, null, { src: ML, confidence: E, men: [400, 80] });
   // ---- 14:59-15:12 the survivors of the Ufa Regiment are taken; the battalions occupy the battery
-  go(UFA1, '14:59', null, null, { state: 'surrendered', men: 90, morale: 0, src: ML, note: 'The battery is taken. Likhachev, wounded, is made prisoner; the 24th Division is all but destroyed' });
+  go(UFA1, '14:59', null, null, { state: 'surrendered', men: 90, morale: 0, src: ML, note: 'The battery is taken. Likhachev, wounded, is made prisoner; most of the 24th Division is lost with the battery' });
   go(UFA3, '14:59', null, null, { state: 'surrendered', men: 80, morale: 0, src: ML, confidence: E });
   for (const id of [UFA1, UFA3]) go(id, '15:10', null, null, { men: 0, src: ML, confidence: E, note: id === UFA1 ? 'The prisoners are led away to the rear' : undefined });
   go(BN('9e', 1), '14:59', null, null, { state: 'engaged', src: ML, confidence: E });
@@ -336,7 +341,7 @@ const CAV_WAY: Vec[] = [[3950, 5120], [4200, 5165], [4500, 5135], [4700, 4920], 
 /** where the cuirassiers wait behind the battery (north to south), push to, and come back to */
 const WAIT: Record<string, Vec> = { [GDC]: [5040, 4660], [C8]: [5050, 4770], [C10]: [5040, 4880] };
 const PUSH: Record<string, Vec> = { [ZAS]: [5230, 4500], [GDC]: [5230, 4650], [C8]: [5200, 4780], [C10]: [5200, 4910] };
-const BACK: Record<string, Vec> = { [ZAS]: [4990, 4525], [GDC]: [5000, 4640], [C8]: [5000, 4760], [C10]: [5000, 4880] };
+const BACK: Record<string, Vec> = { [ZAS]: [4930, 4510], [GDC]: [4950, 4640], [C8]: [5000, 4760], [C10]: [5000, 4880] };
 /** where the Russian horse meets them */
 const HIT: Record<string, Vec> = { [CHEV]: [5330, 4575], [SIV1]: [5300, 4860], [SIV2]: [5290, 4985] };
 
@@ -447,7 +452,7 @@ function events(c: Ctx): void {
   b.event('14:34', "Auguste de Caulaincourt, who has taken over the II Cavalry Corps after Montbrun's death, leads Watier's cuirassiers round the south of the battery.", [C5, C8, C10], 'reconstructed', ML);
   b.event('14:45', 'Caulaincourt wheels the 5e Cuirassiers into the battery through its open gorge and is killed at their head. The Saxon Zastrow Cuirassiers break in from the rear beside them.', [C5, ZAS, SHI3, SHI1], 'reconstructed', ML);
   b.event('14:50', "Broussier's 9e and 35e Ligne climb into the battery through the embrasures. The Ufa and Shirvan Regiments fight it out among the guns.", [BN('9e', 1), BN('35e', 1), UFA1, UFA3], 'reconstructed', ML);
-  b.event('15:00', 'The Kurgan battery is taken. Likhachev, wounded, is made prisoner; his 24th Division is all but destroyed. Ostermann-Tolstoy forms squares behind the Ognik.', [UFA1, BN('9e', 1), SQA, SQB], 'documented', ML);
+  b.event('15:00', 'The Kurgan battery is taken. Likhachev, wounded, is made prisoner; most of his 24th Division is lost with it, and its remnants go back behind the Ognik. Ostermann-Tolstoy forms squares there.', [UFA1, BN('9e', 1), BUT, SQA, SQB], 'documented', ML);
   b.event('15:00', 'About three o\'clock Uvarov withdraws his cavalry across the Kolocha; Platov\'s Cossacks go back over the Voina.', [UV(1), UV(2), UV(3), 'ru-platov-sep'], 'documented', MF);
   b.event('15:06', 'The French cuirassiers push on beyond the battery towards the Russian guns and squares.', [ZAS, GDC, C8, C10], 'estimated', MIK);
   b.event('15:26', "The Chevalier Guard and the Life Guard Horse charge the Saxon cuirassiers; Sievers's dragoons fall on Watier's cuirassiers. After a confused fight both sides draw off, the French behind the battery, the Russians behind their squares.", [CHEV, GDC, ZAS, SIV1, C8], 'reconstructed', MIK);

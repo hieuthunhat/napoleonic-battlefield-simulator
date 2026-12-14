@@ -757,10 +757,11 @@
   },
   {
     "t": "1812-09-07T15:00",
-    "text": "The Kurgan battery is taken. Likhachev, wounded, is made prisoner; his 24th Division is all but destroyed. Ostermann-Tolstoy forms squares behind the Ognik.",
+    "text": "The Kurgan battery is taken. Likhachev, wounded, is made prisoner; most of his 24th Division is lost with it, and its remnants go back behind the Ognik. Ostermann-Tolstoy forms squares there.",
     "units": [
       "ru-ufa-1",
       "fr-9e-1",
+      "ru-vi-24div-2bde",
       "ru-iv-11div-1bde",
       "ru-iv-23div-1bde"
     ],

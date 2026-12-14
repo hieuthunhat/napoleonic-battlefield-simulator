@@ -118068,23 +118068,7 @@
         5230,
         4650
       ],
-      "facing": 272.5,
-      "formation": "column",
-      "state": "wavering",
-      "men": 190,
-      "morale": 60,
-      "confidence": "estimated",
-      "sourceRefs": [
-        "mikaberidze"
-      ]
-    },
-    {
-      "t": "1812-09-07T15:39",
-      "pos": [
-        5000,
-        4640
-      ],
-      "facing": 272.5,
+      "facing": 272,
       "formation": "column",
       "state": "wavering",
       "men": 190,
@@ -118097,7 +118081,23 @@
     {
       "t": "1812-09-07T15:40",
       "pos": [
-        5000,
+        4950,
+        4640
+      ],
+      "facing": 272,
+      "formation": "column",
+      "state": "wavering",
+      "men": 190,
+      "morale": 60,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "mikaberidze"
+      ]
+    },
+    {
+      "t": "1812-09-07T15:41",
+      "pos": [
+        4950,
         4640
       ],
       "facing": 90,
@@ -118114,7 +118114,7 @@
     {
       "t": "1812-09-07T15:55",
       "pos": [
-        5000,
+        4950,
         4640
       ],
       "facing": 90,
@@ -118130,7 +118130,7 @@
     {
       "t": "1812-09-07T16:00",
       "pos": [
-        5000,
+        4950,
         4640
       ],
       "facing": 90,
@@ -119333,23 +119333,7 @@
         5230,
         4500
       ],
-      "facing": 264.1,
-      "formation": "column",
-      "state": "wavering",
-      "men": 170,
-      "morale": 60,
-      "confidence": "estimated",
-      "sourceRefs": [
-        "mikaberidze"
-      ]
-    },
-    {
-      "t": "1812-09-07T15:39",
-      "pos": [
-        4990,
-        4525
-      ],
-      "facing": 264.1,
+      "facing": 268.1,
       "formation": "column",
       "state": "wavering",
       "men": 170,
@@ -119362,8 +119346,24 @@
     {
       "t": "1812-09-07T15:40",
       "pos": [
-        4990,
-        4525
+        4930,
+        4510
+      ],
+      "facing": 268.1,
+      "formation": "column",
+      "state": "wavering",
+      "men": 170,
+      "morale": 60,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "mikaberidze"
+      ]
+    },
+    {
+      "t": "1812-09-07T15:41",
+      "pos": [
+        4930,
+        4510
       ],
       "facing": 90,
       "formation": "column",
@@ -119378,8 +119378,8 @@
     {
       "t": "1812-09-07T15:55",
       "pos": [
-        4990,
-        4525
+        4930,
+        4510
       ],
       "facing": 90,
       "formation": "column",
@@ -119394,8 +119394,8 @@
     {
       "t": "1812-09-07T16:00",
       "pos": [
-        4990,
-        4525
+        4930,
+        4510
       ],
       "facing": 90,
       "formation": "column",
@@ -147972,7 +147972,7 @@
       "state": "surrendered",
       "men": 90,
       "morale": 0,
-      "note": "The battery is taken. Likhachev, wounded, is made prisoner; the 24th Division is all but destroyed",
+      "note": "The battery is taken. Likhachev, wounded, is made prisoner; most of the 24th Division is lost with the battery",
       "confidence": "reconstructed",
       "sourceRefs": [
         "mikaberidze",
@@ -150552,38 +150552,120 @@
       "state": "engaged",
       "men": 1860,
       "morale": 80,
+      "note": "The Butyrsk and Tomsk Regiments stand beside the battery under the French guns",
       "confidence": "estimated",
       "sourceRefs": [
         "mikaberidze"
       ]
     },
     {
-      "t": "1812-09-07T14:56",
+      "t": "1812-09-07T14:50",
       "pos": [
         5070,
         4380
       ],
       "facing": 260,
-      "formation": "square",
+      "formation": "column",
       "state": "engaged",
-      "men": 1860,
-      "morale": 80,
+      "men": 1250,
+      "morale": 50,
       "confidence": "estimated",
       "sourceRefs": [
         "mikaberidze"
       ]
     },
     {
-      "t": "1812-09-07T15:00",
+      "t": "1812-09-07T14:57",
       "pos": [
         5070,
         4380
       ],
       "facing": 260,
-      "formation": "square",
-      "state": "engaged",
-      "men": 1860,
-      "morale": 78,
+      "formation": "column",
+      "state": "wavering",
+      "men": 1000,
+      "morale": 35,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "mikaberidze"
+      ]
+    },
+    {
+      "t": "1812-09-07T14:58",
+      "pos": [
+        5070,
+        4380
+      ],
+      "facing": 260,
+      "formation": "column",
+      "state": "wavering",
+      "men": 1000,
+      "morale": 35,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "mikaberidze"
+      ]
+    },
+    {
+      "t": "1812-09-07T14:59",
+      "pos": [
+        5070,
+        4380
+      ],
+      "facing": 74.5,
+      "formation": "column",
+      "state": "wavering",
+      "men": 1000,
+      "morale": 35,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "mikaberidze"
+      ]
+    },
+    {
+      "t": "1812-09-07T15:03",
+      "pos": [
+        5250,
+        4330
+      ],
+      "facing": 70.6,
+      "formation": "column",
+      "state": "wavering",
+      "men": 1000,
+      "morale": 35,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "mikaberidze"
+      ]
+    },
+    {
+      "t": "1812-09-07T15:06",
+      "pos": [
+        5420,
+        4270
+      ],
+      "facing": 70.6,
+      "formation": "column",
+      "state": "wavering",
+      "men": 1000,
+      "morale": 35,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "mikaberidze"
+      ]
+    },
+    {
+      "t": "1812-09-07T15:07",
+      "pos": [
+        5420,
+        4270
+      ],
+      "facing": 270,
+      "formation": "column",
+      "state": "rallying",
+      "men": 650,
+      "morale": 30,
+      "note": "What is left of the Butyrsk and Tomsk Regiments goes back behind the Ognik",
       "confidence": "estimated",
       "sourceRefs": [
         "mikaberidze"
@@ -150592,30 +150674,30 @@
     {
       "t": "1812-09-07T15:30",
       "pos": [
-        5070,
-        4380
+        5420,
+        4270
       ],
-      "facing": 260,
-      "formation": "square",
-      "state": "engaged",
-      "men": 1860,
-      "morale": 64,
+      "facing": 270,
+      "formation": "column",
+      "state": "rallying",
+      "men": 650,
+      "morale": 39,
       "confidence": "estimated",
       "sourceRefs": [
         "mikaberidze"
       ]
     },
     {
-      "t": "1812-09-07T15:50",
+      "t": "1812-09-07T15:45",
       "pos": [
-        5070,
-        4380
+        5420,
+        4270
       ],
-      "facing": 260,
+      "facing": 270,
       "formation": "column",
       "state": "holding",
-      "men": 1860,
-      "morale": 55,
+      "men": 650,
+      "morale": 45,
       "confidence": "estimated",
       "sourceRefs": [
         "mikaberidze"
@@ -150624,14 +150706,14 @@
     {
       "t": "1812-09-07T16:00",
       "pos": [
-        5070,
-        4380
+        5420,
+        4270
       ],
-      "facing": 260,
+      "facing": 270,
       "formation": "column",
       "state": "holding",
-      "men": 1860,
-      "morale": 55,
+      "men": 650,
+      "morale": 45,
       "confidence": "estimated",
       "sourceRefs": [
         "mikaberidze"
