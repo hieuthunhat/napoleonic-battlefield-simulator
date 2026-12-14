@@ -78,3 +78,7 @@ The orders of battle, movements and events are compiled by hand from published h
 ## Performance
 
 Waterloo holds 60 fps on an Apple M2. The 20,000-figure scale target needed for Leipzig is not yet met on mid-range hardware. See [tools/perf.md](tools/perf.md) for the measurements.
+
+## License
+
+The code is licensed under the [MIT License](LICENSE). The battle data under `public/battles/` and the images under `docs/images/` are licensed under [CC BY 4.0](LICENSE-DATA.md). The terrain relief is derived from the Copernicus DEM GLO-30; see [LICENSE-DATA.md](LICENSE-DATA.md) for the required attribution.
