@@ -14,6 +14,7 @@ async function bootReplay(mount: HTMLElement, root: string, battle: string): Pro
   await bootBattleView(mount, root, battle, {
     titleSuffix: 'Napoleonic Battle Replay',
     back: { href: location.pathname, text: '← Battles' },
+    music: true,
     side: ({ card, events, oob, toggles }) => {
       const legend = h('div', { class: 'panel' });
       legend.innerHTML = LEGEND;
