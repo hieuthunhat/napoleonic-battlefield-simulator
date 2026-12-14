@@ -5,6 +5,9 @@
  *   Army behind Semyonovskoye, bent back but unbroken. Neither side attacks again in the centre: the massed guns of both sides
  *   keep up the cannonade until dark, and the troops on both sides stand in the open under it
  *   (the Preobrazhensky and Semenovsky Guard, Ostermann-Tolstoy's squares, the French cuirassiers behind the battery).
+ *   By about 16:20 the infantry on both sides is fought out (Foord: 'the struggle was maintained only by the
+ *   artillery'): Friant's and Konovnitsyn's battalions stop firing, and the Westphalian and Polish cuirassiers left
+ *   in front of Friant since 13:00 go back to the ruins of Semyonovskoye, out of musket range.
  * - Murat, Ney and Davout ask for the Guard to finish the Russian army. Napoleon, far from France and with no other
  *   reserve, refuses: the Old and Young Guard stay where they have stood all day by Shevardino (only the Guard
  *   artillery has gone into the line).
@@ -292,12 +295,50 @@ const UNDER_FIRE: [string, number, string?][] = [
   ['fr-iicav-2cuir-3bde', 0.08],
   ['fr-saxon-gdc', 0.08],
   ['fr-saxon-zastrow', 0.08],
-  ['fr-ivcav-7cuir-2bde', 0.06],
+  ['fr-ivcav-7cuir-2bde', 0.06, "Lepel's Westphalians stand by the ruins of Semyonovskoye under the Russian guns"],
+  ['fr-pl-14cuir', 0.06],
 ];
+
+/**
+ * Lepel's Westphalian cuirassiers and the 14th Polish Cuirassiers, left at 13:00 in front of Friant's battalions
+ * off the flank of Konovnitsyn's 3rd Division, go back about 400 m to the ground just east of the Semyonovskoye
+ * ruins, among Friant's battalions and in front of his guns, facing the Russian line (estimated).
+ */
+const SEM_CAV: [string, Vec][] = [
+  ['fr-ivcav-7cuir-2bde', [5210, 5885]],
+  ['fr-pl-14cuir', [5090, 5860]],
+];
+const SEM_CAV_F = 70;
+
+/** the Semyonovskoye sector, where the infantry fighting stops about 16:00-16:20 (Foord) */
+const SEM_BOX = { x0: 4300, x1: 5900, y0: 5450, y1: 6600 };
 
 function centre(c: Ctx): void {
   const { go, w } = c;
   const { b } = w;
+  // ---- 16:02-16:20 the cuirassiers in front of Friant go back to the ruins of Semyonovskoye
+  for (const [id, pos] of SEM_CAV) {
+    go2(c, id, '16:02', [pos], 28, SEM_CAV_F, {
+      state: 'engaged', formation: 'column', src: MIK, confidence: E,
+      note: id === SEM_CAV[0]![0] ? 'The Westphalian cuirassiers go back from the Russian line to the ruins of Semyonovskoye and stand there under the guns' : undefined,
+    }, { formation: 'column', src: MIK });
+  }
+  // ---- 16:20 Foord: 'the infantry and cavalry on both sides were fairly fought out, and the struggle was
+  // maintained only by the artillery'. The infantry still firing in the Semyonovskoye sector stands down, with the
+  // last of its losses (estimated); the units under the cannonade are in UNDER_FIRE.
+  const flat = flattenOob(b.oob);
+  const snap = new TrackSource(b.data()).at(b.minutes('16:00'));
+  for (const s of snap.values()) {
+    const n = flat.get(s.id)!.node;
+    if (n.children?.length || n.arm !== 'infantry' || s.state !== 'engaged' || s.men <= 0 || !idleAfter(w, s.id, '16:01')) continue;
+    const [x, y] = s.pos;
+    if (x < SEM_BOX.x0 || x > SEM_BOX.x1 || y < SEM_BOX.y0 || y > SEM_BOX.y1) continue;
+    go(s.id, '16:05', null, null, { state: 'engaged', src: MF, confidence: E });
+    go(s.id, '16:20', null, null, {
+      state: 'holding', men: Math.round(s.men * 0.98), src: MF, confidence: E,
+      note: s.id === 'ru-iii-3div-1bde' ? 'The infantry on both sides is fought out; from now on only the guns keep up the fight' : undefined,
+    });
+  }
   for (const [id, loss, note] of UNDER_FIRE) {
     const k = b.last(id, '16:00')!;
     go(id, '17:30', null, null, { state: 'engaged', men: k.men * (1 - loss / 2), src: MIK, confidence: E, note });
