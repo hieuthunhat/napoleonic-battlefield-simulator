@@ -123,8 +123,20 @@ describe('Leipzig generator', () => {
     const at13 = src.at(one.w.b.minutes('1813-10-17T13:00'));
     const at17 = src.at(one.w.b.minutes('1813-10-17T17:00'));
     expect(at13.get('ru-sacken-10div-sass-crimea')).toBeDefined();
-    const saxon = at17.get('fr-vii-24div-brause-lecoq')!;
-    expect(Math.hypot(saxon.pos[0] - 10839, saxon.pos[1] - 5733)).toBeLessThan(700);
+    // the Saxon division stands at Paunsdorf, Durutte and the Saxons fronting the Allies to the north-east and east
+    // (not back towards Schönefeld and the French lines)
+    const saxons = [...at17.values()].filter((u) => u.id.startsWith('fr-vii-24div-'));
+    const cx = saxons.reduce((a, u) => a + u.pos[0], 0) / saxons.length;
+    const cy = saxons.reduce((a, u) => a + u.pos[1], 0) / saxons.length;
+    expect(Math.hypot(cx - 10839, cy - 5733)).toBeLessThan(700);
+    for (const id of ['fr-vii-24div-brause-lecoq', 'fr-vii-32div-devaux']) {
+      const f = (at17.get(id)!.facing * 180) / Math.PI; // the snapshot's facing is in radians
+      expect(f >= 15 && f <= 95).toBe(true);
+    }
+    // Quinette's dragoons with Bertrand at Lindenau, on open ground west of the village (not in the Auwald)
+    const q = at17.get('fr-iv-quinette-21dr')!;
+    expect(q.pos[0]).toBeLessThan(2600);
+    expect(Math.hypot(q.pos[0] - 2855, q.pos[1] - 6540)).toBeLessThan(900);
     // no keyframe of the 17th is in melee: the sources record no contact that afternoon
     for (const list of Object.values(one.tracks)) for (const k of list) if (k.t.startsWith('1813-10-17')) expect(k.state).not.toBe('melee');
   });

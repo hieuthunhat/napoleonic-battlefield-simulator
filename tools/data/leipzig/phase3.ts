@@ -56,8 +56,9 @@ function overnight(w: Leipzig): void {
   g('fr-vi-25lcb', P(7500, 5900, 330, 'column', { gap: 30 }), E);
   g('fr-iv-29lcb', P(8150, 6400, 330, 'column', { gap: 30 }), E);
   g('fr-27div', P(4600, 4950, 20, 'column', { gap: 30 }), R, { state: 'engaged', note: 'Dombrowski has evacuated Gohlis for the Rosenthal and the Pfaffendorf farm' });
-  // Quinette's brigade goes over to Bertrand at Lindenau (Petre p. 354)
-  g('fr-iv-quinette', P(2700, 5400, 262, 'column', { gap: 30 }), R, { note: "Quinette's dragoons with Bertrand at Lindenau" });
+  // Quinette's brigade goes over to Bertrand at Lindenau (Petre p. 354): on the open ground south-west of the
+  // village by the Lützen road, clear of the Auwald and the Elster-Luppe floodplain
+  g('fr-iv-quinette', P(2150, 6420, 262, 'column', { gap: 30 }), R, { note: "Quinette's dragoons with Bertrand at Lindenau" });
 
   // --- Reynier's VII Corps, come in from Eilenburg by Taucha in the morning, at the Heiterer Blick facing
   // Schönefeld (Petre p. 356)
@@ -141,6 +142,32 @@ function tmove(w: Leipzig, group: string, t0: string, t1: string, pose: Pose, k:
   }
 }
 
+/**
+ * A group that stands in `pose` (laid out by `tmove` or `gkf`) wheels about `pose.at` to face `facing` between `t0`
+ * and `t1` (first stepping forward as a body to `at`, if given, and wheeling there): every leaf swings round the
+ * pivot on an arc (a waypoint every 35 degrees or less), so the group keeps its order and spacing as it turns and
+ * no leaf crosses another.
+ */
+function wheel(w: Leipzig, group: string, t0: string, t1: string, pose: Pose, facing: number, note?: string, at: Vec = pose.at): void {
+  const m0 = w.b.minutes(t0);
+  const m1 = w.b.minutes(t1);
+  const turn = ((facing - pose.facing + 540) % 360) - 180;
+  const steps = Math.max(1, Math.ceil(Math.abs(turn) / 35));
+  const shift = at[0] !== pose.at[0] || at[1] !== pose.at[1] ? w.layout(group, { ...pose, at }) : undefined;
+  // the step forward takes a quarter of the time, the wheel the rest
+  const mw = shift ? m0 + (m1 - m0) / 4 : m0;
+  const mids = Array.from({ length: steps - 1 }, (_, i) => w.layout(group, { ...pose, at, facing: (pose.facing + (turn * (i + 1)) / steps + 360) % 360 }));
+  const end = w.layout(group, { ...pose, at, facing });
+  let first = true;
+  for (const [id, { pos, formation }] of end) {
+    w.holdUntil(id, m0, 0);
+    w.b.kfAt(id, m0 + 0.25, { formation: w.b.node(id).arm === 'artillery' ? 'battery' : 'column', state: 'forming-up', confidence: ESTIMATED, src: S() });
+    if (shift) w.b.kfAt(id, mw, { pos: shift.get(id)!.pos, state: 'forming-up', confidence: ESTIMATED, src: S() });
+    w.b.kfAt(id, m1, { pos, waypoints: mids.map((l) => l.get(id)!.pos), facing, formation, state: 'holding', confidence: ESTIMATED, src: S(), note: first ? note : undefined });
+    first = false;
+  }
+}
+
 /** North of the city: the skirmish over the Parthe dies down by 2 P.M.; Langeron forms up, then stands down. */
 function north(w: Leipzig): void {
   const s = S();
@@ -161,11 +188,19 @@ function north(w: Leipzig): void {
   }
 }
 
-/** Reynier, not attacked, sends Durutte between Paunsdorf and Schönefeld and the Saxons to Paunsdorf. */
+/**
+ * Reynier, not attacked, sends Durutte between Paunsdorf and Schönefeld and the Saxons to Paunsdorf. Petre gives
+ * no facing for these posts ('facing Schönefeld' is the earlier post at the Heiterer Blick): they front the Allied
+ * threat, Langeron and St Priest about Mockau and Winzingerode at Taucha to the north-east, Bennigsen and Bubna
+ * coming up by Fuchshain to the east, as on the 18th (estimated).
+ */
 function reynier(w: Leipzig): void {
   tmove(w, 'fr-vii-32div', T('15:00'), T('15:45'), P(9950, 4950, 300, 'column', { gap: 40 }), { confidence: 'reconstructed', note: 'Reynier, not attacked, sends Durutte between Paunsdorf and Schönefeld' });
   tmove(w, 'fr-vii-24div', T('15:30'), T('16:10'), P(10950, 5300, 280, 'column', { gap: 40 }), { confidence: 'reconstructed', note: 'The Saxon division to Paunsdorf' });
-  tmove(w, 'fr-vii-res', T('16:00'), T('16:30'), P(11500, 4500, 260, 'battery'));
+  // come up from the east, both wheel to front the Allies to the north-east and east (no facing in Petre: estimated)
+  wheel(w, 'fr-vii-32div', T('15:50'), T('16:05'), P(9950, 4950, 300, 'column', { gap: 40 }), 40, 'Durutte wheels to front Langeron and Winzingerode to the north-east');
+  wheel(w, 'fr-vii-24div', T('16:15'), T('16:35'), P(10950, 5300, 280, 'column', { gap: 40 }), 60, 'The Saxons wheel to front Bennigsen and Bubna, coming up by Fuchshain to the east', [10950, 5150]);
+  tmove(w, 'fr-vii-res', T('16:00'), T('16:30'), P(11500, 4500, 50, 'battery'));
 }
 
 /** Gyulai, waiting to be relieved by St Priest, demonstrates towards Lindenau until dark (Petre pp. 355-356). */
