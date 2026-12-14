@@ -418,6 +418,113 @@ export class Leipzig {
     return day ? `+${day}d ${hm}` : hm;
   }
 
+  /** True when `p` lies inside a building, wall or river polygon. */
+  blocked(p: Vec): boolean {
+    for (const o of this.polys) {
+      if (p[0] < o.bb[0] || p[0] > o.bb[2] || p[1] < o.bb[1] || p[1] > o.bb[3]) continue;
+      if (inPoly(o.p, p[0], p[1])) return true;
+    }
+    return false;
+  }
+
+  /**
+   * Route march over a river: like `routeMarch` (one leaf, steady `speed` m/min along `path` from where it stands
+   * at minute `depart`, taking up `arrive` a minute after the end), for a path that crosses obstacle strips.
+   *
+   * The baked rivers have no gaps at their bridges, so a column on a bridge stands "in" the river polygon. Where the
+   * path crosses a strip (a bridge, or a documented ford), the leaf is timed to pass the strip and its own depth on
+   * either side within one battle-minute (from :02 to :58 of it, at up to `burst` m/min: a short quickening over
+   * the bridge), waiting at the near end for that minute when it comes up early. So at every whole minute the leaf
+   * is clear of the water, which is what the sanity check samples. Use only at bridges and fords the sources name.
+   * Returns the arrival minute.
+   */
+  xmarch(id: string, depart: number, path: Vec[], speed: number, arrive: KfIn & { facing: number; state: UnitState }, burst = 260): number {
+    const node = this.b.node(id);
+    const arty = node.arm === 'artillery';
+    const prev = this.b.last(id, this.isoAtMin(depart));
+    if (!prev) throw new Error(`xmarch: ${id} has no keyframe before minute ${depart}`);
+    const pts: Vec[] = [prev.pos as Vec, ...path];
+    const cum = [0];
+    for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1]! + dist(pts[i - 1]!, pts[i]!));
+    const total = cum[cum.length - 1]!;
+    const segOf = (s: number) => {
+      let i = 1;
+      while (i < pts.length - 1 && cum[i]! < s) i++;
+      return i;
+    };
+    const at = (s: number): Vec => {
+      const i = segOf(s);
+      const l = cum[i]! - cum[i - 1]!;
+      const f = l > 0 ? (s - cum[i - 1]!) / l : 0;
+      return [pts[i - 1]![0] + (pts[i]![0] - pts[i - 1]![0]) * f, pts[i - 1]![1] + (pts[i]![1] - pts[i - 1]![1]) * f];
+    };
+    const travel = (i: number) => {
+      const f = bearing(pts[i - 1]!, pts[i]!);
+      return arty ? (f + 90) % 360 : f;
+    };
+    // the strips on the path, widened by the leaf's half-depth along the march (a battery marches guns along the road)
+    const half = (arty ? (Math.max(1, node.guns ?? 1) * GUN_SPACING) / 2 : footprint(node, 'column').depth / 2) + 8;
+    const wins: [number, number][] = [];
+    let inside = -1;
+    for (let s = 0; s <= total + 1e-6; s += 2) {
+      const bl = this.blocked(at(s));
+      if (bl && inside < 0) inside = s;
+      if (!bl && inside >= 0) {
+        wins.push([inside - 2 - half, s + half]);
+        inside = -1;
+      }
+    }
+    if (inside >= 0) throw new Error(`xmarch: ${id} ends inside an obstacle`);
+    const merged: [number, number][] = [];
+    for (const wv of wins) {
+      const l = merged[merged.length - 1];
+      if (l && wv[0] <= l[1] + 1) l[1] = Math.max(l[1], wv[1]);
+      else merged.push([Math.max(0, wv[0]), Math.min(total, wv[1])]);
+    }
+    // the keyframes: (s, minute) at every vertex and window bound
+    const marks: { s: number; m: number }[] = [];
+    let s = 0;
+    let m = depart;
+    const goTo = (s1: number, v: number) => {
+      for (let i = 1; i < pts.length; i++) if (cum[i]! > s + 1e-6 && cum[i]! < s1 - 1e-6) marks.push({ s: cum[i]!, m: m + (cum[i]! - s) / v });
+      m += (s1 - s) / v;
+      s = s1;
+      marks.push({ s, m });
+    };
+    for (const [a, z] of merged) {
+      goTo(a, speed);
+      const k = Math.ceil(m - 0.03);
+      const start = k + 0.03;
+      if (start > m + 1e-6) {
+        m = start;
+        marks.push({ s, m });
+      }
+      const need = (z - a) / 0.94;
+      if (need > burst) console.warn(`xmarch ${id}: crossing of ${Math.round(z - a)} m needs ${Math.round(need)} m/min`);
+      goTo(z, need);
+    }
+    goTo(total, speed);
+    const moveF = arty ? 'battery' : 'column';
+    this.holdUntil(id, depart, 0.5);
+    this.b.kfAt(id, depart, { state: 'marching', formation: moveF, facing: travel(1), confidence: ESTIMATED, src: arrive.src });
+    let lastM = depart;
+    let pend: Vec[] = [];
+    for (const mk of marks) {
+      if (mk.m - lastM < 2 / 60) {
+        if (mk.s < total - 1e-6) pend.push(at(mk.s));
+        continue;
+      }
+      // facing: the way it goes from here (at a bend, the next leg; at the end, the last leg)
+      const i = Math.min(segOf(mk.s + 0.5), pts.length - 1);
+      this.b.kfAt(id, mk.m, { pos: at(mk.s), facing: travel(i), formation: moveF, state: 'marching', confidence: ESTIMATED, src: arrive.src, waypoints: pend });
+      pend = [];
+      lastM = mk.m;
+    }
+    m = lastM + 1;
+    this.b.kfAt(id, m, { ...arrive, confidence: arrive.confidence ?? 'reconstructed' });
+    return m;
+  }
+
   /** Figures of a leaf (in `formation`, at `p`, facing `facing`) that would stand inside a building or river. */
   obstacleHits(id: string, p: Vec, facing: number, formation: Formation, men?: number): number {
     const node = this.b.node(id);

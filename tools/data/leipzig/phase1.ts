@@ -36,7 +36,7 @@ const mins = (t: string): number => {
  * `spacing` behind the one in front) and follow `route` at `speed` m/min to their own deployment poses, so
  * they arrive one after another. With `enter`, a group has no pose yet: it appears at route[0] at its turn.
  */
-function column(w: Leipzig, groups: { g: string; to: Pose; note?: string }[], route: Vec[], start: string, speed: number, opts: { enter?: boolean; state?: UnitState; confidence?: Confidence } = {}): void {
+export function column(w: Leipzig, groups: { g: string; to: Pose; note?: string }[], route: Vec[], start: string, speed: number, opts: { enter?: boolean; state?: UnitState; confidence?: Confidence } = {}): void {
   const m = w.b.minutes(start);
   let clear = -Infinity;
   for (const { g, to, note } of groups) {
@@ -45,7 +45,7 @@ function column(w: Leipzig, groups: { g: string; to: Pose; note?: string }[], ro
 }
 
 /** Two units in melee from `t` to `t2`: their contact zone is the clear point nearest `near`. */
-function melee(w: Leipzig, a: string, b: string, t: string, t2: string, near: Vec, fromA: number, k: { menA?: number[]; menB?: number[]; note?: string; noteB?: string; conf?: 'documented' | 'reconstructed' | 'estimated' } = {}): Vec {
+export function melee(w: Leipzig, a: string, b: string, t: string, t2: string, near: Vec, fromA: number, k: { menA?: number[]; menB?: number[]; note?: string; noteB?: string; conf?: 'documented' | 'reconstructed' | 'estimated' } = {}): Vec {
   const mid = w.meleeSpot(near);
   const off = (bear: number, d: number): Vec => [mid[0] + Math.sin((bear * Math.PI) / 180) * d, mid[1] - Math.cos((bear * Math.PI) / 180) * d];
   const A = off(fromA, 45);
