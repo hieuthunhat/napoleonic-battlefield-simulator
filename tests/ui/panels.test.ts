@@ -75,7 +75,7 @@ describe('listedBattles', () => {
   it('the shipped index marks the synthetic battle as dev', async () => {
     const { readFileSync } = await import('node:fs');
     const idx = JSON.parse(readFileSync('public/battles/index.json', 'utf8')) as BattleIndexEntry[];
-    expect(listedBattles(idx, true).map((e) => e.id)).toEqual(['waterloo', 'austerlitz']);
+    expect(listedBattles(idx, true).map((e) => e.id)).toEqual(['waterloo', 'austerlitz', 'borodino']);
   });
 });
 
