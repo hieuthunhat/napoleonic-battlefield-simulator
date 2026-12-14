@@ -140,4 +140,30 @@ describe('Leipzig generator', () => {
     // no keyframe of the 17th is in melee: the sources record no contact that afternoon
     for (const list of Object.values(one.tracks)) for (const k of list) if (k.t.startsWith('1813-10-17')) expect(k.state).not.toBe('melee');
   });
+
+  it('has the concentric assault of the 18th to noon: Dölitz, Probstheida, Paunsdorf, Bennigsen at 10 A.M.', () => {
+    const on = (iso: string, word: string) => one.events.some((e) => e.t === iso && e.text.includes(word));
+    expect(on('1813-10-18T07:00', 'smaller circle')).toBe(true);
+    expect(on('1813-10-18T08:50', 'Dölitz')).toBe(true);
+    expect(on('1813-10-18T10:00', 'Zuckelhausen')).toBe(true);
+    expect(on('1813-10-18T10:00', 'Probstheida')).toBe(true);
+    expect(on('1813-10-18T10:45', 'Paunsdorf')).toBe(true);
+    const src = new TrackSource({ meta: inp.meta, oob: inp.oob, tracks: one.tracks, events: one.events });
+    const at = (iso: string) => src.at(one.w.b.minutes(iso));
+    // Dölitz: stormed by Bianchi, retaken by the Poles, taken again (melee on both sides)
+    expect(at('1813-10-18T08:55').get('au-res-bianchi-phhomburg-hiller')?.meleeWith).toContain('fr-viii-26div-grabowski-1-12');
+    expect(at('1813-10-18T09:50').get('fr-viii-26div-grabowski-1-14')?.meleeWith).toContain('au-res-bianchi-phhomburg-hcolloredo');
+    expect(at('1813-10-18T10:50').get('au-res-bianchi-haugwitz-hhomburg')?.state).toBe('melee');
+    // Probstheida and Paunsdorf are held by battalions among the houses; Barclay stands before Probstheida, not in it
+    const noon = at('1813-10-18T11:55');
+    expect(noon.get('fr-ii-5div-estko-1-26l')?.formation).toBe('garrison');
+    expect(noon.get('fr-vii-24div-brause-lecoq')?.formation).toBe('garrison');
+    const k = noon.get('pr-ii-12bde-2sil')!;
+    expect(Math.hypot(k.pos[0] - 9093, k.pos[1] - 10191)).toBeGreaterThan(700);
+    // no melee at Probstheida or Paunsdorf before noon (the sources have them stormed after 2 P.M. and at noon)
+    for (const [id, list] of Object.entries(one.tracks)) {
+      if (!id.startsWith('fr-ii-5div-estko') && !id.startsWith('fr-vii-24div')) continue;
+      for (const kf of list) if (kf.t.startsWith('1813-10-18T0') || kf.t.startsWith('1813-10-18T11')) expect(kf.state).not.toBe('melee');
+    }
+  });
 });

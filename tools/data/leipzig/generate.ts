@@ -22,12 +22,14 @@ import { BATTLE_DIR, loadInputs, Leipzig, type Inputs } from './common';
 import { phase1 } from './phase1';
 import { phase2 } from './phase2';
 import { phase3 } from './phase3';
+import { phase4 } from './phase4';
 
 /** Phase scripts in order, with the end of the time span each covers. */
 export const PHASES = [
   { name: 'phase 1', end: '12:00', run: phase1 },
   { name: 'phase 2', end: '18:00', run: phase2 },
   { name: 'phase 3', end: '+1d 17:00', run: phase3 },
+  { name: 'phase 4', end: '+2d 12:00', run: phase4 },
 ];
 
 export function generate(inp: Inputs = loadInputs()): { tracks: Tracks; events: BattleEvent[]; w: Leipzig } {

@@ -58,7 +58,7 @@ function xgroup(w: Leipzig, group: string, depart: string, via: Vec[], pose: Pos
  * A leaf goes into a village: it comes up in its present formation to a point `edge` metres outside its place
  * (a minute before `t`) and takes up its place among the houses in garrison order in the last minute.
  */
-function intoVillage(w: Leipzig, id: string, t: string | number, spot: Vec, facing: number, k: { state?: UnitState; morale?: number; men?: number; note?: string; confidence?: Confidence; edge?: number; from?: Vec } = {}): void {
+export function intoVillage(w: Leipzig, id: string, t: string | number, spot: Vec, facing: number, k: { state?: UnitState; morale?: number; men?: number; note?: string; confidence?: Confidence; edge?: number; from?: Vec } = {}): void {
   const m = typeof t === 'number' ? t : M(w, t);
   const prev = w.b.last(id, w.isoAtMin(m - 1.01))!;
   const from = k.from ?? (prev.pos as Vec);
@@ -99,7 +99,7 @@ const clear = (w: Leipzig, id: string, q: Vec, facing: number, formation: Format
  * it goes (a garrison in loose order, or with `face`, facing `k.facing` all the way). It takes `k.form` (else
  * `formation`) on arriving. Fields in `k` are taken at the end (it turns to `k.facing` in a quarter-minute). Returns that minute.
  */
-function walk(w: Leipzig, id: string, m0: number, to: Vec, v: number, formation: Formation, k: { facing?: number; face?: boolean; form?: Formation; by?: number; margin?: number; state?: UnitState; morale?: number; men?: number; note?: string; confidence?: Confidence } = {}): number {
+export function walk(w: Leipzig, id: string, m0: number, to: Vec, v: number, formation: Formation, k: { facing?: number; face?: boolean; form?: Formation; by?: number; margin?: number; state?: UnitState; morale?: number; men?: number; note?: string; confidence?: Confidence } = {}): number {
   let l = w.b.last(id, w.isoAtMin(m0))!;
   // from a garrison into column: it goes out among the houses in loose order, keeping its front, to the first open
   // ground on its way where a column stands clear of them, and forms column there in a quarter-minute
@@ -166,7 +166,7 @@ function walk(w: Leipzig, id: string, m0: number, to: Vec, v: number, formation:
  * column in the first half-minute, goes out through the lanes and on to `to` at a walk (routed men at a run,
  * horse at a trot), and forms `formation` there. Returns the minute it has formed.
  */
-function outOfVillage(w: Leipzig, id: string, t: string | number, to: Vec, facing: number, formation: Formation, k: { state?: UnitState; morale?: number; men?: number; note?: string; confidence?: Confidence; via?: Vec[] } = {}): number {
+export function outOfVillage(w: Leipzig, id: string, t: string | number, to: Vec, facing: number, formation: Formation, k: { state?: UnitState; morale?: number; men?: number; note?: string; confidence?: Confidence; via?: Vec[] } = {}): number {
   const m = typeof t === 'number' ? t : M(w, t);
   const l = w.b.last(id)!;
   const lm = w.b.minutes(l.t);
@@ -306,7 +306,7 @@ function closeOn(w: Leipzig, id: string, target: Vec, m: number, facing: number)
  * does not go back into it (outOfVillage takes it away from the contact zone), and a goes into it by way of `aVia`
  * (clear of a friend there). Whatever each does next starts from there.
  */
-function melee(w: Leipzig, a: string, b: string, t: string, t2: string, near: Vec, fromA: number, k: Parameters<typeof melee1>[7] & { aBack?: Vec; bBack?: Vec; aInto?: Vec; bInto?: Vec; aEnter?: boolean; bOut?: boolean; aVia?: Vec[] } = {}): Vec {
+export function melee(w: Leipzig, a: string, b: string, t: string, t2: string, near: Vec, fromA: number, k: Parameters<typeof melee1>[7] & { aBack?: Vec; bBack?: Vec; aInto?: Vec; bInto?: Vec; aEnter?: boolean; bOut?: boolean; aVia?: Vec[] } = {}): Vec {
   const m = M(w, t);
   // a unit holding a village goes back to its place in it after the melee; one that takes it goes in
   const back = new Map<string, { pos: Vec; garrison: boolean; facing: number }>();
@@ -376,7 +376,7 @@ function melee(w: Leipzig, a: string, b: string, t: string, t2: string, near: Ve
  * A leaf, at the end of whatever it was last given (a walk into a village...), takes up `k` where it stands: at
  * `t`, or half a minute after its last keyframe if that is later.
  */
-function settle(w: Leipzig, id: string, t: string, k: { facing?: number; formation?: Formation; state?: UnitState; morale?: number; note?: string }): number {
+export function settle(w: Leipzig, id: string, t: string, k: { facing?: number; formation?: Formation; state?: UnitState; morale?: number; note?: string }): number {
   const m = Math.max(M(w, t), w.b.minutes(w.b.last(id)!.t) + 0.5);
   w.b.kfAt(id, m, { ...k, confidence: ESTIMATED, src: src('petre') });
   return m;

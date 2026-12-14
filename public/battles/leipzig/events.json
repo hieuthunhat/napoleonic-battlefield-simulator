@@ -724,5 +724,192 @@
     "sourceRefs": [
       "petre-1912"
     ]
+  },
+  {
+    "t": "1813-10-18T07:00",
+    "text": "18 October. At 2 A.M., in pouring rain, Napoleon's army left its bivouacs for a smaller circle round Leipzig: Poniatowski and Lefol from Connewitz to Lössnig with Augereau behind them, Victor on the right of Probstheida, the Guard between Stötteritz and Probstheida, Macdonald at Zuckelhausen and Holzhausen with Lauriston behind him, Reynier at Paunsdorf, Marmont from Durutte's left to Schönefeld, Souham in reserve, Dombrowski in the Halle suburb, Mortier at Lindenau. About 160,000 French against 295,000 Allies with 1,466 guns.",
+    "units": [
+      "fr-army"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-18T07:00",
+    "text": "The Allies advance at 7 A.M. in six columns: Hessen-Homburg on the left by Markkleeberg against Lössnig; Barclay (Kleist, Wittgenstein, the Guards and reserves) by Wachau and Liebertwolkwitz on Probstheida; Bennigsen (the Army of Poland, Bubna, Klenau, Ziethen, Platov) from Fuchshain on Zuckelhausen and Holzhausen; Bernadotte with Langeron across the Parthe; Blücher against the north side of the city; Gyulai against Lindenau. They find Napoleon gone from his position of the 16th.",
+    "units": [
+      "au-res",
+      "au-i",
+      "pr-ii",
+      "ru-witt",
+      "au-iv",
+      "ru-sacken",
+      "au-iii"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-18T07:20",
+    "text": "Platov, sent at 3 A.M. by Hirschfeld and Althen to make contact with Bernadotte's army, appears among Macdonald's trains at Sommerfeld, Engelsdorf and Mölkau and throws them into confusion.",
+    "units": [
+      "ru-platov"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-18T08:00",
+    "text": "The day broke dull and cloudy after a wet night; by 8 A.M. it has cleared and the sun shines brilliantly. Napoleon, back at Stötteritz from Leipzig and Lindenau, where he gave Bertrand his instructions for the march to the Saale.",
+    "units": [
+      "fr-army"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-18T08:30",
+    "text": "Bubna, delayed by the broken bridge at Beucha, crosses the Parthe only at 8 A.M.; Bennigsen, assembled at Fuchshain since 6, advances on Klein Pösna as soon as he hears Bubna is marching on it.",
+    "units": [
+      "au-poland",
+      "ru-stroganov",
+      "ru-dokhturov"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-18T08:50",
+    "text": "Hessen-Homburg's column has severe fighting at Dölitz, Dösen and Lössnig, all of which, as well as Meusdorf, are taken and retaken. Bianchi's regiments storm Dölitz, held by Poniatowski's Poles.",
+    "units": [
+      "au-res-bianchi",
+      "fr-viii-26div-grabowski"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-18T09:00",
+    "text": "From the tobacco mill near Probstheida, to which he has now moved, Napoleon orders Bertrand to start for Weissenfels to reopen the line of retreat.",
+    "units": [
+      "fr-iv"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-18T09:45",
+    "text": "The Poles counter-attack and retake Dölitz (the order of the assaults is estimated).",
+    "units": [
+      "fr-viii-26div-grabowski",
+      "au-res-bianchi-phhomburg"
+    ],
+    "confidence": "estimated",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-18T10:00",
+    "text": "By 10 A.M., meeting no opposition as the French had retired, Bennigsen's columns are up: Ziethen before Zuckelhausen, Hohenlohe before Holzhausen, Doctorow and the advanced guard east of Baalsdorf, Bubna between Engelsdorf and Sommerfeld. There is no sign of Bernadotte: the roar of the guns is heard all round Leipzig except in the gap between Bennigsen's right and Langeron's left.",
+    "units": [
+      "pr-ii-11bde",
+      "au-iv-hohenlohe",
+      "ru-dokhturov",
+      "ru-stroganov",
+      "au-poland"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-18T10:00",
+    "text": "Barclay's column is within cannon-shot of Probstheida, before the Monarchenhügel, to which the Tsar and the King of Prussia move from the Galgenberg as their troops advance. It waits for the columns on its left and right; the allied artillery prepares the way for the attack.",
+    "units": [
+      "pr-ii",
+      "ru-witt"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-18T10:10",
+    "text": "Bertrand bursts out of Lindenau and completely defeats Gyulai, driving most of his forces across the upper Elster and part across the Luppe and taking many prisoners at Klein and Gross Zschocher; the line of retreat on Weissenfels is reopened (time estimated).",
+    "units": [
+      "fr-iv",
+      "au-iii"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-18T10:45",
+    "text": "Bubna bombards Paunsdorf, held by the Saxon division, for two hours before he ventures an assault at noon. Dölitz is taken again and remains in Austrian hands; the Prince of Hessen-Homburg is wounded and Colloredo takes command of the left column (time estimated). Dösen falls to Colloredo's men.",
+    "units": [
+      "au-poland",
+      "fr-vii-24div",
+      "au-res-bianchi-haugwitz",
+      "au-i"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-18T11:00",
+    "text": "Blücher will not let Langeron go far towards Taucha: he is to cover Bülow's march at Mockau and Plaussig and force the Parthe only when the Army of the North is engaged. Bülow, marching at 9 A.M. on Taucha, is still far off; the rest of the Army of the North follows slowly.",
+    "units": [
+      "ru-langeron"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-18T11:40",
+    "text": "Sacken, attacking with Blücher's right at Gohlis, fails to get into the Halle suburb or the Rosenthal in the face of a strenuous resistance by the Poles.",
+    "units": [
+      "ru-sacken",
+      "fr-27div"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-18T12:00",
+    "text": "By noon the left column is in front of the French main position, with Lederer between the rivers before Connewitz; the fight there becomes an artillery duel. The French have so far merely been driven on to their main position: Napoleon still holds Lössnig, Probstheida, Zuckelhausen, Holzhausen, Mölkau, Zweinaundorf, Paunsdorf and Schönefeld.",
+    "units": [
+      "au-ii",
+      "au-i",
+      "fr-army"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
   }
 ]
