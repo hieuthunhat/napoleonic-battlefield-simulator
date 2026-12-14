@@ -1,8 +1,10 @@
-import { Container, Graphics, Text } from 'pixi.js';
+import { CanvasTextMetrics, Container, Graphics, Text, TextStyle, type TextStyleOptions } from 'pixi.js';
 import type { Place } from '../../tools/terrain/bake';
 import type { SnapshotSource, UnitSnapshot } from '../sim/snapshot';
+import type { BlockLabel } from './blockLayer';
 import type { Block } from './blockModel';
 import type { Camera } from './camera';
+import { labelFontSize, placeLabels, shortName, TextSizeCache, type LabelCandidate, type LabelKind } from './labels';
 import type { UnitIndex } from './select';
 
 
@@ -17,8 +19,45 @@ export interface OverlayToggles {
 export const TRAIL_MIN = 60;
 const TRAIL_STEP = 2;
 const SELECT_COL = 0xffe14d;
+const SELECT_HEX = '#ffe14d';
 const EST_COL = 0xffffff;
 const MARGIN_PX = 40;
+/** Unit label lift above its box, px. */
+const LABEL_GAP_PX = 3;
+/** Place names are this many px larger than unit names. */
+const PLACE_EXTRA_PX = 3;
+/** Block labels of a tier fading out below this alpha do not compete for space. */
+const MIN_LABEL_ALPHA = 0.05;
+
+type Family = 'unit' | 'place';
+const STYLES: Record<Family, TextStyleOptions> = {
+  unit: { fontFamily: 'monospace', fontWeight: 'bold', fill: '#ffffff', stroke: { color: '#000000', width: 3 } },
+  place: {
+    fontFamily: 'Georgia, serif',
+    fontStyle: 'italic',
+    fill: '#3b2f1a',
+    stroke: { color: 'rgba(255,250,230,0.85)', width: 4 },
+  },
+};
+const measure = (family: Family) => (text: string, fontSize: number): { w: number; h: number } => {
+  const m = CanvasTextMetrics.measureText(text, new TextStyle({ ...STYLES[family], fontSize }));
+  return { w: m.width, h: m.height };
+};
+
+interface LabelText {
+  t: Text;
+  family: Family;
+  sel: boolean;
+}
+
+interface Pending {
+  text: string;
+  family: Family;
+  /** anchor point: bottom-centre for units, centre for places */
+  x: number;
+  y: number;
+  alpha: number;
+}
 
 /** Screen corners of an oriented box, padded by `padPx` and at least `minPx` across. */
 function screenCorners(b: Pick<Block, 'cx' | 'cy' | 'w' | 'd' | 'facing'>, cam: Camera, padPx: number, minPx = 0): [number, number][] {
@@ -50,10 +89,11 @@ function dashedPoly(g: Graphics, pts: [number, number][], on = 4, off = 3): void
  */
 export class Overlays {
   private g = new Graphics();
-  private placeLabels = new Container();
-  private unitLabels = new Container();
-  private placeTexts: { p: Place; t: Text }[] = [];
-  private unitTexts = new Map<string, Text>();
+  private labels = new Container();
+  /** label key ('u:' + unit id, 'p:' + place index) -> its Text, created on first placement */
+  private texts = new Map<string, LabelText>();
+  private sizes: Record<Family, TextSizeCache> = { unit: new TextSizeCache(measure('unit')), place: new TextSizeCache(measure('place')) };
+  private fontSize = 0;
   /** trail samples keyed by battle-minute (grid-aligned), for `trailId` */
   private trailId: string | null = null;
   private samples = new Map<number, [number, number] | null>();
@@ -62,25 +102,9 @@ export class Overlays {
     layer: Container,
     private index: UnitIndex,
     private source: SnapshotSource,
-    places: Place[],
+    private places: Place[],
   ) {
-    layer.addChild(this.g, this.placeLabels, this.unitLabels);
-    for (const p of places) {
-      const t = new Text({
-        text: p.name,
-        style: {
-          fontFamily: 'Georgia, serif',
-          fontStyle: 'italic',
-          fontSize: 16,
-          fill: '#3b2f1a',
-          stroke: { color: 'rgba(255,250,230,0.85)', width: 4 },
-        },
-        resolution: 2,
-      });
-      t.anchor.set(0.5, 0.5);
-      this.placeLabels.addChild(t);
-      this.placeTexts.push({ p, t });
-    }
+    layer.addChild(this.g, this.labels);
   }
 
   /** Swap the snapshot source (the editor, after an edit); drops the cached trail. */
@@ -97,6 +121,7 @@ export class Overlays {
     selected: string | null,
     toggles: OverlayToggles,
     alphas: { near: number; mid: number; far: number },
+    blockLabels: readonly BlockLabel[] = [],
   ): void {
     const g = this.g;
     g.clear();
@@ -125,48 +150,96 @@ export class Overlays {
     const selParts = sel && selected ? this.index.boxes(selected, snaps) : [];
     for (const b of selParts) g.poly(screenCorners(b, cam, 4, 10).flat(), true).stroke({ width: 2, color: SELECT_COL });
 
-    // Place names.
-    this.placeLabels.visible = toggles.places;
-    if (toggles.places) {
-      for (const { p, t } of this.placeTexts) {
-        const [sx, sy] = cam.worldToScreen(p.x, p.y);
-        t.visible = inView(sx, sy);
-        t.position.set(Math.round(sx), Math.round(sy));
-      }
-    }
+    this.drawLabels(cam, snaps, selected, selParts.find((b) => b.primary) ?? null, toggles, alphas, blockLabels, inView);
+  }
 
-    // Unit names: leaves while figures are shown (blocks carry their own labels), plus the selection.
-    for (const t of this.unitTexts.values()) t.visible = false;
+  /**
+   * Every map label competes in one greedy pass (labels.ts): the selection, place names, block names
+   * (division, brigade) and leaf names, in that priority; a label overlapping a placed one is hidden.
+   */
+  private drawLabels(
+    cam: Camera,
+    snaps: ReadonlyMap<string, UnitSnapshot>,
+    selected: string | null,
+    selMain: Block | null,
+    toggles: OverlayToggles,
+    alphas: { near: number },
+    blockLabels: readonly BlockLabel[],
+    inView: (x: number, y: number) => boolean,
+  ): void {
+    const fs = labelFontSize(cam.viewW, cam.viewH);
+    if (fs !== this.fontSize) {
+      this.fontSize = fs;
+      for (const l of this.texts.values()) l.t.style.fontSize = this.sizeOf(l.family);
+    }
+    const cands: LabelCandidate[] = [];
+    const pending = new Map<string, Pending>();
+    const add = (key: string, kind: LabelKind, men: number, p: Pending): void => {
+      const { w, h } = this.sizes[p.family].get(p.text, this.sizeOf(p.family));
+      const y0 = p.family === 'place' ? p.y - h / 2 : p.y - h;
+      cands.push({ key, kind, men, x0: p.x - w / 2, y0, x1: p.x + w / 2, y1: y0 + h });
+      pending.set(key, p);
+    };
+    const unitAt = (b: Block): [number, number] => {
+      const top = Math.min(...screenCorners(b, cam, 4, 10).map((p) => p[1]));
+      return [cam.worldToScreen(b.cx, b.cy)[0], top - LABEL_GAP_PX];
+    };
+
+    if (selMain && selected) {
+      const [x, y] = unitAt(selMain);
+      if (inView(x, y)) add('u:' + selected, 'selected', selMain.men, { text: shortName(selMain.name), family: 'unit', x, y, alpha: 1 });
+    }
+    if (toggles.places) {
+      this.places.forEach((p, i) => {
+        const [x, y] = cam.worldToScreen(p.x, p.y);
+        if (inView(x, y)) add('p:' + i, 'place', 0, { text: p.name, family: 'place', x, y, alpha: 1 });
+      });
+    }
+    for (const bl of blockLabels) {
+      if (bl.id === selected || bl.alpha < MIN_LABEL_ALPHA) continue;
+      const [x, sy] = cam.worldToScreen(bl.x, bl.y);
+      const y = sy - bl.liftPx;
+      if (inView(x, y)) add('u:' + bl.id, bl.tier, bl.men, { text: shortName(bl.name), family: 'unit', x, y, alpha: bl.alpha });
+    }
     if (toggles.names && alphas.near >= 0.5) {
       for (const id of this.index.leaves) {
         if (id === selected) continue;
         const b = this.index.box(id, snaps);
-        if (b) this.label(id, b, cam, false, inView);
+        if (!b) continue;
+        const [x, y] = unitAt(b);
+        if (inView(x, y)) add('u:' + id, 'leaf', b.men, { text: shortName(b.name), family: 'unit', x, y, alpha: 1 });
       }
     }
-    const selMain = selParts.find((b) => b.primary);
-    if (selMain && selected) this.label(selected, selMain, cam, true, inView);
+
+    const shown = placeLabels(cands);
+    for (const l of this.texts.values()) l.t.visible = false;
+    for (const key of shown) {
+      const p = pending.get(key)!;
+      const l = this.text(key, p);
+      const sel = key === 'u:' + selected;
+      if (l.sel !== sel) {
+        l.sel = sel;
+        l.t.style.fill = sel ? SELECT_HEX : '#ffffff';
+      }
+      l.t.visible = true;
+      l.t.alpha = p.alpha;
+      l.t.position.set(Math.round(p.x), Math.round(p.y));
+    }
   }
 
-  private label(id: string, b: Block, cam: Camera, isSel: boolean, inView: (x: number, y: number) => boolean): void {
-    const pts = screenCorners(b, cam, 4, 10);
-    const top = Math.min(...pts.map((p) => p[1]));
-    const [sx] = cam.worldToScreen(b.cx, b.cy);
-    if (!inView(sx, top)) return;
-    let t = this.unitTexts.get(id);
-    if (!t) {
-      t = new Text({
-        text: b.name,
-        style: { fontFamily: 'monospace', fontWeight: 'bold', fontSize: 12, fill: '#ffffff', stroke: { color: '#000000', width: 3 } },
-        resolution: 2,
-      });
-      t.anchor.set(0.5, 1);
-      this.unitTexts.set(id, t);
-      this.unitLabels.addChild(t);
-    }
-    t.style.fill = isSel ? '#ffe14d' : '#ffffff';
-    t.visible = true;
-    t.position.set(Math.round(sx), Math.round(top - 3));
+  private sizeOf(family: Family): number {
+    return family === 'place' ? this.fontSize + PLACE_EXTRA_PX : this.fontSize;
+  }
+
+  private text(key: string, p: Pending): LabelText {
+    let l = this.texts.get(key);
+    if (!l) {
+      const t = new Text({ text: p.text, style: { ...STYLES[p.family], fontSize: this.sizeOf(p.family) } });
+      t.anchor.set(0.5, p.family === 'place' ? 0.5 : 1);
+      this.labels.addChild(t);
+      this.texts.set(key, (l = { t, family: p.family, sel: false }));
+    } else if (l.t.text !== p.text) l.t.text = p.text;
+    return l;
   }
 
   private drawTrail(cam: Camera, m: number, id: string, now: [number, number] | null): void {

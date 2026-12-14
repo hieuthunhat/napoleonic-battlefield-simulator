@@ -270,7 +270,7 @@ export async function bootBattleView(mount: HTMLElement, root: string, battle: s
     scene.update(bar.m, dtMinutes, bar.playing, bar.scrubbed, dtSeconds);
     bar.scrubbed = false;
     const snaps = scene.snapshots;
-    overlays.update(cam, bar.m, snaps, selected, toggles.state, cameraLodAlphas(cam));
+    overlays.update(cam, bar.m, snaps, selected, toggles.state, cameraLodAlphas(cam), scene.blocks.labels);
     opts.onFrame?.();
     bar.sync();
     const now = performance.now();
