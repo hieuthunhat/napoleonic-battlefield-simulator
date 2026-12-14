@@ -125,7 +125,6 @@ export const TUNES: Tune[] = [
     name: "Preußischer Präsentiermarsch",
     nation: 'prussia',
     credit: "Friedrich Wilhelm III, c. 1820",
-    year: 1820,
     source: 'https://www.flutetunes.com/tunes.php?id=2863',
     tonic: 63,
     tempo: 112,
