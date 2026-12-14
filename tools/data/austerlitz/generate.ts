@@ -4,7 +4,12 @@
  *   npm run gen:austerlitz            write public/battles/austerlitz/{tracks,events}.json
  *   npm run gen:austerlitz -- --check write nothing; exit 1 if the committed files differ or a sanity issue exists
  *
- * Generation fails (exit 1, nothing written) on any overlap / obstacle issue, sampled every minute.
+ * Generation fails (exit 1, nothing written) on any sanity issue (overlap, obstacle, cavalry clearance, a position
+ * beyond the map's edge), sampled every minute.
+ *
+ * Losses: after the phases, losses.ts brings the day's totals to the sourced figures. At 17:00 the French have
+ * lost about 8,840 killed and wounded (Duffy, Goetz: 8,800-9,000), the Austrians about 5,900 (Duffy, Goetz), and
+ * about 9,850 Russians have surrendered (Stutterheim: 6,000 at Sokolnitz, 4,000 at Augezd).
  *
  * Reads battle.json, oob.json and the baked terrain places/obstacles only. Deterministic: every run regenerates
  * all phases written so far from scratch, so the output depends only on this code and those inputs.
@@ -17,8 +22,9 @@ import { flattenOob } from '../../../src/data/validate';
 import { TrackSource } from '../../../src/sim/track';
 import { sanityCheck, type SanityIssue } from '../lib/check';
 import { BATTLE_DIR, loadInputs, Austerlitz, type Inputs } from './common';
+import { losses } from './losses';
 import { phase1, PHASE1_ROLLUPS } from './phase1';
-import { phase2 } from './phase2';
+import { followBrigades, phase2 } from './phase2';
 import { phase3 } from './phase3';
 import { phase4 } from './phase4';
 
@@ -33,9 +39,28 @@ export const PHASES = [
 export function generate(inp: Inputs = loadInputs()): { tracks: Tracks; events: BattleEvent[]; w: Austerlitz } {
   const w = new Austerlitz(inp);
   for (const p of PHASES) p.run(w);
+  losses(w);
+  followBrigades(w);
   w.b.fillGaps();
   for (const p of PHASES) for (const id of p.rollUps) w.b.rollUp(id);
-  return { ...w.b.build(), w };
+  const out = w.b.build();
+  markDocumented(out.tracks, out.events);
+  return { ...out, w };
+}
+
+/**
+ * A 'documented' event and an authored keyframe of a unit it names at the same moment describe one thing: the
+ * keyframe is marked 'documented' too, so the unit card agrees with the event (e.g. the I/4e Ligne losing its
+ * eagle at 13:02, the surrender at Sokolnitz at 15:15). Only 'reconstructed' keyframes are raised: an estimated
+ * one (a pin at the event time, a hold) has an inferred position and stays estimated.
+ */
+export function markDocumented(tracks: Tracks, events: BattleEvent[]): void {
+  for (const e of events) {
+    if (e.confidence !== 'documented') continue;
+    for (const u of e.units) {
+      for (const k of tracks[u] ?? []) if (k.t === e.t && k.confidence === 'reconstructed') k.confidence = 'documented';
+    }
+  }
 }
 
 const toJsonText = (v: unknown): string => `${JSON.stringify(v, null, 2)}\n`;

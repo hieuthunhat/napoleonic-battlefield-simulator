@@ -32,7 +32,7 @@ import { ESTIMATED, type KfIn, type Time } from '../lib/builder';
 import type { Vec } from '../lib/geo';
 import type { UnitState } from '../../../src/data/schema';
 import { src, type Austerlitz } from './common';
-import { follow } from './phase2';
+import { follow, FOLLOWED } from './phase2';
 
 const STUT = src('stut');
 const SD = src('stutDuffy');
@@ -499,8 +499,7 @@ export function phase3(w: Austerlitz): void {
   northFlank(w);
   south(w);
   events(w);
-  for (const p of ['fr-iv-sthilaire-1bde', 'fr-iv-sthilaire-2bde', 'fr-iv-vandamme-2bde']) follow(w, p, '11:00', '13:30');
   const own = 'Its units have their own tracks from 11:00; this is their centre';
   for (const p of [MORLAND, G_INF, G_CAV1, G_CAV2]) follow(w, p, '11:00', '13:30', 10, own);
-  w.b.holdAll('13:30');
+  w.b.holdAll('13:30', (id) => !FOLLOWED.includes(id));
 }

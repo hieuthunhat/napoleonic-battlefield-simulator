@@ -547,6 +547,19 @@ function sokolnitz(w: Austerlitz): void {
 // Parents whose children all have their own tracks from 09:00: keep the parent's (undrawn) track with them
 // ---------------------------------------------------------------------------------------------------------
 
+/** IV Corps brigades whose battalions have their own tracks from 09:00; their tracks follow them (followBrigades). */
+export const FOLLOWED = ['fr-iv-sthilaire-1bde', 'fr-iv-sthilaire-2bde', 'fr-iv-vandamme-2bde'];
+
+/**
+ * The FOLLOWED brigades' tracks, 09:00-17:00, from their battalions. Run after every phase and after the day's
+ * losses (losses.ts), so the brigades' men are the sum of their battalions'; the phases leave them out of holdAll.
+ */
+export function followBrigades(w: Austerlitz): void {
+  for (const p of FOLLOWED) follow(w, p, '09:00', '11:00');
+  for (const p of FOLLOWED) follow(w, p, '11:00', '13:30');
+  for (const p of FOLLOWED) follow(w, p, '13:30', '17:00', 10, '');
+}
+
 /**
  * Keyframes for `parent` every `step` minutes over (from, to]: men-weighted centre of its children. The first
  * one carries `firstNote` (pass undefined for none).
@@ -631,6 +644,6 @@ export function phase2(w: Austerlitz): void {
   telnitz(w);
   sokolnitz(w);
   events(w);
-  for (const p of ['fr-iv-sthilaire-1bde', 'fr-iv-sthilaire-2bde', 'fr-iv-vandamme-2bde']) follow(w, p, '09:00', '11:00');
-  w.b.holdAll('11:00');
+  // the IV Corps brigades that follow their battalions are derived once the day's losses are in (generate.ts)
+  w.b.holdAll('11:00', (id) => !FOLLOWED.includes(id));
 }

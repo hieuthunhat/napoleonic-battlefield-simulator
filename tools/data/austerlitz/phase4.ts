@@ -39,9 +39,11 @@
  * perish in the pond; the guns breaking through the ice is Napoleon's bulletin story, much exaggerated (when the
  * ponds were drained Duffy has only a handful of bodies found) and is marked 'reconstructed'.
  *
- * The dike runs off the south edge of the map towards Neuhof: the infantry, Degenfeld's guns, Kienmayer's
- * hussars and the fugitives from the ice end the phase just beyond it (validate warns of those positions), the
- * three cavalry regiments of the rear guard on the dike, turned about.
+ * The dike runs off the south edge of the map towards Neuhof, and no unit may stand beyond the edge. The column
+ * therefore ends the day closed up on the dike in column of route, its head (Kienmayer's hussars, who went over
+ * first) at the edge, then the infantry, Degenfeld's guns and the three cavalry regiments of the rear guard at the
+ * north end of the dike, turned about; their notes say the retreat went on off the map. The fugitives from the
+ * ice end south of Satschan, near the edge, on the way to Ottnitz.
  *
  * No melee in this phase: Sokolnitz, Augezd and Telnitz end in surrender or flight after fire (Stutterheim:
  * "a sharp fire of musketry ... of short duration"); the Austrian cavalry and the French dragoons do not meet.
@@ -49,9 +51,11 @@
 import { ESTIMATED, type KfIn, type Time } from '../lib/builder';
 import { bearing, dist, polyLength, type Vec } from '../lib/geo';
 import type { UnitState } from '../../../src/data/schema';
+import { slotLayout } from '../../../src/sim/formation';
 import { TrackSource } from '../../../src/sim/track';
+import { MEN_PER_FIGURE } from '../lib/layout';
 import { src, subPath, type Austerlitz } from './common';
-import { follow } from './phase2';
+import { follow, FOLLOWED } from './phase2';
 
 const STUT = src('stut');
 const SD = src('stutDuffy');
@@ -247,18 +251,40 @@ const BAG_AHBTY = 'au-bag-hbty';
 
 /**
  * The way of the 1st column off the plain and over the dike between the Satschan and Mönitz ponds (the dam scarp
- * of features.ts, at the west edge of the Satschan pond bed), then south off the map towards Neuhof. It runs west
- * along the north shore of the pond (the units step onto it from where they were collected), through the gap
- * between Telnitz and the pond, over the hill between Telnitz and Mönitz to the dike.
+ * of features.ts, at the west edge of the Satschan pond bed), as far as the south edge of the map, beyond which it
+ * goes on towards Neuhof. It runs west along the north shore of the pond (the units step onto it from where they
+ * were collected), through the gap between Telnitz and the pond, over the hill between Telnitz and Mönitz to the
+ * dike.
  */
 const DIKE_ROUTE: Vec[] = [
   [4500, 12540], [3400, 12500], [2600, 12465], [2200, 12480], [1950, 12700], [1800, 13000], [1850, 13400], [2110, 13650],
-  [2150, 13900], [2150, 14250], [2155, 14550], [2300, 14850], [2650, 15250], [3200, 15600], [3900, 15850], [4700, 16000],
+  [2150, 13900], [2150, 14250], [2154, 14500],
 ];
 /** Arc length of DIKE_ROUTE at the dike's north end (2110, 13650). */
 const DIKE_S = polyLength(DIKE_ROUTE.slice(0, 8));
-/** Arc length at which DIKE_ROUTE leaves the map (y = 14500). */
-const EDGE_S = polyLength([...DIKE_ROUTE.slice(0, 10), [2154, 14500]]);
+/** Arc length at which DIKE_ROUTE reaches the south edge of the map (y = 14500). */
+const EDGE_S = polyLength(DIKE_ROUTE);
+/** Clear road between two units closed up on the dike, metres. */
+const CLOSE_GAP = 10;
+
+/**
+ * Half the length along the road of `id` closed up on it: a column's depth, or a battery's gun line (laid along
+ * the road, see TrackBuilder.march), from the renderer's own slot layout at the unit's present strength.
+ */
+function halfLength(w: Austerlitz, id: string): number {
+  const node = w.b.node(id);
+  const n = Math.max(1, Math.round(w.b.last(id)!.men / MEN_PER_FIGURE));
+  const arty = node.arm === 'artillery';
+  const slots = slotLayout(node.arm, arty ? 'battery' : 'column', n, node.guns);
+  return Math.max(...slots.map((s) => Math.abs(arty ? s[0] : s[1]))) + (arty ? 10 : 3);
+}
+
+/** Radius of the circle `id` sweeps turning about in column (half its diagonal), plus a margin. */
+function turnRadius(w: Austerlitz, id: string): number {
+  const node = w.b.node(id);
+  const slots = slotLayout(node.arm, 'column', Math.max(1, Math.round(w.b.last(id)!.men / MEN_PER_FIGURE)), node.guns);
+  return Math.max(...slots.map((s) => Math.hypot(s[0], s[1]))) + 3;
+}
 /** Arc length on the hill where the rear guard joins the route. */
 const HILL_S = polyLength(DIKE_ROUTE.slice(0, 6));
 
@@ -283,8 +309,8 @@ function project(path: Vec[], p: Vec): number {
   return at;
 }
 
-/** The fugitives' way from Augezd over the frozen marsh and the head of the Satschan pond, past Satschan, and off the map south. */
-const ICE_ROUTE: Vec[] = [[5450, 12150], [5050, 12650], [4400, 13000], [3800, 13150], [3150, 13250], [2850, 13500], [2850, 14300], [3100, 14900], [3900, 15100]];
+/** The fugitives' way from Augezd over the frozen marsh and the head of the Satschan pond, past Satschan, and south towards Ottnitz. */
+const ICE_ROUTE: Vec[] = [[5450, 12150], [5050, 12650], [4400, 13000], [3800, 13150], [3150, 13250], [2850, 13500], [2900, 14150]];
 
 // ---------------------------------------------------------------------------------------------------------
 // Napoleon turns the right wing south
@@ -316,7 +342,9 @@ function wheelSouth(w: Austerlitz): void {
   const gcav: [string, string, Vec, KfIn][] = [
     [ORDENER, '14:30', [6650, 10250], { morale: 75 }], [CHASS, '14:34', [6300, 10250], {}], [MAMS, '14:38', [6450, 10400], {}], [GEND, '14:42', [6900, 10150], { confidence: ESTIMATED }],
   ];
-  for (const [id, t, p, k] of gcav) goAt(w, id, t, 95, lane, { pos: p, facing: 210, state: 'holding', formation: 'column', ...k }, SD);
+  // the Mamelukes bear off west at the end of the lane, clear of the horse grenadiers halted on their left
+  const bear: Record<string, Vec[]> = { [MAMS]: [[6550, 10100]] };
+  for (const [id, t, p, k] of gcav) goAt(w, id, t, 95, [...lane, ...(bear[id] ?? [])], { pos: p, facing: 210, state: 'holding', formation: 'column', ...k }, SD);
   // the IV Corps reserve artillery to the heights north of Augezd, against the fugitives on the ice
   go(w, IV_ART, '14:05', '15:02', [[5150, 8600], [5100, 9600], [4950, 10350]], { pos: [4950, 10650], facing: 205, state: 'engaged', confidence: ESTIMATED }, DG);
   // the Guard's light artillery down to the edge of the pond (Stutterheim), behind Vandamme
@@ -424,10 +452,12 @@ function augezd(w: Austerlitz): void {
   b.kf(FANAG, '14:21', { state: 'routed', men: 950, morale: 10, src: STUT });
   // the fugitives over the ice and through Satschan
   const iNote = 'Many of the fugitives take to the pond, which is frozen over, but not enough to prevent many from perishing in it; the French guns ply them as they go, and they pass through Satschan';
-  const fan: Vec[] = [[5750, 11950], ...ICE_ROUTE.slice(0, -1)];
-  go(w, FANAG, '14:21', '15:05', fan.slice(1), { pos: [3700, 15350], facing: 330, state: 'rallying', men: 820, morale: 20, note: iNote }, STUT, { state: 'routed' });
-  const mos: Vec[] = [[5300, 11530], [5500, 11900], ...ICE_ROUTE.slice(1, -1), [4300, 15250]];
-  go(w, MOSCOW, '14:30', '15:20', mos.slice(1, -1), { pos: mos[mos.length - 1]!, facing: 330, state: 'rallying', men: 780, morale: 20 }, STUT, { state: 'routed' });
+  // they stop to collect south of Satschan by the edge of the map; their flight goes on beyond it, by Ottnitz
+  const offNote = 'What is left collects south of Satschan; the flight goes on off the map, towards Ottnitz and the rest of the column beyond the dike (position estimated)';
+  go(w, FANAG, '14:21', '15:05', ICE_ROUTE, { pos: [2950, 14420], facing: 330, state: 'rallying', men: 820, morale: 20, note: iNote }, STUT, { state: 'routed' });
+  b.kf(FANAG, '15:12', { state: 'rallying', confidence: ESTIMATED, src: STUT, note: offNote });
+  go(w, MOSCOW, '14:30', '15:20', [[5500, 11900], ...ICE_ROUTE.slice(1)], { pos: [3500, 14430], facing: 330, state: 'rallying', men: 780, morale: 20 }, STUT, { state: 'routed' });
+  b.kf(MOSCOW, '15:27', { state: 'rallying', confidence: ESTIMATED, src: STUT, note: offNote });
 
   // 14:34 the village held; the French re-form for the advance on Telnitz
   for (const id of [CANDRAS, L28, L4_2]) b.kf(id, '14:34', { state: 'holding', src: DG });
@@ -491,7 +521,11 @@ function telnitz(w: Austerlitz): void {
 
   // 13:55-14:45 Kienmayer goes over the dike (about 14:30) with the Hessen-Homburg hussars to hold the heights beyond
   const nNote = 'Kienmayer, with the Hessen-Homburg hussars, is sent over the dike in advance to secure the retreat, and posts himself on the heights between Satschan and Ottnitz';
-  goAt(w, NOSTITZ, '13:55', 110, [[4000, 12150], [3900, 12560], ...subPath(DIKE_ROUTE, project(DIKE_ROUTE, [3900, 12560]), polyLength(DIKE_ROUTE.slice(0, 13))).slice(1), [3300, 14950]], { pos: [4500, 14900], facing: 330, state: 'holding', formation: 'line', note: nNote }, STUT, { formation: 'column' });
+  // the heights lie beyond the south edge of the map: the hussars are shown leaving it, standing on the edge at the
+  // far end of the dike, at the head of the column that closes up behind them
+  const nSlot = EDGE_S;
+  const nWay = subPath(DIKE_ROUTE, project(DIKE_ROUTE, [3900, 12560]), nSlot);
+  goAt(w, NOSTITZ, '13:55', 110, [[4000, 12150], [3900, 12560], ...nWay.slice(1, -1)], { pos: nWay[nWay.length - 1]!, facing: toward(nWay[nWay.length - 2]!, nWay[nWay.length - 1]!), state: 'holding', formation: 'column', note: `${nNote}. The heights are beyond the south edge of the map: the regiment is shown at the far end of the dike, keeping it open, and goes on off the map` }, STUT, { formation: 'column' });
 
   // 14:21-14:31 the Austrian cavalry advances against two French dragoon regiments coming from Sokolnitz,
   // which turn off by their left onto the height by Augezd (see dragoons)
@@ -517,13 +551,19 @@ function telnitz(w: Austerlitz): void {
   // abreast; the passage is shown as one move ending "about four o'clock, as it grows dark" (Stutterheim)
   const goM = b.minutes('15:46');
   const tailS = DIKE_S - (queue.length - 1) * SPACING;
-  const move = EDGE_S + 250 - tailS; // all move the same distance: the tail ends beyond the map edge
+  // over the dike the column closes up behind Kienmayer's hussars at the map edge: each unit stops CLOSE_GAP short
+  // of the one ahead (its length from the renderer's layout), so the head stops first and the rest close up on it
+  let ahead = { s: nSlot, half: halfLength(w, NOSTITZ) };
+  const offNote = 'The column is shown closed up on the dike at nightfall; it goes on over it, off the map, to re-form beyond it in front of Neuhof';
   queue.forEach((id, i) => {
     const from = b.last(id)!.pos as Vec;
     const lead: Vec[] = id === NEWING ? [[2780, 12050], [2780, 12250]] : [];
     const se = project(DIKE_ROUTE, lead.length ? lead[lead.length - 1]! : from);
     const slot = DIKE_S - i * SPACING;
-    const onRoad = Math.round((enter0 + i * gap + se / SPEED) * 60) / 60;
+    // Löwis's regiment comes down from the ditches of Telnitz square to the road: it waits until the Cossacks ahead
+    // of it are well past, then takes its place at a quicker pace
+    const late = id === NEWING ? 1.5 : 0;
+    const onRoad = Math.round((enter0 + i * gap + late + se / SPEED) * 60) / 60;
     const entry = subPath(DIKE_ROUTE, se, se + 1)[0]!;
     const approach = polyLength([from, ...lead, entry]);
     const leave = Math.max(b.minutes(b.last(id)!.t), Math.min(Math.floor(onRoad) - 3, Math.floor(onRoad - approach / SPEED)));
@@ -533,18 +573,29 @@ function telnitz(w: Austerlitz): void {
     // to the road at the moment its place in the column comes by, then along it at the column's pace
     drive(w, id, leave, onRoad, [...lead, entry], { facing: toward(entry, toSlot[1]!), state: 'marching' }, STUT);
     drive(w, id, onRoad, halt, toSlot.slice(1), { pos: toSlot[toSlot.length - 1]!, facing, state: 'holding', formation: 'column', note: i === 0 ? hillNote : undefined, ...k }, STUT, { state: 'marching', formation: 'column' });
-    const over = subPath(DIKE_ROUTE, slot, slot + move);
-    drive(w, id, goM, goM + move / SPEED, over.slice(1), { facing: toward(over[over.length - 2]!, over[over.length - 1]!), state: 'holding', formation: 'column', morale: 35, confidence: ESTIMATED, note: i === 0 ? 'Over the dike between the ponds, on which no more than two men can march abreast' : undefined }, STUT, { state: 'marching', formation: 'column' });
+    const half = halfLength(w, id);
+    const stop = ahead.s - ahead.half - CLOSE_GAP - half;
+    ahead = { s: stop, half };
+    const over = subPath(DIKE_ROUTE, slot, stop);
+    const note = i === 0 ? `Over the dike between the ponds, on which no more than two men can march abreast. ${offNote}` : offNote;
+    drive(w, id, goM, goM + (stop - slot) / SPEED, over.slice(1), { facing: toward(over[over.length - 2]!, over[over.length - 1]!), state: 'holding', formation: 'column', morale: 35, confidence: ESTIMATED, note }, STUT, { state: 'marching', formation: 'column' });
   });
   b.kf(OREILLY, '15:50', { state: 'engaged', men: 760, morale: 50, src: STUT, note: "The French guns open on the flank of O'Reilly's light horse and destroy a great part of it; nothing prevents this brave regiment from covering the retreat" });
   b.kf(SZHUSS, '15:50', { state: 'engaged', men: 690, src: STUT, note: 'The colonel of the Szekler hussars is desperately wounded in the head by a grape-shot' });
 
   // 16:00-16:45 the guns and the cavalry go last, four minutes behind one another once the infantry has passed
-  // the hill: Degenfeld's guns go on with the infantry; the three cavalry regiments halt on the dike, turned about,
-  // as the rear guard
+  // the hill: Degenfeld's guns close up on the infantry; the three cavalry regiments halt at the north end of the
+  // dike, turned about, as the rear guard
   const tailHill = goM + (HILL_S - tailS) / SPEED;
-  const rear: [string, number][] = [[K_ART, EDGE_S + 80], [KCOSS, EDGE_S - 75], [SZHUSS, EDGE_S - 175], [OREILLY, EDGE_S - 275]];
-  rear.forEach(([id, stop], i) => {
+  const rear = [K_ART, KCOSS, SZHUSS, OREILLY];
+  // the cavalry turns about where it halts: it keeps clear of the regiment ahead by the circles both sweep
+  let turnAhead = 0;
+  rear.forEach((id, i) => {
+    const half = halfLength(w, id);
+    const turn = id === K_ART ? 0 : turnRadius(w, id);
+    const stop = ahead.s - Math.max(ahead.half + CLOSE_GAP + half, turnAhead + turn + CLOSE_GAP, ahead.half + CLOSE_GAP + turn);
+    ahead = { s: stop, half };
+    turnAhead = turn;
     const from = b.last(id)!.pos as Vec;
     const join = HILL_S + 60;
     const onRoad = Math.round((tailHill + 6 + 4 * i) * 60) / 60;
@@ -556,9 +607,10 @@ function telnitz(w: Austerlitz): void {
     const fwd = toward(j[j.length - 2]!, j[j.length - 1]!);
     drive(w, id, leave, onRoad, [entry], { facing: toward(entry, j[1]!), state: 'marching', ...mv }, STUT, mv);
     const arr = onRoad + (stop - join) / SPEED;
-    drive(w, id, onRoad, arr, j.slice(1), { facing: arty ? (fwd + 90) % 360 : fwd, state: arty ? 'holding' : 'marching', confidence: ESTIMATED, ...mv }, STUT, mv);
+    const rearNote = 'Last of the column at nightfall; it follows the infantry over the dike, off the map';
+    drive(w, id, onRoad, arr, j.slice(1), { facing: arty ? (fwd + 90) % 360 : fwd, state: arty ? 'holding' : 'marching', confidence: ESTIMATED, note: arty ? offNote : undefined, ...mv }, STUT, mv);
     if (!arty) {
-      b.kfAt(id, Math.ceil(arr) + 2, { facing: (fwd + 180) % 360, state: 'holding', formation: 'column', confidence: ESTIMATED, src: STUT, note: id === OREILLY ? "The famous dike is passed at last; the Austrian cavalry forms the rear guard and is not pursued by the French, who halt at the dike. O'Reilly's regiment brings off its guns" : undefined });
+      b.kfAt(id, Math.ceil(arr) + 2, { facing: (fwd + 180) % 360, state: 'holding', formation: 'column', confidence: ESTIMATED, src: STUT, note: id === OREILLY ? `The famous dike is reached at last; the Austrian cavalry forms the rear guard and is not pursued by the French, who halt at the dike. O'Reilly's regiment brings off its guns. ${rearNote}` : rearNote });
     }
   });
 }
@@ -579,7 +631,7 @@ function frenchFollow(w: Austerlitz): void {
   // 16:28-16:44 onto the hill the Austrian cavalry has left; the French halt at the dike
   const hill = 'The French occupy the hill as soon as the Austrian cavalry quits it, and fire on the column with their artillery until it is out of reach. They halt at the dike';
   go(w, CANDRAS, '16:12', '16:34', [[2500, 12400], [2150, 12520], [1900, 12750]], { pos: [1700, 13050], facing: 175, state: 'engaged', formation: 'line', note: hill }, STUT, { formation: 'column' });
-  go(w, L28, '16:14', '16:38', [[3450, 12200], [2500, 12450], [2150, 12560], [1950, 12800]], { pos: [1950, 13250], facing: 170, state: 'holding', formation: 'column' }, STUT);
+  go(w, L28, '16:14', '16:38', [[3450, 12200], [2500, 12450], [2150, 12560], [1950, 12800]], { pos: [1980, 13130], facing: 170, state: 'holding', formation: 'column' }, STUT);
   b.kf(CANDRAS, '16:50', { state: 'holding', src: STUT });
 
   // Legrand's 3e Ligne retakes Telnitz from the west once Löwis has gone
@@ -608,7 +660,7 @@ function centre(w: Austerlitz): void {
   go(w, ROTT, '14:02', '15:00', [[10200, 9250], [11500, 9600]], { pos: [12400, 9550], facing: 285, state: 'holding', formation: 'column' }, STUT);
   go(w, A4_PION, '14:00', '14:50', [], { pos: [13300, 9000], facing: 285, state: 'holding' }, STUT);
   go(w, A4_ART, '14:04', '15:04', [[11800, 9500]], { pos: [13200, 9600], facing: 285, state: 'holding' }, STUT);
-  go(w, ADV_DRAG, '14:20', '14:50', [], { pos: [11300, 9200], facing: 285, state: 'holding', confidence: ESTIMATED }, STUT);
+  go(w, ADV_DRAG, '14:20', '14:50', [[10450, 9130]], { pos: [11300, 9200], facing: 285, state: 'holding', confidence: ESTIMATED }, STUT);
 
   // the Russian Guard goes back from the heights behind Blasowitz, past Krzenowitz
   const gNote = 'The Russian Guard goes back past Krzenowitz towards Austerlitz, behind which the army retires in the evening';
@@ -696,7 +748,7 @@ function events(w: Austerlitz): void {
   b.event('14:40', "Vandamme comes on to complete the defeat. The Russian infantry retires onto the hill between Telnitz and Mönitz, its right on the pond, under the protection of the Austrian cavalry; a regiment under Löwis holds the ditches of Telnitz to let the rest file off. Stutterheim gives about two o'clock; shown at 14:40, after the later fall of Augezd here (see 14:18). The passage of the dike, which he puts at about four, is kept at that time.", [NEWING], 'reconstructed', STUT);
   b.event('15:50', "The light artillery of the Guard, brought down to the edge of the pond, fires into the flank of O'Reilly's light horse and destroys a great part of it; Colonel Degenfeld's Austrian horse battery answers it. The colonel of the Szekler hussars is badly wounded.", [OREILLY, SZHUSS], 'documented', STUT);
   b.event('15:26', "The French take Telnitz, in which a great many Russian stragglers are made prisoners. The 3e Ligne, which lost the village in the morning, is shown coming back into it (estimated).", [L3_1], 'documented', STUT);
-  b.event('16:25', "It grows dark. The dike, the only way left to the wreck of the 1st column, is passed at last, the Austrian cavalry last of all; beyond it the two Austrian generals re-form, in front of Neuhof, a corps of at least 8,000 men. The retreat goes on through the night by Boschowitz, in heavy rain.", [NEWING, OREILLY], 'documented', STUT);
+  b.event('16:25', "It grows dark. The dike, the only way left to the wreck of the 1st column, is passed at last, the Austrian cavalry last of all; beyond it the two Austrian generals re-form, in front of Neuhof, a corps of at least 8,000 men. The retreat goes on through the night by Boschowitz, in heavy rain. The far side of the dike is off the map: the column is shown closed up on the dike, its head at the map's south edge.", [NEWING, OREILLY], 'documented', STUT);
   b.event('16:34', "The French occupy the hill as soon as the Austrian cavalry leaves it and fire on the column until it is out of reach; they halt at the dike. The Austrian cavalry forms the rear guard and is not pursued.", [CANDRAS, FG_ART], 'documented', STUT);
 }
 
@@ -738,7 +790,6 @@ export function phase4(w: Austerlitz): void {
     if (m <= PIN_FROM) continue;
     for (const u of e.units) if (w.b.has(u)) pin(w, u, e.t);
   }
-  for (const p of ['fr-iv-sthilaire-1bde', 'fr-iv-sthilaire-2bde', 'fr-iv-vandamme-2bde']) follow(w, p, '13:30', '17:00', 10, '');
   for (const p of [MORLAND, 'ru-guard-inf', 'ru-guard-cav-1bde', 'ru-guard-cav-2bde']) follow(w, p, '13:30', '17:00', 10, '');
-  w.b.holdAll('17:00');
+  w.b.holdAll('17:00', (id) => !FOLLOWED.includes(id));
 }
