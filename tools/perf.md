@@ -210,3 +210,20 @@ interpenetrate, which put 80 % of all figures inside an enemy box. With that lay
 - **The near/mid cross-fade band.** It misses 60 fps on the 2× stand-in at 19:45. Options:
   - redraw the block-layer Graphics only when something changes;
   - narrow the fade band.
+
+## Leipzig (after Task 10)
+
+`?battle=leipzig&t=3300` (18 Oct 14:00), production build (`vite preview`), Chrome headless on the M2's GPU
+(ANGLE Metal), canvas 1266 × 880 CSS px at devicePixelRatio 2. Same sampler and `run.js`, with zooms
+overridden via `window.__ZOOMS`: Leipzig's fit is 20.45 m/px, so the default 7 notches (7.7 m/px) would still be in
+the block tiers. Each run drifts 11 battle-minutes (14:00 → 14:11).
+
+| Zoom | m/px | 1× fps | 1× work mean / p95 (ms) | 2× throttle fps | 2× work mean / p95 (ms) |
+|---|---|---|---|---|---|
+| near (14 notches, figures) | 2.89 | 60 | 3.23 / 4.0 | 59.7 | 6.16 / 7.2 |
+| fade (12 notches, figures + blocks) | 3.82 | 60 | 5.37 / 6.1 | 59.7 | 10.42 / 12.0 |
+| far (fit, division-cluster blocks) | 20.45 | 60 | 3.09 / 3.8 | 60 | 5.08 / 6.9 |
+
+**Verdict:** the ≥ 30 fps target is met with a wide margin, including at 2× CPU throttle.
+Multi-day scrubbing is covered by `tests/sim/time.test.ts` ("Leipzig: four segments…"). The final checker also
+confirmed in the app that the clock date changes at each night gap.
