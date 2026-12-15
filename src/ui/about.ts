@@ -1,13 +1,45 @@
 import type { BattleMeta } from '../data/schema';
 import { TUNES } from '../audio/tunes';
 import { h } from './dom';
+import { PAINTINGS, paintingUrl, type Painting } from './paintings';
+
+const ext = (href: string, text: string): HTMLAnchorElement => h('a', { href, target: '_blank', rel: 'noopener noreferrer' }, text);
+
+/** Credits for the background paintings: thumbnail, title, painter, year, collection, licence, Commons link. */
+export function paintingCredits(root: string, first?: string): HTMLElement[] {
+  const order: Painting[] = [...PAINTINGS].sort((a, b) => Number(b.battle === first) - Number(a.battle === first));
+  const list = h('ul', { class: 'about-paintings' });
+  for (const p of order) {
+    list.append(
+      h(
+        'li',
+        { 'data-painting': p.id },
+        h('img', { class: 'about-thumb', src: paintingUrl(root, p), alt: p.titleEn ?? p.title, loading: 'lazy' }),
+        h(
+          'div',
+          {},
+          h('b', {}, p.title),
+          p.titleEn ? h('div', { class: 'muted' }, p.titleEn) : '',
+          h('div', {}, `${p.painter} (${p.painterLife}), ${p.year}`),
+          h('div', {}, p.collection),
+          h('div', { class: 'muted' }, `${p.license} · `, ext(p.commons, 'Wikimedia Commons')),
+        ),
+      ),
+    );
+  }
+  return [
+    h('h4', {}, 'Paintings'),
+    h('p', { class: 'muted' }, 'Backgrounds are pixel-art conversions (downscaled, 32 colours, dithered) of these public-domain paintings.'),
+    list,
+  ];
+}
 
 /** Credits for the march melodies (shown when the replay has music). */
 function musicCredits(): HTMLElement[] {
   const list = h('ul', {});
   for (const t of TUNES) {
     const from = t.source.includes('mutopiaproject') ? 'Mutopia Project' : 'flutetunes.com';
-    list.append(h('li', {}, `${t.name} (${t.credit}): melody from `, h('a', { href: t.source, target: '_blank', rel: 'noopener noreferrer' }, from)));
+    list.append(h('li', {}, `${t.name} (${t.credit}): melody from `, ext(t.source, from)));
   }
   return [
     h('h4', {}, 'Music'),
@@ -16,13 +48,16 @@ function musicCredits(): HTMLElement[] {
   ];
 }
 
-/** "About" button + dialog listing the battle's sources (meta.sources), and the music credits. */
-export function createAbout(meta: BattleMeta, opts: { music?: boolean } = {}): { button: HTMLButtonElement; dialog: HTMLDialogElement } {
+/** "About" button + dialog listing the battle's sources (meta.sources), the music and the painting credits. */
+export function createAbout(
+  meta: BattleMeta,
+  opts: { music?: boolean; root?: string } = {},
+): { button: HTMLButtonElement; dialog: HTMLDialogElement } {
   const list = h('ol', {});
   for (const s of meta.sources) {
     const li = h('li', {}, s.citation);
     if (s.url && /^https?:\/\//.test(s.url)) {
-      li.append(' ', h('a', { href: s.url, target: '_blank', rel: 'noopener noreferrer' }, 'link'));
+      li.append(' ', ext(s.url, 'link'));
     }
     list.append(li);
   }
@@ -36,6 +71,7 @@ export function createAbout(meta: BattleMeta, opts: { music?: boolean } = {}): {
     h('h4', {}, 'Sources'),
     meta.sources.length ? list : h('p', {}, 'None listed.'),
     ...(opts.music ? musicCredits() : []),
+    ...(opts.root !== undefined ? paintingCredits(opts.root, meta.id) : []),
     close,
   );
   close.addEventListener('click', () => dialog.close());

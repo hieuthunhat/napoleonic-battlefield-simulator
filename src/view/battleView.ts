@@ -136,7 +136,7 @@ export async function bootBattleView(mount: HTMLElement, root: string, battle: s
     frameUnit(id);
   });
   const panels: ViewPanels = { card, events, oob, toggles };
-  const about = createAbout(meta, { music: opts.music });
+  const about = createAbout(meta, { music: opts.music, root });
   const back = h('a', { class: 'back', href: opts.back.href }, opts.back.text);
   const year = Number.parseInt(meta.date.slice(0, 4), 10);
   const music = opts.music ? createMusic(data.oob, Number.isFinite(year) ? year : undefined) : null;
