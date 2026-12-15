@@ -77,3 +77,12 @@ export class TextSizeCache {
     return v;
   }
 }
+
+/**
+ * Whether a label kind is drawn at all, before collision culling: "unit names" governs every unit
+ * label (division and brigade blocks as well as leaves), "place names" the places; the selection always shows.
+ */
+export function labelKindShown(kind: LabelKind, toggles: { names: boolean; places: boolean }): boolean {
+  if (kind === 'selected') return true;
+  return kind === 'place' ? toggles.places : toggles.names;
+}
