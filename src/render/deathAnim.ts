@@ -24,7 +24,7 @@ export const ANIM_MAX_SECONDS = 2.5;
 
 const GRAVITY = 60; // m/s² (preview 120 texels/s²)
 const TEXEL = 0.5;
-const FALLEN_OFFSET = 3.5; // m: a toppled body lies from his feet towards the fall direction
+const MAX_KNOCK_DRIFT = 1; // m: total horizontal flight displacement
 const RIDERLESS_SPEED = 8; // m/s
 const FADE_START = 1.2;
 const FADE_END = 2.0;
@@ -50,16 +50,18 @@ export function toppleAt(t: number, dirX: 1 | -1, forward: boolean): AnimFrame {
     const p = (t - 0.3) / 0.32;
     return frame({ scaleY: 0.7, rot: fallDir * p * p * Math.PI / 2 });
   }
-  return frame({ dx: fallDir * FALLEN_OFFSET, sprite: 'fallen', done: true });
+  return frame({ sprite: 'fallen', done: true }); // equals the static body exactly
 }
 
 /** Thrown clear (roundshot, shell, canister, sabre, thrown rider): ballistic arc, tumbling, lands lying. */
 export function knockAt(t: number, v: [number, number], vz: number, spin: number): AnimFrame {
   const tLand = vz > 0 ? Math.max(0.05, (2 * vz) / GRAVITY) : 0.05;
-  if (t >= tLand) return frame({ dx: v[0] * tLand, dy: v[1] * tLand, sprite: 'fallen', done: true });
+  if (t >= tLand) return frame({ sprite: 'fallen', done: true });
+  const run = Math.hypot(v[0], v[1]) * tLand;
+  const k = run > MAX_KNOCK_DRIFT ? MAX_KNOCK_DRIFT / run : 1;
   return frame({
-    dx: v[0] * t,
-    dy: v[1] * t,
+    dx: v[0] * k * t,
+    dy: v[1] * k * t,
     dz: Math.max(0, vz * t - 0.5 * GRAVITY * t * t),
     rot: spin * t,
   });
@@ -76,7 +78,7 @@ export function horseFallsAt(t: number, dirX: 1 | -1): AnimFrame {
     const p = (t - 0.6) / 0.25;
     return frame({ rot: dirX * p * 0.25, scaleY: 0.75 - p * 0.35, sprite: 'lying' });
   }
-  return frame({ scaleY: 0.4, sprite: 'lying', done: true });
+  return frame({ sprite: 'fallen', done: true });
 }
 
 /**
@@ -84,9 +86,8 @@ export function horseFallsAt(t: number, dirX: 1 | -1): AnimFrame {
  * vector, away from the enemy), fading out rather than crossing any unit.
  */
 export function riderlessAt(t: number, away: [number, number]): AnimFrame {
-  const pre = Math.min(t, 0.45);
   const post = Math.max(0, t - 0.45);
-  const d = RIDERLESS_SPEED * (-0.6 * pre + 0.9 * post);
+  const d = RIDERLESS_SPEED * 0.9 * post; // holds still until it turns: never drifts toward the enemy
   const alpha = t <= FADE_START ? 1 : Math.max(0, 1 - (t - FADE_START) / (FADE_END - FADE_START));
   return frame({ dx: away[0] * d, dy: away[1] * d, sprite: 'riderless', alpha, done: t >= FADE_END });
 }
