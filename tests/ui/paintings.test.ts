@@ -5,7 +5,7 @@ import { PNG } from 'pngjs';
 import { describe, expect, it, vi } from 'vitest';
 import type { BattleMeta } from '../../src/data/schema';
 import { createAbout } from '../../src/ui/about';
-import { showLoading } from '../../src/ui/backdrop';
+import { SLIDE_MS, showLoading } from '../../src/ui/backdrop';
 import { renderBattleSelect, type BattleIndexEntry } from '../../src/ui/battleSelect';
 import { DEFAULT_PAINTING, PAINTINGS, paintingFor, paintingUrl } from '../../src/ui/paintings';
 
@@ -62,8 +62,12 @@ describe('battle select backdrop', () => {
     expect(el.querySelectorAll('.backdrop-img.on')).toHaveLength(1);
     expect(el.querySelector('.backdrop-credit a')!.getAttribute('href')).toBe(paintingFor('austerlitz').commons);
     card.dispatchEvent(new Event('pointerleave'));
-    vi.runAllTimers();
+    vi.advanceTimersByTime(300);
     expect(front().getAttribute('src')).toBe(`/base/paintings/${DEFAULT_PAINTING.id}.png`);
+    // idle: the slideshow moves on to the next painting
+    vi.advanceTimersByTime(SLIDE_MS);
+    expect(front().getAttribute('src')).not.toBe(`/base/paintings/${DEFAULT_PAINTING.id}.png`);
+    vi.clearAllTimers();
     vi.useRealTimers();
     // the picture-credits dialog lists every painting
     expect(el.querySelectorAll('dialog .about-paintings li')).toHaveLength(PAINTINGS.length);

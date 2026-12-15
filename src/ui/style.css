@@ -143,6 +143,12 @@ button, select { font: 12px monospace; cursor: pointer; }
   image-rendering: pixelated; opacity: 0; transition: opacity 0.6s ease;
 }
 .backdrop-img.on { opacity: 1; }
+/* slow pan and zoom over the painting, alternating direction between paintings */
+.backdrop-img.pan-a { animation: backdrop-pan-a 32s ease-in-out infinite alternate; }
+.backdrop-img.pan-b { animation: backdrop-pan-b 32s ease-in-out infinite alternate; }
+@keyframes backdrop-pan-a { from { transform: scale(1.12) translate(-3.5%, 1%); } to { transform: scale(1.22) translate(3.5%, -1.5%); } }
+@keyframes backdrop-pan-b { from { transform: scale(1.22) translate(3.5%, -1%); } to { transform: scale(1.12) translate(-3.5%, 1.5%); } }
+.backdrop-smoke { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; pointer-events: none; }
 /* darken + vignette so the gold title and cards read over any painting */
 .backdrop-shade {
   position: absolute; inset: 0;
@@ -156,7 +162,7 @@ button, select { font: 12px monospace; cursor: pointer; }
 }
 .backdrop-credit a { color: inherit; text-decoration: none; }
 .backdrop-credit a:hover { color: var(--gold); text-decoration: underline; }
-@media (prefers-reduced-motion: reduce) { .backdrop-img { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .backdrop-img { transition: none; animation: none !important; } }
 
 .battle-select-screen { position: relative; min-height: 100%; }
 .battle-select-screen > .battle-select { position: relative; z-index: 1; padding-bottom: 40px; }
@@ -188,3 +194,42 @@ button, select { font: 12px monospace; cursor: pointer; }
 .about-paintings li { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 10px; }
 .about-thumb { flex: 0 0 120px; width: 120px; height: 80px; object-fit: cover; image-rendering: pixelated; border: 2px solid var(--ink); background: #333; }
 @media (max-width: 480px) { .about-thumb { flex-basis: 80px; width: 80px; height: 56px; } }
+
+/* ---------- title screen ---------- */
+.intro { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; cursor: pointer; user-select: none; }
+.intro.out { animation: intro-out 0.7s ease forwards; pointer-events: none; }
+@keyframes intro-out { 0% { opacity: 1; filter: brightness(1); } 15% { filter: brightness(2.2); } 100% { opacity: 0; filter: brightness(1); } }
+.intro-box { position: relative; z-index: 1; text-align: center; padding: 0 16px; }
+.intro-eyebrow { font: bold 14px monospace; letter-spacing: 0.4em; color: #e8dcb4; text-shadow: 0 2px 0 #000; margin-bottom: 10px; }
+.intro-title {
+  margin: 0; font: bold clamp(38px, 9vw, 104px)/0.95 monospace; letter-spacing: 0.04em; color: var(--gold);
+  text-shadow: 4px 4px 0 #6b3a10, 8px 8px 0 #000;
+  animation: intro-drop 0.9s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+.intro-sub {
+  margin-top: 14px; font: bold clamp(18px, 3.6vw, 36px) monospace; letter-spacing: 0.3em; color: #fffbe9;
+  text-shadow: 3px 3px 0 #000; animation: intro-fade 0.8s 0.5s both;
+}
+.intro-rule { width: min(560px, 80vw); height: 4px; margin: 18px auto; background: var(--gold); box-shadow: 0 3px 0 #000; animation: intro-grow 0.7s 0.7s both; }
+.intro-battles { font: 14px monospace; color: #ddd; text-shadow: 0 2px 0 #000; animation: intro-fade 0.8s 0.9s both; }
+.intro-battles span { white-space: nowrap; }
+@media (max-width: 600px) {
+  .intro .backdrop-credit { display: none; }
+  .intro-eyebrow { letter-spacing: 0.25em; }
+  .intro-sub { letter-spacing: 0.18em; }
+}
+.intro-press {
+  margin-top: 48px; font: bold 18px monospace; color: #fffbe9; letter-spacing: 0.12em; text-shadow: 0 2px 0 #000;
+  animation: intro-fade 0.6s 1.3s both, intro-blink 1.1s 1.9s steps(2, jump-none) infinite;
+}
+.intro-hint { margin-top: 10px; font: 11px monospace; color: #aaa; text-shadow: 0 1px 0 #000; animation: intro-fade 0.6s 1.5s both; }
+@keyframes intro-drop { from { transform: translateY(-40px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes intro-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes intro-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes intro-blink { 0% { opacity: 1; } 100% { opacity: 0.15; } }
+@media (prefers-reduced-motion: reduce) {
+  .intro-title, .intro-sub, .intro-rule, .intro-battles, .intro-press, .intro-hint { animation: none; }
+}
+.bs-top { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.bs-top .music { margin-left: auto; font: 12px monospace; }
+.bs-top .music-title { color: #ddd; text-shadow: 0 1px 2px #000; }

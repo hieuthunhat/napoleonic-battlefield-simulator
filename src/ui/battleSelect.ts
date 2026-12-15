@@ -1,6 +1,8 @@
 import { paintingCredits } from './about';
 import { createBackdrop, preloadPaintings } from './backdrop';
 import { h } from './dom';
+import { introSlides, renderIntro, shouldShowIntro } from './intro';
+import { createMusic, type MusicControl } from './music';
 import { DEFAULT_PAINTING, PAINTINGS, paintingFor } from './paintings';
 
 /** One entry of public/battles/index.json. */
@@ -31,17 +33,24 @@ function fmtDate(iso: string): string {
 
 /**
  * Battle cards (spec §5.1): thumbnail, date, belligerents with strengths, outcome; over a painting backdrop
- * that follows the hovered / focused card (the general painting otherwise).
+ * that follows the hovered / focused card, and otherwise runs a slideshow of all the paintings starting on
+ * the general one. `music`: the menu's march player, shown top right.
  */
-export function renderBattleSelect(entries: BattleIndexEntry[], root: string, onChoose: (id: string) => void): HTMLElement {
+export function renderBattleSelect(
+  entries: BattleIndexEntry[],
+  root: string,
+  onChoose: (id: string) => void,
+  music?: MusicControl,
+): HTMLElement {
   const backdrop = createBackdrop(root, DEFAULT_PAINTING);
+  backdrop.play([DEFAULT_PAINTING, ...introSlides().filter((p) => p !== DEFAULT_PAINTING)]);
   const grid = h('div', { class: 'bs-grid' });
   let revert: ReturnType<typeof setTimeout> | undefined;
   const showFor = (id: string | null): void => {
     clearTimeout(revert);
     if (id) backdrop.show(paintingFor(id));
-    // short delay so moving between cards does not flash the default painting
-    else revert = setTimeout(() => backdrop.show(DEFAULT_PAINTING), 250);
+    // short delay so moving between cards does not flash the slideshow's painting
+    else revert = setTimeout(() => backdrop.resume(), 250);
   };
   for (const e of entries) {
     const sides = (e.belligerents ?? []).map((b, i) => {
@@ -82,7 +91,7 @@ export function renderBattleSelect(entries: BattleIndexEntry[], root: string, on
     h(
       'div',
       { class: 'battle-select' },
-      h('h1', {}, 'Napoleonic Battle Replay'),
+      h('div', { class: 'bs-top' }, h('h1', {}, 'Napoleonic Battle Replay'), music ? music.el : ''),
       h('p', { class: 'muted' }, 'Choose a battle to replay.'),
       entries.length ? grid : h('p', {}, 'No battles available.'),
       h('p', { class: 'bs-foot' }, credits),
@@ -97,11 +106,26 @@ export async function showBattleSelect(parent: HTMLElement, root: string): Promi
   if (!res.ok) throw new Error(`Cannot load the battle list (${res.status})`);
   const entries = listedBattles((await res.json()) as BattleIndexEntry[], import.meta.env.PROD);
   preloadPaintings(root, PAINTINGS);
+  // the menu plays every march; on in the battle only if the user leaves it on
+  const music = createMusic([], undefined, true);
   parent.replaceChildren(
-    renderBattleSelect(entries, root, (id) => {
-      const url = new URL(location.href);
-      url.search = `?battle=${encodeURIComponent(id)}`;
-      location.assign(url.toString());
-    }),
+    renderBattleSelect(
+      entries,
+      root,
+      (id) => {
+        music.stop();
+        const url = new URL(location.href);
+        url.search = `?battle=${encodeURIComponent(id)}`;
+        location.assign(url.toString());
+      },
+      music,
+    ),
   );
+  let storage: Storage | null = null;
+  try {
+    storage = sessionStorage;
+  } catch {
+    /* blocked storage: always show the title */
+  }
+  if (shouldShowIntro(location.search, storage)) document.body.append(renderIntro(root, entries.filter((e) => !e.dev), () => music.start()));
 }

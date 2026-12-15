@@ -26,14 +26,16 @@ export interface MusicControl {
   el: HTMLElement;
   /** Stop the music (fade out), e.g. when leaving the battle. Keeps the saved on/off choice. */
   stop(): void;
+  /** Start playing from a user gesture (title screen), unless the user turned the music off before. */
+  start(): void;
 }
 
 /**
  * Top-bar march player: ♪ toggle (off by default; browsers block autoplay), next, volume, current title.
  * Plays the marches of the nations in the battle, shuffled and continuous.
  */
-export function createMusic(oob: OobNode[], battleYear?: number): MusicControl {
-  const tunes = playlistFor(TUNES, battleNations(oob), battleYear);
+export function createMusic(oob: OobNode[], battleYear?: number, all = false): MusicControl {
+  const tunes = all ? [...TUNES] : playlistFor(TUNES, battleNations(oob), battleYear);
   const shuffle = new Shuffle(tunes);
   const player = new Chiptune();
   if (import.meta.env.DEV) (window as unknown as { __music?: Chiptune }).__music = player;
@@ -112,6 +114,9 @@ export function createMusic(oob: OobNode[], battleYear?: number): MusicControl {
     stop(): void {
       player.stop();
       show(null);
+    },
+    start(): void {
+      if (!on && load(KEY_ON) !== '0' && tunes.length) setOn(true, false);
     },
   };
 }
