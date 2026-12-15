@@ -14,6 +14,8 @@ import { blockGroups, lodAlphas } from './blockModel';
 import type { Camera } from './camera';
 import { DeathFx, newDeaths } from './deathFx';
 import { FigureLayer } from './figureLayer';
+import { HqLayer } from './hqLayer';
+import type { HqRider, HqSource } from '../sim/hq';
 import { Fx } from './fx';
 
 /** Figures are placed for leaf units whose box is within this many metres of the view. */
@@ -38,6 +40,11 @@ export class Scene {
   readonly blocks: BlockLayer;
   readonly fx: Fx;
   readonly deaths: DeathFx;
+  readonly hqLayer: HqLayer;
+  /** commanders on the map (the `commanders` toggle) */
+  showCommanders = true;
+  /** the riders drawn by the last update(), for the name labels */
+  hqRiders: readonly HqRider[] = [];
   lod: Lod | undefined;
   /** the snapshots of the last update() (shared with the overlays and UI panels) */
   snapshots: ReadonlyMap<string, UnitSnapshot> = new Map();
@@ -65,6 +72,7 @@ export class Scene {
     private camera: Camera,
     /** detailed atlas for close zoom (detailAtlas.ts); optional */
     private detail?: Atlas,
+    private hq?: HqSource,
   ) {
     const flat = flattenOob(data.oob);
     this.nodes = new Map([...flat].map(([id, e]) => [id, e.node]));
@@ -73,6 +81,7 @@ export class Scene {
     this.figures = new FigureLayer(layers.bodies, layers.figures, atlas, this.nodes, detail);
     this.fx = new Fx(layers.fx, this.nodes);
     this.deaths = new DeathFx(layers.figures, layers.fx, this.nodes, this.leafOf);
+    this.hqLayer = new HqLayer(layers.figures);
     this.blocks = new BlockLayer(layers.blocks, blockGroups(data.oob), data.meta);
   }
 
@@ -107,17 +116,28 @@ export class Scene {
       }
       this.figures.draw(figs, bodies, snaps, cam, this.animTime, m, this.hideBody);
       this.deaths.draw(this.figures.usesDetail(cam.metresPerPixel) && this.detail ? this.detail : this.atlas, cam);
+      if (this.hq && this.showCommanders) {
+        this.hqRiders = this.hq.at(m, snaps);
+        this.hqLayer.draw(this.hqRiders, this.figures.usesDetail(cam.metresPerPixel) && this.detail ? this.detail : this.atlas, cam, this.animTime, true);
+      } else this.dropHq();
       if (scrubbed) this.fx.clear();
       else if (playing) this.fx.step(dtMinutes, snaps, figs, m);
     } else {
       this.fx.clear(); // not stepped while hidden: drop them rather than show stale smoke on return
       this.deaths.clear(); // and no death replays on zooming back in
+      this.dropHq();
     }
     this.mPrev = m;
     this.deaths.alpha = alphas.near;
+    this.hqLayer.alpha = alphas.near;
     this.fx.alpha = alphas.near;
     this.fx.draw(cam);
     this.blocks.draw(snaps, cam, alphas);
+  }
+
+  private dropHq(): void {
+    if (this.hqRiders.length) this.hqLayer.clear();
+    this.hqRiders = [];
   }
 
   private place(snaps: ReadonlyMap<string, UnitSnapshot>, m: number): Figure[] {

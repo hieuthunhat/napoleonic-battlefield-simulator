@@ -44,6 +44,12 @@ describe('labels', () => {
     expect(placed.has('div')).toBe(false);
   });
 
+  it('ranks a general above a division but below the selection', () => {
+    const at = (key: string, kind: LabelKind, men: number) => c(key, kind, men, 0, 0);
+    expect([...placeLabels([at('div', 'division', 9000), at('gen', 'general', 0)])]).toEqual(['gen']);
+    expect([...placeLabels([at('gen', 'general', 0), at('sel', 'selected', 1)])]).toEqual(['sel']);
+  });
+
   it('caches text sizes per (text, font size)', () => {
     let calls = 0;
     const cache = new TextSizeCache((t, fs) => (calls++, { w: t.length * fs, h: fs }));

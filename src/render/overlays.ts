@@ -1,9 +1,12 @@
 import { CanvasTextMetrics, Container, Graphics, Text, TextStyle, type TextStyleOptions } from 'pixi.js';
 import type { Place } from '../../tools/terrain/bake';
+import type { HqRider } from '../sim/hq';
 import type { SnapshotSource, UnitSnapshot } from '../sim/snapshot';
 import type { BlockLabel } from './blockLayer';
 import type { Block } from './blockModel';
 import type { Camera } from './camera';
+import { DETAIL_MPP } from './detailAtlas';
+import { STAR_ABOVE_COARSE, STAR_ABOVE_DETAIL } from './hqLayer';
 import { labelFontSize, placeLabels, shortName, TextSizeCache, type LabelCandidate, type LabelKind } from './labels';
 import type { UnitIndex } from './select';
 
@@ -13,6 +16,7 @@ export interface OverlayToggles {
   places: boolean;
   trails: boolean;
   estimated: boolean;
+  commanders?: boolean;
 }
 
 /** Movement trail: the last TRAIL_MIN battle-minutes, sampled every TRAIL_STEP. */
@@ -122,6 +126,7 @@ export class Overlays {
     toggles: OverlayToggles,
     alphas: { near: number; mid: number; far: number },
     blockLabels: readonly BlockLabel[] = [],
+    riders: readonly HqRider[] = [],
   ): void {
     const g = this.g;
     g.clear();
@@ -150,7 +155,7 @@ export class Overlays {
     const selParts = sel && selected ? this.index.boxes(selected, snaps) : [];
     for (const b of selParts) g.poly(screenCorners(b, cam, 4, 10).flat(), true).stroke({ width: 2, color: SELECT_COL });
 
-    this.drawLabels(cam, snaps, selected, selParts.find((b) => b.primary) ?? null, toggles, alphas, blockLabels, inView);
+    this.drawLabels(cam, snaps, selected, selParts.find((b) => b.primary) ?? null, toggles, alphas, blockLabels, inView, riders);
   }
 
   /**
@@ -166,6 +171,7 @@ export class Overlays {
     alphas: { near: number },
     blockLabels: readonly BlockLabel[],
     inView: (x: number, y: number) => boolean,
+    riders: readonly HqRider[] = [],
   ): void {
     const fs = labelFontSize(cam.viewW, cam.viewH);
     if (fs !== this.fontSize) {
@@ -188,6 +194,15 @@ export class Overlays {
     if (selMain && selected) {
       const [x, y] = unitAt(selMain);
       if (inView(x, y)) add('u:' + selected, 'selected', selMain.men, { text: shortName(selMain.name), family: 'unit', x, y, alpha: 1 });
+    }
+    if (toggles.commanders !== false && alphas.near >= 0.5) {
+      const lift = (cam.metresPerPixel <= DETAIL_MPP ? STAR_ABOVE_DETAIL : STAR_ABOVE_COARSE) / cam.metresPerPixel + LABEL_GAP_PX;
+      for (const r of riders) {
+        if (!r.general) continue;
+        const [x, sy] = cam.worldToScreen(r.x, r.y);
+        const y = sy - lift;
+        if (inView(x, y)) add('g:' + r.general.id, 'general', 0, { text: r.general.name, family: 'unit', x, y, alpha: 1 });
+      }
     }
     if (toggles.places) {
       this.places.forEach((p, i) => {

@@ -21,7 +21,7 @@ const CREW_POSE_INDEX: Record<CrewPose, number> = { stand: 0, walk: 1, ram: 2, l
  * A pool of particles in one ParticleContainer; grows, never shrinks, no per-frame allocation. Each
  * particle takes its anchor from its texture's defaultAnchor (set per frame by the atlas).
  */
-class Pool {
+export class Pool {
   readonly pc: ParticleContainer;
   private items: Particle[] = [];
   private used = 0;
