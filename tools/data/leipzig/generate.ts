@@ -24,6 +24,7 @@ import { phase2 } from './phase2';
 import { phase3 } from './phase3';
 import { phase4 } from './phase4';
 import { phase5 } from './phase5';
+import { phase6 } from './phase6';
 
 /** Phase scripts in order, with the end of the time span each covers. */
 export const PHASES = [
@@ -32,6 +33,7 @@ export const PHASES = [
   { name: 'phase 3', end: '+1d 17:00', run: phase3 },
   { name: 'phase 4', end: '+2d 12:00', run: phase4 },
   { name: 'phase 5', end: '+2d 18:00', run: phase5 },
+  { name: 'phase 6', end: '+3d 14:00', run: phase6 },
 ];
 
 export function generate(inp: Inputs = loadInputs()): { tracks: Tracks; events: BattleEvent[]; w: Leipzig } {

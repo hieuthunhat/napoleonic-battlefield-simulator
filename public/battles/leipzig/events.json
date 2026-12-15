@@ -1187,5 +1187,251 @@
     "sourceRefs": [
       "petre-1912"
     ]
+  },
+  {
+    "t": "1813-10-19T07:00",
+    "text": "19 October. In the night the army has streamed through Leipzig to the Lindenau causeway in confusion, columns crossing columns, cavalry and artillery pushing through the infantry: Bertrand, Mortier with two Young Guard divisions and the Guard light cavalry were already gone; then the Old Guard, Oudinot's Young Guard, the 4th cavalry corps, Augereau and Victor, Sebastiani, the 1st, 3rd and 5th cavalry corps, and towards morning the II, IX and V Corps. (They are drawn west of Lindenau, on the road to Lützen and Weissenfels, which leaves the map at its west edge; they stand there for the rest of the replay.) Yorck marched for Halle at 8 P.M. on the 18th (drawn by the north-west edge).",
+    "units": [
+      "fr-guard",
+      "fr-ii",
+      "fr-v",
+      "fr-ix",
+      "fr-iv",
+      "pr-i"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-19T07:00",
+    "text": "Macdonald commands the rearguard, about 30,000 men on a perimeter of some 6,500 paces, with orders to hold Leipzig as long as possible; the bridge over the Elster to the Lindenau causeway is mined, to be blown as soon as he is over. Durutte holds the Halle suburb with two of Souham's divisions behind him, Ricard and the 22nd Division the line to the Hintertor, Marmont's other two divisions the line to the outer Grimma Gate, Macdonald's XI Corps the line to the Windmill Gate (the Hessians before the inner Grimma Gate), Rottembourg and Poniatowski the line to the Pleisse, Dombrowski the north-west corner; Hochberg governs the inner city with Baden troops.",
+    "units": [
+      "fr-vii-32div",
+      "fr-iii",
+      "fr-vi",
+      "fr-xi",
+      "fr-viii",
+      "fr-27div"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-19T07:00",
+    "text": "Day breaks into a beautiful sunny autumn morning. At 7 A.M. the Allies advance concentrically on the city: Colloredo, nearest the Pleisse, and Barclay against the south side, Bennigsen on the south-east, the Army of the North on the east, Blücher on the north, with Langeron's principal attack across the Parthe on the Halle suburb and Sacken's secondary attack on the right. Only on the west is there nothing. Napoleon hears from Bertrand that the Saale bridge at Weissenfels is restored.",
+    "units": [
+      "au-i",
+      "pr-ii",
+      "ru-dokhturov",
+      "pr-iii",
+      "ru-langeron-x",
+      "ru-sacken"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-19T08:00",
+    "text": "Bülow begins the advance of the Army of the North about 8 A.M., driving the French from Reudnitz and the other villages they still hold (the outposts there are not drawn).",
+    "units": [
+      "pr-iii"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-19T09:00",
+    "text": "About 9 A.M. Napoleon rides off with Murat to bid adieu to the King of Saxony, assuring him that he will be back in a few days. After half an hour he leaves for the Ranstädt Gate; the narrow gate and the causeway are so crowded that he and his staff have to drift with the human stream.",
+    "units": [
+      "fr-army"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-19T10:00",
+    "text": "By 10 A.M. the French have abandoned everything they held outside the suburbs all round Leipzig; Bülow stands outside the eastern suburbs, Borstell on his right and Hessen-Homburg on his left. The Tsar orders a pause, to negotiate the surrender of the city with a deputation of the magistracy (urged to it by Napoleon, to gain time) and an emissary of the King of Saxony. The negotiation comes to nothing.",
+    "units": [
+      "pr-iii-5bde",
+      "pr-iii-3bde",
+      "fr-army"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-19T10:30",
+    "text": "Soon after 10.30, the negotiations having broken down, the attack recommences all round the city.",
+    "units": [
+      "pr-iii",
+      "ru-langeron-x",
+      "au-i",
+      "ru-sacken"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-19T10:45",
+    "text": "On the south, Poniatowski and his companions fight fiercely, but in vain, against overwhelming numbers: the Austrians storm the suburb houses the Poles hold (time and battalions estimated).",
+    "units": [
+      "fr-viii",
+      "au-i-wimpffen-giffing"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-19T11:00",
+    "text": "At 11 A.M. Napoleon dismounts at the Lindenau mill, posts officers to direct stragglers to their corps, dictates orders and sleeps. Blücher, who would have sent Langeron after Yorck, sends instead the cavalry of both his corps over the Elster at Schkeuditz at 11 A.M. (not drawn).",
+    "units": [
+      "fr-army",
+      "ru-langeron",
+      "ru-sacken"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-19T11:25",
+    "text": "At the Grimma Gate the fighting is more desperate than anywhere: the French, driven by Bülow against it, find it shut against them by the Baden troops, who have orders to let no one pass. The massacre is horrible, till at last the gate gives way; the French pour through and the Badeners close and barricade it again.",
+    "units": [
+      "pr-iii-3bde",
+      "fr-vi-21div",
+      "fr-xi-39div-stockhorn"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-19T11:30",
+    "text": "By 11.30 the French have everywhere been driven from the suburbs towards the inner city. The thought uppermost in all minds is now escape: the VII and XI Corps, farthest from the bridge, are in danger of being cut off from it as the Allies get forward from north and south. (Only the battalions at the flashpoints are drawn falling back; the rest stand engaged on their suburb lines.)",
+    "units": [
+      "fr-vii-32div",
+      "fr-xi"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-19T11:50",
+    "text": "Durutte has held out beyond the Parthe till the advance of Bülow's right, threatening his retreat, compels him to retire. The bridge over the Parthe is stormed by Langeron with fearful loss on both sides. Some of Durutte's men surrender; the rest make for the Elster bridge (time estimated).",
+    "units": [
+      "fr-vii-32div",
+      "ru-langeron-x-22div-2bde"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-19T12:15",
+    "text": "Towards the north-west corner of the city another fearful struggle: the French and Dombrowski's Poles find themselves between Blücher's troops on the north and Bülow's on the east. The Pleisse is choked in places by a dam of dead men and horses, across which their comrades escape to the gardens beyond, only to be surrounded there and forced to surrender (time estimated).",
+    "units": [
+      "fr-27div",
+      "ru-sacken-10div"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-19T12:30",
+    "text": "About 12.30 P.M. the defenders of the Grimma Gate are turned, and the Hessians who hold it surrender. Bülow's troops push westwards through the city; Blücher struggles forward from the north. The causeway is covered by a struggling crowd of desperate fugitives.",
+    "units": [
+      "fr-xi-39div-emil",
+      "pr-iii"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-19T12:55",
+    "text": "Shortly before 1 P.M. the Elster bridge is blown. Colonel Montfort, in charge of the mine, could learn from no one which corps was to be the last over; he went off to Lindenau to ask Berthier, was carried along by the stream and could not get back, leaving a corporal of sappers, Lafontaine, with orders to fire the mine only if the enemy was on the point of mastering the bridge. Seeing some of Sacken's skirmishers in the meadows north of the causeway firing at the fugitives, and no French troops to drive them off, the corporal lights the train. The air is filled with fragments of the bridge, of waggons, and the limbs of horses and men. Napoleon, asleep in the Lindenau mill, is woken by the explosion.",
+    "units": [
+      "fr-army",
+      "ru-sacken"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-19T13:00",
+    "text": "The troops on the Leipzig side of the Elster are left with no choice but surrender or swimming. Thousands surrender; others try to swim; some succeed, many are drowned. Macdonald, plunging into the Elster on his horse, gets over; Poniatowski and Dumoustier are drowned. At 1 P.M. the fighting in the city is practically over.",
+    "units": [
+      "fr-xi",
+      "fr-viii",
+      "fr-vi",
+      "fr-vii-32div",
+      "fr-iii",
+      "fr-27div"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-19T13:00",
+    "text": "About 1 P.M. the Tsar and the King of Prussia, with Schwarzenberg, ride into Leipzig by the Grimma Gate to the market-place, troops lining the streets and bands playing; even the French prisoners, not yet disarmed, present arms. In the market-place they meet Bernadotte and Bennigsen; Blücher and Gneisenau come in a little later from the Ranstädt Gate. The King of Saxony is a prisoner of war.",
+    "units": [
+      "pr-iii",
+      "ru-langeron"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-19T13:15",
+    "text": "The monarchs cannot get through to the Ranstädt Gate for the blocked streets and the shells Marmont throws from beyond the river to stop the Allies coming out. Blücher alone thinks of pursuit: seeing there are already ample troops in Leipzig, he stops Sacken and Langeron and sends both on Schkeuditz (they march later in the afternoon; not drawn).",
+    "units": [
+      "ru-sacken",
+      "ru-langeron"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-19T14:00",
+    "text": "The end of the battle of Leipzig. Of the four days, Friederich puts the Allied losses at about 54,000 killed and wounded, and the French at 38,000 killed and wounded, 15,000 prisoners, 15,000 sick and wounded left in the hospitals and 5,000 Germans gone over: 73,000 in all. The Allies take 28 flags and eagles, 325 guns and 900 ammunition waggons; 36 French generals are prisoners, among them Lauriston, Reynier, Charpentier and Hochberg; Poniatowski, Dumoustier, Vial, Rochambeau, Friederichs and Delmas are dead.",
+    "units": [
+      "fr-army"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
   }
 ]

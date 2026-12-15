@@ -201,4 +201,40 @@ describe('Leipzig generator', () => {
       }
     }
   });
+  it('has the storming of the 19th: the gates, the Parthe bridge, the bridge blown, the surrender', () => {
+    const on = (iso: string, word: string) => one.events.some((e) => e.t === iso && e.text.includes(word));
+    expect(on('1813-10-19T07:00', 'causeway')).toBe(true);
+    expect(on('1813-10-19T10:30', 'recommences')).toBe(true);
+    expect(on('1813-10-19T11:25', 'Grimma Gate')).toBe(true);
+    expect(on('1813-10-19T12:30', 'Hessians')).toBe(true);
+    expect(on('1813-10-19T12:55', 'blown')).toBe(true);
+    expect(on('1813-10-19T13:00', 'Poniatowski')).toBe(true);
+    const src = new TrackSource({ meta: inp.meta, oob: inp.oob, tracks: one.tracks, events: one.events });
+    const at = (iso: string) => src.at(one.w.b.minutes(iso));
+    // the flashpoints: melee named on both sides
+    expect(at('1813-10-19T10:50').get('au-i-wimpffen-giffing-froon')?.meleeWith).toContain('fr-viii-26div-sierawski-1-1');
+    expect(at('1813-10-19T11:30').get('pr-iii-3bde')?.meleeWith).toContain('fr-vi-21div-jamin-1-jn');
+    expect(at('1813-10-19T12:20').get('fr-xi-39div-emil-leibgd')?.meleeWith).toContain('pr-iii-3bde');
+    expect(at('1813-10-19T11:55').get('fr-vii-32div-devaux')?.meleeWith).toContain('ru-langeron-x-22div-2bde-29j');
+    expect(at('1813-10-19T12:20').get('ru-sacken-10div-achlestyshev-8j')?.meleeWith).toContain('fr-27div-zoltowski');
+    // the Hessians surrender about 12.30; everything French left east of the Elster by 1 P.M.
+    expect(at('1813-10-19T12:35').get('fr-xi-39div-emil-leibgd')?.state).toBe('surrendered');
+    const after = at('1813-10-19T13:30');
+    for (const id of ['fr-viii-26div-sierawski-1-1', 'fr-vii-32div-jarry-fr', 'fr-xi-31div-fressinet-5', 'fr-27div-zoltowski', 'fr-guard-og2-rottembourg-saxgd']) {
+      expect(after.get(id)?.state, id).toBe('surrendered');
+    }
+    // the army that went over in the night stands west of the Elster, on the road to Lützen; Yorck by the north-west edge
+    for (const id of ['fr-guard-og1-michel', 'fr-ii-4div-brun-1-37', 'fr-v-10div-bachelet-1-139', 'fr-guard-art']) {
+      const u = after.get(id);
+      if (!u) continue;
+      expect(u.pos[0], id).toBeLessThan(2700);
+      expect(u.state, id).not.toBe('surrendered');
+    }
+    expect(after.get('pr-i-1bde-1epgren')!.pos[1]).toBeLessThan(2100);
+    // no French unit of the rearguard is in melee after the bridge is blown
+    for (const [id, list] of Object.entries(one.tracks)) {
+      if (!id.startsWith('fr-')) continue;
+      for (const k of list) if (k.t > '1813-10-19T12:55') expect(k.state, `${id} ${k.t}`).not.toBe('melee');
+    }
+  });
 });
