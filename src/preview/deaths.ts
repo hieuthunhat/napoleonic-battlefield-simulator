@@ -7,6 +7,7 @@
 import { gun, horseman, outline, soldier, type FootPose, type HorsePose } from '../render/detailArt';
 import { fromRows, mapColours, mirror, overlay, set, shade, type Key, type Sprite } from '../render/pixelArt';
 import { UNIFORMS, headgearOf, type Uniform } from '../render/palette';
+import { GENERALS, generalSprite, horseOnly } from '../render/generalArt';
 
 const W = 260;
 const H = 84;
@@ -64,14 +65,6 @@ function horseSprite(uni: string, pose: HorsePose, facing: 1 | -1, riderless = f
     return facing === -1 ? mirror(s) : s;
   });
 }
-/** Strip the rider: keep only colours the foot figure of the same uniform doesn't use. */
-function horseOnly(u: Uniform, s: Sprite): Sprite {
-  const rider = new Set<string>();
-  for (const p of ['stand', 'fire', 'walk0', 'fallen'] as const) for (const c of soldier(u, headgearOf(u, YEAR), 'side', p).px) if (c) rider.add(c);
-  const o = s.px.find((c) => c && c.length === 9) ?? '';
-  const kept = mapColours(s, (c) => (rider.has(c) || c === o ? null : c));
-  return outline(kept);
-}
 function lyingHorse(uni: string, facing: 1 | -1) {
   // the riderless standing horse, turned on its side: built from the side sprite rotated a quarter turn is
   // too tall, so squash the stand sprite instead (legs out to the side read as a fallen horse at this size)
@@ -81,93 +74,6 @@ function gunSprite(nation: string, q: 1 | 3) {
   return spriteCanvas(`g:${nation}:${q}`, () => gun({ fr: '#5c6a3a', br: '#7c8894' }[nation] ?? '#5c6a3a', q));
 }
 
-
-// ------------------------------------------------------------------ generals
-
-/**
- * A commander on horseback: the app's horse, a plain rider (no sabre) with gold epaulettes, sash and the
- * headgear that identifies him. Letters: O coat, o coat shade, F collar, G epaulette, R sash, T breeches,
- * B boots, S skin, N hair, H hat, P plume/trim, W cap, r cap band, k visor.
- */
-interface Gen {
-  name: string; who: string; coat: string; collar: string; gold?: string; sash?: string; breeches: string;
-  hair: string; hat: 'bataille' | 'colonne' | 'cap'; plume?: string; capCol?: string; band?: string;
-  horse: string; cloth: string; edge?: string; note?: string;
-}
-const GOLD = '#d9b44a';
-const GENERALS: Record<string, Gen> = {
-  napoleon: {
-    name: 'Napoléon', who: 'Pháp · 1805–1815', coat: '#8e8c84', collar: '#2f5a34', breeches: '#ece8dc', hair: '#3a2a1e',
-    hat: 'bataille', horse: '#d8d6d0', cloth: '#8a1f2a', edge: GOLD,
-    note: 'Áo khoác xám (redingote grise) ngoài quân phục xanh lá kỵ binh Cận vệ, mũ hai sừng đội ngang, không lông chim; ngựa xám trắng.',
-  },
-  ney: {
-    name: 'Ney', who: 'Thống chế Pháp', coat: '#1e3577', collar: '#1e3577', gold: GOLD, sash: '#f0ead8', breeches: '#ece8dc', hair: '#b8542a',
-    hat: 'colonne', plume: '#f2f2f2', horse: '#6b3a1e', cloth: '#1e3577', edge: GOLD,
-    note: 'Quân phục thống chế xanh thẫm thêu vàng, mũ viền lông trắng, tóc đỏ.',
-  },
-  soult: {
-    name: 'Soult', who: 'Tham mưu trưởng Pháp 1815', coat: '#1e3577', collar: '#1e3577', gold: GOLD, sash: '#f0ead8', breeches: '#ece8dc', hair: '#3a2a1e',
-    hat: 'colonne', plume: '#f2f2f2', horse: '#3a2618', cloth: '#1e3577', edge: GOLD,
-  },
-  wellington: {
-    name: 'Wellington', who: 'Anh · 1815', coat: '#1c2333', collar: '#1c2333', breeches: '#ece8dc', hair: '#3a2a1e',
-    hat: 'colonne', horse: '#8a4a22', cloth: '#1c2333',
-    note: 'Áo khoác xanh thẫm giản dị, không quân hàm nổi, mũ hai sừng đội dọc không lông chim; ngựa hạt dẻ Copenhagen.',
-  },
-  blucher: {
-    name: 'Blücher', who: 'Phổ · 1813–1815', coat: '#1e2a4a', collar: '#c2241f', gold: GOLD, sash: '#c9c9c9', breeches: '#7a7d84', hair: '#e6e6e6',
-    hat: 'colonne', plume: '#f2f2f2', horse: '#3a2618', cloth: '#1e2a4a', edge: '#c2241f',
-    note: 'Quân phục tướng Phổ xanh thẫm, cổ đỏ, tóc bạc. (Chi tiết mũ/ngựa chưa chắc chắn.)',
-  },
-  kutuzov: {
-    name: 'Kutuzov', who: 'Nga · 1805, 1812', coat: '#24402c', collar: '#24402c', breeches: '#24402c', hair: '#cfcfcf',
-    hat: 'cap', capCol: '#f2f0ea', band: '#c2241f', horse: '#6b4a2e', cloth: '#24402c',
-    note: 'Áo choàng xanh lá giản dị, mũ lưỡi trai trắng viền đỏ (Borodino), không đeo quân hàm.',
-  },
-  alexander: {
-    name: 'Alexander I', who: 'Nga · 1805, 1813', coat: '#1d3624', collar: '#c2241f', gold: GOLD, sash: '#e6a23a', breeches: '#ece8dc', hair: '#c9a46a',
-    hat: 'colonne', plume: '#f2f2f2', horse: '#e2ded4', cloth: '#1d3624', edge: GOLD,
-  },
-  schwarzenberg: {
-    name: 'Schwarzenberg', who: 'Áo · 1813', coat: '#ecebe4', collar: '#c2241f', gold: GOLD, sash: GOLD, breeches: '#c2241f', hair: '#3a2a1e',
-    hat: 'colonne', plume: '#2f8a3a', horse: '#3a2618', cloth: '#c2241f', edge: GOLD,
-  },
-  'fr-adc': {
-    name: 'sĩ quan tùy tùng', who: 'Pháp', coat: '#2b4fa8', collar: '#2b4fa8', gold: GOLD, breeches: '#ece8dc', hair: '#3a2a1e',
-    hat: 'colonne', horse: '#5a3a1e', cloth: '#2b4fa8',
-  },
-  'br-adc': {
-    name: 'sĩ quan tùy tùng', who: 'Anh', coat: '#c2241f', collar: '#1b2f6e', gold: GOLD, breeches: '#ece8dc', hair: '#3a2a1e',
-    hat: 'colonne', plume: '#f2f2f2', horse: '#5a3a1e', cloth: '#1b2f6e',
-  },
-};
-
-const SENT = '#ff00ff';
-function generalSprite(g: Gen, pose: HorsePose): Sprite {
-  // the app's horse, with sentinel colours on everything but the horse so the rider can be cut away
-  const u: Uniform = { ...UNIFORMS['fr-line'], coat: '#fe00fe', facing: SENT, pants: '#fe01fe', hat: '#fe02fe', horse: g.horse };
-  const base = horseman(u, 'shako', pose, {});
-  const keep = new Set([g.horse, shade(g.horse, 0.7), shade(g.horse, 0.45), '#201810']);
-  let x0 = 99, y0 = 99, x1 = -1;
-  for (let y = 0; y < base.h; y++) for (let x = 0; x < base.w; x++) {
-    const c = base.px[y * base.w + x];
-    if (c === SENT || c === shade(SENT, 0.75)) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); }
-  }
-  let s = mapColours(base, (c) => (keep.has(c) ? c : null));
-  // shabraque, laced
-  for (let x = x0; x <= x1; x++) for (let y = y0; y <= y0 + 2; y++) set(s, x, y, g.edge && (y === y0 + 2 || x === x0) ? g.edge : g.cloth);
-  const key: Key = {
-    O: g.coat, o: shade(g.coat, 0.75), F: g.collar, G: g.gold ?? g.coat, R: g.sash ?? g.coat, T: g.breeches,
-    B: '#18181a', S: '#e9bf98', N: g.hair, H: '#151515', P: g.plume ?? '#151515', W: g.capCol ?? '#f2f0ea', r: g.band ?? '#c2241f', k: '#18181a',
-  };
-  const rider = ['..NSS.', '..NSS.', '.GFOO.', '.OOOOS', '.ORRO.', '.oOTTT', '..TTB.', '...BB.'];
-  const hat = g.hat === 'cap' ? ['.WWW.', '.rrrkk'] : g.hat === 'bataille' ? ['..H..', '.HHH.', '.HHH.'] : g.plume ? ['.PPPP.', 'HHHHHH'] : ['.HHHH.', 'HHHHHH'];
-  const rx = x0 + 1, ry = y0 - (rider.length - 3);
-  s = overlay(s, fromRows(rider, key), rx, ry);
-  s = overlay(s, fromRows(hat, key), rx + (g.hat === 'colonne' ? 0 : 1), ry - hat.length + 1);
-  return outline(s);
-}
 
 // ------------------------------------------------------------------ world
 
