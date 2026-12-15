@@ -8,11 +8,12 @@ export class EventsPanel {
   /** sorted by time */
   readonly events: { m: number; ev: BattleEvent }[];
   private rows: HTMLElement[] = [];
+  private list: HTMLElement;
   private past = -1;
 
   constructor(meta: BattleMeta, events: BattleEvent[], onPick: (ev: BattleEvent, m: number) => void) {
     this.events = events.map((ev) => ({ m: toMinutes(meta, ev.t), ev })).sort((a, b) => a.m - b.m);
-    const list = h('div', { class: 'events-list' });
+    const list = (this.list = h('div', { class: 'events-list' }));
     this.events.forEach(({ m, ev }, i) => {
       const cites = ev.sourceRefs.map((r) => meta.sources.find((s) => s.id === r)?.citation ?? r).join('; ');
       const row = h(
@@ -40,12 +41,21 @@ export class EventsPanel {
     );
   }
 
-  /** Marks events at or before `m` as past; touches the DOM only when that count changes. */
+  /**
+   * Marks events at or before `m` as past and the latest of them as current, scrolled to the top of
+   * the list (so opening at ?t= or scrubbing shows the event in play); touches the DOM only when
+   * that count changes, so the reader can scroll freely in between.
+   */
   update(m: number): void {
     let n = 0;
     while (n < this.events.length && this.events[n]!.m <= m + 1e-6) n++;
     if (n === this.past) return;
     this.past = n;
-    this.rows.forEach((r, i) => r.classList.toggle('past', i < n));
+    this.rows.forEach((r, i) => {
+      r.classList.toggle('past', i < n);
+      r.classList.toggle('current', i === n - 1);
+    });
+    const cur = this.rows[Math.max(n - 1, 0)];
+    if (cur) this.list.scrollTop += cur.getBoundingClientRect().top - this.list.getBoundingClientRect().top;
   }
 }

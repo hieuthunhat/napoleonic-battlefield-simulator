@@ -68,6 +68,7 @@ button, select { font: 12px monospace; cursor: pointer; }
 .events-list { max-height: 230px; overflow: auto; }
 .event { padding: 5px 10px; border-bottom: 1px solid #eee; cursor: pointer; color: #888; }
 .event.past { background: var(--past); color: var(--ink); }
+.event.current { box-shadow: inset 3px 0 0 #c9b46a; }
 .event:hover { outline: 1px solid #c9b46a; outline-offset: -1px; }
 .event-src { font-size: 10px; color: #8a7a55; margin-top: 2px; }
 

@@ -33,6 +33,21 @@ describe('EventsPanel', () => {
     rows[1]!.click();
     expect(pick).toHaveBeenCalledWith(expect.objectContaining({ units: ['a1'] }), 60);
   });
+
+  it('marks the latest past event current and scrolls the list to it', () => {
+    const p = new EventsPanel(meta, [ev('11:10', []), ev('12:00', []), ev('13:00', [])], vi.fn());
+    const list = p.el.querySelector<HTMLElement>('.events-list')!;
+    const rows = [...p.el.querySelectorAll<HTMLElement>('.event')];
+    // rows 40px tall, list top at 100, not scrolled
+    list.getBoundingClientRect = () => ({ top: 100 }) as DOMRect;
+    rows.forEach((r, i) => (r.getBoundingClientRect = () => ({ top: 100 + 40 * i - list.scrollTop }) as DOMRect));
+    p.update(90); // 12:30, as when opening with ?t=90
+    expect(rows.map((r) => r.classList.contains('current'))).toEqual([false, true, false]);
+    expect(list.scrollTop).toBe(40);
+    p.update(0); // before 11:10: no current event, back to the top
+    expect(rows.some((r) => r.classList.contains('current'))).toBe(false);
+    expect(list.scrollTop).toBe(0);
+  });
 });
 
 describe('OobTree', () => {
