@@ -23,6 +23,12 @@ const VIEW_MARGIN = 200;
 /** Smoothing speed caps, metres per battle-minute. */
 const SPEED = 65;
 const SPEED_ROUTED = 100;
+/**
+ * Most battle-minutes one real frame can play: the top speed (4 battle-minutes a second) times the longest
+ * frame the loop passes on (0.25 s). A playing frame that moves further jumped a gap in the timeline
+ * (Leipzig's nights) and is treated as a scrub.
+ */
+export const MAX_FRAME_MINUTES = 1;
 
 interface Smoothed {
   x: number;
@@ -93,6 +99,8 @@ export class Scene {
 
   update(m: number, dtMinutes: number, playing: boolean, scrubbed: boolean, dtSeconds = 0): void {
     const cam = this.camera;
+    // across a night gap one playing frame jumps hours: a scrub, so the night's deaths do not all spawn
+    if (dtMinutes > MAX_FRAME_MINUTES + 1e-6) scrubbed = true;
     this.stamp++; // every call, so figures not drawn last frame (e.g. zoomed out) snap on return
     const snaps = this.track.at(m);
     this.snapshots = snaps;
@@ -108,8 +116,9 @@ export class Scene {
       const bodies = this.casualties.bodiesAt(m);
       if (scrubbed) this.deaths.clear();
       else if (playing) {
-        // only this frame's deaths: (mPrev, m], and never more than the frame's own dtMinutes back, so a
-        // jump that was not flagged as a scrub still cannot replay a burst of old deaths
+        // only this frame's deaths: (mPrev, m], and never more than the frame's own dtMinutes (at most
+        // MAX_FRAME_MINUTES, larger jumps are scrubs above) back, so a jump that was not flagged as a
+        // scrub still cannot replay a burst of old deaths
         const from = Math.max(this.mPrev, m - dtMinutes);
         if (from < m) this.deaths.spawn(newDeaths(bodies, from, m), snaps, cam);
         this.deaths.step(dtSeconds);
