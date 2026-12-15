@@ -1,1 +1,1460 @@
-[]
+[
+  {
+    "t": "1813-10-16T07:00",
+    "text": "Saturday 16 October breaks cold and rainy, with a thick mist. South of Leipzig the French hold the line Connewitz-Lössnig-Dölitz-Markkleeberg (Lefol and Poniatowski), Wachau (Victor) and Liebertwolkwitz (Lauriston), with Augereau behind Zuckelhausen and the Guard and the cavalry mass in reserve about Probstheida. Facing them, Wittgenstein's columns under Kleist, Eugen of Württemberg, Gortchakow and Klenau, with Pahlen's cavalry; Meerveldt and the Austrian reserve stand between the Pleisse and the Elster.",
+    "units": [
+      "fr-army",
+      "pr-ii",
+      "ru-witt",
+      "au-iv",
+      "au-ii"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-16T07:00",
+    "text": "North of the city Marmont's VI Corps holds its position of Lindenthal and Breitenfeld facing Halle, Bertrand is at Eutritzsch, two of Souham's divisions are reaching Mockau and Dombrowski is at Plaussig; Macdonald's XI Corps is at Taucha. Blücher's army is about Schkeuditz, off the map to the west, and Gyulai at Markranstädt.",
+    "units": [
+      "fr-vi",
+      "fr-iv",
+      "fr-iii",
+      "fr-27div",
+      "fr-xi",
+      "pr-i",
+      "au-iii"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-16T07:00",
+    "text": "Napoleon's letter of 7 a.m. orders Marmont south of Leipzig, insisting that there is nothing of importance on the Halle road.",
+    "units": [
+      "fr-vi"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-16T08:00",
+    "text": "A west wind clears the mist and the Allies begin to move, an hour late. At the same hour Gyulai, told from the church tower of Markranstädt of heavy firing to the south, starts for Lindenau, and Meerveldt attacks the crossings of the Pleisse.",
+    "units": [
+      "ru-witt-ii",
+      "pr-ii-9bde",
+      "pr-ii-12bde",
+      "au-iii",
+      "au-ii"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-16T08:30",
+    "text": "Macdonald's XI Corps and Sebastiani's cavalry march from Taucha on Holzhausen to turn the Allied right (the start time is estimated).",
+    "units": [
+      "fr-xi",
+      "fr-iicav"
+    ],
+    "confidence": "estimated",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-16T09:00",
+    "text": "Napoleon reaches the battlefield shortly after 9 and meets Murat on the Galgenberg. The Tsar, on the height south of Güldengossa, sees the weakness of the separated columns and orders up the Russian grenadiers and cuirassiers to Auenhain and the Russian and Prussian Guards towards Cröbern and Güldengossa (they arrive in the afternoon); he asks Schwarzenberg to send the Austrian reserve over the Pleisse.",
+    "units": [
+      "fr-army",
+      "ru-hq",
+      "ru-res"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-16T09:15",
+    "text": "Kleist's column takes Markkleeberg from the Poles; he holds it, but cannot get forward against the French artillery.",
+    "units": [
+      "pr-ii-12bde",
+      "fr-viii-26div-sierawski"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-16T09:30",
+    "text": "Eugen of Württemberg, the first of the Allies to advance, gets into Wachau but cannot get beyond it under the fire of the artillery, to which the Young Guard batteries are added. For the next hour a furious hand-to-hand fight rages in the village, which changes hands several times.",
+    "units": [
+      "ru-witt-ii",
+      "pr-ii-9bde",
+      "fr-ii",
+      "fr-guard-yg1"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-16T09:45",
+    "text": "Gortchakow, advancing on Liebertwolkwitz without waiting for Klenau, is crushed by the French artillery; Pahlen's cavalry cannot face it either.",
+    "units": [
+      "ru-witt-i-5div",
+      "ru-witt-pahlen"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-16T10:00",
+    "text": "Klenau begins his advance from Gross Pösna. Napoleon reinforces his threatened points: Oudinot to behind Wachau, Augereau to support Poniatowski on the line Dösen-Wachau, Letort's Guard cavalry to the Poles.",
+    "units": [
+      "au-iv",
+      "fr-guard-yg1",
+      "fr-ix",
+      "fr-guard-cav-3div-letort"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-16T10:00",
+    "text": "Ney directs Bertrand south of Leipzig in place of Marmont, whom the enemy now holds fast; on the way, an urgent appeal from Arrighi turns the IV Corps towards Lindenau. Blücher's troops leave their bivouacs about Schkeuditz.",
+    "units": [
+      "fr-iv",
+      "pr-i"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-16T10:30",
+    "text": "Scarcely has Marmont begun to move towards Leipzig when the enemy appears and occupies Radefeld; he falls back to a position from Möckern, on the Elster, to the Rietzschke towards Eutritzsch. His rearguard under Coehorn is still at Radefeld, beyond the north edge of the map.",
+    "units": [
+      "fr-vi"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-16T10:30",
+    "text": "Gyulai's Austrians approach Lindenau and find the French in two lines across the Lützen road, their guns in three redoubts. Their artillery opens, and ten squadrons drive the French cavalry behind its guns.",
+    "units": [
+      "au-iii",
+      "fr-margaron"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-16T10:30",
+    "text": "Pirch's brigade comes up from Eugen's second line to fill the gap left by Gortchakow's retreat towards the Nieder Holz; Kleist's attempt on the west side of Wachau is beaten off with heavy loss.",
+    "units": [
+      "pr-ii-10bde",
+      "ru-witt-i-5div",
+      "ru-witt-i-14div"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-16T10:40",
+    "text": "Klenau finds the Kolmberg unoccupied and puts two battalions and its guns on it, with Schäfer's brigade in support; Pahlen sends him 14 squadrons. From the hill he sees heavy French columns between Baalsdorf and Holzhausen.",
+    "units": [
+      "au-iv-hohenlohe-splenyi",
+      "au-iv-hohenlohe-schaffer",
+      "ru-witt-pahlen-rudinger",
+      "fr-xi"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-16T10:50",
+    "text": "Five battalions, four squadrons and 14 guns of Klenau's left storm Liebertwolkwitz and take it all but the church, where the French hold out. Mortier's two Young Guard divisions and Curial's Old Guard are placed behind the village, and Friant moves up to the Meusdorf farm.",
+    "units": [
+      "au-iv-mohr-paumgarten",
+      "fr-v-16div",
+      "fr-guard-yg2",
+      "fr-guard-og2",
+      "fr-guard-og1"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-16T11:00",
+    "text": "Wachau is finally recaptured by the French. Eugen's men take shelter in a fold of the ground south of it and keep up a continuous fire. Kleist still holds Markkleeberg. Between the rivers all of Meerveldt's attacks have failed except that on the manor of Dölitz, and he is reduced to the defensive.",
+    "units": [
+      "fr-ii",
+      "pr-ii-9bde",
+      "ru-witt-ii",
+      "pr-ii-12bde",
+      "au-ii"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-16T11:00",
+    "text": "Macdonald deploys between Holzhausen and Liebertwolkwitz, with Sebastiani's cavalry on his left marching on Seifertshain. The first, defensive period of the battle ends well for Napoleon; he prepares the counter-stroke.",
+    "units": [
+      "fr-xi",
+      "fr-iicav"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-16T11:10",
+    "text": "At Lindenau the Austrians take Klein Zschocher after a desperate struggle; its garrison falls back on Plagwitz, which holds against every attack. On their left, the Hessen-Homburg brigade takes Leutzsch and works forward through the ditches of the Luppe.",
+    "units": [
+      "au-iii-phhomburg-csollich",
+      "au-1lt-hhomburg",
+      "fr-margaron"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-16T11:15",
+    "text": "Yorck's advanced guard comes down the Halle road and drives the French from Stahmeln and Wahren, while Horn's and Hünerbein's brigades turn left at Lützschena for Lindenthal, where Normann's cavalry and 16 guns wait. Langeron marches on Radefeld, Sacken behind him.",
+    "units": [
+      "pr-i-advgd",
+      "pr-i-7bde",
+      "pr-i-8bde",
+      "fr-vi-25lcb",
+      "ru-langeron"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-16T12:00",
+    "text": "Schwarzenberg is at last persuaded to part with the Austrian reserve: Bianchi's and Weissenwolf's divisions, preceded by Nostitz's cuirassiers, start by Gaschwitz and Deuben for the right bank of the Pleisse.",
+    "units": [
+      "au-res",
+      "au-cuir"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-16T12:00",
+    "text": "Napoleon passes from the defensive to the offensive. Macdonald storms the Kolmberg: there is a moment's hesitation before its guns, then it is carried with a rush and four guns are taken in the Swedish redoubt; Klenau narrowly escapes capture, his horse being killed.",
+    "units": [
+      "fr-xi-36div",
+      "au-iv"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-16T12:16",
+    "text": "At Lindenau the Hessen-Homburg division gets into the village, only to be thrown out at once by the artillery on the causeway behind it.",
+    "units": [
+      "au-1lt-hhomburg",
+      "fr-iv"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-16T12:30",
+    "text": "Schäfer's reserve brigade, led forward by Toll, breaks and flees towards Fuchshain when only one battalion has come into action. Four squadrons of Ziethen's cavalry recapture three guns taken at the southern foot of the Kolmberg.",
+    "units": [
+      "au-iv-hohenlohe-schaffer",
+      "pr-ii-11bde-neumark"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-16T12:45",
+    "text": "Lauriston retakes Liebertwolkwitz and drives the Austrians back on Gross Pösna; Klenau's repulse compels Gortchakow to retire to the line Güldengossa - University Wood, and Pahlen follows suit.",
+    "units": [
+      "fr-v",
+      "au-iv",
+      "ru-witt-i-5div",
+      "ru-witt-pahlen"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-16T13:00",
+    "text": "Napoleon writes to the King of Saxony that \"all is going well, and we have occupied the heights and villages\", and orders all the bells of Leipzig to be rung to announce his victory. Kleist, given a fresh impulse by Raevsky's grenadiers, pushes forward again to the heights between Wachau and Markkleeberg.",
+    "units": [
+      "fr-army",
+      "ru-witt-i-14div",
+      "ru-res-iii"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-16T14:00",
+    "text": "At 2 P.M. all the attacking columns of the Allies have been driven back to their starting points. The 1st Cavalry Corps and the Guard cavalry are massed about Meusdorf; Victor and Oudinot form columns of attack, Lauriston likewise with Mortier's two Young Guard divisions behind him; Drouot collects a battery of 84 guns on the plateau in front of the Galgenberg. Napoleon still awaits Marmont.",
+    "units": [
+      "fr-army",
+      "fr-guard-art",
+      "fr-ii",
+      "fr-v",
+      "fr-guard-yg2"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-16T14:05",
+    "text": "North of Leipzig, at 2 P.M., Yorck's advanced guard goes forward against Möckern, supported on its left by Prince Charles of Mecklenburg's brigade; the first two attacks are repulsed. Almost at the same time Langeron sends his advanced guard and Kaptzewitch's division against the Poles in Wiederitzsch.",
+    "units": [
+      "pr-i-advgd",
+      "pr-i-2bde",
+      "ru-langeron",
+      "fr-27div"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-16T14:10",
+    "text": "The general advance begins just after 2 P.M.: Victor and Oudinot on Auenhain farm, Lauriston on Güldengossa, Mortier on the University Wood, Macdonald on Seifertshain. Kleist, in desperate straits, falls back before Poniatowski and Augereau on Cröbern.",
+    "units": [
+      "fr-army",
+      "pr-ii",
+      "ru-witt-i-14div"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-16T14:30",
+    "text": "Nostitz's cuirassiers arrive from beyond the Pleisse as Letort's Guard cavalry and Berckheim reach the plain north of Cröbern. Two regiments go against Letort, two against Berckheim, and in each case the French are driven back; but the Austrians, suffering severely from the fire of the infantry squares and meeting more cavalry, are driven back to Cröbern.",
+    "units": [
+      "au-cuir",
+      "fr-guard-cav-3div-letort",
+      "fr-icav-1lcd",
+      "fr-ix-51div"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-16T14:31",
+    "text": "About 2.30 P.M. Doumerc (Latour-Maubourg has lost a leg to a round shot) sends forward Bordesoulle's cuirassiers, 2500 men at most, from the right of Drouot's battery. Four Saxon squadrons go against the battery on his right; one of Eugen's battalions is carried away, another has time to form square, and 26 guns are taken. The cuirassiers ride on to the ponds in front of the Wachtberg, where the Tsar and the King of Prussia stand.",
+    "units": [
+      "fr-icav-1hcd",
+      "ru-witt-ii",
+      "ru-hq"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-16T14:52",
+    "text": "The French charge is nearly spent. Struggling forward between the ponds, the cuirassiers are charged in front by the Cossack escort and on their left flank by 13 squadrons of Russian cuirassiers; their horses blown, the whole division is driven back in confusion behind Drouot, whose grape ends the pursuit.",
+    "units": [
+      "fr-icav-1hcd",
+      "ru-hq-cossacks",
+      "ru-res-gdcav-2cuir"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-16T15:00",
+    "text": "About 3 P.M. Dombrowski is driven back from Wiederitzsch on Eutritzsch; then Fournier's cavalry, with half of Defrance's division, charges and the rallied Poles eject Kaptzewitch from the village.",
+    "units": [
+      "fr-27div",
+      "fr-iii-6lcd",
+      "ru-langeron"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-16T15:30",
+    "text": "The last of Bordesoulle's horsemen disappear behind the guns, and the artillery fire, partly suspended during the charge, breaks out with renewed violence. Eugen of Württemberg, two-thirds of his force killed or wounded, has been forced back to the line Auenhain - Güldengossa, with Raevsky's grenadiers behind him; the Prussian Guards are marching on Güldengossa.",
+    "units": [
+      "fr-icav-1hcd",
+      "fr-guard-art",
+      "ru-witt-ii",
+      "pr-guard"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-16T15:40",
+    "text": "Kaptzewitch retakes Wiederitzsch and drives the Poles in disorder on Eutritzsch, when Delmas' division appears by the Eilenburg road escorting the parks and baggage; taking it for a whole corps, Kaptzewitch retires to the birch wood north-east of the village.",
+    "units": [
+      "ru-langeron",
+      "fr-iii-9div",
+      "fr-27div"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-16T16:00",
+    "text": "At 4 P.M. Victor has possession of Auenhain, except the Manor House, which the Russians hold. Maison, leading Lauriston's advance, gets into Güldengossa. Bianchi, at the head of the Austrian reserves, begins to debouch from Cröbern. Macdonald advances with Ledru's division to the attack of Seifertshain, Charpentier's against the University Wood.",
+    "units": [
+      "fr-ii-4div",
+      "fr-v-16div",
+      "au-res-bianchi",
+      "fr-xi"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-16T16:20",
+    "text": "Maison is driven out of Güldengossa by the reinforcements and retires in such disorder to the heights that nothing more can be done there; he is himself badly wounded. Augereau is forced back from before Cröbern by Bianchi, with Kleist on his right, which compels Victor to retire from Auenhain.",
+    "units": [
+      "fr-v-16div",
+      "pr-guard-inf",
+      "fr-ix",
+      "fr-ii"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-16T16:35",
+    "text": "At Möckern Mecklenburg's bayonet attack on the French batteries is driven off with great slaughter; then several ammunition wagons explode, the gunners abandon their pieces and the Prussians rush forward to take them, until Compans' infantry falls on their left and drives them back in disorder.",
+    "units": [
+      "pr-i-2bde",
+      "fr-vi-21div-art",
+      "fr-vi-20div"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-16T16:50",
+    "text": "Delmas' detachment sent to cover his right takes the birch wood but is driven out again with the loss of a standard; Delmas, his line split in two, retires over the Parthe, losing many wagons to the pursuing cavalry.",
+    "units": [
+      "fr-iii-9div",
+      "ru-langeron"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-16T17:00",
+    "text": "At 5 P.M. Steinmetz goes forward with his right on Möckern. His first line, within 100 yards of the enemy, is overwhelmed by artillery and musketry and flees; Normann refuses Marmont's order to charge. In Möckern the Prussians at last drive the defenders out. Seifertshain has been stormed and retaken several times. Weissenwolf comes up and Bianchi gets forward again to Markkleeberg and towards Dölitz. Blücher at last calls up Sacken, too late.",
+    "units": [
+      "pr-i-1bde",
+      "fr-vi",
+      "fr-vi-25lcb",
+      "fr-xi-31div",
+      "au-res"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-16T17:27",
+    "text": "The crisis at Möckern: as Marmont leads his infantry forward, Yorck sends in the whole of his cavalry through the intervals of the infantry. Two battalions are ridden over, Normann's and Lorge's cavalry are swept away, and in an indescribable fight of all arms the French give way, leaving 35 guns, 8 ammunition wagons, 2 standards and 400 prisoners.",
+    "units": [
+      "pr-i-rescav",
+      "fr-vi",
+      "fr-vi-25lcb",
+      "fr-vi-5lcd"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-16T17:30",
+    "text": "Meerveldt, relieved by Bianchi's advance, at last gets across the Pleisse and into Dölitz. Napoleon sends Curial's Old Guard division and Ricard's division of the III Corps, at last up, to strengthen his right.",
+    "units": [
+      "au-ii",
+      "fr-guard-og2",
+      "fr-iii-11div"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-16T17:45",
+    "text": "Bianchi's advance is stopped and Meerveldt's troops are driven back over the Pleisse. Meerveldt himself, being short-sighted, rides into the midst of some Saxons and Poles whom he takes for Hungarians, and is taken prisoner.",
+    "units": [
+      "au-ii",
+      "au-res-bianchi",
+      "fr-guard-og2"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-16T17:50",
+    "text": "Marmont's left, Möckern lost, can hold no longer; his still unbroken right, attacked now by Horn's and Hünerbein's brigades, retreats in good order. He leaves 300 Württembergers at the Gohlis crossing of the brook while he re-forms behind it; his right falls back on Eutritzsch. Yorck's corps has lost 7969 of its 21,779 men.",
+    "units": [
+      "fr-vi",
+      "pr-i"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-16T18:00",
+    "text": "Darkness stops the fighting, though the artillery fire goes on into the night. The battle south of Leipzig is a drawn one: at nightfall Bianchi stands between Dölitz and Markkleeberg, Dölitz and its manor being retaken by the French; the gains of the Allies towards Markkleeberg are counteracted by the French advance to Klein Pösna, in front of Gross Pösna and into the Nieder Holz. Gérard retires on Fuchshain, Ledru towards Marchand on the Kolmberg. At Lindenau Gyulai withdraws his main body towards Markranstädt, keeping posts in Klein Zschocher, Schönau and Leutzsch.",
+    "units": [
+      "fr-army",
+      "au-res-bianchi",
+      "fr-xi",
+      "au-iii"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-17T13:00",
+    "text": "17 October. Napoleon, though convinced that retreat is inevitable, holds the field another day. In the night Marmont has gone back across the Parthe; Blücher has brought Sacken and St Priest into his first line. In the morning Sacken went against Gohlis and Langeron against Eutritzsch; the Russian cavalry drove Fournier and Lorge back into Leipzig, taking 5 guns and 500 prisoners, and charged Delmas' infantry, which repulsed it and went back to the Halle suburb; the Poles evacuated Gohlis for the Rosenthal and the Pfaffendorf farm. By 10 A.M. there were no French north of the Parthe.",
+    "units": [
+      "fr-vi",
+      "fr-iii-9div",
+      "fr-27div",
+      "ru-sacken",
+      "ru-langeron"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-17T13:00",
+    "text": "Reynier's VII Corps, come in from Eilenburg, has beaten off a small attack of Winzingerode's cavalry at Taucha and, after some hours' rest, marched to the Heiterer Blick, where the flight of Arrighi's cavalry made it take post facing Schönefeld.",
+    "units": [
+      "fr-vii"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-17T13:00",
+    "text": "Colloredo's I Army Abteilung arrived at 10 A.M. behind Magdeborn, by the Leipzig road south of the map, its men dead beat. Yorck's four brigades, reduced by the losses of the 16th, are amalgamated by Blücher into two.",
+    "units": [
+      "pr-i"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-17T13:30",
+    "text": "The guns heard north of Leipzig at 10 A.M. were taken for an attack on Blücher, and Schwarzenberg ordered an attack in three columns for 2 P.M.: the right on Liebertwolkwitz and Holzhausen, the centre also on Liebertwolkwitz, the left along the right bank of the Pleisse; Gyulai and Lederer (Meerveldt's corps) to attack too. The columns form up.",
+    "units": [
+      "au-iv",
+      "ru-witt-i",
+      "ru-witt-ii",
+      "pr-ii",
+      "au-res",
+      "au-ii"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-17T14:00",
+    "text": "At 2 P.M. a council of war is held on the heights of Güldengossa. The firing in the north has ceased; Colloredo's men are dead beat; Bennigsen is there in person, but his army is still behind. The attack is put off to the next day.",
+    "units": [
+      "au-iv",
+      "ru-witt-i",
+      "pr-ii",
+      "au-res"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-17T14:30",
+    "text": "North of the Parthe, whose marshy banks rule out a crossing in the face of the French, Blücher thinks of sending Langeron round by the left while St Priest and Sacken hold the French in front; hearing that the main army is not engaged, he puts off his attack to the next day.",
+    "units": [
+      "ru-langeron",
+      "ru-sacken"
+    ],
+    "confidence": "estimated",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-17T15:00",
+    "text": "Reynier, not attacked, sends Durutte's division between Paunsdorf and Schönefeld and the Saxon division to Paunsdorf, the Saxon cavalry staying at the Heiterer Blick.",
+    "units": [
+      "fr-vii-32div",
+      "fr-vii-24div",
+      "fr-vii-26lcb"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-17T15:20",
+    "text": "Gyulai, first ordered over to Cröbern and then told to wait until St Priest relieved him, demonstrates towards Lindenau, unable to tell in the wind and rain whether the main army is engaged.",
+    "units": [
+      "au-iii",
+      "fr-iv"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-17T16:30",
+    "text": "Bernadotte, playing for his own hand, still hangs back north of Leipzig, beyond the map: he has promised Blücher only 10,000 cavalry for the 17th, and will join in the battle of the 18th only if Blücher puts the larger part of his army under him. Blücher agrees, but goes himself with Langeron and St Priest.",
+    "units": [
+      "ru-langeron"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-17T17:00",
+    "text": "Darkness stops all but a little skirmishing. Bennigsen's Army of Poland, with Bubna's light division and Platov's Cossacks, is coming up by Naunhof towards Fuchshain and Seifertshain, east of the map, to attack from there on the 18th. At 7 P.M. Napoleon orders Bertrand to secure the passages of the Saale and the Unstrut, Mortier to replace him at Lindenau; in the evening Guilleminot's division goes to Lindenau. At 2 A.M. on the 18th, in pouring rain, the French leave their bivouacs for a new position on a smaller circle round the city.",
+    "units": [
+      "fr-army",
+      "fr-iv",
+      "fr-vii-13div"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-18T07:00",
+    "text": "18 October. At 2 A.M., in pouring rain, Napoleon's army left its bivouacs for a smaller circle round Leipzig: Poniatowski and Lefol from Connewitz to Lössnig with Augereau behind them, Victor on the right of Probstheida, the Guard between Stötteritz and Probstheida, Macdonald at Zuckelhausen and Holzhausen with Lauriston behind him, Reynier at Paunsdorf, Marmont from Durutte's left to Schönefeld, Souham in reserve, Dombrowski in the Halle suburb, Mortier at Lindenau. About 160,000 French against 295,000 Allies with 1,466 guns.",
+    "units": [
+      "fr-army"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-18T07:00",
+    "text": "The Allies advance at 7 A.M. in six columns: Hessen-Homburg on the left by Markkleeberg against Lössnig; Barclay (Kleist, Wittgenstein, the Guards and reserves) by Wachau and Liebertwolkwitz on Probstheida; Bennigsen (the Army of Poland, Bubna, Klenau, Ziethen, Platov) from Fuchshain on Zuckelhausen and Holzhausen; Bernadotte with Langeron across the Parthe; Blücher against the north side of the city; Gyulai against Lindenau. They find Napoleon gone from his position of the 16th.",
+    "units": [
+      "au-res",
+      "au-i",
+      "pr-ii",
+      "ru-witt",
+      "au-iv",
+      "ru-sacken",
+      "au-iii"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-18T07:20",
+    "text": "Platov, sent at 3 A.M. by Hirschfeld and Althen to make contact with Bernadotte's army, appears among Macdonald's trains at Sommerfeld, Engelsdorf and Mölkau and throws them into confusion.",
+    "units": [
+      "ru-platov"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-18T08:00",
+    "text": "The day broke dull and cloudy after a wet night; by 8 A.M. it has cleared and the sun shines brilliantly. Napoleon, back at Stötteritz from Leipzig and Lindenau, where he gave Bertrand his instructions for the march to the Saale.",
+    "units": [
+      "fr-army"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-18T08:30",
+    "text": "Bubna, delayed by the broken bridge at Beucha, crosses the Parthe only at 8 A.M.; Bennigsen, assembled at Fuchshain since 6, advances on Klein Pösna as soon as he hears Bubna is marching on it.",
+    "units": [
+      "au-poland",
+      "ru-stroganov",
+      "ru-dokhturov"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-18T08:50",
+    "text": "Hessen-Homburg's column has severe fighting at Dölitz, Dösen and Lössnig, all of which, as well as Meusdorf, are taken and retaken. Bianchi's regiments storm Dölitz, held by Poniatowski's Poles.",
+    "units": [
+      "au-res-bianchi",
+      "fr-viii-26div-grabowski"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-18T09:00",
+    "text": "From the tobacco mill near Probstheida, to which he has now moved, Napoleon orders Bertrand to start for Weissenfels to reopen the line of retreat.",
+    "units": [
+      "fr-iv"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-18T09:45",
+    "text": "The Poles counter-attack and retake Dölitz (the order of the assaults is estimated).",
+    "units": [
+      "fr-viii-26div-grabowski",
+      "au-res-bianchi-phhomburg"
+    ],
+    "confidence": "estimated",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-18T10:00",
+    "text": "By 10 A.M., meeting no opposition as the French had retired, Bennigsen's columns are up: Ziethen before Zuckelhausen, Hohenlohe before Holzhausen, Doctorow and the advanced guard east of Baalsdorf, Bubna between Engelsdorf and Sommerfeld. There is no sign of Bernadotte: the roar of the guns is heard all round Leipzig except in the gap between Bennigsen's right and Langeron's left.",
+    "units": [
+      "pr-ii-11bde",
+      "au-iv-hohenlohe",
+      "ru-dokhturov",
+      "ru-stroganov",
+      "au-poland"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-18T10:00",
+    "text": "Barclay's column is within cannon-shot of Probstheida, before the Monarchenhügel, to which the Tsar and the King of Prussia move from the Galgenberg as their troops advance. It waits for the columns on its left and right; the allied artillery prepares the way for the attack.",
+    "units": [
+      "pr-ii",
+      "ru-witt"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-18T10:10",
+    "text": "Bertrand bursts out of Lindenau and completely defeats Gyulai, driving most of his forces across the upper Elster and part across the Luppe and taking many prisoners at Klein and Gross Zschocher; the line of retreat on Weissenfels is reopened (time estimated).",
+    "units": [
+      "fr-iv",
+      "au-iii"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-18T10:45",
+    "text": "Bubna bombards Paunsdorf, held by the Saxon division, for two hours before he ventures an assault at noon. Dölitz is taken again and remains in Austrian hands; the Prince of Hessen-Homburg is wounded and Colloredo takes command of the left column (time estimated). Dösen falls to Colloredo's men.",
+    "units": [
+      "au-poland",
+      "fr-vii-24div",
+      "au-res-bianchi-haugwitz",
+      "au-i"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-18T11:00",
+    "text": "Blücher will not let Langeron go far towards Taucha: he is to cover Bülow's march at Mockau and Plaussig and force the Parthe only when the Army of the North is engaged. Bülow, marching at 9 A.M. on Taucha, is still far off; the rest of the Army of the North follows slowly.",
+    "units": [
+      "ru-langeron"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-18T11:40",
+    "text": "Sacken, attacking with Blücher's right at Gohlis, fails to get into the Halle suburb or the Rosenthal in the face of a strenuous resistance by the Poles.",
+    "units": [
+      "ru-sacken",
+      "fr-27div"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-18T12:00",
+    "text": "By noon the left column is in front of the French main position, with Lederer between the rivers before Connewitz; the fight there becomes an artillery duel. The French have so far merely been driven on to their main position: Napoleon still holds Lössnig, Probstheida, Zuckelhausen, Holzhausen, Mölkau, Zweinaundorf, Paunsdorf and Schönefeld.",
+    "units": [
+      "au-ii",
+      "au-i",
+      "fr-army"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-18T12:00",
+    "text": "Bubna, after bombarding Paunsdorf for two hours, ventures an assault at noon. His first attack fails.",
+    "units": [
+      "au-poland",
+      "fr-vii-24div"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-18T12:45",
+    "text": "Bubna's second attack sends Reynier back on Sellerhausen (time estimated).",
+    "units": [
+      "au-bubna-zechmeister",
+      "fr-vii-24div"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-18T13:00",
+    "text": "About 1 P.M. Charpentier, attacked from the south and east by very superior forces, retreats from Holzhausen in some disorder; Marchand has to give up Zuckelhausen, in good order. As the Austrians and Russians advance on either side of burning Holzhausen, Sebastiani and Walther's Guard cavalry charge them and are driven off by the allied cavalry. Gérard retires; Macdonald falls back towards Zweinaundorf, under the fire of Austrian guns on the Steinberg. Yorck is called up in support of Sacken.",
+    "units": [
+      "fr-xi",
+      "au-iv",
+      "pr-ii-11bde",
+      "fr-iicav"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-18T13:15",
+    "text": "Reynier, coming down on Bubna's left, compels him to evacuate Paunsdorf again (time estimated).",
+    "units": [
+      "fr-vii-32div",
+      "au-bubna-zechmeister"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-18T13:25",
+    "text": "Platov, near the Heiterer Blick farm, gets between Normann's Württemberg cavalry and the French. Normann goes over to the Allies, saying he cannot fight the French without orders from his king; Von Fabrice's Saxon cavalry soon follows. (In this replay a unit's side never changes: the units that went over keep their French colours and march through the Allied rear to the east edge of the map, where they stand; their notes say they went over to the Allies.)",
+    "units": [
+      "fr-vi-25lcb",
+      "fr-vii-26lcb",
+      "ru-platov"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-18T13:30",
+    "text": "Between 1 and 2 P.M. Langeron's artillery opens on Schönefeld, which Marmont, drawn back by Ney between Schönefeld and Paunsdorf, defends with Lagrange's division and Friederichs' on its right. The village is very strong: the marshes of the Parthe cover it, its few entrances are barricaded, and there are ditches and walls. Part of Langeron's corps is already over the Parthe.",
+    "units": [
+      "fr-vi",
+      "ru-langeron"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-18T14:00",
+    "text": "At 2 P.M. the Allies have gained no substantial success: they have driven the French from Dölitz, Dösen, Zuckelhausen, Holzhausen and Baalsdorf, but Napoleon still holds Lössnig, Probstheida, Mölkau, Zweinaundorf, Paunsdorf and Schönefeld. Bennigsen dares not advance further until Bernadotte is up; Bülow, marching since 9 A.M., is nearly up to the line Plaussig - Heiterer Blick, facing west.",
+    "units": [
+      "fr-army",
+      "pr-iii",
+      "ru-poland"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-18T14:10",
+    "text": "The Tsar insists on an immediate attack on Probstheida, the key of the French position. Two Prussian brigades, supported by the 2nd Russian corps, face an overwhelming rain of projectiles and get partly into the south of the village, whence they are driven again with awful loss by Victor's reserves. On the east, where there is a gap in the wall, the Prussians make more progress at first; then, under the fire of a 15-gun battery and charged by cavalry, they fall back (time estimated).",
+    "units": [
+      "pr-ii-12bde",
+      "pr-ii-9bde",
+      "ru-witt-ii",
+      "fr-ii"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-18T14:30",
+    "text": "Bülow's leading troops are really up at 2.30 P.M. With Bernadotte it is agreed that Bennigsen's right shall not reach beyond Paunsdorf, the Army of the North taking post from there to the Parthe. Langeron's Russians force their way into Schönefeld and up to the centre of the village (time estimated).",
+    "units": [
+      "pr-iii",
+      "ru-langeron-x"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-18T15:00",
+    "text": "The French counter-attack drives the Russians back from the centre of Schönefeld to its outskirts (time estimated).",
+    "units": [
+      "fr-vi-21div",
+      "ru-langeron-x"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-18T15:05",
+    "text": "The Prussians advance on Paunsdorf under a tremendous artillery fire and the rockets of Bogue's brigade, which have a demoralising effect on the defenders, and storm the village. Bogue, charging at the head of the squadron of dragoons escorting his rockets, is killed. Driven back, the French are forced again, largely by rocket fire, to retire on Sellerhausen (time estimated).",
+    "units": [
+      "pr-iii-3bde",
+      "sw-rockets",
+      "fr-vii-32div"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-18T15:15",
+    "text": "Again the Prussians advance on Probstheida, this time right up to the centre of the village; again they are driven out by infantry, this time in disorder, though Ziethen sends reinforcements from Zuckelhausen (time estimated; the reinforcements are not drawn moving, and the fight is drawn at the southern houses).",
+    "units": [
+      "pr-ii-12bde",
+      "pr-ii-11bde",
+      "fr-ii"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-18T16:00",
+    "text": "At 4 P.M. the Swedes cross the Parthe at Plaussig; the rest of the North army, Winzingerode's corps behind Bülow, has been approaching slowly by Taucha, and as it comes up it takes post with its left on Paunsdorf and its right touching Langeron (the order of march and the places are estimated). Napoleon orders the 1st, 3rd and 5th cavalry corps to the heights beyond Lindenau and the artillery park to follow (they go in the evening; on the map they stand till nightfall). At Schönefeld, Durutte's retreat having opened its right flank, St Priest attacks it there while Kaptsevich renews the frontal attack; Marmont's guns are silenced by an overwhelming force.",
+    "units": [
+      "ru-langeron-viii",
+      "ru-langeron-x",
+      "fr-icav",
+      "fr-vcav"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-18T16:15",
+    "text": "About 4.30 P.M. Marmont withdraws Lagrange and Friederichs to Reudnitz (Lagrange is drawn falling back towards Reudnitz; Friederichs, already on the line towards Reudnitz, is drawn where he stands).",
+    "units": [
+      "fr-vi-21div",
+      "fr-vi-22div"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-18T16:20",
+    "text": "A little before 5 P.M. the two Saxon brigades abandon their French allies. The Saxon officers had decided on it in the morning; the king's answer, brought back at 2 P.M., they held to be ambiguous. When Reynier orders the Saxon 12-pounder battery back, it marches off to the enemy, followed by the two infantry brigades; De France's cavalry, thinking they are going to attack the Prussians, cheers them as they pass. Von Zeschau's authority recalls only 24 officers and 593 men (not drawn separately). With Normann's cavalry the defection probably does not exceed 4,000 men and 20 guns. The Saxons keep their French colours in this replay; they march through the Allied rear to the east edge of the map.",
+    "units": [
+      "fr-vii-24div"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-18T16:45",
+    "text": "Nansouty, with the French Guard cavalry, issuing from between Stünz and Stötteritz on Napoleon's personal order, attacks the gap between Bubna and the rest of Bennigsen's army. The attack never gets beyond the line Paunsdorf - Zweinaundorf. (Not drawn as a charge: its course and the squadrons in it are not recorded; the Guard cavalry divisions are marked engaged where they stand.)",
+    "units": [
+      "fr-guard-cav"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-18T16:50",
+    "text": "After Durutte's flight from Paunsdorf Sellerhausen is stormed, but the captors cannot get beyond it; Durutte and Delmas fall back to the fork of the roads to Wurzen and Taucha (time estimated).",
+    "units": [
+      "pr-iii-5bde",
+      "fr-vii-32div",
+      "fr-iii-9div"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-18T17:00",
+    "text": "Ney sends Ricard and Brayer, his last reserve of about 7,000 men and 40 guns, to retake Schönefeld; Ney and Souham are both wounded reconnoitring it. Langeron's artillery ammunition gives out and he has to retire again; the French burst into Schönefeld and are masters of it once more.",
+    "units": [
+      "fr-iii-8div",
+      "fr-iii-11div",
+      "ru-langeron"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-18T17:05",
+    "text": "Bennigsen, seeing the Army of the North at last up, moves forward: Klenau, after getting into Zweinaundorf and being expelled again, finally takes it; Bubna storms Mölkau; the Russian cavalry fights Sebastiani and Walther north of Zweinaundorf. Klenau then fails before Stötteritz, strongly defended and flanked by guns from Probstheida; a French counter-attack on Zweinaundorf is repulsed before dark. (These evening moves are not drawn: Klenau and Bubna stand where the afternoon left them.)",
+    "units": [
+      "au-iv",
+      "au-bubna-neipperg",
+      "fr-v"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-18T17:10",
+    "text": "After 5 P.M. Eugen of Württemberg, with 1,400 men, all he has left, attacks Probstheida once more from the south; Napoleon has replaced Victor's exhausted troops by Lauriston's, and Eugen's feeble force is driven off in disorder. The monarchs forbid any further attack on Probstheida. Vial has fallen at the head of his brigade; Rochambeau is killed.",
+    "units": [
+      "ru-witt-ii",
+      "fr-v-19div"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-18T17:35",
+    "text": "Then the tide turns as Bernadotte replaces Langeron's guns with 60 of Winzingerode's and 20 Swedish guns (drawn as the three foot batteries of Winzingerode's divisions and the Swedish reserve artillery, in line east of Schönefeld; the place is estimated). Brayer is wounded and his men fall back in disorder on Reudnitz with Ricard's, to a position between Reudnitz and Schönefeld. Lössnig has been taken at last; from Connewitz the Allies are repulsed by Augereau and Poniatowski. Sacken, renewing his attacks on the Rosenthal and the Pfaffendorf farm, has failed again.",
+    "units": [
+      "fr-iii-8div",
+      "fr-iii-11div",
+      "au-i",
+      "ru-sacken"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-18T18:00",
+    "text": "Night falls on the 18th. The Allies bivouac with Colloredo behind Lössnig, Dölitz and Dösen, Barclay before Probstheida, Bennigsen on the line Zuckelhausen - Zweinaundorf - Mölkau, Bernadotte about Stünz, Sellerhausen and Paunsdorf, Langeron at Schönefeld, Sacken between Gohlis and the Parthe. The French line runs from Connewitz by Probstheida, Stötteritz, Crottendorf and Reudnitz to the Halle suburb. Napoleon, waking at the tobacco mill, dictates the orders for the retreat.",
+    "units": [
+      "fr-army"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-19T07:00",
+    "text": "19 October. In the night the army has streamed through Leipzig to the Lindenau causeway in confusion, columns crossing columns, cavalry and artillery pushing through the infantry: Bertrand, Mortier with two Young Guard divisions and the Guard light cavalry were already gone; then the Old Guard, Oudinot's Young Guard, the 4th cavalry corps, Augereau and Victor, Sebastiani, the 1st, 3rd and 5th cavalry corps, and towards morning the II, IX and V Corps. (They are drawn west of Lindenau, on the road to Lützen and Weissenfels, which leaves the map at its west edge; they stand there for the rest of the replay.) Yorck marched for Halle at 8 P.M. on the 18th (drawn by the north-west edge).",
+    "units": [
+      "fr-guard",
+      "fr-ii",
+      "fr-v",
+      "fr-ix",
+      "fr-iv",
+      "pr-i"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-19T07:00",
+    "text": "Macdonald commands the rearguard, about 30,000 men on a perimeter of some 6,500 paces, with orders to hold Leipzig as long as possible; the bridge over the Elster to the Lindenau causeway is mined, to be blown as soon as he is over. Durutte holds the Halle suburb with two of Souham's divisions behind him, Ricard and the 22nd Division the line to the Hintertor, Marmont's other two divisions the line to the outer Grimma Gate, Macdonald's XI Corps the line to the Windmill Gate (the Hessians before the inner Grimma Gate), Rottembourg and Poniatowski the line to the Pleisse, Dombrowski the north-west corner; Hochberg governs the inner city with Baden troops.",
+    "units": [
+      "fr-vii-32div",
+      "fr-iii",
+      "fr-vi",
+      "fr-xi",
+      "fr-viii",
+      "fr-27div"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-19T07:00",
+    "text": "Day breaks into a beautiful sunny autumn morning. At 7 A.M. the Allies advance concentrically on the city: Colloredo, nearest the Pleisse, and Barclay against the south side, Bennigsen on the south-east, the Army of the North on the east, Blücher on the north, with Langeron's principal attack across the Parthe on the Halle suburb and Sacken's secondary attack on the right. Only on the west is there nothing. Napoleon hears from Bertrand that the Saale bridge at Weissenfels is restored.",
+    "units": [
+      "au-i",
+      "pr-ii",
+      "ru-dokhturov",
+      "pr-iii",
+      "ru-langeron-x",
+      "ru-sacken"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-19T08:00",
+    "text": "Bülow begins the advance of the Army of the North about 8 A.M., driving the French from Reudnitz and the other villages they still hold (the outposts there are not drawn).",
+    "units": [
+      "pr-iii"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-19T09:00",
+    "text": "About 9 A.M. Napoleon rides off with Murat to bid adieu to the King of Saxony, assuring him that he will be back in a few days. After half an hour he leaves for the Ranstädt Gate; the narrow gate and the causeway are so crowded that he and his staff have to drift with the human stream.",
+    "units": [
+      "fr-army"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-19T10:00",
+    "text": "By 10 A.M. the French have abandoned everything they held outside the suburbs all round Leipzig; Bülow stands outside the eastern suburbs, Borstell on his right and Hessen-Homburg on his left. The Tsar orders a pause, to negotiate the surrender of the city with a deputation of the magistracy (urged to it by Napoleon, to gain time) and an emissary of the King of Saxony. The negotiation comes to nothing.",
+    "units": [
+      "pr-iii-5bde",
+      "pr-iii-3bde",
+      "fr-army"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-19T10:30",
+    "text": "Soon after 10.30, the negotiations having broken down, the attack recommences all round the city.",
+    "units": [
+      "pr-iii",
+      "ru-langeron-x",
+      "au-i",
+      "ru-sacken"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-19T10:45",
+    "text": "On the south, Poniatowski and his companions fight fiercely, but in vain, against overwhelming numbers: the Austrians storm the suburb houses the Poles hold (time and battalions estimated).",
+    "units": [
+      "fr-viii",
+      "au-i-wimpffen-giffing"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-19T11:00",
+    "text": "At 11 A.M. Napoleon dismounts at the Lindenau mill, posts officers to direct stragglers to their corps, dictates orders and sleeps. Blücher, who would have sent Langeron after Yorck, sends instead the cavalry of both his corps over the Elster at Schkeuditz at 11 A.M. (not drawn).",
+    "units": [
+      "fr-army",
+      "ru-langeron",
+      "ru-sacken"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-19T11:25",
+    "text": "At the Grimma Gate the fighting is more desperate than anywhere: the French, driven by Bülow against it, find it shut against them by the Baden troops, who have orders to let no one pass. The massacre is horrible, till at last the gate gives way; the French pour through and the Badeners close and barricade it again.",
+    "units": [
+      "pr-iii-3bde",
+      "fr-vi-21div",
+      "fr-xi-39div-stockhorn"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-19T11:30",
+    "text": "By 11.30 the French have everywhere been driven from the suburbs towards the inner city. The thought uppermost in all minds is now escape: the VII and XI Corps, farthest from the bridge, are in danger of being cut off from it as the Allies get forward from north and south. (The rearguard is drawn falling back from its suburb lines to the open promenade and glacis outside the wall of the inner city, which has no room among its houses for it, and standing there, engaged, until 1 P.M.; places and times estimated.)",
+    "units": [
+      "fr-vii-32div",
+      "fr-xi"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-19T11:30",
+    "text": "Charles John, at the urging of his officers, who are embarrassed at having taken no part in the battle, sends his light infantry into the final assault on the city. The Swedish jäger do well, losing 35 dead and 173 wounded and taking 647 prisoners. (Drawn as Reuterskiöld's brigade, which had the Värmland Jäger, going in beside Bülow's left on the Grimma road; time and place estimated.)",
+    "units": [
+      "sw-2div-reuterskiold",
+      "sw-north"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "wikipedia-leipzig"
+    ]
+  },
+  {
+    "t": "1813-10-19T11:50",
+    "text": "Durutte has held out beyond the Parthe till the advance of Bülow's right, threatening his retreat, compels him to retire. The bridge over the Parthe is stormed by Langeron with fearful loss on both sides. Some of Durutte's men surrender; the rest make for the Elster bridge (time estimated).",
+    "units": [
+      "fr-vii-32div",
+      "ru-langeron-x-22div-2bde"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-19T12:15",
+    "text": "Towards the north-west corner of the city another fearful struggle: the French and Dombrowski's Poles find themselves between Blücher's troops on the north and Bülow's on the east. The Pleisse is choked in places by a dam of dead men and horses, across which their comrades escape to the gardens beyond, only to be surrounded there and forced to surrender (time estimated).",
+    "units": [
+      "fr-27div",
+      "ru-sacken-10div"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-19T12:30",
+    "text": "About 12.30 P.M. the defenders of the Grimma Gate are turned, and the Hessians who hold it surrender. Bülow's troops push westwards through the city; Blücher struggles forward from the north. The causeway is covered by a struggling crowd of desperate fugitives.",
+    "units": [
+      "fr-xi-39div-emil",
+      "pr-iii"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-19T12:55",
+    "text": "Shortly before 1 P.M. the Elster bridge is blown. Colonel Montfort, in charge of the mine, could learn from no one which corps was to be the last over; he went off to Lindenau to ask Berthier, was carried along by the stream and could not get back, leaving a corporal of sappers, Lafontaine, with orders to fire the mine only if the enemy was on the point of mastering the bridge. Seeing some of Sacken's skirmishers in the meadows north of the causeway firing at the fugitives, and no French troops to drive them off, the corporal lights the train. The air is filled with fragments of the bridge, of waggons, and the limbs of horses and men. Napoleon, asleep in the Lindenau mill, is woken by the explosion.",
+    "units": [
+      "fr-army",
+      "ru-sacken"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-19T13:00",
+    "text": "The troops on the Leipzig side of the Elster are left with no choice but surrender or swimming. Thousands surrender; others try to swim; some succeed, many are drowned. Macdonald, plunging into the Elster on his horse, gets over; Poniatowski and Dumoustier are drowned. At 1 P.M. the fighting in the city is practically over.",
+    "units": [
+      "fr-xi",
+      "fr-viii",
+      "fr-vi",
+      "fr-vii-32div",
+      "fr-iii",
+      "fr-27div"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-19T13:00",
+    "text": "About 1 P.M. the Tsar and the King of Prussia, with Schwarzenberg, ride into Leipzig by the Grimma Gate to the market-place, troops lining the streets and bands playing; even the French prisoners, not yet disarmed, present arms. In the market-place they meet Bernadotte and Bennigsen; Blücher and Gneisenau come in a little later from the Ranstädt Gate. The King of Saxony is a prisoner of war.",
+    "units": [
+      "pr-iii",
+      "ru-langeron"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-19T13:15",
+    "text": "The monarchs cannot get through to the Ranstädt Gate for the blocked streets and the shells Marmont throws from beyond the river to stop the Allies coming out. Blücher alone thinks of pursuit: seeing there are already ample troops in Leipzig, he stops Sacken and Langeron and sends both on Schkeuditz (they march later in the afternoon; not drawn).",
+    "units": [
+      "ru-sacken",
+      "ru-langeron"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-19T13:30",
+    "text": "The Tsar and the King of Prussia, at Bernadotte's request, go to inspect the Swedes at Reudnitz (time estimated).",
+    "units": [
+      "sw-north"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-19T14:00",
+    "text": "The end of the battle of Leipzig. Of the four days, Friederich puts the Allied losses at about 54,000 killed and wounded, and the French at 38,000 killed and wounded, 15,000 prisoners, 15,000 sick and wounded left in the hospitals and 5,000 Germans gone over: 73,000 in all. The Allies take 28 flags and eagles, 325 guns and 900 ammunition waggons; 36 French generals are prisoners, among them Lauriston, Reynier, Charpentier and Hochberg; Poniatowski, Dumoustier, Vial, Rochambeau, Friederichs and Delmas are dead.",
+    "units": [
+      "fr-army"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  }
+]

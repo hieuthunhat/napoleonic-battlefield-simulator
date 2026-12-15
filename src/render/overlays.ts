@@ -7,7 +7,7 @@ import type { Block } from './blockModel';
 import type { Camera } from './camera';
 import { DETAIL_MPP } from './detailAtlas';
 import { STAR_ABOVE_COARSE, STAR_ABOVE_DETAIL } from './hqLayer';
-import { generalLabelRiders, labelFontSize, placeLabels, shortName, TextSizeCache, type LabelCandidate, type LabelKind } from './labels';
+import { generalLabelRiders, labelFontSize, labelKindShown, placeLabels, shortName, TextSizeCache, type LabelCandidate, type LabelKind } from './labels';
 import type { UnitIndex } from './select';
 
 
@@ -204,19 +204,19 @@ export class Overlays {
         if (inView(x, y)) add('g:' + general.id, 'general', 0, { text: general.name, family: 'unit', x, y, alpha: alphas.near });
       }
     }
-    if (toggles.places) {
+    if (labelKindShown('place', toggles)) {
       this.places.forEach((p, i) => {
         const [x, y] = cam.worldToScreen(p.x, p.y);
         if (inView(x, y)) add('p:' + i, 'place', 0, { text: p.name, family: 'place', x, y, alpha: 1 });
       });
     }
     for (const bl of blockLabels) {
-      if (bl.id === selected || bl.alpha < MIN_LABEL_ALPHA) continue;
+      if (bl.id === selected || bl.alpha < MIN_LABEL_ALPHA || !labelKindShown(bl.tier, toggles)) continue;
       const [x, sy] = cam.worldToScreen(bl.x, bl.y);
       const y = sy - bl.liftPx;
       if (inView(x, y)) add('u:' + bl.id, bl.tier, bl.men, { text: shortName(bl.name), family: 'unit', x, y, alpha: bl.alpha });
     }
-    if (toggles.names && alphas.near >= 0.5) {
+    if (labelKindShown('leaf', toggles) && alphas.near >= 0.5) {
       for (const id of this.index.leaves) {
         if (id === selected) continue;
         const b = this.index.box(id, snaps);

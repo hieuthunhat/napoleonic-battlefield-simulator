@@ -13,6 +13,7 @@
     "gen:waterloo": "tsx tools/data/waterloo/generate.ts",
     "gen:austerlitz": "tsx tools/data/austerlitz/generate.ts",
     "gen:borodino": "tsx tools/data/borodino/generate.ts",
+    "gen:leipzig": "tsx tools/data/leipzig/generate.ts",
     "paintings": "tsx tools/paintings/pixelate.ts"
   },
   "dependencies": {

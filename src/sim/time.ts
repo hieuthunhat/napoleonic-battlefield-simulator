@@ -21,15 +21,22 @@ export function toMinutes(meta: BattleMeta, iso: string): number {
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
+const multiDay = (meta: BattleMeta): boolean =>
+  new Set(meta.segments.flatMap((s) => [s.start, s.end].map((t) => new Date(parseLocalIso(t)).toISOString().slice(0, 10))))
+    .size > 1;
+
 /** Wall-clock text for a battle-minute. Multi-day battles include the date. */
 export function clockText(meta: BattleMeta, m: number): string {
   const d = new Date(parseLocalIso(meta.start) + Math.floor(m) * MIN);
   const hm = `${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}`;
-  const dates = new Set(
-    meta.segments.flatMap((s) => [s.start, s.end].map((t) => new Date(parseLocalIso(t)).toISOString().slice(0, 10))),
-  );
-  if (dates.size <= 1) return hm;
+  if (!multiDay(meta)) return hm;
   return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${hm}`;
+}
+
+/** The top bar's date: the day of battle-minute m for multi-day battles, else meta.date. */
+export function dateText(meta: BattleMeta, m: number): string {
+  if (!multiDay(meta)) return meta.date;
+  return new Date(parseLocalIso(meta.start) + Math.floor(m) * MIN).toISOString().slice(0, 10);
 }
 
 export function buildTimeline(meta: BattleMeta): Timeline {

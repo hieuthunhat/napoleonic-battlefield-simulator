@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { generalLabelRiders, labelFontSize, placeLabels, shortName, TextSizeCache, type LabelCandidate, type LabelKind } from '../../src/render/labels';
+import { generalLabelRiders, labelFontSize, labelKindShown, placeLabels, shortName, TextSizeCache, type LabelCandidate, type LabelKind } from '../../src/render/labels';
 
 const c = (key: string, kind: LabelKind, men: number, x0: number, y0: number, w = 40, h = 12): LabelCandidate =>
   ({ key, kind, men, x0, y0, x1: x0 + w, y1: y0 + h });
@@ -66,5 +66,17 @@ describe('labels', () => {
     expect(generalLabelRiders(rs, undefined, 0.2).length).toBe(2);
     expect(generalLabelRiders(rs, false, 1)).toEqual([]);
     expect(generalLabelRiders(rs, true, 0)).toEqual([]);
+  });
+});
+
+describe('labelKindShown', () => {
+  it('"unit names" off hides block labels as well as leaf names; the selection always shows', () => {
+    const off = { names: false, places: true };
+    expect((['division', 'brigade', 'leaf'] as const).map((k) => labelKindShown(k, off))).toEqual([false, false, false]);
+    expect(labelKindShown('selected', off)).toBe(true);
+    expect(labelKindShown('place', off)).toBe(true);
+    expect(labelKindShown('division', { names: true, places: false })).toBe(true);
+    expect(labelKindShown('place', { names: true, places: false })).toBe(false);
+    expect(labelKindShown('selected', { names: false, places: false })).toBe(true);
   });
 });

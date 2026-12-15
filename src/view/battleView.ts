@@ -17,10 +17,10 @@ import { pickUnit, UnitIndex } from '../render/select';
 import { TerrainLayer } from '../render/terrainLayer';
 import { Casualties } from '../sim/casualties';
 import type { Obstacles } from '../sim/overlap';
-import { buildTimeline } from '../sim/time';
+import { buildTimeline, dateText } from '../sim/time';
 import { TrackSource } from '../sim/track';
 import { createAbout } from '../ui/about';
-import { h } from '../ui/dom';
+import { h, setText } from '../ui/dom';
 import { createMusic } from '../ui/music';
 import { EventsPanel } from '../ui/events';
 import { ForcesBar } from '../ui/forces';
@@ -143,6 +143,7 @@ export async function bootBattleView(mount: HTMLElement, root: string, battle: s
   const music = opts.music ? createMusic(data.oob, Number.isFinite(year) ? year : undefined) : null;
   if (music) back.addEventListener('click', () => music.stop()); // leaving the battle
   const mapEl = h('div', { class: 'map' });
+  const dateEl = h('span', { class: 'muted' }, dateText(meta, bar.m));
   mount.replaceChildren(
     h(
       'div',
@@ -155,7 +156,7 @@ export async function bootBattleView(mount: HTMLElement, root: string, battle: s
           { class: 'topbar' },
           back,
           h('span', { class: 'title' }, meta.name),
-          h('span', { class: 'muted' }, meta.date),
+          dateEl,
           h('span', { class: 'spacer' }),
           ...(opts.topbar ?? []),
           ...(music ? [music.el] : []),
@@ -294,6 +295,7 @@ export async function bootBattleView(mount: HTMLElement, root: string, battle: s
       card.update(selected, bar.m, snaps);
       forces.update(snaps);
       events.update(bar.m);
+      setText(dateEl, dateText(meta, bar.m));
     }
   });
 

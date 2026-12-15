@@ -2,12 +2,15 @@ import type { BattleMeta, OobNode } from '../data/schema';
 import type { UnitSnapshot } from '../sim/snapshot';
 import { fmtInt, h, setText } from './dom';
 
-/** Men on the field per side: the sum over leaf units (inherited children carry their share). */
+/**
+ * Men on the field per side: the sum over leaf units (inherited children carry their share).
+ * Surrendered units keep their men in the tracks but are no longer fighting, so they do not count.
+ */
 export function forceTotals(leafSides: ReadonlyMap<string, string>, snaps: ReadonlyMap<string, UnitSnapshot>): Map<string, number> {
   const out = new Map<string, number>();
   for (const [id, side] of leafSides) {
     const s = snaps.get(id);
-    if (s) out.set(side, (out.get(side) ?? 0) + s.men);
+    if (s && s.state !== 'surrendered') out.set(side, (out.get(side) ?? 0) + s.men);
   }
   return out;
 }
