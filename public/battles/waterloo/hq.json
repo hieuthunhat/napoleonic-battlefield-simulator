@@ -1,0 +1,412 @@
+[
+  {
+    "id": "hq-napoleon",
+    "name": "Napoléon",
+    "art": "napoleon",
+    "side": "fr",
+    "rank": "army",
+    "until": "1815-06-18T21:10",
+    "keyframes": [
+      {
+        "t": "1815-06-18T11:00",
+        "pos": [2590, 2870],
+        "note": "Rides to the front of La Belle Alliance, in the line of the skirmishers, to look at the Allied position (Houssaye p. 179); the hour is not given.",
+        "confidence": "reconstructed",
+        "sourceRefs": ["houssaye"]
+      },
+      {
+        "t": "1815-06-18T11:12",
+        "pos": [2635, 3300],
+        "note": "Rides back down the chaussée between the Guard columns.",
+        "confidence": "reconstructed",
+        "sourceRefs": ["houssaye"]
+      },
+      {
+        "t": "1815-06-18T11:22",
+        "pos": [2600, 4050],
+        "note": "On the chaussée through the lines of the Guard.",
+        "confidence": "reconstructed",
+        "sourceRefs": ["houssaye"]
+      },
+      {
+        "t": "1815-06-18T11:30",
+        "pos": [2440, 4400],
+        "note": "Takes up his post on a bank a musket-shot from the road by Rossomme, where a chair and table are brought out from the farm (Houssaye p. 180, note 37). Siborne instead has him on the height in rear of La Belle Alliance by 11:30.",
+        "confidence": "reconstructed",
+        "sourceRefs": ["houssaye", "siborne"]
+      },
+      {
+        "t": "1815-06-18T13:50",
+        "pos": [2440, 4400],
+        "note": "Still at the Rossomme post: Houssaye has him leave it only towards two o'clock.",
+        "confidence": "documented",
+        "sourceRefs": ["houssaye"]
+      },
+      {
+        "t": "1815-06-18T13:56",
+        "pos": [2595, 4080],
+        "note": "Back up the chaussée between the Guard battalions.",
+        "confidence": "reconstructed",
+        "sourceRefs": ["houssaye"]
+      },
+      {
+        "t": "1815-06-18T14:05",
+        "pos": [2750, 3410],
+        "note": "Towards two o'clock moves to an eminence a short distance from Decoster's inn, between Rossomme and La Belle Alliance (Houssaye pp. 180–181; Gourgaud and Lambert de Stuers in note 37).",
+        "confidence": "documented",
+        "sourceRefs": ["houssaye"]
+      },
+      {
+        "t": "1815-06-18T17:45",
+        "pos": [2750, 3410],
+        "note": "Post near the 'Maison Decoster' during the cavalry charges (Houssaye p. 204); Siborne has Prussian round shot falling about La Belle Alliance, 'where Napoleon was then stationed'.",
+        "confidence": "documented",
+        "sourceRefs": ["houssaye", "siborne"]
+      },
+      {
+        "t": "1815-06-18T18:00",
+        "pos": [2560, 2800],
+        "note": "Toward six o'clock rides along the whole line of battle under fire (Houssaye p. 215); one point on that ride is shown.",
+        "confidence": "reconstructed",
+        "sourceRefs": ["houssaye"]
+      },
+      {
+        "t": "1815-06-18T18:45",
+        "pos": [2640, 3140],
+        "note": "Back behind La Belle Alliance; orders Drouot to gather the Guard battalions in front of it (Siborne).",
+        "confidence": "reconstructed",
+        "sourceRefs": ["houssaye", "siborne"]
+      },
+      {
+        "t": "1815-06-18T19:35",
+        "pos": [2620, 2950],
+        "note": "At La Belle Alliance as the Middle Guard comes up the road past him.",
+        "confidence": "reconstructed",
+        "sourceRefs": ["siborne"]
+      },
+      {
+        "t": "1815-06-18T19:48",
+        "pos": [2350, 2720],
+        "note": "Gallops forward to the inner slope of the eminence left of the Charleroi road overlooking La Haye Sainte, where the leading column of the Guard passes him (Siborne ch. XIV); Siborne gives no clock time, which comes from the battle's 19:40 event. Shown a little back on the slope, clear of the passing columns and Milhaud's cuirassiers.",
+        "confidence": "reconstructed",
+        "sourceRefs": ["siborne"]
+      },
+      {
+        "t": "1815-06-18T20:02",
+        "pos": [2470, 2240],
+        "note": "At the foot of La Haye Sainte, forming the returning Old Guard battalions into a column he means to lead himself, when the line breaks (Houssaye p. 230).",
+        "confidence": "reconstructed",
+        "sourceRefs": ["houssaye"]
+      },
+      {
+        "t": "1815-06-18T20:12",
+        "pos": [2570, 2990],
+        "note": "Gallops back to the heights of La Belle Alliance with a few chasseurs (Houssaye p. 232).",
+        "confidence": "documented",
+        "sourceRefs": ["houssaye"]
+      },
+      {
+        "t": "1815-06-18T20:24",
+        "pos": [2560, 4330],
+        "note": "With the two battalions of the 1er Grenadiers in square: Houssaye puts them by Decoster's house, the battle's tracks (after Siborne) by Rossomme; shown beside the squares, not inside.",
+        "confidence": "reconstructed",
+        "sourceRefs": ["houssaye", "siborne"]
+      },
+      {
+        "t": "1815-06-18T20:50",
+        "pos": [2600, 4500],
+        "note": "Retires along the high road ahead of the squares with Soult, Drouot, Bertrand and Lobau (Houssaye p. 236; Siborne).",
+        "confidence": "documented",
+        "sourceRefs": ["houssaye", "siborne"]
+      },
+      {
+        "t": "1815-06-18T21:10",
+        "pos": [2620, 4800],
+        "note": "On the chaussée near the southern edge of the map, heading for Le Caillou and Genappe (off the map); the group leaves the field here.",
+        "confidence": "reconstructed",
+        "sourceRefs": ["houssaye"]
+      }
+    ]
+  },
+  {
+    "id": "hq-ney",
+    "name": "Ney",
+    "art": "ney",
+    "side": "fr",
+    "rank": "wing",
+    "until": "1815-06-18T20:45",
+    "keyframes": [
+      {
+        "t": "1815-06-18T13:00",
+        "pos": [2700, 2750],
+        "note": "Commands the front line for Napoleon; with d'Erlon's corps behind the grand battery before the first attack (Houssaye p. 193).",
+        "confidence": "reconstructed",
+        "sourceRefs": ["houssaye", "siborne"]
+      },
+      {
+        "t": "1815-06-18T13:45",
+        "pos": [2780, 2250],
+        "note": "'Twice he had led d'Erlon's infantry to the attack' (Houssaye p. 231).",
+        "confidence": "reconstructed",
+        "sourceRefs": ["houssaye"]
+      },
+      {
+        "t": "1815-06-18T14:45",
+        "pos": [2780, 2600],
+        "note": "Rallying d'Erlon's broken divisions on the French slope.",
+        "confidence": "reconstructed",
+        "sourceRefs": ["houssaye"]
+      },
+      {
+        "t": "1815-06-18T15:15",
+        "pos": [2760, 2150],
+        "note": "Forward again east of the chaussée, clear of the grand battery.",
+        "confidence": "reconstructed",
+        "sourceRefs": ["houssaye"]
+      },
+      {
+        "t": "1815-06-18T15:30",
+        "pos": [2560, 2200],
+        "note": "About half-past three, on Napoleon's order, leads Quiot's brigade against La Haye Sainte again (Houssaye p. 202).",
+        "confidence": "documented",
+        "sourceRefs": ["houssaye"]
+      },
+      {
+        "t": "1815-06-18T15:50",
+        "pos": [2200, 2250],
+        "note": "Forms Milhaud's cuirassiers in the hollow west of La Haye Sainte (Siborne); the clock time comes from the battle's 15:45 event, not from the source.",
+        "confidence": "reconstructed",
+        "sourceRefs": ["siborne"]
+      },
+      {
+        "t": "1815-06-18T17:15",
+        "pos": [2050, 2150],
+        "note": "Four times charges over the plateau with the cuirassiers; his third horse killed (Houssaye pp. 212–214).",
+        "confidence": "reconstructed",
+        "sourceRefs": ["houssaye"]
+      },
+      {
+        "t": "1815-06-18T18:05",
+        "pos": [2600, 2150],
+        "note": "Ordered to take La Haye Sainte at any cost, sends in Donzelot's division and the sappers (Houssaye p. 216; Siborne).",
+        "confidence": "documented",
+        "sourceRefs": ["houssaye", "siborne"]
+      },
+      {
+        "t": "1815-06-18T19:45",
+        "pos": [2350, 2200],
+        "note": "Napoleon hands him the battalions of the Middle Guard for the assault (Houssaye p. 223).",
+        "confidence": "reconstructed",
+        "sourceRefs": ["houssaye"]
+      },
+      {
+        "t": "1815-06-18T19:55",
+        "pos": [2250, 2080],
+        "note": "His fifth horse killed, walks on beside Friant with the Guard (Houssaye p. 226); shown just behind the leading battalion, clear of the columns.",
+        "confidence": "reconstructed",
+        "sourceRefs": ["houssaye"]
+      },
+      {
+        "t": "1815-06-18T20:15",
+        "pos": [2540, 2250],
+        "note": "Bare-headed near the road, shouting to d'Erlon (Houssaye p. 231).",
+        "confidence": "reconstructed",
+        "sourceRefs": ["houssaye"]
+      },
+      {
+        "t": "1815-06-18T20:35",
+        "pos": [2870, 2200],
+        "note": "Throws Brue's brigade of Durutte's division at the enemy: 'Come and see a Marshal of France die!' (Houssaye p. 231).",
+        "confidence": "reconstructed",
+        "sourceRefs": ["houssaye"]
+      }
+    ]
+  },
+  {
+    "id": "hq-wellington",
+    "name": "Wellington",
+    "art": "wellington",
+    "side": "al",
+    "rank": "army",
+    "commands": "al-reserve",
+    "keyframes": [
+      {
+        "t": "1815-06-18T11:10",
+        "pos": [1730, 2650],
+        "note": "Rides down to Hougoumont and along the lane to the eastern edge of the wood to look at the French line (Siborne).",
+        "confidence": "reconstructed",
+        "sourceRefs": ["siborne"]
+      },
+      {
+        "t": "1815-06-18T11:30",
+        "pos": [1710, 2260],
+        "note": "When the action begins he is in front of the left of the First Brigade of Guards (Siborne).",
+        "confidence": "documented",
+        "sourceRefs": ["siborne"]
+      },
+      {
+        "t": "1815-06-18T11:40",
+        "pos": [1330, 2130],
+        "note": "Gallops with his staff to the Coldstream and orders Sandham's battery forward (Siborne; the battle's 11:35 event).",
+        "confidence": "documented",
+        "sourceRefs": ["siborne"]
+      },
+      {
+        "t": "1815-06-18T12:00",
+        "pos": [1500, 1350],
+        "note": "Rides behind the line to the centre.",
+        "confidence": "reconstructed",
+        "sourceRefs": ["siborne"]
+      },
+      {
+        "t": "1815-06-18T12:15",
+        "pos": [2350, 1250],
+        "note": "Behind the cavalry of the centre.",
+        "confidence": "reconstructed",
+        "sourceRefs": ["siborne"]
+      },
+      {
+        "t": "1815-06-18T12:30",
+        "pos": [2470, 1520],
+        "note": "To the elm at the crossroads of the Brussels and Ohain roads, where he stays almost the whole battle with his staff and the allied commissioners (Houssaye p. 194); shown just behind the crossroads to keep clear of Ross's battery and Ompteda's brigade.",
+        "confidence": "reconstructed",
+        "sourceRefs": ["houssaye"]
+      },
+      {
+        "t": "1815-06-18T15:55",
+        "pos": [2470, 1520],
+        "note": "At the elm during d'Erlon's attack and after (Houssaye p. 194); the point is displaced about 180 m north of the crossroads to keep clear of the troops, and the end time is inferred.",
+        "confidence": "reconstructed",
+        "sourceRefs": ["houssaye"]
+      },
+      {
+        "t": "1815-06-18T16:10",
+        "pos": [2350, 1250],
+        "note": "Behind the line towards the right centre.",
+        "confidence": "reconstructed",
+        "sourceRefs": ["houssaye"]
+      },
+      {
+        "t": "1815-06-18T16:20",
+        "pos": [1730, 1660],
+        "note": "Takes refuge in the square of the 73rd (Halkett's brigade) during the heaviest cavalry charges (Houssaye p. 213); shown just behind the squares, not inside one.",
+        "confidence": "reconstructed",
+        "sourceRefs": ["houssaye"]
+      },
+      {
+        "t": "1815-06-18T17:30",
+        "pos": [1730, 1660],
+        "note": "Comes out of the 73rd's square and throws his cavalry at the spent squadrons (Houssaye p. 213).",
+        "confidence": "reconstructed",
+        "sourceRefs": ["houssaye"]
+      },
+      {
+        "t": "1815-06-18T18:58",
+        "pos": [1760, 1740],
+        "note": "Rallies the Brunswick battalions in the gap between Halkett and Kielmansegge in person (the battle's 18:58 event).",
+        "confidence": "reconstructed",
+        "sourceRefs": ["siborne"]
+      },
+      {
+        "t": "1815-06-18T19:50",
+        "pos": [1580, 1540],
+        "note": "Rides to the battery right of Maitland's Guards and warns it of the Guard (Siborne ch. XIV); orders 'Up Guards' (Houssaye p. 227).",
+        "confidence": "documented",
+        "sourceRefs": ["siborne", "houssaye"]
+      },
+      {
+        "t": "1815-06-18T20:06",
+        "pos": [1800, 1750],
+        "note": "Spurs to the edge of the plateau and waves his hat: the general advance (Houssaye p. 229).",
+        "confidence": "reconstructed",
+        "sourceRefs": ["houssaye", "siborne"]
+      },
+      {
+        "t": "1815-06-18T20:20",
+        "pos": [1690, 2180],
+        "note": "Gallops to Adam's brigade in the valley below the Guard squares: 'Go on, Colborne, go on!' (Siborne).",
+        "confidence": "documented",
+        "sourceRefs": ["siborne"]
+      },
+      {
+        "t": "1815-06-18T20:50",
+        "pos": [2150, 3070],
+        "note": "Follows the advance across the French position.",
+        "confidence": "reconstructed",
+        "sourceRefs": ["siborne"]
+      },
+      {
+        "t": "1815-06-18T21:15",
+        "pos": [2550, 2870],
+        "note": "Meets Blücher in front of La Belle Alliance about a quarter past nine (Houssaye p. 237; Siborne); Wellington himself put the meeting at Genappe.",
+        "confidence": "reconstructed",
+        "sourceRefs": ["houssaye", "siborne"]
+      }
+    ]
+  },
+  {
+    "id": "hq-blucher",
+    "name": "Blücher",
+    "art": "blucher",
+    "side": "pr",
+    "rank": "army",
+    "keyframes": [
+      {
+        "t": "1815-06-18T16:00",
+        "pos": [6000, 1850],
+        "note": "Heads of Bülow's columns reach the Wood of Paris at four o'clock (Houssaye p. 209).",
+        "confidence": "reconstructed",
+        "sourceRefs": ["houssaye", "hofschroer"]
+      },
+      {
+        "t": "1815-06-18T16:30",
+        "pos": [5690, 1960],
+        "note": "Half past four: decides not to wait for the rest of IV Corps; the 15th and 16th Brigades debouch and he opens fire on Domon (Siborne; Houssaye p. 209).",
+        "confidence": "reconstructed",
+        "sourceRefs": ["siborne", "houssaye"]
+      },
+      {
+        "t": "1815-06-18T17:30",
+        "pos": [4900, 2800],
+        "note": "Extends his front and swings his left towards Plancenoit, the Reserve Cavalry under Prince William following (Siborne; Houssaye p. 210).",
+        "confidence": "reconstructed",
+        "sourceRefs": ["siborne", "houssaye"]
+      },
+      {
+        "t": "1815-06-18T18:30",
+        "pos": [4400, 3300],
+        "note": "Directs the attacks on Plancenoit from the ridge to the east of it.",
+        "confidence": "reconstructed",
+        "sourceRefs": ["siborne", "houssaye", "hofschroer"]
+      },
+      {
+        "t": "1815-06-18T20:00",
+        "pos": [4300, 3500],
+        "note": "With Pirch's troops come up, orders the general attack on the French right flank renewed (Houssaye p. 233).",
+        "confidence": "reconstructed",
+        "sourceRefs": ["houssaye"]
+      },
+      {
+        "t": "1815-06-18T20:30",
+        "pos": [4300, 3500],
+        "note": "Waits on the ridge while VI Corps gives way.",
+        "confidence": "reconstructed",
+        "sourceRefs": ["houssaye"]
+      },
+      {
+        "t": "1815-06-18T20:50",
+        "pos": [3500, 3050],
+        "note": "Follows the part of Bülow's corps that has broken Lobau, towards the Charleroi road (Houssaye p. 237).",
+        "confidence": "reconstructed",
+        "sourceRefs": ["houssaye"]
+      },
+      {
+        "t": "1815-06-18T21:15",
+        "pos": [2720, 2900],
+        "note": "Meets Wellington in front of La Belle Alliance (Houssaye p. 237).",
+        "confidence": "reconstructed",
+        "sourceRefs": ["houssaye", "siborne"]
+      }
+    ]
+  }
+]

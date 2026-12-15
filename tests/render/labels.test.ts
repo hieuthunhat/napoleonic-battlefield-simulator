@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { labelFontSize, labelKindShown, placeLabels, shortName, TextSizeCache, type LabelCandidate, type LabelKind } from '../../src/render/labels';
+import { generalLabelRiders, labelFontSize, labelKindShown, placeLabels, shortName, TextSizeCache, type LabelCandidate, type LabelKind } from '../../src/render/labels';
 
 const c = (key: string, kind: LabelKind, men: number, x0: number, y0: number, w = 40, h = 12): LabelCandidate =>
   ({ key, kind, men, x0, y0, x1: x0 + w, y1: y0 + h });
@@ -44,6 +44,12 @@ describe('labels', () => {
     expect(placed.has('div')).toBe(false);
   });
 
+  it('ranks a general above a division but below the selection', () => {
+    const at = (key: string, kind: LabelKind, men: number) => c(key, kind, men, 0, 0);
+    expect([...placeLabels([at('div', 'division', 9000), at('gen', 'general', 0)])]).toEqual(['gen']);
+    expect([...placeLabels([at('gen', 'general', 0), at('sel', 'selected', 1)])]).toEqual(['sel']);
+  });
+
   it('caches text sizes per (text, font size)', () => {
     let calls = 0;
     const cache = new TextSizeCache((t, fs) => (calls++, { w: t.length * fs, h: fs }));
@@ -52,6 +58,14 @@ describe('labels', () => {
     expect(calls).toBe(1);
     expect(cache.get('abc', 12).w).toBe(36);
     expect(calls).toBe(2);
+  });
+
+  it('labels only named generals, and none when commanders is off or the riders are hidden', () => {
+    const rs = [{ general: { name: 'A', id: 'a' } }, {}, { general: { name: 'B', id: 'b' } }];
+    expect(generalLabelRiders(rs, true, 1).map((g) => g.general.id)).toEqual(['a', 'b']);
+    expect(generalLabelRiders(rs, undefined, 0.2).length).toBe(2);
+    expect(generalLabelRiders(rs, false, 1)).toEqual([]);
+    expect(generalLabelRiders(rs, true, 0)).toEqual([]);
   });
 });
 

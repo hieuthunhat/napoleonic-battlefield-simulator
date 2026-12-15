@@ -1,0 +1,200 @@
+[
+  {
+    "id": "hq-napoleon",
+    "name": "Napoléon",
+    "art": "napoleon",
+    "side": "fr",
+    "rank": "army",
+    "until": "1805-12-02T16:30",
+    "keyframes": [
+      {
+        "t": "1805-12-02T07:00",
+        "pos": [3451, 3495],
+        "note": "On the Žuráň hill with the reserve (the Guard and Oudinot's grenadiers), surrounded by his marshals, waiting for the light (30th Bulletin). The bulletin does not name the hill; Žuráň follows the battle's 09:00 event (Duffy, Goetz).",
+        "confidence": "reconstructed",
+        "sourceRefs": ["bulletin-30", "duffy", "goetz"]
+      },
+      {
+        "t": "1805-12-02T08:45",
+        "pos": [3451, 3495],
+        "note": "Before eight he has Murat, Bernadotte, Lannes, Soult, Bessières, Oudinot and Berthier about him; asks Soult how long his troops need to crown the Pratzen (Thiébault vol. II p. 153).",
+        "confidence": "reconstructed",
+        "sourceRefs": ["thiebault", "bulletin-30"]
+      },
+      {
+        "t": "1805-12-02T11:40",
+        "pos": [3451, 3495],
+        "note": "Still on the Žuráň while Soult takes the plateau and the 4th column breaks (the battle's 09:00 event). He leaves at 11:40, after the heights are lost (10:52 event), and rides with the reserve. The 11:45 event puts the move at about this time; the sources give no exact hour, and the ride to the plateau (about 4.5 km) is drawn as 11:40–12:40, in step with the Guard's tracked march.",
+        "confidence": "reconstructed",
+        "sourceRefs": ["duffy", "goetz"]
+      },
+      {
+        "t": "1805-12-02T11:50",
+        "pos": [3250, 4100],
+        "note": "Rides down off the Žuráň west of the cavalry reserve.",
+        "confidence": "reconstructed",
+        "sourceRefs": ["duffy", "goetz"]
+      },
+      {
+        "t": "1805-12-02T11:58",
+        "pos": [3550, 4600],
+        "note": "Towards the Goldbach crossing behind the reserve.",
+        "confidence": "reconstructed",
+        "sourceRefs": ["duffy", "goetz"]
+      },
+      {
+        "t": "1805-12-02T12:05",
+        "pos": [4300, 5100],
+        "note": "Over the Goldbach towards the plateau, ahead of the Guard and the grenadiers.",
+        "confidence": "reconstructed",
+        "sourceRefs": ["duffy", "goetz"]
+      },
+      {
+        "t": "1805-12-02T12:40",
+        "pos": [6440, 7080],
+        "note": "Moves up onto the Pratzen plateau behind Vandamme and Saint-Hilaire, bringing the reserve after him (the battle's 11:45 event). Marbot: the fight with the Russian Guard 'took place before the eyes of the Emperor' on the plateau.",
+        "confidence": "reconstructed",
+        "sourceRefs": ["stutterheim", "duffy", "marbot"]
+      },
+      {
+        "t": "1805-12-02T13:20",
+        "pos": [6440, 7080],
+        "note": "'The Emperor was not far off' when the Russian Guard horse broke a battalion of the 4th Line; sends Bessières and Rapp (30th Bulletin; Marbot, ch. 26). Rapp brings him the standards and Prince Repnin here.",
+        "confidence": "reconstructed",
+        "sourceRefs": ["bulletin-30", "marbot"]
+      },
+      {
+        "t": "1805-12-02T13:35",
+        "pos": [6300, 8200],
+        "note": "Turns south with Soult's corps and the Guard against the Allied left (Marbot; the battle's 13:31 event).",
+        "confidence": "reconstructed",
+        "sourceRefs": ["marbot", "duffy", "stutterheim"]
+      },
+      {
+        "t": "1805-12-02T14:30",
+        "pos": [5892, 10806],
+        "note": "Above Augezd, on the hill of the chapel of St Anthony (Stará hora), with twenty guns against the columns caught by the ponds (30th Bulletin: 'L'Empereur s'y porta avec vingt pièces de canon'). The chapel itself is not named in these sources.",
+        "confidence": "reconstructed",
+        "sourceRefs": ["bulletin-30", "marbot"]
+      },
+      {
+        "t": "1805-12-02T16:30",
+        "pos": [5892, 10806],
+        "note": "Still above the ponds as the last Allied troops get away through Satschan.",
+        "confidence": "reconstructed",
+        "sourceRefs": ["bulletin-30"]
+      }
+    ]
+  },
+  {
+    "id": "hq-kutuzov",
+    "name": "Kutuzov",
+    "art": "kutuzov",
+    "side": "ru",
+    "rank": "army",
+    "until": "1805-12-02T13:45",
+    "keyframes": [
+      {
+        "t": "1805-12-02T07:45",
+        "pos": [7900, 7550],
+        "note": "Arrives with the Tsar at the head of the 4th column on the heights where it spent the night (Stutterheim).",
+        "confidence": "reconstructed",
+        "sourceRefs": ["stutterheim"]
+      },
+      {
+        "t": "1805-12-02T08:05",
+        "pos": [7900, 7550],
+        "note": "At the head of the 4th column 'at the moment when it was to advance': Kollowrat had orders not to move till towards eight (Stutterheim). The time is the source's; the plotted point is placed by the column's tracked head.",
+        "confidence": "reconstructed",
+        "sourceRefs": ["stutterheim"]
+      },
+      {
+        "t": "1805-12-02T09:00",
+        "pos": [6150, 7880],
+        "note": "Near nine, at the head of the column as its advance guard comes down on Pratzen and sees the French column in the bottom; orders it to show a front and hold the heights (Stutterheim; the battle's 09:00 event). Stutterheim states the time and that he was at the column's head, not this exact point.",
+        "confidence": "reconstructed",
+        "sourceRefs": ["stutterheim"]
+      },
+      {
+        "t": "1805-12-02T10:00",
+        "pos": [6760, 7770],
+        "note": "Directs the fight for the heights; sends for Liechtenstein's cavalry and for the Fanagoria and Ryazan regiments (Stutterheim).",
+        "confidence": "reconstructed",
+        "sourceRefs": ["stutterheim"]
+      },
+      {
+        "t": "1805-12-02T10:45",
+        "pos": [6830, 7530],
+        "note": "Behind the last attack of Kamensky and the Austrian brigades (Stutterheim).",
+        "confidence": "reconstructed",
+        "sourceRefs": ["stutterheim"]
+      },
+      {
+        "t": "1805-12-02T11:40",
+        "pos": [9190, 7640],
+        "note": "The heights lost after about two hours, the 4th column retreats eastward towards Waschan and Hodiegitz (Stutterheim); shown with it where the battle's tracks rally it.",
+        "confidence": "reconstructed",
+        "sourceRefs": ["stutterheim"]
+      },
+      {
+        "t": "1805-12-02T13:40",
+        "pos": [9190, 7640],
+        "note": "Leaves the field with the column towards Hodiegitz.",
+        "confidence": "reconstructed",
+        "sourceRefs": ["stutterheim"]
+      }
+    ]
+  },
+  {
+    "id": "hq-alexander",
+    "name": "Alexander I",
+    "art": "alexander",
+    "side": "ru",
+    "rank": "army",
+    "until": "1805-12-02T13:00",
+    "keyframes": [
+      {
+        "t": "1805-12-02T07:45",
+        "pos": [7900, 7330],
+        "note": "Comes up with Kutuzov to the head of the 4th column (Stutterheim).",
+        "confidence": "reconstructed",
+        "sourceRefs": ["stutterheim"]
+      },
+      {
+        "t": "1805-12-02T09:00",
+        "pos": [6400, 7700],
+        "note": "With the commander-in-chief at the head of the column above Pratzen (Stutterheim); the point is plotted near the column, set apart from Kutuzov so both groups stay readable.",
+        "confidence": "reconstructed",
+        "sourceRefs": ["stutterheim"]
+      },
+      {
+        "t": "1805-12-02T10:00",
+        "pos": [6950, 7950],
+        "note": "'Remained with his infantry of the fourth column', exposing himself to restore order and ordering Kollowrat's Austrians forward (Stutterheim); Thiébault puts him 'in front of Krzenowitz' (vol. II p. 162).",
+        "confidence": "reconstructed",
+        "sourceRefs": ["stutterheim", "thiebault"]
+      },
+      {
+        "t": "1805-12-02T10:45",
+        "pos": [7050, 7700],
+        "note": "With the column in its last attempt to retake the crest (Stutterheim).",
+        "confidence": "reconstructed",
+        "sourceRefs": ["stutterheim"]
+      },
+      {
+        "t": "1805-12-02T11:40",
+        "pos": [9300, 7900],
+        "note": "Retreats with the beaten column; the two Emperors try to restore order and the army withdraws behind Austerlitz in the evening (Stutterheim).",
+        "confidence": "reconstructed",
+        "sourceRefs": ["stutterheim"]
+      },
+      {
+        "t": "1805-12-02T13:00",
+        "pos": [9300, 7900],
+        "note": "Off the field eastward. The 30th Bulletin has both Emperors watch the rout of the Russian Guard 'from the heights of Austerlitz'.",
+        "confidence": "reconstructed",
+        "sourceRefs": ["stutterheim"]
+      }
+    ]
+  }
+]

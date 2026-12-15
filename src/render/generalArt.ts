@@ -42,6 +42,10 @@ const AU_GENERAL: Gen = {
   name: 'tướng Áo', who: 'Áo', coat: '#ecebe4', collar: RED, gold: GOLD, sash: GOLD, breeches: '#ecebe4', hair: '#3a2a1e',
   hat: 'colonne', plume: '#2f8a3a', horse: '#3a2618', cloth: RED, edge: GOLD,
 };
+const SWE_GENERAL: Gen = {
+  name: 'tướng Thụy Điển', who: 'Thụy Điển', coat: '#1e3a6e', collar: '#e3c34a', gold: GOLD, breeches: '#ece8dc', hair: '#3a2a1e',
+  hat: 'colonne', plume: WHITE, horse: '#6b3a1e', cloth: '#1e3a6e', edge: '#e3c34a',
+};
 const adc = (g: Gen): Gen => ({ ...g, name: 'sĩ quan tùy tùng', sash: undefined, horse: '#5a3a1e' });
 
 export const GENERALS: Record<string, Gen> = {
@@ -105,6 +109,9 @@ export const GENERALS: Record<string, Gen> = {
     name: 'Bernadotte', who: 'Thụy Điển · 1813', coat: '#1e3a6e', collar: '#e3c34a', gold: GOLD, sash: '#e3c34a', breeches: '#ece8dc', hair: '#3a2a1e',
     hat: 'colonne', plume: WHITE, horse: '#5a3a1e', cloth: '#1e3a6e', edge: '#e3c34a',
   },
+  // Bernadotte's Swedish colours without his sash: unnamed Swedish generals and aides, not him
+  'swe-general': SWE_GENERAL,
+  'swe-adc': adc(SWE_GENERAL),
 };
 
 const SENT = '#ff00ff';
@@ -185,12 +192,23 @@ export function rearingHorseman(s: Sprite, hindX: number, angle: number): Sprite
   return o;
 }
 
-/** Which unnamed general represents a uniform id (e.g. 'kgl-light' -> 'br-general'). */
-export function genericGeneralKey(uniform: string): string {
-  if (uniform.startsWith('fr-')) return 'fr-general';
-  if (uniform.startsWith('br-') || uniform.startsWith('kgl-') || uniform.startsWith('nl-') || uniform === 'brunswick' || uniform === 'nassau') return 'br-general';
-  if (uniform.startsWith('pr-')) return 'pr-general';
-  if (uniform.startsWith('ru-')) return 'ru-general';
-  if (uniform.startsWith('au-')) return 'au-general';
-  return 'fr-general';
+const NATION_RE = /^(fr|br|kgl|nl|brunswick|nassau|pr|ru|au|swe)(-|$)/;
+
+/**
+ * The nation whose generic general and aide (`${nation}-general`, `${nation}-adc`) draw a uniform id, bare
+ * ('pr', the army roots) or prefixed ('pr-landwehr'): fr, br (incl. KGL, Dutch-Belgians, Brunswick,
+ * Nassau), pr, ru, au, swe. Undefined for uniforms with no art of their own (Poles, Italians, Saxons,
+ * Cossacks, …): the caller falls back to the side's nation, never to France by default.
+ */
+export function nationOfUniform(uniform: string): string | undefined {
+  const m = NATION_RE.exec(uniform);
+  if (!m) return undefined;
+  const n = m[1]!;
+  return n === 'kgl' || n === 'nl' || n === 'brunswick' || n === 'nassau' ? 'br' : n;
+}
+
+/** Which unnamed general represents a uniform id (e.g. 'kgl-light' -> 'br-general'); undefined if none. */
+export function genericGeneralKey(uniform: string): string | undefined {
+  const n = nationOfUniform(uniform);
+  return n && `${n}-general`;
 }

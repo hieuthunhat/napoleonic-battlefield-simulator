@@ -26,6 +26,7 @@ import { EventsPanel } from '../ui/events';
 import { ForcesBar } from '../ui/forces';
 import { OobTree } from '../ui/oobTree';
 import { TimelineBar } from '../ui/timeline';
+import { HqSource } from '../sim/hq';
 import { Toggles } from '../ui/toggles';
 import { arrivalOf, UnitCard } from '../ui/unitCard';
 import type { Place, TerrainMeta } from '../../tools/terrain/bake';
@@ -181,7 +182,7 @@ export async function bootBattleView(mount: HTMLElement, root: string, battle: s
   // period colours and headgear follow the battle's year
   const detailAtlas = buildDetailAtlas({ year: Number(data.meta.date.slice(0, 4)) || undefined });
   let casualties = new Casualties(data, track);
-  const scene = new Scene(layers, data, track, casualties, obstacles, atlas, cam, detailAtlas);
+  const scene = new Scene(layers, data, track, casualties, obstacles, atlas, cam, detailAtlas, new HqSource(data, data.meta));
   const overlays = new Overlays(layers.overlay, index, track, places);
   // dev only: lets the browser checks drive the clock and camera (as music.ts exposes __music)
   if (import.meta.env.DEV) (window as unknown as { __view?: object }).__view = { cam, bar, scene, index };
@@ -280,10 +281,11 @@ export async function bootBattleView(mount: HTMLElement, root: string, battle: s
     world.position.set(cam.viewW / 2 - cam.x * s, cam.viewH / 2 - cam.y * s);
     terrain.update(cam);
     if (bar.scrubbed) uiDirty = true;
+    scene.showCommanders = toggles.state.commanders;
     scene.update(bar.m, dtMinutes, bar.playing, bar.scrubbed, dtSeconds);
     bar.scrubbed = false;
     const snaps = scene.snapshots;
-    overlays.update(cam, bar.m, snaps, selected, toggles.state, cameraLodAlphas(cam), scene.blocks.labels);
+    overlays.update(cam, bar.m, snaps, selected, toggles.state, cameraLodAlphas(cam), scene.blocks.labels, scene.hqRiders);
     opts.onFrame?.();
     bar.sync();
     const now = performance.now();

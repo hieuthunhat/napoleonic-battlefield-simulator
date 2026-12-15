@@ -99,6 +99,26 @@ describe('DeathFx', () => {
     expect(d.live).toBe(1);
   });
 
+  it('a musket death adds a small pale puff at the victim that clears within a second', () => {
+    const figures = new Container();
+    const fx = new Container();
+    const nodes = [node('u', 'infantry')];
+    const musket = () => ({ cause: 'musket' as const, from: undefined });
+    const d = new DeathFx(figures, fx, new Map(nodes.map((n) => [n.id, n])), new Map([['u', ['u']]]), musket);
+    expect(d.particles).toBe(0);
+    d.spawn([body(0, 120, 110)], snaps, cam());
+    expect(d.particles).toBeGreaterThan(0);
+    expect(d.particles).toBeLessThanOrEqual(3);
+    // it is drawn (fx Graphics filled) and gone by 1 s, long before the fall ends
+    d.draw(coarse(), cam());
+    d.step(1);
+    expect(d.particles).toBe(0);
+    expect(d.live).toBe(1);
+    // and every musket death gets one
+    d.spawn([body(1, 130, 110), body(2, 140, 110)], snaps, cam());
+    expect(d.particles).toBeGreaterThanOrEqual(2);
+  });
+
   it('draws pooled sprites from the given atlas and empties when done', () => {
     const { d, figures, fx } = mk();
     const c = cam();
@@ -186,6 +206,10 @@ describe('Scene + DeathFx', () => {
     return { s, cas, c };
   }
   const between = (cas: Casualties, lo: number, hi: number) => cas.bodiesAt(hi + 1e-9).filter((b) => b.t > lo && b.t <= hi);
+  /** playing frames of `step` battle-minutes (4x speed x 0.25 s = 1 at most) from `from` to `to` */
+  const play = (s: Scene, from: number, to: number, step = 0.5) => {
+    for (let m = from + step; m <= to + 1e-9; m += step) s.update(m, step, true, false, 0.001);
+  };
 
   it('a seek then play spawns only deaths of the playing frame (no burst)', () => {
     const { s, cas } = scene();
@@ -193,7 +217,7 @@ describe('Scene + DeathFx', () => {
     s.update(300, 0, true, true, 0); // seek while playing: scrubbed
     expect(s.deaths.live).toBe(0);
     expect(cas.bodiesAt(300).filter((b) => b.t > 100).length).toBeGreaterThan(10); // would-be burst
-    s.update(310, 10, true, false, 1 / 60);
+    play(s, 300, 310);
     const want = between(cas, 300, 310).length;
     expect(want).toBeGreaterThan(0);
     expect(s.deaths.live).toBe(want);
@@ -202,14 +226,27 @@ describe('Scene + DeathFx', () => {
   it('a big jump without the scrubbed flag only spawns the last dtMinutes', () => {
     const { s, cas } = scene();
     s.update(150, 0, true, true, 0);
-    s.update(330, 10, true, false, 1 / 60);
-    expect(s.deaths.live).toBe(between(cas, 320, 330).length);
+    s.update(330, 1, true, false, 1 / 60);
+    expect(s.deaths.live).toBe(between(cas, 329, 330).length);
+  });
+
+  it('playing across a night gap (dtMinutes > 1, more than any real frame) is a scrub: no overnight burst', () => {
+    const { s, cas } = scene();
+    s.update(130, 0, true, true, 0);
+    // Leipzig: the timeline skips the night, so one playing frame moves m (and dtMinutes) by hours
+    expect(cas.bodiesAt(350).filter((b) => b.t > 130).length).toBeGreaterThan(20); // would-be burst
+    s.update(350, 220, true, false, 1 / 60);
+    expect(s.deaths.live).toBe(0);
+    // and the next ordinary frames animate their own deaths only
+    play(s, 350, 358);
+    expect(s.deaths.live).toBe(between(cas, 350, 358).length);
+    expect(s.deaths.live).toBeGreaterThan(0);
   });
 
   it('pause spawns nothing; zooming out clears, zooming back does not replay', () => {
     const { s, cas, c } = scene();
     s.update(200, 0, true, true, 0);
-    s.update(220, 20, true, false, 1 / 60);
+    play(s, 200, 220);
     expect(s.deaths.live).toBeGreaterThan(0);
     s.update(240, 0, false, false, 0); // paused at a later minute: no spawn, the window moves on
     const live = s.deaths.live;
@@ -218,15 +255,15 @@ describe('Scene + DeathFx', () => {
     // zoom out to far: near alpha 0
     c.metresPerPixel = c.fitMpp;
     expect(lodAlphas(c.metresPerPixel, farThreshold(c.fitMpp)).near).toBe(0);
-    s.update(260, 20, true, false, 1 / 60);
+    play(s, 240, 260);
     expect(s.deaths.live).toBe(0);
-    s.update(270, 10, true, false, 1 / 60);
+    play(s, 260, 270);
     expect(s.deaths.live).toBe(0);
     // zoom back in: only the new frame's deaths, none of the ones that happened while far
     c.metresPerPixel = 0.5;
     c.x = 100;
     c.y = 100;
-    s.update(280, 10, true, false, 1 / 60);
+    play(s, 270, 280);
     expect(s.deaths.live).toBe(between(cas, 270, 280).length);
   });
 });

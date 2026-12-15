@@ -14,8 +14,25 @@ export function labelFontSize(viewW: number, viewH: number): number {
   return Math.max(10, Math.min(13, Math.round(Math.min(viewW, viewH) / 70)));
 }
 
-/** Highest priority first. Place names rank just below the selection. */
-export const LABEL_KINDS = ['selected', 'place', 'division', 'brigade', 'leaf'] as const;
+/**
+ * The riders whose names are labelled: named generals only, shown exactly when the riders are drawn
+ * (Scene draws them at near > 0) and the `commanders` toggle is not off.
+ */
+export function generalLabelRiders(
+  riders: readonly { general?: { name: string; id: string } }[],
+  commanders: boolean | undefined,
+  near: number,
+): { general: { name: string; id: string }; rider: number }[] {
+  if (commanders === false || !(near > 0)) return [];
+  const out: { general: { name: string; id: string }; rider: number }[] = [];
+  riders.forEach((r, rider) => {
+    if (r.general) out.push({ general: r.general, rider });
+  });
+  return out;
+}
+
+/** Highest priority first. Commanders rank just below the selection, then place names. */
+export const LABEL_KINDS = ['selected', 'general', 'place', 'division', 'brigade', 'leaf'] as const;
 export type LabelKind = (typeof LABEL_KINDS)[number];
 const RANK: Record<LabelKind, number> = Object.fromEntries(LABEL_KINDS.map((k, i) => [k, i])) as Record<LabelKind, number>;
 

@@ -1,0 +1,1135 @@
+[
+  {
+    "id": "hq-napoleon",
+    "name": "Napoléon",
+    "art": "napoleon",
+    "side": "fr",
+    "rank": "army",
+    "commands": "fr-guard",
+    "until": "1813-10-19T13:05",
+    "keyframes": [
+      {
+        "t": "1813-10-16T08:45",
+        "pos": [
+          10540,
+          13129
+        ],
+        "note": "Early in the morning rides to the heights near Liebertwolkwitz he had looked at the day before; Murat meets him there (Odeleben vol. II pp. 17–18). Petre: 'At the Galgenberg he was met by Murat' (p. 332).",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "odeleben",
+          "petre"
+        ]
+      },
+      {
+        "t": "1813-10-16T09:00",
+        "pos": [
+          10540,
+          13129
+        ],
+        "note": "Studies the Allied columns through his glass; at nine by Odeleben's watch three signal guns open the battle (Odeleben vol. II p. 18). Petre: reached the field shortly after 9 a.m., on the Galgenberg (p. 332).",
+        "confidence": "documented",
+        "sourceRefs": [
+          "odeleben",
+          "petre"
+        ]
+      },
+      {
+        "t": "1813-10-16T09:30",
+        "pos": [
+          10100,
+          12300
+        ],
+        "note": "Obliged to fall back a little with his Guard under the cannonade, towards the sheep-farm of Meusdorf (Odeleben vol. II p. 19 and note). The farm's exact site is not identified; shown between Meusdorf and the Galgenberg.",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "odeleben"
+        ]
+      },
+      {
+        "t": "1813-10-16T13:30",
+        "pos": [
+          10100,
+          12300
+        ],
+        "note": "After Macdonald storms the Kolmberg he has the bells of Leipzig rung; 'Napoleon was still in rear of the centre, near Meusdorf' (Odeleben vol. II p. 20). Petre instead has him stay on the Galgenberg all morning (p. 336). The farm is not identified and the time follows the storming of the Kolmberg.",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "odeleben"
+        ]
+      },
+      {
+        "t": "1813-10-16T14:00",
+        "pos": [
+          10540,
+          13129
+        ],
+        "note": "Sends the Young Guard's reserve artillery forward and goes to 'that commanding point' to watch (Odeleben vol. II pp. 20–21); Drouot's 84 guns stand on the plateau in front of the Galgenberg for the general advance after 2 p.m. (Petre p. 337).",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "odeleben",
+          "petre"
+        ]
+      },
+      {
+        "t": "1813-10-16T15:30",
+        "pos": [
+          10540,
+          13129
+        ],
+        "note": "On the Galgenberg during Bordesoulle's charge towards the Wachtberg (Petre pp. 337–338).",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "odeleben",
+          "petre"
+        ]
+      },
+      {
+        "t": "1813-10-16T15:45",
+        "pos": [
+          10450,
+          12950
+        ],
+        "note": "Struck by the fury of the attack on Markkleeberg, falls back some hundred paces to where the Old Guard forms squares facing Markkleeberg (Odeleben vol. II p. 21).",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "odeleben"
+        ]
+      },
+      {
+        "t": "1813-10-16T17:30",
+        "pos": [
+          10450,
+          12950
+        ],
+        "note": "With Friant's Old Guard division at nightfall (Petre p. 339).",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "odeleben",
+          "petre"
+        ]
+      },
+      {
+        "t": "1813-10-16T18:00",
+        "pos": [
+          9850,
+          11900
+        ],
+        "note": "Bivouacs in a dried-up fish-pond near the old tile works, a short distance from the Rochlitz road, his five tents pitched and the Guard round him; Meerveldt is brought to him there (Odeleben vol. II p. 22; Petre p. 352). The tile works are not identified; shown on the road north of Meusdorf.",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "odeleben",
+          "petre"
+        ]
+      },
+      {
+        "t": "1813-10-17T13:00",
+        "pos": [
+          9850,
+          11900
+        ],
+        "note": "Sunday 17 October: walks half an hour along the dykes with Murat, then shuts himself in his tent; the army does not move (Odeleben vol. II pp. 24–26).",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "odeleben"
+        ]
+      },
+      {
+        "t": "1813-10-17T17:00",
+        "pos": [
+          9850,
+          11900
+        ],
+        "note": "Still at the bivouac; he leaves it at two in the morning of the 18th (Odeleben vol. II p. 26).",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "odeleben"
+        ]
+      },
+      {
+        "t": "1813-10-18T02:00",
+        "pos": [
+          9850,
+          11900
+        ],
+        "note": "Leaves the bivouac in his carriage at two in the morning; stops at the junction of the Rochlitz and Grimma roads (Odeleben vol. II pp. 26–27).",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "odeleben"
+        ]
+      },
+      {
+        "t": "1813-10-18T03:00",
+        "pos": [
+          7418,
+          6837
+        ],
+        "note": "At Ney's quarters in Reudnitz, the house he had used himself before (Odeleben vol. II p. 27; Petre p. 358).",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "odeleben",
+          "petre"
+        ]
+      },
+      {
+        "t": "1813-10-18T05:00",
+        "pos": [
+          7418,
+          6837
+        ],
+        "note": "Stays at Reudnitz until about five (Odeleben vol. II p. 27).",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "odeleben",
+          "petre"
+        ]
+      },
+      {
+        "t": "1813-10-18T07:00",
+        "pos": [
+          2855,
+          6540
+        ],
+        "note": "After Ney's quarters at Reudnitz until about five, goes round the town to Lindenau, examines the bridge and orders Bertrand to Weissenfels (Odeleben vol. II p. 27; Petre pp. 358–359).",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "odeleben",
+          "petre"
+        ]
+      },
+      {
+        "t": "1813-10-18T07:20",
+        "pos": [
+          5511,
+          5890
+        ],
+        "note": "Back across the suburbs by the same road, 'sometimes on horseback and sometimes in his carriage' (Odeleben vol. II p. 28).",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "odeleben"
+        ]
+      },
+      {
+        "t": "1813-10-18T07:40",
+        "pos": [
+          6300,
+          6550
+        ],
+        "note": "Through the eastern suburbs towards Stötteritz.",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "odeleben"
+        ]
+      },
+      {
+        "t": "1813-10-18T08:00",
+        "pos": [
+          9034,
+          8497
+        ],
+        "note": "At Stötteritz towards eight o'clock; breakfasts in a farm-house (Odeleben vol. II p. 28; Petre p. 359).",
+        "confidence": "documented",
+        "sourceRefs": [
+          "odeleben",
+          "petre"
+        ]
+      },
+      {
+        "t": "1813-10-18T09:00",
+        "pos": [
+          7825,
+          9327
+        ],
+        "note": "Rides to the snuff (tobacco) factory by a half-ruined windmill on the Thonberg (Odeleben vol. II pp. 28–29); at 9 he sends orders 'from the tobacco factory near Probstheida' (Petre p. 359). Position of the Napoleonstein (OpenStreetMap).",
+        "confidence": "documented",
+        "sourceRefs": [
+          "odeleben",
+          "petre",
+          "osm"
+        ]
+      },
+      {
+        "t": "1813-10-18T09:30",
+        "pos": [
+          7825,
+          9327
+        ],
+        "note": "At the windmill as the battle becomes general.",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "odeleben"
+        ]
+      },
+      {
+        "t": "1813-10-18T10:00",
+        "pos": [
+          6900,
+          10600
+        ],
+        "note": "Stops for an hour with the right wing, Poniatowski's, defending Lößnig, Dölitz and Connewitz (Odeleben vol. II p. 31). Shown north of Lößnig.",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "odeleben"
+        ]
+      },
+      {
+        "t": "1813-10-18T11:00",
+        "pos": [
+          6900,
+          10600
+        ],
+        "note": "Leaves the right wing.",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "odeleben"
+        ]
+      },
+      {
+        "t": "1813-10-18T12:00",
+        "pos": [
+          9000,
+          10050
+        ],
+        "note": "Short visit to Probstheida at noon (Petre p. 368); fills the gaps in the foremost line with the Old Guard reserve (Odeleben vol. II p. 31).",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "petre",
+          "odeleben"
+        ]
+      },
+      {
+        "t": "1813-10-18T12:30",
+        "pos": [
+          7825,
+          9327
+        ],
+        "note": "Returns to 'his windmill, where he remained the greater part of the day' (Odeleben vol. II p. 31).",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "odeleben",
+          "petre"
+        ]
+      },
+      {
+        "t": "1813-10-18T14:00",
+        "pos": [
+          9000,
+          10050
+        ],
+        "note": "At 2 p.m. at Probstheida again, 'in the thick of the fire', encouraging its defenders (Petre p. 368).",
+        "confidence": "documented",
+        "sourceRefs": [
+          "petre"
+        ]
+      },
+      {
+        "t": "1813-10-18T14:40",
+        "pos": [
+          7825,
+          9327
+        ],
+        "note": "Back at the tobacco factory.",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "odeleben",
+          "petre"
+        ]
+      },
+      {
+        "t": "1813-10-18T15:15",
+        "pos": [
+          7825,
+          9327
+        ],
+        "note": "About three o'clock hears that the Saxon infantry have left the French ranks, and calls for his horse (Odeleben vol. II pp. 32–33). Petre puts the defection a little before 5 p.m. (p. 366).",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "odeleben"
+        ]
+      },
+      {
+        "t": "1813-10-18T15:45",
+        "pos": [
+          8400,
+          6400
+        ],
+        "note": "Rides left across the fields to Reudnitz and the Strassenhäuser on the Wurzen road, where Ney and Reynier show him the enemy lines between Paunsdorf and Schönefeld (Odeleben vol. II p. 33); has a long talk with Ney and orders Nansouty's charge (Petre p. 368). The Strassenhäuser are not on the map; shown east of Reudnitz.",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "odeleben",
+          "petre"
+        ]
+      },
+      {
+        "t": "1813-10-18T16:30",
+        "pos": [
+          7825,
+          9327
+        ],
+        "note": "Returns to the central point (Odeleben vol. II p. 33).",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "odeleben"
+        ]
+      },
+      {
+        "t": "1813-10-18T17:00",
+        "pos": [
+          7825,
+          9327
+        ],
+        "note": "At 5 p.m. sleeps at the tobacco factory sitting on a wooden bench until a round shot scatters the fire beside him, then dictates the orders for the retreat (Petre p. 368).",
+        "confidence": "documented",
+        "sourceRefs": [
+          "petre",
+          "odeleben"
+        ]
+      },
+      {
+        "t": "1813-10-18T18:00",
+        "pos": [
+          7825,
+          9327
+        ],
+        "note": "Has a bivouac fire lit near the windmill and stays until about eight; then goes to the Hôtel de Prusse in Leipzig (Odeleben vol. II pp. 34, 39–40; Petre pp. 368–369).",
+        "confidence": "documented",
+        "sourceRefs": [
+          "odeleben",
+          "petre"
+        ]
+      },
+      {
+        "t": "1813-10-18T20:00",
+        "pos": [
+          7825,
+          9327
+        ],
+        "note": "'Buonaparte remained until eight o'clock at his bivouac' by the windmill (Odeleben vol. II p. 39). Petre has him leave at 6.30 (p. 368).",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "odeleben"
+        ]
+      },
+      {
+        "t": "1813-10-18T21:00",
+        "pos": [
+          5880,
+          6760
+        ],
+        "note": "First at a building on the Thonberg, then, the houses filling with wounded, to the Hôtel de Prusse on the Rossplatz; the encumbered roads make it a long ride (Odeleben vol. II pp. 39–40; Petre pp. 368–369).",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "odeleben",
+          "petre"
+        ]
+      },
+      {
+        "t": "1813-10-19T07:00",
+        "pos": [
+          5880,
+          6760
+        ],
+        "note": "At the Hôtel de Prusse on the Rossplatz (Horse-market) from daybreak, at times at the window in his morning dress (Odeleben vol. II p. 40; Petre p. 369). Position of the Rossplatz (OpenStreetMap).",
+        "confidence": "documented",
+        "sourceRefs": [
+          "odeleben",
+          "petre",
+          "osm"
+        ]
+      },
+      {
+        "t": "1813-10-19T08:55",
+        "pos": [
+          5880,
+          6760
+        ],
+        "note": "About half-past eight cannon fire is heard towards the Grimma suburb.",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "odeleben"
+        ]
+      },
+      {
+        "t": "1813-10-19T09:10",
+        "pos": [
+          5690,
+          6345
+        ],
+        "note": "Towards nine rides through the Grimma gate to the King of Saxony's residence on the market and takes leave of him (Odeleben vol. II p. 40; Petre p. 378). Shown at the Königshaus on the Markt (OpenStreetMap), where the King lodged; the house is not named in these sources.",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "odeleben",
+          "petre",
+          "osm"
+        ]
+      },
+      {
+        "t": "1813-10-19T09:30",
+        "pos": [
+          5690,
+          6345
+        ],
+        "note": "Leaves after 'a long quarter of an hour' (Odeleben) or half an hour (Petre).",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "odeleben",
+          "petre"
+        ]
+      },
+      {
+        "t": "1813-10-19T09:40",
+        "pos": [
+          5669,
+          6702
+        ],
+        "note": "Finds the market blocked, turns past St Thomas's church to St Peter's gate (Odeleben vol. II p. 41).",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "odeleben"
+        ]
+      },
+      {
+        "t": "1813-10-19T09:50",
+        "pos": [
+          5880,
+          6760
+        ],
+        "note": "Gallops back along the promenade to his quarters at the Horse-market, under fire (Odeleben vol. II p. 41).",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "odeleben"
+        ]
+      },
+      {
+        "t": "1813-10-19T10:05",
+        "pos": [
+          5669,
+          6702
+        ],
+        "note": "Back out through St Peter's gate.",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "odeleben"
+        ]
+      },
+      {
+        "t": "1813-10-19T10:35",
+        "pos": [
+          5511,
+          5890
+        ],
+        "note": "Round the town through by-ways and a garden to the outer Ranstädt gate, carried along by the stream of the retreat (Odeleben vol. II pp. 41–43; Petre p. 378).",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "odeleben",
+          "petre"
+        ]
+      },
+      {
+        "t": "1813-10-19T10:45",
+        "pos": [
+          5345,
+          5846
+        ],
+        "note": "Over the Elster bridge and along the causeway towards Lindenau.",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "odeleben",
+          "petre"
+        ]
+      },
+      {
+        "t": "1813-10-19T11:00",
+        "pos": [
+          2500,
+          6500
+        ],
+        "note": "Not till 11 a.m. dismounts at the Lindenau mill, posts officers to direct the stragglers, then sleeps on the first floor of the windmill (Petre pp. 378–379; Odeleben vol. II p. 45). The mill is not on the map; shown behind Lindenau where the Weissenfels and Merseburg roads part.",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "petre",
+          "odeleben"
+        ]
+      },
+      {
+        "t": "1813-10-19T13:00",
+        "pos": [
+          2500,
+          6500
+        ],
+        "note": "Shortly before 1 p.m. woken by the blowing of the Elster bridge (Petre p. 380); headquarters goes on to Markranstädt (Odeleben vol. II p. 45).",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "petre",
+          "odeleben"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hq-schwarzenberg-16",
+    "name": "Schwarzenberg",
+    "art": "schwarzenberg",
+    "side": "au",
+    "rank": "army",
+    "until": "1813-10-16T18:00",
+    "keyframes": [
+      {
+        "t": "1813-10-16T08:00",
+        "pos": [
+          4233,
+          13013
+        ],
+        "note": "With Meerveldt's force between the Pleisse and the Elster, whose attack on Connewitz and Dölitz he watches (Petre pp. 332–334).",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "petre"
+        ]
+      },
+      {
+        "t": "1813-10-16T11:00",
+        "pos": [
+          4233,
+          13013
+        ],
+        "note": "About 11 a.m. Wolzogen, bringing the Tsar's request for the Austrian reserve, finds him and Radetzky at Gautzsch, both very depressed (Petre p. 334).",
+        "confidence": "documented",
+        "sourceRefs": [
+          "petre"
+        ]
+      },
+      {
+        "t": "1813-10-16T12:00",
+        "pos": [
+          4233,
+          13013
+        ],
+        "note": "Not until noon persuaded to part with the reserve; Bianchi, Weissenwolf and Nostitz start by Gaschwitz and Deuben (Petre p. 334).",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "petre"
+        ]
+      },
+      {
+        "t": "1813-10-16T12:40",
+        "pos": [
+          5800,
+          15900
+        ],
+        "note": "Over the Pleisse by Gaschwitz behind the reserve.",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "petre"
+        ]
+      },
+      {
+        "t": "1813-10-16T13:30",
+        "pos": [
+          7600,
+          16300
+        ],
+        "note": "By Cröbern towards the sovereigns.",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "petre"
+        ]
+      },
+      {
+        "t": "1813-10-16T14:15",
+        "pos": [
+          10400,
+          16800
+        ],
+        "note": "With the sovereigns on the Wachtberg south of Güldengossa, where the Tsar has stood since about nine (Petre pp. 332, 337); the stone that marked the 'Standpunkt der drey Monarchen, den 16. October 1813' stood on the Wachtberg by Göhren, south of Güldengossa (KuLaDig). Göhren and the hill were lost to the Espenhain mine and the exact site is not known, so it is shown about a kilometre south of Güldengossa. No source read here states when Schwarzenberg joined the sovereigns.",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "petre",
+          "kuladig-wachtberg"
+        ]
+      },
+      {
+        "t": "1813-10-16T15:00",
+        "pos": [
+          10400,
+          16800
+        ],
+        "note": "Bordesoulle's cuirassiers reach the ponds in front of the Wachtberg and are driven off by the Cossack escort and Allied cavalry (Petre pp. 337–338).",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "petre"
+        ]
+      },
+      {
+        "t": "1813-10-16T18:00",
+        "pos": [
+          10400,
+          16800
+        ],
+        "note": "Night: the sovereigns go back to Rötha, Borna and Gruna (Petre p. 339); the headquarters is off the map to the south on the 17th.",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "petre"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hq-schwarzenberg",
+    "name": "Schwarzenberg",
+    "art": "schwarzenberg",
+    "side": "au",
+    "rank": "army",
+    "keyframes": [
+      {
+        "t": "1813-10-18T08:00",
+        "pos": [
+          10540,
+          13129
+        ],
+        "note": "With the Tsar and the King of Prussia on the Galgenberg, given up by the French in the night, as the columns advance (Petre pp. 358–359).",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "petre"
+        ]
+      },
+      {
+        "t": "1813-10-18T11:30",
+        "pos": [
+          10330,
+          11814
+        ],
+        "note": "The sovereigns move on 'to the elevation since known as the Monarchen Hügel' as their troops advance; Barclay's column stands in front of it within cannon shot of Probstheida (Petre p. 359). Schwarzenberg is not named there; shown with them.",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "petre"
+        ]
+      },
+      {
+        "t": "1813-10-18T18:00",
+        "pos": [
+          10330,
+          11814
+        ],
+        "note": "The sovereigns spend most of the day on the Monarchenhügel and stay until 8 p.m. (Petre p. 369).",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "petre"
+        ]
+      },
+      {
+        "t": "1813-10-19T07:00",
+        "pos": [
+          10330,
+          11814
+        ],
+        "note": "Morning of the 19th: the columns close on the suburbs.",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "petre"
+        ]
+      },
+      {
+        "t": "1813-10-19T10:00",
+        "pos": [
+          7950,
+          9150
+        ],
+        "note": "The Tsar and the King of Prussia are at Napoleon's headquarters of the day before, the tobacco factory, while the city's deputation proposes a surrender (Petre p. 378). Shown beside it.",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "petre"
+        ]
+      },
+      {
+        "t": "1813-10-19T12:30",
+        "pos": [
+          7950,
+          9150
+        ],
+        "note": "The storm of the suburbs resumed after 10.30 (Petre p. 379).",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "petre"
+        ]
+      },
+      {
+        "t": "1813-10-19T12:55",
+        "pos": [
+          6160,
+          6411
+        ],
+        "note": "About 1 p.m. rides into Leipzig with the Tsar, the King of Prussia and their staffs by the Grimma gate (Petre p. 381).",
+        "confidence": "documented",
+        "sourceRefs": [
+          "petre"
+        ]
+      },
+      {
+        "t": "1813-10-19T13:05",
+        "pos": [
+          5680,
+          6180
+        ],
+        "note": "On the market-place, where the sovereigns meet Bernadotte and Bennigsen (Petre p. 381).",
+        "confidence": "documented",
+        "sourceRefs": [
+          "petre"
+        ]
+      },
+      {
+        "t": "1813-10-19T13:40",
+        "pos": [
+          5640,
+          6050
+        ],
+        "note": "The sovereigns try to reach the Ranstädt gate but are stopped by the blocked streets and Marmont's shells (Petre p. 381).",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "petre"
+        ]
+      },
+      {
+        "t": "1813-10-19T14:00",
+        "pos": [
+          6160,
+          6411
+        ],
+        "note": "Back by the Grimma gate to meet the Emperor of Austria arriving from Rötha (Petre p. 381).",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "petre"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hq-blucher",
+    "name": "Blücher",
+    "art": "blucher",
+    "side": "pr",
+    "rank": "army",
+    "keyframes": [
+      {
+        "t": "1813-10-16T11:00",
+        "pos": [
+          2700,
+          250
+        ],
+        "note": "With Langeron at Radefeld, off the map to the north-west, after the army leaves its bivouacs at 10 a.m. (Petre pp. 343–344). Shown at the north edge towards Radefeld.",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "petre"
+        ]
+      },
+      {
+        "t": "1813-10-16T14:00",
+        "pos": [
+          3100,
+          330
+        ],
+        "note": "Fearing an attack from Hohenossig and Düben, 'had remained with Langeron beyond Lindenthal' while Yorck fights at Möckern (Petre p. 347). Shown just north of Lindenthal.",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "petre"
+        ]
+      },
+      {
+        "t": "1813-10-16T18:00",
+        "pos": [
+          3100,
+          330
+        ],
+        "note": "Only at 5 p.m. calls Sacken up, too late for Möckern (Petre p. 347).",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "petre"
+        ]
+      },
+      {
+        "t": "1813-10-17T07:00",
+        "pos": [
+          3100,
+          330
+        ],
+        "note": "Held here overnight: no source read here says where he spent the night.",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "petre"
+        ]
+      },
+      {
+        "t": "1813-10-17T13:00",
+        "pos": [
+          6400,
+          2300
+        ],
+        "note": "At 9.30 has sent Sacken against Gohlis and Langeron against Eutritzsch; by 10 no French are left north of the Partha here, and he puts off the attack to the next day (Petre p. 356). No source read here places him; shown on the heights north of Eutritzsch.",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "petre"
+        ]
+      },
+      {
+        "t": "1813-10-17T17:00",
+        "pos": [
+          6400,
+          2300
+        ],
+        "note": "Gives two-thirds of his army to Bernadotte for the 18th but goes himself with Langeron and St Priest (Petre p. 357).",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "petre"
+        ]
+      },
+      {
+        "t": "1813-10-18T05:00",
+        "pos": [
+          6400,
+          2300
+        ],
+        "note": "Held here overnight: no source read here says where he spent the night.",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "petre"
+        ]
+      },
+      {
+        "t": "1813-10-18T07:00",
+        "pos": [
+          8300,
+          2700
+        ],
+        "note": "With Langeron, who is to cover Bülow's march at Mockau and force the Partha only when the North army is engaged (Petre p. 362). Shown north of the Partha towards Mockau.",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "petre"
+        ]
+      },
+      {
+        "t": "1813-10-18T13:00",
+        "pos": [
+          8300,
+          3000
+        ],
+        "note": "Part of Langeron's corps is over the Partha between Mockau and Plösen; between 1 and 2 p.m. its guns open on Schönefeld (Petre pp. 362–364). Shown on the north bank facing Schönefeld.",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "petre"
+        ]
+      },
+      {
+        "t": "1813-10-18T18:00",
+        "pos": [
+          8300,
+          3000
+        ],
+        "note": "Hears in the evening that the French are retreating and sends Yorck to the Saale crossings at Merseburg and Halle (Petre p. 367).",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "petre"
+        ]
+      },
+      {
+        "t": "1813-10-19T05:00",
+        "pos": [
+          8300,
+          3000
+        ],
+        "note": "Held here overnight: no source read here says where he spent the night.",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "petre"
+        ]
+      },
+      {
+        "t": "1813-10-19T07:00",
+        "pos": [
+          6000,
+          4600
+        ],
+        "note": "With Sacken and Langeron against the northern suburbs; Langeron storms the Partha bridge (Petre pp. 379–380). Shown north of the Partha.",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "petre"
+        ]
+      },
+      {
+        "t": "1813-10-19T12:30",
+        "pos": [
+          5600,
+          5000
+        ],
+        "note": "'Blücher was struggling forward from the north' (Petre p. 380).",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "petre"
+        ]
+      },
+      {
+        "t": "1813-10-19T13:15",
+        "pos": [
+          5511,
+          5890
+        ],
+        "note": "Comes with Gneisenau from the Ranstädt gate (Petre p. 381).",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "petre"
+        ]
+      },
+      {
+        "t": "1813-10-19T13:30",
+        "pos": [
+          5540,
+          6360
+        ],
+        "note": "Reaches the market-place 'a little later' than the sovereigns (Petre p. 381).",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "petre"
+        ]
+      },
+      {
+        "t": "1813-10-19T14:00",
+        "pos": [
+          5540,
+          6360
+        ],
+        "note": "Alone of the leaders thinks of pursuit; his cavalry has crossed the Elster at Schkeuditz (Petre pp. 381–382).",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "petre"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hq-bernadotte",
+    "name": "Bernadotte",
+    "art": "bernadotte",
+    "side": "sw",
+    "rank": "army",
+    "keyframes": [
+      {
+        "t": "1813-10-18T12:00",
+        "pos": [
+          11800,
+          500
+        ],
+        "note": "The North army approaches slowly by Taucha after Bülow marches at 9 a.m. (Petre p. 362). Shown with the Swedes north of the Partha near Plaussig.",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "petre"
+        ]
+      },
+      {
+        "t": "1813-10-18T16:00",
+        "pos": [
+          11500,
+          900
+        ],
+        "note": "Not till 4 p.m. do the Swedes cross the Partha at Plaussig (Petre p. 362).",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "petre"
+        ]
+      },
+      {
+        "t": "1813-10-18T17:00",
+        "pos": [
+          12300,
+          4500
+        ],
+        "note": "His army comes up on the left of Paunsdorf, its right on Langeron; he replaces Langeron's spent guns at Schönefeld with 60 of Wintzingerode's and 20 Swedish (Petre pp. 366–367). Shown near the Heiterer Blick farm.",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "petre"
+        ]
+      },
+      {
+        "t": "1813-10-18T18:00",
+        "pos": [
+          10300,
+          5850
+        ],
+        "note": "The North army bivouacs about Stünz, Sellerhausen, Paunsdorf and Abtnaundorf (Petre p. 369).",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "petre"
+        ]
+      },
+      {
+        "t": "1813-10-19T07:00",
+        "pos": [
+          10300,
+          5850
+        ],
+        "note": "Bülow's Prussians attack towards the Grimma gate (Petre p. 379).",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "petre"
+        ]
+      },
+      {
+        "t": "1813-10-19T11:00",
+        "pos": [
+          7550,
+          6650
+        ],
+        "note": "Behind the Swedes at Reudnitz, where the sovereigns later inspect them at his request (Petre p. 381).",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "petre"
+        ]
+      },
+      {
+        "t": "1813-10-19T12:35",
+        "pos": [
+          6160,
+          6411
+        ],
+        "note": "Into the city by the Grimma gate, taken about 12.30 (Petre p. 380).",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "petre"
+        ]
+      },
+      {
+        "t": "1813-10-19T12:45",
+        "pos": [
+          5690,
+          6345
+        ],
+        "note": "With Bennigsen to the King of Saxony (Petre p. 381).",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "petre"
+        ]
+      },
+      {
+        "t": "1813-10-19T13:05",
+        "pos": [
+          5680,
+          6320
+        ],
+        "note": "About 1 p.m., coming from the King of Saxony, meets the sovereigns and Schwarzenberg on the market-place (Petre p. 381).",
+        "confidence": "documented",
+        "sourceRefs": [
+          "petre"
+        ]
+      },
+      {
+        "t": "1813-10-19T14:00",
+        "pos": [
+          5680,
+          6320
+        ],
+        "note": "On the market.",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "petre"
+        ]
+      }
+    ]
+  }
+]

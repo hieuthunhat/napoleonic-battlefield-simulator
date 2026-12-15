@@ -14,6 +14,8 @@ import { blockGroups, lodAlphas } from './blockModel';
 import type { Camera } from './camera';
 import { DeathFx, newDeaths } from './deathFx';
 import { FigureLayer } from './figureLayer';
+import { HqLayer } from './hqLayer';
+import type { HqRider, HqSource } from '../sim/hq';
 import { Fx } from './fx';
 
 /** Figures are placed for leaf units whose box is within this many metres of the view. */
@@ -21,6 +23,12 @@ const VIEW_MARGIN = 200;
 /** Smoothing speed caps, metres per battle-minute. */
 const SPEED = 65;
 const SPEED_ROUTED = 100;
+/**
+ * Most battle-minutes one real frame can play: the top speed (4 battle-minutes a second) times the longest
+ * frame the loop passes on (0.25 s). A playing frame that moves further jumped a gap in the timeline
+ * (Leipzig's nights) and is treated as a scrub.
+ */
+export const MAX_FRAME_MINUTES = 1;
 
 interface Smoothed {
   x: number;
@@ -38,6 +46,11 @@ export class Scene {
   readonly blocks: BlockLayer;
   readonly fx: Fx;
   readonly deaths: DeathFx;
+  readonly hqLayer: HqLayer;
+  /** commanders on the map (the `commanders` toggle) */
+  showCommanders = true;
+  /** the riders drawn by the last update(), for the name labels */
+  hqRiders: readonly HqRider[] = [];
   lod: Lod | undefined;
   /** the snapshots of the last update() (shared with the overlays and UI panels) */
   snapshots: ReadonlyMap<string, UnitSnapshot> = new Map();
@@ -65,6 +78,7 @@ export class Scene {
     private camera: Camera,
     /** detailed atlas for close zoom (detailAtlas.ts); optional */
     private detail?: Atlas,
+    private hq?: HqSource,
   ) {
     const flat = flattenOob(data.oob);
     this.nodes = new Map([...flat].map(([id, e]) => [id, e.node]));
@@ -73,6 +87,7 @@ export class Scene {
     this.figures = new FigureLayer(layers.bodies, layers.figures, atlas, this.nodes, detail);
     this.fx = new Fx(layers.fx, this.nodes);
     this.deaths = new DeathFx(layers.figures, layers.fx, this.nodes, this.leafOf);
+    this.hqLayer = new HqLayer(layers.figures);
     this.blocks = new BlockLayer(layers.blocks, blockGroups(data.oob), data.meta);
   }
 
@@ -84,6 +99,8 @@ export class Scene {
 
   update(m: number, dtMinutes: number, playing: boolean, scrubbed: boolean, dtSeconds = 0): void {
     const cam = this.camera;
+    // across a night gap one playing frame jumps hours: a scrub, so the night's deaths do not all spawn
+    if (dtMinutes > MAX_FRAME_MINUTES + 1e-6) scrubbed = true;
     this.stamp++; // every call, so figures not drawn last frame (e.g. zoomed out) snap on return
     const snaps = this.track.at(m);
     this.snapshots = snaps;
@@ -99,25 +116,37 @@ export class Scene {
       const bodies = this.casualties.bodiesAt(m);
       if (scrubbed) this.deaths.clear();
       else if (playing) {
-        // only this frame's deaths: (mPrev, m], and never more than the frame's own dtMinutes back, so a
-        // jump that was not flagged as a scrub still cannot replay a burst of old deaths
+        // only this frame's deaths: (mPrev, m], and never more than the frame's own dtMinutes (at most
+        // MAX_FRAME_MINUTES, larger jumps are scrubs above) back, so a jump that was not flagged as a
+        // scrub still cannot replay a burst of old deaths
         const from = Math.max(this.mPrev, m - dtMinutes);
         if (from < m) this.deaths.spawn(newDeaths(bodies, from, m), snaps, cam);
         this.deaths.step(dtSeconds);
       }
       this.figures.draw(figs, bodies, snaps, cam, this.animTime, m, this.hideBody);
       this.deaths.draw(this.figures.usesDetail(cam.metresPerPixel) && this.detail ? this.detail : this.atlas, cam);
+      if (this.hq && this.showCommanders) {
+        this.hqRiders = this.hq.at(m, snaps);
+        this.hqLayer.draw(this.hqRiders, this.figures.usesDetail(cam.metresPerPixel) && this.detail ? this.detail : this.atlas, cam, this.animTime, true);
+      } else this.dropHq();
       if (scrubbed) this.fx.clear();
       else if (playing) this.fx.step(dtMinutes, snaps, figs, m);
     } else {
       this.fx.clear(); // not stepped while hidden: drop them rather than show stale smoke on return
       this.deaths.clear(); // and no death replays on zooming back in
+      this.dropHq();
     }
     this.mPrev = m;
     this.deaths.alpha = alphas.near;
+    this.hqLayer.alpha = alphas.near;
     this.fx.alpha = alphas.near;
     this.fx.draw(cam);
     this.blocks.draw(snaps, cam, alphas);
+  }
+
+  private dropHq(): void {
+    if (this.hqRiders.length) this.hqLayer.clear();
+    this.hqRiders = [];
   }
 
   private place(snaps: ReadonlyMap<string, UnitSnapshot>, m: number): Figure[] {

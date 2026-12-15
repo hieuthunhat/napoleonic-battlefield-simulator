@@ -16,6 +16,31 @@ describe('loadBattle', () => {
     for (const u of urls) expect(u.startsWith('/root/battles/a%20b%2F..%2Fc/')).toBe(true);
   });
 
+  const stubHq = (hq: any) => {
+    const d = minimal();
+    const files: Record<string, unknown> = { battle: d.meta, oob: d.oob, tracks: d.tracks, events: d.events };
+    vi.stubGlobal('fetch', async (u: string) => {
+      const f = u.split('/').pop()!.replace('.json', '');
+      if (f === 'hq') return hq;
+      return { ok: true, status: 200, headers: new Headers(), json: async () => files[f], text: async () => JSON.stringify(files[f]) };
+    });
+  };
+  const resp = (status: number, type: string, body: string) => ({
+    ok: status < 400, status, headers: new Headers({ 'content-type': type }), text: async () => body,
+  });
+
+  it('treats a 200 text/html hq.json (SPA fallback) as no commanders', async () => {
+    stubHq(resp(200, 'text/html', '<!doctype html>'));
+    expect((await loadBattle('', 'test')).hq).toEqual([]);
+  });
+  it('throws on a 500 hq.json', async () => {
+    stubHq(resp(500, 'text/plain', ''));
+    await expect(loadBattle('', 'test')).rejects.toThrow(/500/);
+  });
+  it('throws on malformed JSON hq.json', async () => {
+    stubHq(resp(200, 'application/json', '{ nope'));
+    await expect(loadBattle('', 'test')).rejects.toThrow();
+  });
   it('treats a 404 hq.json as no commanders', async () => {
     const d = minimal();
     const files: Record<string, unknown> = { battle: d.meta, oob: d.oob, tracks: d.tracks, events: d.events };
