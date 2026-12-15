@@ -1,6 +1,8 @@
 # Battle effects and commanders — design
 
-Status: approved by the user on 2026-12-15 via the dev preview `deaths-preview.html` (all 9 scenes kept,
+Status: implemented on `ui/polish`; performance checked 2026-12-15 (`tools/perf.md`, "Battle effects and
+commanders": near zoom and the stress test within 5 % of the baseline, cross-fade band flagged). Approved by
+the user on 2026-12-15 via the dev preview `deaths-preview.html` (all 9 scenes kept,
 ★ marker and name labels kept, commanders to be added to every battle).
 
 ## Goal

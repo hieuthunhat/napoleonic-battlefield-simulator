@@ -219,3 +219,112 @@ caches). Borodino 08:30 (m = 180), near zoom at 3.86 m/px: 2,656 gun + crew spri
 against 3.4–3.6 ms with guns and crews switched off (dev build, headless Chrome on a busy M2). Not re-measured
 with the full Task 18 protocol. If this bites, the cheap fix is to draw crews only with the detailed atlas
 (<= 1 m/px), where they are actually legible.
+
+## Battle effects and commanders (2026-12-15)
+
+Death animations, roundshot/shell/canister effects (`render/deathFx.ts`, `render/fx.ts`) and commanders on
+the map (`sim/hq.ts`, `render/hqLayer.ts`, general labels in `render/overlays.ts`) against the baseline
+**03fc758** (the branch head before that plan).
+
+**Verdict.** Near zoom at both Waterloo points and the 20k stress test are **within 5 %** of the baseline in fps,
+at 1× and on the 2× stand-in. Main-thread work is up by roughly 5–10 %, which near zoom absorbs. **Flagged:**
+on the 2× stand-in at 19:45, the wide near view and the near/mid cross-fade band run about 5–7 % slower than
+the baseline. Those two views were already under 60 fps there; the brief's points are near zoom only.
+
+### Method and conditions
+
+- As in "Method" above: production build and `vite preview` (HEAD on 4173, the baseline built in a temporary
+  worktree on 4174), `tools/perf/sampler.js` as the init script, `tools/perf/run.js` with playback running,
+  so deaths, projectiles and riding aides are live. Each run starts at the given time, reloaded per run.
+- **Runs alternate** baseline and HEAD, so slow drift in machine load hits both. Cells give the mean of the
+  runs (n), with the range of the fps or work values where it matters.
+- **The canvas is larger than in the Task 18 runs:** 1346 × 668 CSS px at DPR 2 (2692 × 1336) against
+  1106 × 663. Absolute numbers are therefore not comparable with the tables above. Only the baseline-vs-HEAD
+  columns here are.
+- The M2 was shared with other sessions running test suites and dev-server tabs: load average 4–8 on 8 cores.
+  Run-to-run spread is ±0.5 ms of work at 1× and ±1–2 ms at 2×. One HEAD run at 19:45 on the 2× stand-in
+  overlapped a test suite; it is kept in the means and marked in the ranges.
+- The cells show **fps / work mean** in ms. "HEAD" is after the HqSource fix below (c79ed92).
+
+### Waterloo at 1× (M2)
+
+| Time | Zoom | Baseline (n=4) | HEAD (n=2) |
+|---|---|---|---|
+| 16:30 | near | 60 / 4.90 | 60 / 4.63 |
+| 16:30 | nearWide | 60 / 5.83 | 60 / 5.99 |
+| 16:30 | fade | 59.8 / 8.04 | 58.7 / 9.08 |
+| 16:30 | far | 60 / 1.85 | 59.7 / 1.98 |
+| 19:45 | near | 60 / 5.97 | 60 / 7.18 |
+| 19:45 | nearWide | 59.5 / 7.98 | 59.7 / 8.90 |
+| 19:45 | fade | 59.8 / 10.23 | 59.7 / 11.61 |
+| 19:45 | far | 60 / 1.70 | 59.7 / 2.34 |
+
+At 1× every view holds 60 fps (the display rate), so fps cannot show a regression here; work is the signal.
+The three HEAD runs before the HqSource fix gave similar numbers: near 16:30 4.49–5.42 ms, near 19:45
+6.14–7.16 ms.
+
+### Waterloo at 2× CPU throttling (mid-range stand-in)
+
+| Time | Zoom | Baseline | HEAD | fps change |
+|---|---|---|---|---|
+| 16:30 | near | 60 / 9.42 (n=2) | 58.0 / 10.36 (n=2; 56.3–59.7) | −3 % |
+| 16:30 | nearWide | 59.9 / 11.16 | 59.7 / 12.70 | 0 % |
+| 16:30 | fade | 51.2 / 17.49 | 49.0 / 18.47 | −4 % |
+| 16:30 | far | 60 / 2.99 | 60 / 3.35 | 0 % |
+| 19:45 | near | 59.3 / 12.24 (n=5) | 59.3 / 13.28 (n=5; 56.7–60, 56.7 under load) | 0 % |
+| 19:45 | nearWide | 54.3 / 16.47 | **51.6** / 17.54 | **−5 %** |
+| 19:45 | fade | 41.1 / 22.62 (36.8–46.4) | **38.4** / 24.08 (35.5–41.0) | **−7 %** |
+| 19:45 | far | 60 / 3.86 | 60 / 3.72 | 0 % |
+
+The 56.3 fps HEAD run at 16:30 near had one 62 ms frame in its window; the second run held 59.7.
+
+### Synthetic `?battle=test&stress=20000`, 12:00 (`t=60`)
+
+| Throttle | Baseline | HEAD | fps change |
+|---|---|---|---|
+| 1× (n=3) | 32.1 / 29.89 (31.0–33.1) | 31.4 / 30.46 (30.0–32.5) | −2 % |
+| 2× (n=2) | 15.1 / 63.22 | 15.0 / 63.93 | −1 % |
+
+Every figure is on screen here (see the stress notes above). As before, 30 fps at 20k figures is met at 1× on
+this M2 and missed on the 2× stand-in, and the baseline misses it there too.
+
+### Where the cost is
+
+- **The new per-frame code is small.** Timed in the dev build at 19:45, cross-fade zoom, 1×, per frame:
+  - `DeathFx` spawn + step + draw: 0.09 ms, with about 1 live animation, 2 projectiles and 80 effect
+    particles on screen;
+  - `HqSource.at`: 0.07 ms before the fix below;
+  - `HqLayer.draw`: 0.03 ms for 73 riders.
+- **The new features show no measurable cost in the same page.** An in-page A/B on the dev server, 2×,
+  cross-fade zoom, 19:45 cycled four times through: everything on, commanders off, death effects off
+  (spawn/step/draw stubbed), and both off. Mean work was 21.3, 23.4, 22.6 and 21.7 ms. The differences are
+  smaller than the spread within each mode.
+- **Figure placement is unchanged.** A Node benchmark of `placeFigures` for every Waterloo leaf plus
+  `bodiesAt` (5,925 / 7,417 figures) gives the same time in both trees: 1.17–1.27 ms at 16:30 and
+  1.51–1.59 ms at 19:45. The rearing-horse check and the extra `Body.t` field do not show.
+- **The cross-build gap is spread thin.** Performance traces of unminified builds at 19:45 near (1×,
+  ~810 frames each) show HEAD at +0.48 ms of sampled CPU per frame. It is spread across GC (+0.13), Pixi's
+  render pass (+0.08, the extra containers), label placement (+0.06) and a few ±0.05 ms items. Some of those
+  items, such as `placeFigures`, the Node benchmark shows to be unchanged, so they are sampling noise. No
+  single new function stands out.
+
+### Fix
+
+- **`HqSource.at`** (`sim/hq.ts`, c79ed92). It runs every near-zoom frame and used to rebuild everything each
+  call: per-rider key strings, art names, a facing `Map`, closures and a pass over all snapshots per side.
+  - Per-HQ constants (keys, art, the shared `general` object, the aide phase and aide keys) are now built once.
+  - The side facings come from one `forEach` pass over the snapshots.
+  - A repeat call with the same `(m, snapshots)` returns the previous array, which covers paused frames.
+  - Output is identical: compared with the old implementation on all five battles every 3.7 battle-minutes.
+  - Waterloo 19:45, Node, M2: **28 → 16 µs and 68 → 17 KB allocated per call.**
+
+### Not done, and why
+
+- **The −5 to −7 % in the 19:45 wide-near and cross-fade views on the 2× stand-in.** No new code path accounts
+  for it: the in-page A/B and the Node benchmark both show none. It is close to the run-to-run spread on a
+  loaded machine. If a quiet-machine rerun confirms it, the two items above already cover these views:
+  "Smoke as sprites" and the cross-fade options under "Carry into the Leipzig plan". Effect particles in
+  `DeathFx` are drawn with the same Graphics rebuild as smoke, so they would move with it.
+- **`DeathFx` sprites in a plain `Container`**, not a `ParticleContainer`. The cap is 400 live animations, and
+  at Waterloo there are typically 0–2 on screen, so it never showed. At a 400-animation burst (stress battle),
+  pooled particles would be the lever.
