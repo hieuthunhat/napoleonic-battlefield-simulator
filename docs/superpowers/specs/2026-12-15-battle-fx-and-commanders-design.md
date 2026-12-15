@@ -1,7 +1,9 @@
 # Battle effects and commanders — design
 
-Status: implemented on `ui/polish`; performance checked 2026-12-15 (`tools/perf.md`, "Battle effects and
-commanders": near zoom and the stress test within 5 % of the baseline, cross-fade band flagged). Approved by
+Status: implemented on `ui/polish`. Performance was checked on 2026-12-15 (`tools/perf.md`, "Battle effects
+and commanders"). Near zoom at Waterloo and the 20k stress test are within 5 % of the baseline in fps. On the
+2× CPU stand-in at 19:45 the 5 % bar is **not demonstrated** for the wide near view (−5 %) or the near/mid
+cross-fade band (−7 %). That is unresolved: the runs are noisy and the ranges overlap. Approved by
 the user on 2026-12-15 via the dev preview `deaths-preview.html` (all 9 scenes kept,
 ★ marker and name labels kept, commanders to be added to every battle).
 

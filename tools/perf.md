@@ -226,10 +226,18 @@ Death animations, roundshot/shell/canister effects (`render/deathFx.ts`, `render
 the map (`sim/hq.ts`, `render/hqLayer.ts`, general labels in `render/overlays.ts`) against the baseline
 **03fc758** (the branch head before that plan).
 
-**Verdict.** Near zoom at both Waterloo points and the 20k stress test are **within 5 %** of the baseline in fps,
-at 1× and on the 2× stand-in. Main-thread work is up by roughly 5–10 %, which near zoom absorbs. **Flagged:**
-on the 2× stand-in at 19:45, the wide near view and the near/mid cross-fade band run about 5–7 % slower than
-the baseline. Those two views were already under 60 fps there; the brief's points are near zoom only.
+**Verdict.**
+- **Within 5 % in fps:** near zoom at both Waterloo points, at 1× and on the 2× stand-in, and the 20k stress
+  test.
+- **Main-thread work is up** against the baseline:
+  - at 1×: near zoom −6 % at 16:30 and +20 % at 19:45 (5.97 → 7.18 ms); the cross-fade band +13 % at both
+    times; far zoom +7 to +38 %, which is small in absolute terms (1.7 → 2.3 ms);
+  - at 2×: +6 to +14 % in every view except far at 19:45.
+  - At 1× the 60 fps headroom absorbs all of it: every view still runs at the display rate.
+- **The 5 % bar is not demonstrated** for two cells on the 2× stand-in at 19:45: the wide near view (−5 %)
+  and the near/mid cross-fade band (−7 %). This is unresolved. The runs are noisy and the baseline and HEAD
+  ranges overlap. Both views were already under 60 fps before this plan.
+- The brief's Waterloo points are near zoom only.
 
 ### Method and conditions
 
@@ -268,13 +276,13 @@ The three HEAD runs before the HqSource fix gave similar numbers: near 16:30 4.4
 | Time | Zoom | Baseline | HEAD | fps change |
 |---|---|---|---|---|
 | 16:30 | near | 60 / 9.42 (n=2) | 58.0 / 10.36 (n=2; 56.3–59.7) | −3 % |
-| 16:30 | nearWide | 59.9 / 11.16 | 59.7 / 12.70 | 0 % |
-| 16:30 | fade | 51.2 / 17.49 | 49.0 / 18.47 | −4 % |
-| 16:30 | far | 60 / 2.99 | 60 / 3.35 | 0 % |
+| 16:30 | nearWide | 59.9 / 11.16 (n=2; 59.7–60) | 59.7 / 12.70 (n=2; 59.3–60) | 0 % |
+| 16:30 | fade | 51.2 / 17.49 (n=2; 49.7–52.6) | 49.0 / 18.47 (n=2; 46.7–51.3) | −4 % |
+| 16:30 | far | 60 / 2.99 (n=2) | 60 / 3.35 (n=2) | 0 % |
 | 19:45 | near | 59.3 / 12.24 (n=5) | 59.3 / 13.28 (n=5; 56.7–60, 56.7 under load) | 0 % |
-| 19:45 | nearWide | 54.3 / 16.47 | **51.6** / 17.54 | **−5 %** |
-| 19:45 | fade | 41.1 / 22.62 (36.8–46.4) | **38.4** / 24.08 (35.5–41.0) | **−7 %** |
-| 19:45 | far | 60 / 3.86 | 60 / 3.72 | 0 % |
+| 19:45 | nearWide | 54.3 / 16.47 (n=5; 50.7–57.0) | **51.6** / 17.54 (n=5; 45.7–57.0) | **−5 %, not demonstrated** |
+| 19:45 | fade | 41.1 / 22.62 (n=5; 36.8–46.4) | **38.4** / 24.08 (n=5; 35.5–41.0) | **−7 %, not demonstrated** |
+| 19:45 | far | 60 / 3.86 (n=5) | 60 / 3.72 (n=5) | 0 % |
 
 The 56.3 fps HEAD run at 16:30 near had one 62 ms frame in its window; the second run held 59.7.
 
@@ -314,14 +322,15 @@ this M2 and missed on the 2× stand-in, and the baseline misses it there too.
   call: per-rider key strings, art names, a facing `Map`, closures and a pass over all snapshots per side.
   - Per-HQ constants (keys, art, the shared `general` object, the aide phase and aide keys) are now built once.
   - The side facings come from one `forEach` pass over the snapshots.
-  - A repeat call with the same `(m, snapshots)` returns the previous array, which covers paused frames.
   - Output is identical: compared with the old implementation on all five battles every 3.7 battle-minutes.
-  - Waterloo 19:45, Node, M2: **28 → 16 µs and 68 → 17 KB allocated per call.**
+  - Waterloo 19:45, Node, M2: **28 → 16–19 µs and 68 → 17 KB allocated per call**, from those two changes.
+    There is no result memo: `Scene` passes a fresh snapshot `Map` every frame (`TrackSource.at`), so a memo
+    keyed on it would never hit.
 
 ### Not done, and why
 
-- **The −5 to −7 % in the 19:45 wide-near and cross-fade views on the 2× stand-in.** No new code path accounts
-  for it: the in-page A/B and the Node benchmark both show none. It is close to the run-to-run spread on a
+- **The −5 % and −7 % in the 19:45 wide-near and cross-fade views on the 2× stand-in** (the 5 % bar is not
+  demonstrated there). No new code path accounts for it: the in-page A/B and the Node benchmark both show none. It is close to the run-to-run spread on a
   loaded machine. If a quiet-machine rerun confirms it, the two items above already cover these views:
   "Smoke as sprites" and the cross-fade options under "Carry into the Leipzig plan". Effect particles in
   `DeathFx` are drawn with the same Graphics rebuild as smoke, so they would move with it.
