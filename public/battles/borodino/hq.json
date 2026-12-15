@@ -1,0 +1,419 @@
+[
+  {
+    "id": "hq-napoleon",
+    "name": "Napoléon",
+    "art": "napoleon",
+    "side": "fr",
+    "rank": "army",
+    "keyframes": [
+      {
+        "t": "1812-09-07T05:30",
+        "pos": [
+          3000,
+          6875
+        ],
+        "note": "At half-past five arrives near the redoubt taken on the 5th (Shevardino) and waits there for the light (Ségur, Book VII ch. IX p. 334; the battle's 05:30 event).",
+        "confidence": "documented",
+        "sourceRefs": [
+          "segur",
+          "mikaberidze"
+        ]
+      },
+      {
+        "t": "1812-09-07T11:00",
+        "pos": [
+          3000,
+          6875
+        ],
+        "note": "The whole day he sits or walks about 'in front, and a little to the left of the redoubt which had been conquered on the 5th, on the borders of a ravine', far from the fighting (Ségur ch. X pp. 341–342; Foord: 'near which Napoleon stationed himself'). Shown just in front of the redoubt: the ground to its left is filled by Davout's light cavalry in the tracks.",
+        "confidence": "documented",
+        "sourceRefs": [
+          "segur",
+          "foord"
+        ]
+      },
+      {
+        "t": "1812-09-07T16:00",
+        "pos": [
+          3000,
+          6875
+        ],
+        "note": "Still by the redoubt. The marshals' calls for the Guard reach him there from about mid-day (Ségur ch. X p. 344); he refuses again when Murat, Ney and Davout ask in the afternoon (the battle's 16:00 event).",
+        "confidence": "documented",
+        "sourceRefs": [
+          "segur",
+          "mikaberidze"
+        ]
+      },
+      {
+        "t": "1812-09-07T16:15",
+        "pos": [
+          3000,
+          6875
+        ],
+        "note": "The firing dies away; Belliard comes back a third time. He mounts with difficulty (Ségur ch. XI p. 354).",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "segur"
+        ]
+      },
+      {
+        "t": "1812-09-07T16:50",
+        "pos": [
+          4925,
+          5850
+        ],
+        "note": "Rides slowly along the heights of Semyonovskoye and goes to look at the Russians' last position; Murat and Bessières argue over the Guard and Berthier says, 'as it was then nearly five o'clock', that it is too late (Ségur pp. 354–355). Shown on the French side of the ruined village.",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "segur"
+        ]
+      },
+      {
+        "t": "1812-09-07T17:40",
+        "pos": [
+          2780,
+          6925
+        ],
+        "note": "Returns at the same slow pace to his tent, pitched behind the battery taken two days before, and orders Mortier to hold the field with the Young Guard (Ségur p. 355). Time estimated.",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "segur"
+        ]
+      },
+      {
+        "t": "1812-09-07T19:00",
+        "pos": [
+          2780,
+          6925
+        ],
+        "note": "At the tent behind the Shevardino redoubt at nightfall (Ségur p. 355).",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "segur"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hq-kutuzov",
+    "name": "Kutuzov",
+    "art": "kutuzov",
+    "side": "ru",
+    "rank": "army",
+    "keyframes": [
+      {
+        "t": "1812-09-07T05:30",
+        "pos": [
+          6000,
+          3231
+        ],
+        "note": "At Gorki at dawn (the battle's 05:30 event). Foord: 'Kutuzov and Bennigsen were stationed between Gorki and Tzarévo, whence they could overlook nearly the entire field.'",
+        "confidence": "documented",
+        "sourceRefs": [
+          "mikaberidze",
+          "foord"
+        ]
+      },
+      {
+        "t": "1812-09-07T07:40",
+        "pos": [
+          6000,
+          3231
+        ],
+        "note": "About 7.30 orders Baggovut's corps to the left and sends the Izmailovsky and Lithuanian Guards ahead; Barclay hurries to him to protest and Kutuzov agrees to spare the Guard (Foord).",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "foord"
+        ]
+      },
+      {
+        "t": "1812-09-07T12:30",
+        "pos": [
+          6000,
+          3231
+        ],
+        "note": "Uvarov, halted before the Voina, sends to him for orders (the battle's 12:30 event). Foord: his part in the battle 'seems to have been confined to approving his lieutenants' measures'.",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "mikaberidze",
+          "foord"
+        ]
+      },
+      {
+        "t": "1812-09-07T19:00",
+        "pos": [
+          6000,
+          3231
+        ],
+        "note": "Still at Gorki at dusk; at first means to fight on the next day, then orders the retreat (the battle's 18:30 event; Foord).",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "mikaberidze",
+          "foord"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hq-bagration",
+    "name": "Bagration",
+    "art": "bagration",
+    "side": "ru",
+    "rank": "army",
+    "commands": "ru-2wa",
+    "until": "1812-09-07T10:05",
+    "keyframes": [
+      {
+        "t": "1812-09-07T05:30",
+        "pos": [
+          5150,
+          5925
+        ],
+        "note": "Commands the left half of the line, the 2nd Army at the flèches and Semyonovskoye (Foord); shown behind the flèches by the village.",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "foord",
+          "mikaberidze"
+        ]
+      },
+      {
+        "t": "1812-09-07T07:40",
+        "pos": [
+          5150,
+          5925
+        ],
+        "note": "Sees the French masses coming on and calls Konovnitsyn's division from Tuchkov (Foord; the battle's 08:00 event).",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "mikaberidze",
+          "foord"
+        ]
+      },
+      {
+        "t": "1812-09-07T07:55",
+        "pos": [
+          5150,
+          6000
+        ],
+        "note": "Throws in Neverovsky's 27th Division, which retakes the flèches with the bayonet; 'Bagration promptly led forward a fresh counter-attack' (the battle's 07:50 event; Foord). Shown just behind the counter-attack, clear of the fighting.",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "mikaberidze",
+          "foord"
+        ]
+      },
+      {
+        "t": "1812-09-07T08:30",
+        "pos": [
+          5250,
+          5750
+        ],
+        "note": "Back by Semyonovskoye while the flèches change hands (the battle's 08:21 and 08:52 events).",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "mikaberidze"
+        ]
+      },
+      {
+        "t": "1812-09-07T09:50",
+        "pos": [
+          5250,
+          5750
+        ],
+        "note": "The flèches lost a fourth time (the battle's 09:40 event).",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "mikaberidze",
+          "foord"
+        ]
+      },
+      {
+        "t": "1812-09-07T10:01",
+        "pos": [
+          5050,
+          6125
+        ],
+        "note": "Leads the 2nd Grenadier Division and the remnants of his army in a general counter-attack and is struck in the left leg by a shell fragment (the battle's 10:01 event; Foord). The accounts put the wound anywhere between 9 and 11 a.m.; carried off the field, he dies on 24 September.",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "mikaberidze",
+          "foord"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hq-barclay",
+    "name": "Barclay de Tolly",
+    "art": "barclay",
+    "side": "ru",
+    "rank": "army",
+    "commands": "ru-1wa",
+    "keyframes": [
+      {
+        "t": "1812-09-07T05:30",
+        "pos": [
+          5900,
+          3500
+        ],
+        "note": "Commands the right half of the line, the 1st Army from Gorki to the Kurgan battery (Foord); shown near Gorki.",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "foord"
+        ]
+      },
+      {
+        "t": "1812-09-07T07:25",
+        "pos": [
+          5900,
+          3500
+        ],
+        "note": "Near Gorki while the 106e is thrown back over the Kolocha.",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "foord"
+        ]
+      },
+      {
+        "t": "1812-09-07T07:40",
+        "pos": [
+          6180,
+          3235
+        ],
+        "note": "Hurries to Kutuzov at Gorki and begs him not to use up the Guard; Kutuzov assents (Foord). Time follows Foord's 'about 7.30' for the order he protested.",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "foord"
+        ]
+      },
+      {
+        "t": "1812-09-07T08:00",
+        "pos": [
+          5900,
+          3500
+        ],
+        "note": "Back with the 1st Army.",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "foord"
+        ]
+      },
+      {
+        "t": "1812-09-07T09:30",
+        "pos": [
+          5500,
+          4100
+        ],
+        "note": "Towards the centre as Eugène's guns open on the Kurgan battery (the battle's 09:00 event).",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "foord",
+          "mikaberidze"
+        ]
+      },
+      {
+        "t": "1812-09-07T10:25",
+        "pos": [
+          5000,
+          4575
+        ],
+        "note": "After Yermolov retakes the Kurgan battery, 'Barclay came upon the scene' and lets loose a brigade of Kreutz's dragoons on the remains of the 30e; replaces Paskevich's division in the redoubt with Likhachev's (Foord; the battle's 10:12 and 10:15 events). Shown behind the battery.",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "foord",
+          "mikaberidze"
+        ]
+      },
+      {
+        "t": "1812-09-07T12:00",
+        "pos": [
+          5000,
+          4550
+        ],
+        "note": "Around mid-day the battle concentrates on 'the great redoubt, which Barclay with the centre and the right, continued to defend obstinately against Eugene' (Ségur ch. X p. 344). Foord: Barclay, 'now practically in sole command', faces the storm in full-dress uniform; he has two horses shot under him.",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "segur",
+          "foord"
+        ]
+      },
+      {
+        "t": "1812-09-07T14:40",
+        "pos": [
+          5000,
+          4550
+        ],
+        "note": "Behind the battery as Eugène's three divisions and the cavalry attack it (the battle's 14:00 event).",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "foord",
+          "mikaberidze"
+        ]
+      },
+      {
+        "t": "1812-09-07T14:55",
+        "pos": [
+          5250,
+          4375
+        ],
+        "note": "Draws back from the battery as it falls, behind Likhachev's last battalions.",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "foord",
+          "mikaberidze"
+        ]
+      },
+      {
+        "t": "1812-09-07T15:10",
+        "pos": [
+          5100,
+          4300
+        ],
+        "note": "The battery lost (the battle's 15:00 event), he hurls the 2nd and 3rd Cavalry Corps and the Guard cuirassiers at Eugène's and Grouchy's cavalry, 'leading more than one charge in person' (Foord). Shown just behind the fight.",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "foord",
+          "mikaberidze"
+        ]
+      },
+      {
+        "t": "1812-09-07T15:45",
+        "pos": [
+          5100,
+          4300
+        ],
+        "note": "Ostermann-Tolstoy's corps ordered to counter-attack (Foord).",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "foord"
+        ]
+      },
+      {
+        "t": "1812-09-07T16:15",
+        "pos": [
+          5600,
+          3800
+        ],
+        "note": "Holds the 1st Army on the heights between Gorki and the Ognik (the battle's 16:00 event).",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "mikaberidze",
+          "foord"
+        ]
+      },
+      {
+        "t": "1812-09-07T19:00",
+        "pos": [
+          5600,
+          3800
+        ],
+        "note": "At nightfall the Russian line, 'reformed by Barclay', runs from beyond Gorki along the edge of the Tsarevo plateau (Foord).",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "foord"
+        ]
+      }
+    ]
+  }
+]
