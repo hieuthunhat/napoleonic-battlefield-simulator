@@ -65,8 +65,8 @@ const nationOf = (uniform: string): string => genericGeneralKey(uniform).slice(0
 /**
  * Where each commander, his staff, escort and galloping aides are at battle-minute m. Pure.
  *
- * Called every near-zoom frame: the per-HQ strings are built once, the side facings come from one pass
- * over the snapshots, and a repeat call with the same (m, snapshots) returns the previous result.
+ * Called every near-zoom frame, so the per-HQ strings (rider keys, art, the general object, the aides'
+ * phase) are built once and the side facings come from one pass over the snapshots.
  */
 export class HqSource {
   private readonly leafOf: Map<string, string[]>;
@@ -80,7 +80,6 @@ export class HqSource {
   /** per-side facing sums, reused */
   private sx: Float64Array;
   private sy: Float64Array;
-  private last: { m: number; snaps: ReadonlyMap<string, UnitSnapshot>; out: HqRider[] } | null = null;
 
   constructor(data: BattleData, meta: BattleMeta) {
     this.leafOf = leafDescendants(data.oob);
@@ -108,7 +107,7 @@ export class HqSource {
     for (const root of data.oob) {
       for (const n of root.children ?? []) {
         if (n.commander && !commanded.has(n.id)) {
-          this.auto.push({ n, k: this.konst(n.id, n.commander ?? n.name, genericGeneralKey(n.uniform), n.side, false) });
+          this.auto.push({ n, k: this.konst(n.id, n.commander, genericGeneralKey(n.uniform), n.side, false) });
         }
       }
     }
@@ -219,8 +218,6 @@ export class HqSource {
   }
 
   at(m: number, snaps: ReadonlyMap<string, UnitSnapshot>): HqRider[] {
-    const prev = this.last;
-    if (prev && prev.m === m && prev.snaps === snaps) return prev.out;
     const hqs: Hq[] = [];
     for (const e of this.sourced) {
       const h = this.sourcedAt(e, m);
@@ -241,7 +238,6 @@ export class HqSource {
         this.adc(army, corps, m, out);
       }
     }
-    this.last = { m, snaps, out };
     return out;
   }
 

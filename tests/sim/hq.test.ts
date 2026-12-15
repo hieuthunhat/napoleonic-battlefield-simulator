@@ -25,6 +25,25 @@ const army = (extra: Partial<Commander> = {}): Commander => ({
   ...extra,
 }) as Commander;
 
+/** HqSource.at(5, …) for the golden test below, recorded from the implementation before c79ed92 (rounded to mm). */
+const GOLDEN = [
+  { key: 'nap', art: 'napoleon', x: 50, y: 0, facing: 0, moving: true, general: { name: 'Napoléon', id: 'nap' } },
+  { key: 'nap:staff0', art: 'fr-adc', x: 43, y: 9, facing: 0, moving: true },
+  { key: 'nap:staff1', art: 'fr-adc', x: 57, y: 9, facing: 0, moving: true },
+  { key: 'nap:staff2', art: 'fr-adc', x: 50, y: 16, facing: 0, moving: true },
+  { key: 'nap:escort0', art: 'fr-guard-cav', x: 42, y: 30, facing: 0, moving: true },
+  { key: 'nap:escort1', art: 'fr-guard-cav', x: 58, y: 30, facing: 0, moving: true },
+  { key: 'nap:escort2', art: 'fr-guard-cav', x: 47, y: 38, facing: 0, moving: true },
+  { key: 'nap:escort3', art: 'fr-guard-cav', x: 53, y: 38, facing: 0, moving: true },
+  { key: 'corps1', art: 'fr-general', x: 0, y: 4300, facing: 0, moving: false, general: { name: 'Drouet', id: 'corps1' } },
+  { key: 'corps1:staff0', art: 'fr-adc', x: -7, y: 4309, facing: 0, moving: false },
+  { key: 'corps1:staff1', art: 'fr-adc', x: 7, y: 4309, facing: 0, moving: false },
+  { key: 'corps2', art: 'fr-general', x: 1000, y: 4300, facing: 0, moving: false, general: { name: 'Reille', id: 'corps2' } },
+  { key: 'corps2:staff0', art: 'fr-adc', x: 993, y: 4309, facing: 0, moving: false },
+  { key: 'corps2:staff1', art: 'fr-adc', x: 1007, y: 4309, facing: 0, moving: false },
+  { key: 'nap:adc:corps2', art: 'fr-adc', x: 891.293, y: 3807.957, facing: 2.924, moving: true },
+];
+
 describe('HqSource', () => {
   const field = snaps(snap('b1', 1000, 1000), snap('b2', 1000, 1000), snap('b3', 3000, 1000));
   it('interpolates sourced keyframes; absent before the first and after until', () => {
@@ -79,14 +98,10 @@ describe('HqSource', () => {
     const h = new HqSource(data([army()]), meta);
     expect(h.at(37, field)).toEqual(h.at(37, field));
   });
-  it('reuses the result for the same (m, snapshots) and recomputes otherwise', () => {
+  it('golden: full rider list of a small army at m = 5', () => {
     const h = new HqSource(data([army()]), meta);
-    const a = h.at(37, field);
-    expect(h.at(37, field)).toBe(a);
-    const moved = snaps(snap('b1', 2000, 1000), snap('b2', 2000, 1000), snap('b3', 3000, 1000));
-    const b = h.at(37, moved);
-    expect(b).not.toBe(a);
-    expect(b.find((r) => r.general?.id === 'corps1')!.x).toBeCloseTo(2000);
-    expect(h.at(38, moved)).not.toBe(b);
+    const s = snaps(snap('b1', 0, 4000, 0), snap('b2', 0, 4000, 0), snap('b3', 1000, 4000, 0), snap('b9', 0, 0, Math.PI));
+    const r = (n: number) => Math.round(n * 1000) / 1000;
+    expect(h.at(5, s).map((x) => ({ ...x, x: r(x.x), y: r(x.y), facing: r(x.facing) }))).toStrictEqual(GOLDEN);
   });
 });
