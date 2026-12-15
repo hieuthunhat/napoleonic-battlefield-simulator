@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { BattleMeta } from '../../src/data/schema';
-import { buildTimeline, clockText, toMinutes } from '../../src/sim/time';
+import { buildTimeline, clockText, dateText, toMinutes } from '../../src/sim/time';
 
 const mk = (segments: { start: string; end: string }[]) =>
   ({
@@ -60,6 +60,15 @@ describe('time model', () => {
     expect(clockText(single, 0)).toBe('11:00');
     expect(clockText(single, 330.9)).toBe('16:30');
     expect(clockText(multi, toMinutes(multi, '1813-10-18T16:30'))).toBe('18 Oct 16:30');
+  });
+
+  it('dateText follows the playback day on multi-day battles, else is meta.date', () => {
+    expect(dateText({ ...single, date: '1815-06-18' }, 330)).toBe('1815-06-18');
+    const m = { ...multi, date: '1813-10-16' };
+    expect(dateText(m, 0)).toBe('1813-10-16');
+    expect(dateText(m, toMinutes(m, '1813-10-16T23:59'))).toBe('1813-10-16');
+    expect(dateText(m, toMinutes(m, '1813-10-17T00:00'))).toBe('1813-10-17');
+    expect(dateText(m, toMinutes(m, '1813-10-18T16:30'))).toBe('1813-10-18');
   });
 
   it('Leipzig: four segments with 6-hour nights; a 17→18 night minute clamps to the 18 Oct start', () => {
