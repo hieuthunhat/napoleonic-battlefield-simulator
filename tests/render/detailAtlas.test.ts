@@ -100,6 +100,29 @@ describe('buildDetailAtlas', () => {
     expect(look(rects, atlas.frame('cossack', 'cavalry', 'stand', 0, 1))).not.toBe(look(rects, atlas.frame('ru-uhlan', 'cavalry', 'stand', 0, 1)));
   });
 
+  it('gun crews: a frame per uniform × drill pose × facing; ram strokes differ; tools point at the gun', () => {
+    const poses = ['stand', 'walk', 'ram', 'load', 'aim', 'match', 'linstock'] as const;
+    for (const uniform of Object.keys(UNIFORMS)) {
+      for (const pose of poses) {
+        for (const q of [0, 1, 2, 3] as const) {
+          const r = atlas.crew(uniform, pose, 0, q);
+          expect(r.width * DETAIL_METRES_PER_TEXEL, `${uniform}/${pose}/${q}`).toBeLessThanOrEqual(GUN_SPACING / 2);
+          const [ax, ay] = atlas.anchor(r);
+          expect(ax).toBeGreaterThan(0);
+          expect(ay).toBeGreaterThan(0);
+        }
+      }
+    }
+    expect(look(rects, atlas.crew('fr-artillery', 'ram', 0, 0))).not.toBe(look(rects, atlas.crew('fr-artillery', 'ram', 1, 0)));
+    expect(look(rects, atlas.crew('fr-artillery', 'aim', 0, 2))).not.toBe(look(rects, atlas.crew('fr-artillery', 'stand', 0, 2)));
+    // facing north the sponger stands right of the muzzle: his staff reaches left, past his body's anchor
+    const ram = atlas.crew('fr-artillery', 'ram', 0, 0);
+    expect(atlas.anchor(ram)[0]).toBeGreaterThan(0.5);
+    const ramS = atlas.crew('fr-artillery', 'ram', 0, 2);
+    expect(atlas.anchor(ramS)[0]).toBeLessThan(0.5);
+    expect(atlas.crew('no-such', 'load', 0, 1).width).toBeGreaterThan(0);
+  });
+
   it('guns take the carriage colour of their nation', () => {
     expect(atlas.gun(1, 'au-artillery')).not.toBe(atlas.gun(1, 'fr-artillery'));
     expect(atlas.gun(1, 'ru-artillery')).not.toBe(atlas.gun(3, 'ru-artillery'));

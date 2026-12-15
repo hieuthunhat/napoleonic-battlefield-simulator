@@ -182,6 +182,8 @@ export async function bootBattleView(mount: HTMLElement, root: string, battle: s
   let casualties = new Casualties(data, track);
   const scene = new Scene(layers, data, track, casualties, obstacles, atlas, cam, detailAtlas);
   const overlays = new Overlays(layers.overlay, index, track, places);
+  // dev only: lets the browser checks drive the clock and camera (as music.ts exposes __music)
+  if (import.meta.env.DEV) (window as unknown as { __view?: object }).__view = { cam, bar, scene, index };
   new ResizeObserver(() => {
     cam.resize(mapEl.clientWidth, mapEl.clientHeight);
     app.resize();

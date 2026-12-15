@@ -100,6 +100,9 @@ describe('buildAtlas', () => {
     }
     expect(atlas.flag('fr-line', 0, true, false)).toEqual(atlas.flag('br-line', 0, true, false));
     for (const q of [0, 1, 2, 3] as const) expect(atlas.gun(q).width).toBeGreaterThan(0);
+    // gun crews fall back to the foot frames at this scale
+    expect(atlas.crew('fr-artillery', 'ram', 0, 0)).toBe(atlas.frame('fr-artillery', 'artillery', 'stand', 0, 0));
+    expect(atlas.crew('fr-artillery', 'walk', 1, 2)).toBe(atlas.frame('fr-artillery', 'artillery', 'walk', 1, 2));
     expect(atlas.marker('wavering')).not.toEqual(atlas.marker('routed'));
   });
 

@@ -90,9 +90,9 @@ export class Scene {
     if (alphas.near > 0) {
       const figs = this.place(snaps, m);
       this.smooth(figs, snaps, dtMinutes, playing && !scrubbed);
-      this.figures.draw(figs, this.casualties.bodiesAt(m), snaps, cam, this.animTime);
+      this.figures.draw(figs, this.casualties.bodiesAt(m), snaps, cam, this.animTime, m);
       if (scrubbed) this.fx.clear();
-      else if (playing) this.fx.step(dtMinutes, snaps, figs);
+      else if (playing) this.fx.step(dtMinutes, snaps, figs, m);
     } else this.fx.clear(); // not stepped while hidden: drop them rather than show stale smoke on return
     this.fx.alpha = alphas.near;
     this.fx.draw(cam);

@@ -1,7 +1,9 @@
 import { Container, Graphics } from 'pixi.js';
 import type { OobNode } from '../data/schema';
 import type { Figure } from '../sim/figures';
-import { gunPositions } from '../sim/formation';
+import { servesGuns, shotsBetween } from '../sim/crew';
+import { GUN_SPACING } from '../sim/formation';
+import { hashString } from '../sim/hash';
 import type { UnitSnapshot } from '../sim/snapshot';
 import type { Camera } from './camera';
 
@@ -15,10 +17,11 @@ const M_PER_PX = 2.5;
 /** Cull margin, metres. */
 const CULL = 40;
 
-// Spawn rates, per figure per battle-minute (artillery: per gun).
+// Spawn rates, per figure per battle-minute. Guns fire on their drill cycle instead (sim/crew.ts).
 const RATE_INF = 0.13;
 const RATE_INF_COLUMN = 0.04;
-const RATE_GUN = 0.9;
+/** Muzzle ahead of the gun centre, metres. */
+const MUZZLE = 5;
 const RATE_CAV_ENGAGED = 0.12;
 const RATE_DUST_INF = 0.05;
 const RATE_DUST_CAV = 0.12;
@@ -61,6 +64,7 @@ export class Fx {
   /** world-space cull rect of the last redraw */
   private drawnView: [number, number, number, number] = [NaN, NaN, NaN, NaN];
   private redrawCount = 0;
+  private unitKey = new Map<string, number>();
 
   constructor(
     container: Container,
@@ -95,12 +99,15 @@ export class Fx {
     return this.n ? { x: this.x[0], y: this.y[0], age: this.age[0], life: this.life[0] } : undefined;
   }
 
-  /** Advance the particles, then spawn new ones. dtMinutes <= 0 (paused) does nothing. */
-  step(dtMinutes: number, snaps: ReadonlyMap<string, UnitSnapshot>, figs: readonly Figure[]): void {
+  /**
+   * Advance the particles, then spawn new ones. dtMinutes <= 0 (paused) does nothing. m: the battle minute
+   * now; a gun fires when its drill cycle passes the shot in (m - dt, m].
+   */
+  step(dtMinutes: number, snaps: ReadonlyMap<string, UnitSnapshot>, figs: readonly Figure[], m = 0): void {
     if (!(dtMinutes > 0)) return;
     this.dirty = true;
     this.advance(dtMinutes);
-    this.spawn(dtMinutes, snaps, figs);
+    this.spawn(dtMinutes, snaps, figs, m);
   }
 
   private advance(dt: number): void {
@@ -148,7 +155,7 @@ export class Fx {
     return k;
   }
 
-  private spawn(dt: number, snaps: ReadonlyMap<string, UnitSnapshot>, figs: readonly Figure[]): void {
+  private spawn(dt: number, snaps: ReadonlyMap<string, UnitSnapshot>, figs: readonly Figure[], m: number): void {
     let id = '';
     let snap: UnitSnapshot | undefined;
     let arm: string | undefined;
@@ -158,7 +165,7 @@ export class Fx {
     for (let i = 0; i <= figs.length; i++) {
       const f = figs[i];
       if (i === figs.length || f.unitId !== id) {
-        if (snap && arm === 'artillery' && !skip) this.fireGuns(dt, snap, figs, first, i);
+        if (snap && arm === 'artillery' && !skip) this.fireGuns(dt, m, snap, first, i);
         if (i === figs.length) break;
         id = f.unitId;
         first = i;
@@ -191,17 +198,30 @@ export class Fx {
     }
   }
 
-  private fireGuns(dt: number, s: UnitSnapshot, figs: readonly Figure[], from: number, to: number): void {
-    if (s.state !== 'engaged' && s.state !== 'melee' && s.state !== 'wavering') return;
+  /** Muzzle flash and a bank of smoke from each gun whose drill cycle reached its shot during the step. */
+  private fireGuns(dt: number, m: number, s: UnitSnapshot, from: number, to: number): void {
+    if (!servesGuns(s.state)) return;
     const node = this.nodes.get(s.id);
     const guns = node?.guns ?? Math.max(1, Math.ceil((to - from) / 2));
+    let uk = this.unitKey.get(s.id);
+    if (uk === undefined) {
+      if (this.unitKey.size > 4096) this.unitKey.clear();
+      this.unitKey.set(s.id, (uk = hashString(s.id)));
+    }
     const rx = Math.cos(s.facing), ry = Math.sin(s.facing);
     const fx = Math.sin(s.facing), fy = -Math.cos(s.facing);
-    for (const [lx] of gunPositions(guns)) {
-      if (this.rng() >= dt * RATE_GUN) continue;
-      const x = s.pos[0] + rx * lx + fx * 10, y = s.pos[1] + ry * lx + fy * 10;
-      this.add(x, y, 2, 7, 5, SMOKE_GUN, 0.7, false);
-      this.add(x, y, 3, 3, FLASH_LIFE, FLASH, 1, true);
+    for (let g = 0; g < guns; g++) {
+      // a long step (a stall) fires each gun at most twice
+      const shots = Math.min(2, shotsBetween(m - dt, m, uk, g));
+      if (shots <= 0) continue;
+      const lx = (g - (guns - 1) / 2) * GUN_SPACING;
+      const x = s.pos[0] + rx * lx + fx * MUZZLE, y = s.pos[1] + ry * lx + fy * MUZZLE;
+      for (let k = 0; k < shots; k++) {
+        this.add(x + fx * 3, y + fy * 3, 2, 8, 5, SMOKE_GUN, 0.75, false);
+        this.add(x + fx * 7, y + fy * 7, 1.5, 6, 4, SMOKE_GUN, 0.6, false);
+        this.add(x, y, 2, 5, 3, SMOKE_GUN, 0.5, false);
+        this.add(x + fx * 2, y + fy * 2, 3, 3, FLASH_LIFE * 2, FLASH, 1, true);
+      }
     }
   }
 

@@ -1,5 +1,6 @@
 import { Rectangle, Texture } from 'pixi.js';
 import type { Arm } from '../data/schema';
+import type { CrewPose } from '../sim/crew';
 import type { Pose } from '../sim/figures';
 import { UNIFORMS, type Uniform } from './palette';
 
@@ -79,6 +80,8 @@ export interface Atlas {
   flag(uniform: string, wave: 0 | 1, white: boolean, mounted: boolean): Rectangle | null;
   /** Gun in the carriage colour of the uniform's nation. */
   gun(facingQuadrant: Quadrant, uniform?: string): Rectangle;
+  /** Gun-crew man in a drill pose (sim/crew.ts), anchored like a figure. */
+  crew(uniform: string, pose: CrewPose, frame: 0 | 1, facingQuadrant: Quadrant): Rectangle;
   marker(kind: MarkerKind): Rectangle;
   /** Anchor of a frame (0..1 of its size): the point that lands on the world position. */
   anchor(r: Rectangle): [number, number];
@@ -290,6 +293,9 @@ export function buildAtlas(opts: AtlasOptions = {}): CoarseAtlas {
       return get(`flag|${white ? 'white' : uni(uniform)}|${wave}|${mounted}`);
     },
     gun: (q) => get(`gun|${q}`),
+    // too small for drill poses: walking men run the gun up, the ventsman shows his match as a spark
+    crew: (uniform, pose, frame, q) =>
+      get(`${uni(uniform)}|foot|${pose === 'walk' ? `walk${frame}` : pose === 'linstock' ? `fire${q}` : 'stand'}`),
     marker: (kind) => get(`marker|${kind}`),
     anchor: (r) => anchors.get(r) ?? [0, 0],
     sub: subCache(texture, (r) => anchors.get(r) ?? [0, 0]),

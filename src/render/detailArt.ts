@@ -614,3 +614,140 @@ export function marker(colour: string): Sprite {
   return outline(fromRows(['.CC.', 'CCCC', 'CCCC', '.CC.', '.CC.', '.CC.', '....', '.CC.', '.CC.'], { C: colour }, 2, 0), '#000000');
 }
 
+
+// ---------------------------------------------------------------- gun crew
+
+/** Crew poses: drill actions round the gun (sim/crew.ts). `walk` uses walk frames. */
+export type GunnerPose = 'stand' | 'walk0' | 'walk1' | 'ram0' | 'ram1' | 'load' | 'aim' | 'match' | 'linstock';
+export const GUNNER_POSES: readonly GunnerPose[] = ['stand', 'walk0', 'walk1', 'ram0', 'ram1', 'load', 'aim', 'match', 'linstock'];
+
+/** Unit-right and forward as screen steps per facing quadrant (0 N, 1 E, 2 S, 3 W; screen y points south). */
+const RIGHT: readonly [number, number][] = [[1, 0], [0, 1], [-1, 0], [0, -1]];
+const FORWARD: readonly [number, number][] = [[0, -1], [1, 0], [0, 1], [-1, 0]];
+const SPONGE_HEAD = '#3b342c';
+const MATCH = '#ff7a2a';
+
+/** Gunner's bodies without musket or pack (they carried neither at the piece). */
+function gunnerBody(view: View, step: 'stand' | 'walk0' | 'walk1' | 'kneel'): Body {
+  const kneel = step === 'kneel';
+  if (view === 'front') {
+    const legs = kneel ? ['.TT.TT..', '.BB.BB..'] : LEGS[step as 'stand'];
+    return {
+      rows: ['..SSS...', '..SSS...', '.CFFFC..', 'CWCCCWC.', 'CCWCWCC.', 'CCCWCCC.', 'CCWCWCC.', 'SWCCCWS.', '.TTTTT..', ...legs],
+      hx: 2, hy: 0, ax: 3.5, ay: kneel ? 5 : 7,
+    };
+  }
+  if (view === 'back') {
+    const legs = kneel ? ['..TT.TT.', '..BB.BB.'] : LEGS_BACK[step as 'stand'];
+    return {
+      rows: ['...NNN..', '...NNN..', '..CFFFC.', '.CWCCCWC', '.CWCCCWC', '.CCWCWCC', '.CCCCCCC', '.SFCCCFS', '..FTTTF.', ...legs],
+      hx: 3, hy: 0, ax: 4.5, ay: kneel ? 5 : 7,
+    };
+  }
+  const legs = kneel ? ['.TTTT...', 'BB.BB...'] : LEGS_SIDE[step as 'stand'];
+  return {
+    rows: ['..NSS...', '..NSS...', '..CFC...', '..CCCS..', '..WCC...', '..CWC...', '..CCF...', ...legs],
+    hx: 2, hy: 0, ax: 3.5, ay: kneel ? 3 : 5,
+  };
+}
+
+/** A straight 1-texel line of `len` texels from (x, y) in steps of (dx, dy) (each -1, 0 or 1). */
+function line(s: Sprite, x: number, y: number, dx: number, dy: number, len: number, c: string): void {
+  for (let i = 0; i < len; i++) set(s, x + i * dx, y + i * dy, c);
+}
+
+/**
+ * A gun-crew man facing quadrant q, built for that quadrant (tools point at the gun, which stands to his
+ * unit-left for the sponger and the ventsman and to his unit-right for the loader; see sim/crew.ts).
+ */
+export function gunner(u: Uniform, head: Headgear, q: 0 | 1 | 2 | 3, pose: GunnerPose): Sprite {
+  const key = { ...keyOf(u), ...plumeKey(head, u) };
+  const view: View = q === 0 ? 'back' : q === 2 ? 'front' : 'side';
+  const step = pose === 'walk0' || pose === 'walk1' ? pose : pose === 'aim' ? 'kneel' : 'stand';
+  const b = gunnerBody(view, step);
+  let s = withHat(fromRows(b.rows, key, b.ax, b.ay), b, hatOf(head)[view], key);
+  if (q === 3) s = mirror(s);
+  const M = 14;
+  s = overlay(blank(s.w + 2 * M, s.h + 2 * M, s.ax + M, s.ay + M), s, M, M);
+  const [rx, ry] = RIGHT[q]!;
+  const [fx, fy] = FORWARD[q]!;
+  const side = view === 'side';
+  const cx = Math.floor(s.ax), cy = Math.floor(s.ay);
+  // hand at chest height on the edge of the body towards (dx, dy), or in front of him in the side views
+  const hand = (dx: number, dy: number, drop = 2): [number, number] =>
+    side ? [cx + 2 * fx + dx, cy - drop + dy] : [cx + 4 * dx, cy - drop];
+  const wood = key.M!;
+  switch (pose) {
+    case 'ram0':
+    case 'ram1': {
+      // sponge-and-rammer staff into the bore, towards the gun (unit-left). He stands ahead of the muzzle, so in
+      // the side views (gun up or down the screen) the staff slopes back into the bore, one texel per two.
+      const dx = -rx, dy = -ry;
+      const [hx, hy] = side ? [cx + 2 * fx, cy - 2] : [cx + 4 * dx, cy - 2];
+      set(s, hx, hy, key.S!);
+      const back = pose === 'ram1' ? 2 : 0;
+      const at = (i: number): [number, number] =>
+        side ? [hx - Math.round((i * fx) / 2), hy + i * dy] : [hx + i * dx, hy];
+      for (let i = 1 - back; i <= 8 - back; i++) set(s, ...at(i), wood);
+      // a 2 x 2 sheepskin sponge head
+      const [ex, ey] = at(9 - back);
+      const hx2 = side ? -fx : dx, hy2 = side ? dy : -1;
+      for (const [ox, oy] of [[0, 0], [hx2, 0], [0, hy2], [hx2, hy2]]) set(s, ex + ox!, ey + oy!, SPONGE_HEAD);
+      break;
+    }
+    case 'load': {
+      // the cartridge held out to the muzzle (unit-right of the loader), low
+      const dx = side ? rx + fx : rx, dy = side ? ry : 0;
+      const [hx, hy] = side ? [cx + fx * 2, cy + Math.max(0, dy)] : [cx + 4 * rx, cy];
+      set(s, hx, hy, key.S!);
+      const wx = hx + (dx > 0 ? 1 : dx < 0 ? -2 : 0), wy = hy + (side ? (dy > 0 ? 1 : -1) : -1);
+      for (let y = 0; y < 2; y++) for (let x = 0; x < 2; x++) set(s, wx + x, wy + y, key.w!);
+      break;
+    }
+    case 'aim': {
+      // laying: both hands on the handspike across the trail
+      const y = cy - 1;
+      if (side) {
+        set(s, cx + 2 * fx, y, key.S!);
+        line(s, cx + 3 * fx, y + 1, fx, 1, 3, wood);
+      } else {
+        set(s, cx - 3, y, key.S!);
+        set(s, cx + 4, y, key.S!);
+        line(s, cx - 5, y + 1, 1, 0, 11, wood);
+      }
+      break;
+    }
+    case 'match': {
+      // linstock held upright with the slow match smouldering at the top
+      const hx = side ? cx + 2 * fx : cx + 4 * -rx, hy = cy - 1;
+      set(s, hx, hy, key.S!);
+      line(s, hx, hy - 9, 0, 1, 11, wood);
+      set(s, hx, hy - 10, MATCH);
+      break;
+    }
+    case 'linstock': {
+      // reaching the match down to the vent: towards the gun (unit-left)
+      // (in the side views forward and across to the breech: he stands behind the axle)
+      const [hx, hy] = hand(-rx, 0, 3);
+      set(s, hx, hy, key.S!);
+      const n = side ? 5 : 6;
+      const sx = side ? fx : -rx, sy = side ? -ry : 0;
+      for (let i = 1; i <= n; i++) set(s, hx + i * sx, hy + (side ? i * sy : Math.floor(i / 2)), wood);
+      const tx = hx + (n + 1) * sx, ty = hy + (side ? (n + 1) * sy : Math.floor((n + 1) / 2));
+      set(s, tx, ty, MATCH);
+      set(s, tx + sx, ty + (side ? sy : 1), FLASH);
+      break;
+    }
+    case 'walk0':
+    case 'walk1': {
+      // arms out to the wheel spokes as they run the gun up
+      const [hx, hy] = side ? [cx + 2 * fx, cy - 1] : [cx + 4 * rx, cy - 1];
+      set(s, hx, hy, key.S!);
+      if (!side) set(s, cx - 4 * rx, hy, key.S!);
+      break;
+    }
+    default:
+      break;
+  }
+  return outline(s);
+}

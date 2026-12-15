@@ -5,7 +5,8 @@ import {
   defaultCanvasAndTexture, FALLBACK, FALLBACK_UNIFORM, subCache, type Atlas, type AtlasOptions, type MarkerKind,
   type Quadrant,
 } from './atlas';
-import { CARRIAGE, gun, horseman, marker, soldier, type FootPose, type HorsePose, type View } from './detailArt';
+import type { CrewPose } from '../sim/crew';
+import { CARRIAGE, gun, gunner, GUNNER_POSES, horseman, marker, soldier, type FootPose, type HorsePose, type View } from './detailArt';
 import { colourSprite } from './flags';
 import { mirror, paint, type Sprite } from './pixelArt';
 import { headgearOf, UNIFORMS, type ColourPattern, type Uniform } from './palette';
@@ -69,6 +70,9 @@ export function buildDetailAtlas(opts: AtlasOptions = {}): Atlas {
         const s = soldier(u, head, view, p);
         jobs.push({ key: `${name}|foot|${q}|${p}`, s: mirrored ? mirror(s) : s });
       }
+    }
+    for (const q of [0, 1, 2, 3] as const) {
+      for (const p of GUNNER_POSES) jobs.push({ key: `${name}|crew|${q}|${p}`, s: gunner(u, head, q, p) });
     }
     jobs.push({ key: `${name}|foot|hands`, s: soldier(u, head, 'front', 'hands') });
     jobs.push({ key: `${name}|foot|fallen`, s: soldier(u, head, 'front', 'fallen') });
@@ -153,6 +157,8 @@ export function buildDetailAtlas(opts: AtlasOptions = {}): Atlas {
     flag(uniform, wave, white, mounted) {
       return frames.get(`flag|${white ? 'white' : uni(uniform)}|${wave}|${mounted}`) ?? null;
     },
+    crew: (uniform: string, pose: CrewPose, frame: 0 | 1, q: Quadrant) =>
+      get(`${uni(uniform)}|crew|${q}|${pose === 'walk' || pose === 'ram' ? `${pose}${frame}` : pose}`),
     gun: (q, uniform) => get(`gun|${carriageOf(uniform ? UNIFORMS[uniform] : undefined)}|${q}`),
     marker: (kind: MarkerKind) => get(`marker|${kind}`),
     anchor,
