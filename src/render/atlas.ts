@@ -71,6 +71,8 @@ export interface AtlasOptions {
 
 /** What the figure layer needs from an atlas (coarse or detailed). */
 export interface Atlas {
+  /** Which atlas this is: the coarse prototype cells or the detailed figures (they differ in available art). */
+  readonly kind: 'coarse' | 'detail';
   texture: Texture;
   /** World metres per texture pixel. */
   metresPerTexel: number;
@@ -291,6 +293,7 @@ export function buildAtlas(opts: AtlasOptions = {}): CoarseAtlas {
     return r;
   };
   return {
+    kind: 'coarse',
     texture,
     metresPerTexel: METRES_PER_TEXEL,
     origin: ORIGIN,

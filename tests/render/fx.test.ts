@@ -4,7 +4,7 @@ import type { OobNode } from '../../src/data/schema';
 import type { Figure } from '../../src/sim/figures';
 import type { UnitSnapshot } from '../../src/sim/snapshot';
 import { Camera } from '../../src/render/camera';
-import { Fx, POOL_MAX } from '../../src/render/fx';
+import { Fx, GLINT, POOL_MAX } from '../../src/render/fx';
 import { CYCLE_MIN } from '../../src/sim/crew';
 
 const node = (id: string, arm: string, extra: object = {}) => ({ id, arm, side: 'a', ...extra }) as unknown as OobNode;
@@ -134,5 +134,18 @@ describe('Fx', () => {
     fx.clear(); // already empty: nothing to redraw
     fx.draw(cam);
     expect(fx.redraws).toBe(4);
+  });
+
+  it('sabre glints: cavalry in melee flashes white, engaged infantry does not', () => {
+    const fx = mk([node('c', 'cavalry'), node('i', 'infantry')]);
+    expect(GLINT).toBe(0xf4f6f8);
+    fx.step(1, new Map([['i', snap('i', 'engaged')]]), figs('i', 200));
+    expect(fx.countOf(GLINT)).toBe(0);
+    fx.step(1, new Map([['c', snap('c', 'engaged')]]), figs('c', 40));
+    expect(fx.countOf(GLINT)).toBe(0);
+    fx.step(0.01, new Map([['c', snap('c', 'melee')]]), figs('c', 40));
+    expect(fx.countOf(GLINT)).toBeGreaterThan(0);
+    fx.step(0.03, new Map(), []); // a glint lives 0.02 min
+    expect(fx.countOf(GLINT)).toBe(0);
   });
 });

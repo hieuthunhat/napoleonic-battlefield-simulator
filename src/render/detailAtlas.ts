@@ -177,6 +177,7 @@ export function buildDetailAtlas(opts: AtlasOptions = {}): Atlas {
   const anchor = (r: Rectangle): [number, number] => anchors.get(r) ?? [0.5, 0.5];
 
   return {
+    kind: 'detail',
     texture,
     metresPerTexel: DETAIL_METRES_PER_TEXEL,
     frame(uniform: string, arm: Arm, pose: Pose, frame: 0 | 1, q: Quadrant) {

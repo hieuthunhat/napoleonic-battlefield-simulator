@@ -10,6 +10,7 @@ import { ANIM_CAP, DeathFx, newDeaths } from '../../src/render/deathFx';
 import { buildDetailAtlas } from '../../src/render/detailAtlas';
 import { Scene } from '../../src/render/scene';
 import { Casualties, type Body } from '../../src/sim/casualties';
+import { deathCause, type DeathCause } from '../../src/sim/deathCause';
 import { farThreshold } from '../../src/sim/lod';
 import type { UnitSnapshot } from '../../src/sim/snapshot';
 import { TrackSource } from '../../src/sim/track';
@@ -227,5 +228,135 @@ describe('Scene + DeathFx', () => {
     c.y = 100;
     s.update(280, 10, true, false, 1 / 60);
     expect(s.deaths.live).toBe(between(cas, 270, 280).length);
+  });
+});
+
+describe('DeathFx projectiles', () => {
+  // victim unit 'u' (fr) at (100, 100); an allied battery 'g' straight south at distance `dist`
+  const gunNodes = [node('u', 'infantry'), { ...node('g', 'artillery', 'al', 'br-artillery'), guns: 4 } as OobNode];
+  const gunSnaps = (dist: number) =>
+    new Map([['u', snap('u')], ['g', { ...snap('g', 100, 100 + dist), facing: 0, state: 'engaged' } as UnitSnapshot]]);
+  const leaf = new Map(gunNodes.map((n) => [n.id, [n.id]]));
+  const nodeMap = new Map(gunNodes.map((n) => [n.id, n]));
+  const idxsWith = (cause: DeathCause, s: ReadonlyMap<string, UnitSnapshot>, n = 3) => {
+    const out: number[] = [];
+    for (let i = 0; out.length < n && i < 500; i++) if (deathCause(s.get('u')!, i, s, nodeMap, leaf).cause === cause) out.push(i);
+    return out;
+  };
+  const mkGun = (cause?: (...a: Parameters<typeof deathCause>) => ReturnType<typeof deathCause>) => {
+    const figures = new Container();
+    const fx = new Container();
+    return { d: new DeathFx(figures, fx, nodeMap, leaf, cause), figures, fx };
+  };
+  /** step in small slices; the time at which every animation had started */
+  const allStartedAt = (d: DeathFx, n: number, until = 3, dt = 0.01) => {
+    for (let t = 0; t < until; t += dt) {
+      if (d.startedCount === n) return t;
+      d.step(dt);
+    }
+    return Infinity;
+  };
+
+  it('roundshot: a cluster shares one ball; none animates before it arrives, all by 0.6 s', () => {
+    const s = gunSnaps(600);
+    const ids = idxsWith('roundshot', s);
+    // spread along the line of fire (the ball comes from the south)
+    const bs = ids.map((i, k) => body(i, 100 + k, 100 + k * 3));
+    const { d } = mkGun();
+    d.spawn(bs, s, cam());
+    expect(d.live).toBe(3);
+    expect(d.projectiles).toBe(1);
+    expect(d.startedCount).toBe(0);
+    for (const b of bs) expect(d.hides(b)).toBe(true);
+    for (let t = 0; t < 0.4; t += 0.05) d.step(0.05);
+    expect(d.startedCount).toBe(0); // the ball has only grazed, 30 m short
+    for (const b of bs) expect(d.hides(b)).toBe(true);
+    for (let t = 0.4; t < 0.6; t += 0.05) d.step(0.05);
+    expect(d.startedCount).toBe(3);
+  });
+
+  it('deaths more than 15 m apart get their own projectile', () => {
+    const s = gunSnaps(600);
+    const ids = idxsWith('roundshot', s);
+    const { d } = mkGun();
+    d.spawn([body(ids[0]!, 100, 100), body(ids[1]!, 105, 100), body(ids[2]!, 140, 100)], s, cam());
+    expect(d.projectiles).toBe(2);
+  });
+
+  it('shell: every victim starts at the burst, 0.8 s flight + 0.6 s fuse', () => {
+    const s = gunSnaps(600);
+    const ids = idxsWith('shell', s);
+    const { d } = mkGun();
+    d.spawn(ids.map((i, k) => body(i, 100 + k * 2, 100 - k)), s, cam());
+    expect(d.projectiles).toBe(1);
+    const t = allStartedAt(d, 3);
+    expect(t).toBeGreaterThan(1.4 - 0.05);
+    expect(t).toBeLessThan(1.4 + 0.05);
+  });
+
+  it('canister: victims start by range / 420 + 0.1 s', () => {
+    const s = gunSnaps(200);
+    const ids = idxsWith('canister', s);
+    const bs = ids.map((i, k) => body(i, 100 + k * 2, 100));
+    const range = (b: Body) => Math.hypot(b.x - 100, b.y - 300);
+    const { d } = mkGun();
+    d.spawn(bs, s, cam());
+    d.step(Math.min(...bs.map(range)) / 420 - 0.02);
+    expect(d.startedCount).toBe(0);
+    const t = allStartedAt(d, 3);
+    expect(t).toBeLessThanOrEqual(Math.max(...bs.map(range)) / 420 + 0.1);
+  });
+
+  it('an artillery cause with no battery degrades to a topple (no throw), at once', () => {
+    const { d, figures } = mkGun(() => ({ cause: 'roundshot' }));
+    const c = cam();
+    d.spawn([body(0)], new Map([['u', snap('u')]]), c);
+    expect(d.projectiles).toBe(0);
+    expect(d.startedCount).toBe(1);
+    d.step(0.05);
+    d.draw(detail(), c);
+    const sp = visibleSprites(figures)[0]!;
+    expect(sp.rotation).toBe(0); // topple flinch; a knock would already spin
+    expect(sp.toGlobal({ x: 0, y: 0 }).y).toBeCloseTo(100); // and is not in the air
+  });
+
+  it('a waiting victim keeps standing and still counts toward the cap', () => {
+    const s = gunSnaps(600);
+    const ids = idxsWith('roundshot', s, 1);
+    const { d, figures } = mkGun();
+    const c = cam();
+    d.spawn([body(ids[0]!)], s, c);
+    d.step(0.1);
+    d.draw(detail(), c);
+    const sp = visibleSprites(figures)[0]!;
+    expect(sp.rotation).toBe(0);
+    expect(d.live).toBe(1);
+  });
+
+  it('projectiles and their debris are dropped on clear', () => {
+    const s = gunSnaps(600);
+    const { d } = mkGun();
+    d.spawn(idxsWith('shell', s, 1).map((i) => body(i)), s, cam());
+    d.step(1.5);
+    expect(d.particles).toBeGreaterThan(0);
+    d.clear();
+    expect(d.projectiles).toBe(0);
+    expect(d.particles).toBe(0);
+  });
+});
+
+describe('DeathFx riders', () => {
+  it('a rider thrown off a falling horse lands on the body (no pop at hand-over)', () => {
+    const idx = Array.from({ length: 50 }, (_, i) => i).find((i) => animKind('sabre', 'cavalry', i, 'c') === 'horse-falls')!;
+    const { d, figures } = mk();
+    const c = cam();
+    const b = body(idx, 100, 100, 'c', 'cavalry');
+    d.spawn([b], snaps, c);
+    d.step(0.84); // horse lying, rider down
+    d.draw(detail(), c);
+    for (const s of visibleSprites(figures)) {
+      const p = s.toGlobal({ x: 0, y: 0 });
+      if (s.rotation === 0) expect(Math.abs(p.x - 100)).toBeLessThan(0.3);
+    }
   });
 });

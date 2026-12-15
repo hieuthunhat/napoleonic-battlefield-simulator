@@ -21,7 +21,7 @@ const CULL = 40;
 const RATE_INF = 0.13;
 const RATE_INF_COLUMN = 0.04;
 /** Muzzle ahead of the gun centre, metres. */
-const MUZZLE = 5;
+export const MUZZLE = 5;
 const RATE_CAV_ENGAGED = 0.12;
 const RATE_DUST_INF = 0.05;
 const RATE_DUST_CAV = 0.12;
@@ -32,6 +32,14 @@ const DUST_CAV = 0xcdb98a;
 const DUST_MARCH = 0xd2bf92;
 const FLASH = 0xfff3a0;
 const FLASH_LIFE = 0.03;
+/** Sabre glint: a white 1-texel (0.5 m) flash on a horseman in melee, per figure per battle-minute. */
+export const GLINT = 0xf4f6f8;
+const GLINT_LIFE = 0.02;
+const RATE_GLINT = 0.25;
+/** Glint size in prototype px (M_PER_PX): one detailed texel, 0.5 m. */
+const GLINT_PX = 0.5 / M_PER_PX;
+/** Sabre height above a horseman's feet, metres. */
+const SABRE_Z = 2.6;
 
 export interface FxSample {
   x: number;
@@ -92,6 +100,13 @@ export class Fx {
     if (this.n === 0) return;
     this.n = 0;
     this.dirty = true;
+  }
+
+  /** Live particles of one colour, for tests. */
+  countOf(col: number): number {
+    let k = 0;
+    for (let i = 0; i < this.n; i++) if (this.col[i] === col) k++;
+    return k;
   }
 
   /** First live particle, for tests. */
@@ -182,6 +197,12 @@ export class Fx {
           for (let k = this.events(dt * RATE_CAV_ENGAGED); k > 0; k--) {
             this.add(f.x + fx * 4, f.y + fy * 4, 1, 3, 1.2, DUST_CAV, 0.45, false);
             this.add(f.x, f.y, 1, 1, FLASH_LIFE, FLASH, 1, true);
+          }
+          if (st === 'melee') {
+            for (let k = this.events(dt * RATE_GLINT); k > 0; k--) {
+              const ox = (this.rng() - 0.5) * 2;
+              this.add(f.x + ox, f.y - SABRE_Z + (this.rng() - 0.5), GLINT_PX, GLINT_PX, GLINT_LIFE, GLINT, 1, true);
+            }
           }
         } else {
           const rate = (snap.formation === 'column' ? RATE_INF_COLUMN : RATE_INF) * (st === 'wavering' ? 0.5 : 1);
