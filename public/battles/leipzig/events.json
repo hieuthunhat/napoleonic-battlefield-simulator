@@ -1066,7 +1066,7 @@
   },
   {
     "t": "1813-10-18T16:00",
-    "text": "At 4 P.M. the Swedes cross the Parthe at Plaussig (off the map to the north-east; not drawn). Napoleon orders the 1st, 3rd and 5th cavalry corps to the heights beyond Lindenau and the artillery park to follow (they go in the evening; on the map they stand till nightfall). At Schönefeld, Durutte's retreat having opened its right flank, St Priest attacks it there while Kaptsevich renews the frontal attack; Marmont's guns are silenced by an overwhelming force.",
+    "text": "At 4 P.M. the Swedes cross the Parthe at Plaussig; the rest of the North army, Winzingerode's corps behind Bülow, has been approaching slowly by Taucha, and as it comes up it takes post with its left on Paunsdorf and its right touching Langeron (the order of march and the places are estimated). Napoleon orders the 1st, 3rd and 5th cavalry corps to the heights beyond Lindenau and the artillery park to follow (they go in the evening; on the map they stand till nightfall). At Schönefeld, Durutte's retreat having opened its right flank, St Priest attacks it there while Kaptsevich renews the frontal attack; Marmont's guns are silenced by an overwhelming force.",
     "units": [
       "ru-langeron-viii",
       "ru-langeron-x",
@@ -1165,7 +1165,7 @@
   },
   {
     "t": "1813-10-18T17:35",
-    "text": "Bernadotte replaces Langeron's guns with 60 of Winzingerode's and 20 Swedish guns (not drawn). Brayer is wounded and his men fall back in disorder on Reudnitz with Ricard's, to a position between Reudnitz and Schönefeld. Lössnig has been taken at last; from Connewitz the Allies are repulsed by Augereau and Poniatowski. Sacken, renewing his attacks on the Rosenthal and the Pfaffendorf farm, has failed again.",
+    "text": "Then the tide turns as Bernadotte replaces Langeron's guns with 60 of Winzingerode's and 20 Swedish guns (drawn as the three foot batteries of Winzingerode's divisions and the Swedish reserve artillery, in line east of Schönefeld; the place is estimated). Brayer is wounded and his men fall back in disorder on Reudnitz with Ricard's, to a position between Reudnitz and Schönefeld. Lössnig has been taken at last; from Connewitz the Allies are repulsed by Augereau and Poniatowski. Sacken, renewing his attacks on the Rosenthal and the Pfaffendorf farm, has failed again.",
     "units": [
       "fr-iii-8div",
       "fr-iii-11div",
@@ -1336,6 +1336,18 @@
     ]
   },
   {
+    "t": "1813-10-19T11:30",
+    "text": "Charles John, at the urging of his officers, who are embarrassed at having taken no part in the battle, sends his light infantry into the final assault on the city. The Swedish jäger do well, losing 35 dead and 173 wounded and taking 647 prisoners. (Drawn as Reuterskiöld's brigade, which had the Värmland Jäger, going in beside Bülow's left on the Grimma road; time and place estimated.)",
+    "units": [
+      "sw-2div-reuterskiold",
+      "sw-north"
+    ],
+    "confidence": "reconstructed",
+    "sourceRefs": [
+      "wikipedia-leipzig"
+    ]
+  },
+  {
     "t": "1813-10-19T11:50",
     "text": "Durutte has held out beyond the Parthe till the advance of Bülow's right, threatening his retreat, compels him to retire. The bridge over the Parthe is stormed by Langeron with fearful loss on both sides. Some of Durutte's men surrender; the rest make for the Elster bridge (time estimated).",
     "units": [
@@ -1417,6 +1429,17 @@
     "units": [
       "ru-sacken",
       "ru-langeron"
+    ],
+    "confidence": "documented",
+    "sourceRefs": [
+      "petre-1912"
+    ]
+  },
+  {
+    "t": "1813-10-19T13:30",
+    "text": "The Tsar and the King of Prussia, at Bernadotte's request, go to inspect the Swedes at Reudnitz (time estimated).",
+    "units": [
+      "sw-north"
     ],
     "confidence": "documented",
     "sourceRefs": [

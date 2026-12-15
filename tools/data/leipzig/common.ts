@@ -31,6 +31,7 @@ export function loadInputs(): Inputs {
 /** Source-id sets used on keyframes and events (all resolve to battle.json sources). */
 export const SRC = {
   petre: ['petre-1912'],
+  wiki: ['wikipedia-leipzig'],
 } as const satisfies Record<string, readonly string[]>;
 export const src = (k: keyof typeof SRC): string[] => [...SRC[k]];
 
