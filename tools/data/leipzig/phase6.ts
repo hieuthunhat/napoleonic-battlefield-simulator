@@ -33,7 +33,8 @@
  *   (beyond the west edge of the map in fact), where they stand for the rest of the replay; the stragglers and
  *   wagons that crowded the causeway by day are told by events.
  * - The fall back into the inner city at 11.30. The inner city has no room to draw 30,000 men among its houses: the
- *   battalions at the flashpoints are driven back towards the wall; the rest stand on their suburb lines, engaged,
+ *   battalions at the flashpoints are driven back towards the wall; the rest fall back from their suburb lines to
+ *   the open promenade and glacis outside the wall (toTheWall, places and times estimated) and stand there, engaged,
  *   until they surrender at 1 P.M. What part of each got over the causeway before the bridge went up is not
  *   recorded; they are drawn surrendering whole.
  * - Yorck's corps, which marched for Halle at 8 P.M. on the 18th, is drawn by the north-west edge of the map;
@@ -210,6 +211,12 @@ function night(w: Leipzig): void {
   // Yorck marched for Halle at 8 P.M. on the 18th: by 7 A.M. his reserve cavalry and Horn's brigade were at Halle
   const yorck = [...w.b.nodes.entries()].filter(([id, e]) => !e.node.children?.length && (id === 'pr-i' || id.startsWith('pr-i-')) && w.b.last(id)).map(([id]) => id);
   park(w, yorck, [150, 350, 2300, 2000], 290, (id) => (id === yorck[0] ? 'Yorck marched for Halle at 8 P.M. on the 18th (beyond the north-west edge of the map)' : undefined));
+  // Liechtenstein's 1st Light Division, pushed off the Lindenau road with Gyulai by Bertrand on the 18th, is drawn
+  // with Gyulai's corps on the south-west, clear of the road the army takes to Lützen (Petre: "only on the west is
+  // there nothing"); where it stood in the night is not recorded
+  const lt = { note: "Liechtenstein's 1st Light Division drawn off south-west towards Gyulai's corps, clear of the road to Lützen (position estimated)" };
+  place(w, 'au-1lt-scheither', P(2450, 9650, 350, 'column', { gap: 20 }), lt);
+  place(w, 'au-1lt-hhomburg', P(2450, 9950, 350, 'column', { gap: 20 }));
   // every other leaf on the map stands where the 18th left it, re-formed
   const m = w.b.minutes(START);
   for (const id of w.b.trackedIds()) {
@@ -288,6 +295,11 @@ function closeIn(w: Leipzig): void {
 
 function storm(w: Leipzig): void {
   const pos = (id: string): Vec => w.b.last(id)!.pos as Vec;
+  // a melee's strengths: from what the leaf has now, losing the share of its men the estimate [before, after] gives
+  const men = (id: string, est: [number, number]): number[] => {
+    const now = w.b.last(id)!.men;
+    return [now, Math.min(now, Math.round((now * est[1]) / est[0]))];
+  };
   // --- the south: the Austrians against Poniatowski's Poles, who fight fiercely, but in vain
   // (the two outer posts of the south-east road suburb, the first the Austrians come on from Probstheida)
   const [V1, V2] = ['fr-viii-26div-sierawski-1-1', 'fr-viii-26div-sierawski-2-1'];
@@ -296,27 +308,27 @@ function storm(w: Leipzig): void {
   const pv2 = pos(V2);
   // the guns draw off to the right to give the columns room
   mv(w, 'au-i-wimpffen-giffing-bty', T('10:33'), T('10:40'), [6120, 7700], 330, 'battery');
-  melee(w, A1, V1, T('10:45'), T('10:57'), pv1, 180, { bOut: true, aInto: w.spot(A1, pv1, 0, 'garrison', 50), conf: 'reconstructed', menA: [2457, 2250], menB: [357, 290], note: "The attack resumed: the Austrians storm the southern suburb; Poniatowski's Poles fight fiercely, but in vain, against overwhelming numbers" });
+  melee(w, A1, V1, T('10:45'), T('10:57'), pv1, 180, { bOut: true, aInto: w.spot(A1, pv1, 0, 'garrison', 50), conf: 'reconstructed', menA: men(A1, [2457, 2250]), menB: men(V1, [357, 290]), note: "The attack resumed: the Austrians storm the southern suburb; Poniatowski's Poles fight fiercely, but in vain, against overwhelming numbers" });
   outOfVillage(w, V1, T('10:57'), w.spot(V1, [5830, 6980], 180, 'column', 60), 180, 'column', { morale: 35 });
-  melee(w, A2, V2, T('10:50'), T('11:02'), pv2, 180, { bOut: true, aInto: w.spot(A2, pv2, 0, 'garrison', 50), conf: 'reconstructed', menA: [2469, 2280], menB: [357, 300] });
+  melee(w, A2, V2, T('10:50'), T('11:02'), pv2, 180, { bOut: true, aInto: w.spot(A2, pv2, 0, 'garrison', 50), conf: 'reconstructed', menA: men(A2, [2469, 2280]), menB: men(V2, [357, 300]) });
   outOfVillage(w, V2, T('11:02'), [5900, 7060], 180, 'column', { morale: 35 });
   // --- the Grimma Gate: the French, driven by Bülow against it, find it shut by the Baden troops
   const H = 'pr-iii-3bde';
   // the southernmost battalion of Jamin's line, by the Wurzen road, is driven back on the gate
   const J = 'fr-vi-21div-jamin-1-jn';
   const pj = pos(J);
-  melee(w, H, J, T('11:25'), T('11:45'), [pj[0] + 40, pj[1] + 70], 90, { aBack: [6650, 6330], bBack: [6390, 6230], menA: [7168, 6900], menB: [w.b.last(J)!.men, 200], note: 'At the Grimma Gate the French, driven by Bülow against it, find it shut by the Baden troops: the massacre is horrible' });
+  melee(w, H, J, T('11:25'), T('11:45'), [pj[0] + 40, pj[1] + 70], 90, { aBack: [6650, 6330], bBack: [6390, 6230], menA: men(H, [7168, 6900]), menB: [w.b.last(J)!.men, Math.min(w.b.last(J)!.men, 200)], note: 'At the Grimma Gate the French, driven by Bülow against it, find it shut by the Baden troops: the massacre is horrible' });
   mv(w, J, T('11:50'), T('11:58'), [6350, 6150], 270, 'column', { state: 'rallying', morale: 15, note: 'Driven against the gate, shut by the Badeners, till at last it gives way' });
   // the Hessians before the inner gate surrender about 12.30, turned on both sides
   const E = 'fr-xi-39div-emil-leibgd';
-  melee(w, H, E, T('12:10'), T('12:28'), [pos(E)[0] + 45, pos(E)[1]], 90, { aBack: [6440, 6390], menA: [6900, 6650], menB: [w.b.last(E)!.men, 700], note: 'The awful struggle at the Grimma Gate goes on with unabated fury; turned at last, the Hessians who hold the gate surrender' });
+  melee(w, H, E, T('12:10'), T('12:28'), [pos(E)[0] + 45, pos(E)[1]], 90, { aBack: [6440, 6390], menA: men(H, [6900, 6650]), menB: [w.b.last(E)!.men, Math.min(w.b.last(E)!.men, 700)], note: 'The awful struggle at the Grimma Gate goes on with unabated fury; turned at last, the Hessians who hold the gate surrender' });
   // --- the Parthe bridge: Langeron storms it with fearful loss on both sides; some of Durutte's men surrender
   const D = 'fr-vii-32div-devaux';
   const WZ = 'fr-vii-32div-jarry-wurzb';
   const R1 = 'ru-langeron-x-22div-2bde-29j';
   const R2 = 'ru-langeron-x-22div-2bde-45j';
-  melee(w, R1, D, T('11:50'), T('12:05'), pos(D), 30, { menA: [558, 420], menB: [1525, 1250], note: "Durutte, his retreat threatened by Bülow's right, has to give way: Langeron storms the Halle suburb and the bridge over the Parthe with fearful loss on both sides" });
-  melee(w, R2, WZ, T('11:53'), T('12:05'), pos(WZ), 20, { menA: [418, 330], menB: [475, 380] });
+  melee(w, R1, D, T('11:50'), T('12:05'), pos(D), 30, { menA: men(R1, [558, 420]), menB: men(D, [1525, 1250]), note: "Durutte, his retreat threatened by Bülow's right, has to give way: Langeron storms the Halle suburb and the bridge over the Parthe with fearful loss on both sides" });
+  melee(w, R2, WZ, T('11:53'), T('12:05'), pos(WZ), 20, { menA: men(R2, [418, 330]), menB: men(WZ, [475, 380]) });
   // some of Durutte's men surrender; the rest make for the Elster bridge (cut off: they get no further than the Parthe)
   give(w, D, T('12:07'), "Some of Durutte's men surrender");
   mv(w, WZ, T('12:06'), T('12:16'), [5660, 5370], 230, 'column', { state: 'rallying', morale: 20, note: 'The rest make for the Elster bridge' });
@@ -326,7 +338,389 @@ function storm(w: Leipzig): void {
   // the jäger come over the Parthe from Gohlis to the edge of the Rosenthal
   const pz = pos(Z);
   w.xmarch(J8, w.b.minutes(T('11:20')), [[4550, 4400], [pz[0] - 250, pz[1] - 120]], 60, { facing: 120, formation: 'column', state: 'engaged', src: S() });
-  melee(w, J8, Z, T('12:15'), T('12:35'), pos(Z), 300, { menA: [620, 480], menB: [1300, 1050], note: "In the north-west corner Dombrowski's Poles find themselves between Blücher's troops and Bülow's: the slaughter is awful" });
+  melee(w, J8, Z, T('12:15'), T('12:35'), pos(Z), 300, { menA: men(J8, [620, 480]), menB: men(Z, [1300, 1050]), note: "In the north-west corner Dombrowski's Poles find themselves between Blücher's troops and Bülow's: the slaughter is awful" });
+}
+
+// ---------------------------------------------------------------------------------------------------------
+// Driven from the suburbs (10:40-11:30)
+// ---------------------------------------------------------------------------------------------------------
+
+/** The inner-city wall (features.geojson, kind 'wall'), simplified, battle metres. */
+const WALL: Vec[] = [
+  [5341, 6082], [5393, 6135], [5505, 6210], [5483, 6400], [5470, 6520], [5450, 6573], [5463, 6693], [5436, 6790],
+  [5476, 6805], [5558, 6803], [5599, 6745], [5662, 6706], [5692, 6712], [5716, 6759], [5880, 6766], [5970, 6746],
+  [6020, 6720], [6063, 6659], [6173, 6374], [6198, 6249], [6213, 6094], [6232, 6035], [6225, 6017], [5842, 5891],
+  [5518, 5890], [5444, 5909], [5366, 6006],
+];
+/** About the middle of the inner city. */
+const CITY: Vec = [5800, 6330];
+
+/** The nearest point of the wall to `p`, and how far off it `p` stands (negative inside the wall). */
+function wallFoot(p: Vec): { foot: Vec; d: number } {
+  let best = { foot: WALL[0]!, d: Infinity };
+  let inside = false;
+  for (let i = 0, j = WALL.length - 1; i < WALL.length; j = i++) {
+    const a = WALL[j]!;
+    const b = WALL[i]!;
+    if (a[1] > p[1] !== b[1] > p[1] && p[0] < ((b[0] - a[0]) * (p[1] - a[1])) / (b[1] - a[1]) + a[0]) inside = !inside;
+    const L = (b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2;
+    const u = Math.max(0, Math.min(1, ((p[0] - a[0]) * (b[0] - a[0]) + (p[1] - a[1]) * (b[1] - a[1])) / L));
+    const f: Vec = [a[0] + u * (b[0] - a[0]), a[1] + u * (b[1] - a[1])];
+    const d = dist(p, f);
+    if (d < best.d) best = { foot: f, d };
+  }
+  return { foot: best.foot, d: inside ? -best.d : best.d };
+}
+
+/** Boxes by 100 m cell, for finding those that meet a box quickly. */
+class Boxes {
+  private cells = new Map<number, Box[]>();
+  private keys(b: Box): number[] {
+    const r = Math.hypot(b.hf, b.hd);
+    const out: number[] = [];
+    for (let x = Math.floor((b.c[0] - r) / 100); x <= Math.floor((b.c[0] + r) / 100); x++) {
+      for (let y = Math.floor((b.c[1] - r) / 100); y <= Math.floor((b.c[1] + r) / 100); y++) out.push(x * 100000 + y);
+    }
+    return out;
+  }
+  push(...bs: Box[]): void {
+    for (const b of bs) {
+      for (const k of this.keys(b)) {
+        const l = this.cells.get(k) ?? [];
+        l.push(b);
+        this.cells.set(k, l);
+      }
+    }
+  }
+  some(b: Box): boolean {
+    for (const k of this.keys(b)) if (this.cells.get(k)?.some((o) => boxesMeet(o, b))) return true;
+    return false;
+  }
+}
+
+/** A leaf's footprint at a place: centre, facing (degrees) and half its front and depth (plus a margin). */
+interface Box { c: Vec; f: number; hf: number; hd: number }
+
+const boxOf = (w: Leipzig, id: string, c: Vec, f: number, formation: Formation, margin: number): Box => {
+  const fp = footprint(w.b.node(id), formation);
+  return { c, f, hf: fp.front / 2 + margin, hd: fp.depth / 2 + margin };
+};
+
+/** True when two boxes overlap (separating axes). */
+function boxesMeet(a: Box, b: Box): boolean {
+  const ax = (f: number): [Vec, Vec] => {
+    const r = (f * Math.PI) / 180;
+    return [[Math.cos(r), Math.sin(r)], [Math.sin(r), -Math.cos(r)]];
+  };
+  const [af, ad] = ax(a.f);
+  const [bf, bd] = ax(b.f);
+  const d: Vec = [b.c[0] - a.c[0], b.c[1] - a.c[1]];
+  if (Math.hypot(d[0], d[1]) > Math.hypot(a.hf, a.hd) + Math.hypot(b.hf, b.hd)) return false;
+  const dot = (u: Vec, v: Vec) => Math.abs(u[0] * v[0] + u[1] * v[1]);
+  for (const n of [af, ad, bf, bd]) {
+    const ra = a.hf * dot(af, n) + a.hd * dot(ad, n);
+    const rb = b.hf * dot(bf, n) + b.hd * dot(bd, n);
+    if (dot(d, n) > ra + rb) return false;
+  }
+  return true;
+}
+
+/** The boxes a leaf stands in between `t0` and `t1`: at its keyframes and every 20 m along its way between them. */
+function trail(w: Leipzig, id: string, t0: number, t1: number, margin: number): Box[] {
+  const out: Box[] = [];
+  let prev: Vec | undefined;
+  for (const k of w.b.keyframes(id)) {
+    const m = w.b.minutes(k.t);
+    if (m < t0) {
+      prev = k.pos as Vec;
+      continue;
+    }
+    if (m > t1) break;
+    for (const q of [...(k.waypoints ?? []), k.pos] as Vec[]) {
+      if (prev) {
+        const n = Math.ceil(dist(prev, q) / 20);
+        const f = n ? bearing(prev, q) : k.facing;
+        for (let i = 1; i < n; i++) out.push(boxOf(w, id, [prev[0] + ((q[0] - prev[0]) * i) / n, prev[1] + ((q[1] - prev[1]) * i) / n], f, k.formation, margin));
+      }
+      out.push(boxOf(w, id, q, k.facing, k.formation, margin));
+      prev = q;
+    }
+  }
+  if (!out.length && prev) {
+    const l = w.b.last(id, w.isoAtMin(t0))!;
+    out.push(boxOf(w, id, prev, l.facing, l.formation, margin));
+  }
+  return out;
+}
+
+/** A heading along a way, or its reverse, whichever is nearer `facing` (a column turns the least). */
+const axis = (facing: number) => (h: number): number => Math.round(Math.abs(((h - facing + 540) % 360) - 180) > 90 ? (h + 180) % 360 : h);
+
+/** The point a fraction `s` of the way along `pts`, and the heading there. */
+function along(pts: Vec[], s: number): [Vec, number] {
+  let len = 0;
+  for (let i = 1; i < pts.length; i++) len += dist(pts[i - 1]!, pts[i]!);
+  let go = s * len;
+  for (let i = 1; i < pts.length; i++) {
+    const l = dist(pts[i - 1]!, pts[i]!);
+    if (go <= l || i === pts.length - 1) {
+      const u = l ? Math.min(1, go / l) : 0;
+      const a = pts[i - 1]!;
+      const b = pts[i]!;
+      return [[a[0] + u * (b[0] - a[0]), a[1] + u * (b[1] - a[1])], l ? bearing(a, b) : 0];
+    }
+    go -= l;
+  }
+  return [pts[0]!, 0];
+}
+
+/** The leaves that do not fall back to the wall (see toTheWall). */
+const STAY = new Set([
+  'fr-viii-26div-sierawski-1-1', 'fr-viii-26div-sierawski-2-1', 'fr-viii-26div-sierawski-1-vist', 'fr-viii-26div-sierawski-2-vist', 'fr-vi-21div-jamin-1-jn', 'fr-vi-21div-jamin-2-4m', 'fr-vi-21div-jamin-3-4m', 'fr-xi-39div-emil-gdfus', 'fr-xi-39div-emil-leibgd',
+  'fr-xi-39div-emil-leib', 'fr-vii-32div-devaux', 'fr-vii-32div-jarry-fr', 'fr-vii-32div-jarry-wurzb', 'fr-vii-32div-art', 'fr-27div-zoltowski',
+  'fr-27div-art', 'fr-margaron-hochberg-lingg', 'fr-margaron-hochberg-2baden',
+]);
+
+/**
+ * By 11.30 the French have everywhere been driven from the suburbs to the inner city (Petre p. 379). The inner city
+ * has no room among its houses for the rearguard, so the leaves on their suburb lines fall back towards the open
+ * promenade and glacis outside its wall (the north, east and south: the west is the way to the Ranstädt Gate and
+ * the causeway) and stand there facing outwards, engaged, until they surrender at 1 P.M. Each leaf goes straight
+ * back towards the nearest point of the wall, to `K` of its distance from it (so the lines close up without
+ * crossing one another), the nearest the wall first, pushed out again where that place is taken (by a neighbour,
+ * the houses or an Allied column's way): places and times are estimated. The flashpoint battalions, Durutte beyond
+ * the Parthe, Dombrowski and the governor's Badeners are left out (STAY), as are the two battalions beside Jamin's
+ * by the Wurzen road, already on the glacis before the Grimma Gate, and the two Vistula battalions in the houses of
+ * the south suburb, which come out of them by the lanes (outOfVillage) before the rest fall back.
+ */
+function toTheWall(w: Leipzig, stay: Set<string>): void {
+  // the Vistula battalions in the south suburb, on the Austrians' right as they storm it
+  outOfVillage(w, 'fr-viii-26div-sierawski-1-vist', T('10:41'), [5420, 6900], 180, 'column', { state: 'engaged', morale: 40 });
+  outOfVillage(w, 'fr-viii-26div-sierawski-2-vist', T('10:40'), [5400, 7000], 180, 'column', { state: 'engaged', morale: 40 });
+  // (a leaf that finds no way back stands where it is: the others are placed again knowing it)
+  const still = new Set<string>();
+  for (let i = 0; ; i++) {
+    const failed = backToTheWall(w, new Set([...stay, ...still]));
+    if (!failed.length) break;
+    if (i === 5) throw new Error(`toTheWall: no place for ${failed.join(' ')}`);
+    for (const id of failed) still.add(id);
+  }
+  // one left in the ground the Allies take is cut off there and lays down its arms; the rest stand engaged
+  for (const id of [...still].sort()) {
+    const p = w.b.last(id)!.pos as Vec;
+    if (CUT_OFF.some((b) => Math.abs(p[0] - b.c[0]) <= b.hf && Math.abs(p[1] - b.c[1]) <= b.hd)) give(w, id, T('11:25'), 'Cut off in the suburb as the Allies storm it, the battalion lays down its arms (estimated)');
+    else w.b.kfAt(id, w.b.minutes(T('11:20')), { state: 'engaged', confidence: ESTIMATED, src: S() });
+  }
+}
+
+/**
+ * The ground the Allies take: east of the Grimma Gate, either side of the road by which Bülow's left comes on at
+ * 11.25, and the south suburb the Austrians storm. No French are placed there (toTheWall).
+ */
+const CUT_OFF: Box[] = [
+  { c: [6910, 6300], f: 0, hf: 490, hd: 400 },
+  { c: [6795, 6445], f: 0, hf: 465, hd: 255 },
+  { c: [6755, 6570], f: 0, hf: 505, hd: 130 },
+  { c: [5700, 7350], f: 0, hf: 400, hd: 250 },
+];
+
+/** One try of toTheWall: the leaves that found no place (nothing written then), or none (everything written). */
+function backToTheWall(w: Leipzig, stay: Set<string>): string[] {
+  const writes: (() => void)[] = [];
+  const failed: string[] = [];
+  const K = 0.35;
+  const GAP = 10;
+  const m0 = w.b.minutes(T('10:30'));
+  const m1 = w.b.minutes(T('13:00'));
+  const cur = (id: string) => w.b.last(id, T('10:30'))!;
+  const away = (id: string) => wallFoot(cur(id).pos as Vec).d;
+  // (Marmont's two divisions east of the city first, their battery before them: they must be clear of the Grimma road)
+  const east = (id: string) => (id === 'fr-vi-20div-art' ? -1 : id.startsWith('fr-vi-20div') || id.startsWith('fr-vi-21div') ? 0 : 1);
+  const movers = [...REAR].filter((id) => !stay.has(id)).sort((a, b) => east(a) - east(b) || away(a) - away(b));
+  const moving = new Set(movers);
+  // places already taken: the French that stay, with all their moves to 1 P.M. (`taken`); the Allies, each where
+  // it is at a given minute on the way there (`ally`) and anywhere on it (`allyWay`, for the places to stand)
+  const taken = new Boxes();
+  const allyWay = new Boxes();
+  const allies: string[] = [];
+  for (const id of w.b.trackedIds()) {
+    if (w.b.node(id).children?.length || moving.has(id) || !w.b.last(id, T('10:30'))) continue;
+    if (dist(cur(id).pos as Vec, CITY) > 3000) continue;
+    const fr = w.b.node(id).side === 'fr';
+    (fr ? taken : allyWay).push(...trail(w, id, m0, m1, fr ? GAP : 25));
+    if (!fr) allies.push(id);
+  }
+  const allyAt = new Map<number, Boxes>();
+  const ally = (m: number): Boxes => {
+    const key = Math.round(m * 100);
+    if (!allyAt.has(key)) {
+      const bx = new Boxes();
+      bx.push(...allyBoxes(m));
+      allyAt.set(key, bx);
+    }
+    return allyAt.get(key)!;
+  };
+  const allyBoxes = (m: number): Box[] => allies.map((id) => {
+    const ks = w.b.keyframes(id);
+    let i = ks.findIndex((k) => w.b.minutes(k.t) > m);
+    if (i < 0) i = ks.length;
+    const k0 = ks[Math.max(0, i - 1)]!;
+    const k1 = ks[i];
+    if (!k1) return boxOf(w, id, k0.pos as Vec, k0.facing, k0.formation, 25);
+    const pts = [k0.pos, ...(k1.waypoints ?? []), k1.pos] as Vec[];
+    let len = 0;
+    for (let j = 1; j < pts.length; j++) len += dist(pts[j - 1]!, pts[j]!);
+    let go = (len * (m - w.b.minutes(k0.t))) / (w.b.minutes(k1.t) - w.b.minutes(k0.t));
+    for (let j = 1; j < pts.length; j++) {
+      const sl = dist(pts[j - 1]!, pts[j]!);
+      if (go <= sl || j === pts.length - 1) {
+        const s = sl ? Math.min(1, go / sl) : 0;
+        return boxOf(w, id, [pts[j - 1]![0] + s * (pts[j]![0] - pts[j - 1]![0]), pts[j - 1]![1] + s * (pts[j]![1] - pts[j - 1]![1])], sl ? bearing(pts[j - 1]!, pts[j]!) : k1.facing, k1.formation, 25);
+      }
+      go -= sl;
+    }
+    return boxOf(w, id, k1.pos as Vec, k1.facing, k1.formation, 25);
+  });
+  // and the ground the Allies take
+  allyWay.push(...CUT_OFF);
+  // the leaves placed so far, each going straight from `from` to `to` between minutes `a` and `z`
+  const plans: { id: string; to: Vec; f: Formation; facing: number; box: (m: number) => Box[] }[] = [];
+  const units: string[][] = movers.map((id) => [id]);
+  // soon after the attack recommences, and before Bülow's left comes on against the Grimma Gate at 11.25 (a
+  // battalion with no way back among the others' goes when they have got there)
+  const late = new Set<string>();
+  const A0 = w.b.minutes(T('10:40'));
+  const Z0 = w.b.minutes(T('11:22'));
+  let first = true;
+  for (let u = 0; u < units.length; u++) {
+    const ids = units[u]!;
+    const a = w.b.minutes(T(late.has(ids[0]!) ? '11:02' : '10:40'));
+    const z = w.b.minutes(T(late.has(ids[0]!) ? '11:22' : '11:20'));
+    const leaves = ids.map((id) => {
+      const l = cur(id);
+      const arty = w.b.node(id).arm === 'artillery';
+      const f: Formation = arty ? 'battery' : 'column';
+      return { id, l, from: l.pos as Vec, arty, garrison: l.formation === 'garrison', f, facing: l.facing, fp: footprint(w.b.node(id), f), d: wallFoot(l.pos as Vec).d };
+    });
+    const men = leaves.reduce((x, v) => x + v.l.men, 0);
+    const c: Vec = [leaves.reduce((x, v) => x + (v.from[0] * v.l.men) / men, 0), leaves.reduce((x, v) => x + (v.from[1] * v.l.men) / men, 0)];
+    const { foot, d } = wallFoot(c);
+    const near = Math.min(...leaves.map((v) => v.d));
+    // back towards the wall, the nearest of the line to `K` of its distance from it
+    const back = Math.max(0, near - Math.max(...leaves.map((v) => 40 + v.fp.depth / 2), near * K));
+    const aim: Vec = [((foot[0] - c[0]) / d) * back, ((foot[1] - c[1]) / d) * back];
+    // (finding a way round the houses is dear: a few tries)
+    let routes = 0;
+    const box = (v: (typeof leaves)[number], q: Vec) => boxOf(w, v.id, q, v.facing, v.f, 0);
+    let found: Map<string, Vec[]> | undefined;
+    const free = (off: Vec): boolean => {
+      for (const v of leaves) {
+        const q: Vec = [v.from[0] + off[0], v.from[1] + off[1]];
+        const wd = wallFoot(q).d;
+        // (none crosses the Grimma road east of the gate, by which the Prussians come)
+        if (q[0] > 6200 && v.from[0] > 6200 && v.from[1] < 6340 !== q[1] < 6340) return false;
+        if (wd < 40 + v.fp.depth / 2 || wd > Math.max(40 + v.fp.depth / 2, v.d * K, v.d * (east(v.id) <= 0 ? 1.3 : 1))) return false;
+        if (taken.some(box(v, q))) return false;
+        if (allyWay.some(box(v, q))) return false;
+        if (w.obstacleHits(v.id, q, v.facing, v.f, undefined, 6) > 0) return false;
+        if (plans.some((p) => boxesMeet(boxOf(w, p.id, p.to, p.facing, p.f, GAP), box(v, q)))) return false;
+      }
+      // the way there: clear of the houses (a garrison may stand a little in them as it leaves), of those standing,
+      // and of the others on the move (a battery limbers up and goes back facing the enemy, by a way clear of the houses)
+      const ways = new Map<string, Vec[]>();
+      for (const v of leaves) {
+        const q: Vec = [v.from[0] + off[0], v.from[1] + off[1]];
+        // (a battery limbered picks its way round the houses: it must be able to turn where it turns)
+        const straight = !v.arty;
+        if (!straight && routes++ > 40) return false;
+        const way = straight ? [v.from, q] : w.route(v.id, v.from, q, bearing(v.from, q), 'column', undefined, 12);
+        if (!straight) {
+          const ax = axis(v.facing);
+          for (let i = 0; i < way.length - 1; i++) {
+            const h = ax(bearing(way[i]!, way[i + 1]!));
+            if (w.obstacleHits(v.id, way[i]!, h, 'column', undefined, 4) > 0 || w.obstacleHits(v.id, way[i + 1]!, h, 'column', undefined, 4) > 0) return false;
+          }
+        }
+        const clash = new Set(plans.filter((p) => p.box(a).some((pb) => boxesMeet(pb, box(v, v.from)))).map((p) => p.id));
+        // (every half-minute while any is on the move)
+        for (let m = A0 + 0.5; m < Z0; m += 0.5) {
+          const s = Math.max(0, Math.min(1, (m - a) / (z - a)));
+          const [q2, h] = along(way, s);
+          const fm: Formation = v.arty ? 'column' : v.garrison && s < 0.5 ? 'garrison' : v.f;
+          // (one picking its way round the houses goes in column, facing the way it goes)
+          const b2 = straight ? box(v, q2) : boxOf(w, v.id, q2, h, 'column', 0);
+          // (where it stands before it goes is its own; where it stands after it has come, checked above)
+          if (s > 0 && s < 1 && straight && w.obstacleHits(v.id, q2, v.facing, fm, undefined, 4) > (fm === 'garrison' ? 1 : 0)) return false;
+          if (s > 0 && s < 1 && taken.some(b2)) return false;
+          if (ally(m).some(b2)) return false;
+          if (plans.some((p) => !(s < 0.3 && clash.has(p.id)) && p.box(m).some((pb) => boxesMeet(pb, b2)))) return false;
+        }
+        ways.set(v.id, straight ? way : [...way, [NaN, NaN] as Vec]);
+      }
+      found = ways;
+      return true;
+    };
+    // straight back towards the wall; failing that, the nearest free place about that point
+    let off: Vec | undefined;
+    search: for (let rr = 0; rr <= (ids.length > 1 ? 300 : 600); rr += 12) {
+      const n = rr ? Math.ceil((2 * Math.PI * rr) / 24) : 1;
+      for (let i = 0; i < n; i++) {
+        const o: Vec = [aim[0] + rr * Math.sin((2 * Math.PI * i) / n), aim[1] - rr * Math.cos((2 * Math.PI * i) / n)];
+        if (free(o)) {
+          off = o;
+          break search;
+        }
+      }
+    }
+    if ((!off || !found) && !late.has(ids[0]!)) {
+      late.add(ids[0]!);
+      u--;
+      continue;
+    }
+    if (!off || !found) {
+      for (const v of leaves) taken.push(boxOf(w, v.id, v.from, v.facing, v.l.formation, GAP));
+      failed.push(...ids);
+      continue;
+    }
+    for (const v of leaves) {
+      const marked = found.get(v.id)!;
+      const routed = Number.isNaN(marked[marked.length - 1]![0]);
+      const way = routed ? marked.slice(0, -1) : marked;
+      const to = way[way.length - 1]!;
+      plans.push({
+        id: v.id, to, f: v.f, facing: v.facing,
+        box: (m) => {
+          const s = Math.max(0, Math.min(1, (m - a) / (z - a)));
+          const [p, h] = along(way, s);
+          return [routed && s > 0 && s < 1 ? boxOf(w, v.id, p, h, 'column', 6) : boxOf(w, v.id, p, v.facing, v.f, 6)];
+        },
+      });
+      const isFirst = first;
+      writes.push(() => {
+        w.holdUntil(v.id, a, 0);
+        if (routed) {
+          // in column of route (a battery limbered up), by the way it has found, turning to its front on arrival
+          let len = 0;
+          for (let i = 1; i < way.length; i++) len += dist(way[i - 1]!, way[i]!);
+          // (facing along the way, whichever end of it is nearer its front: the least turning)
+        const ax = axis(v.facing);
+        w.b.kfAt(v.id, a + 0.5, { facing: ax(bearing(way[0]!, way[1]!)), formation: 'column', state: 'marching', confidence: ESTIMATED, src: S() });
+          let run = 0;
+          for (let i = 1; i < way.length; i++) {
+            run += dist(way[i - 1]!, way[i]!);
+            const last = i === way.length - 1;
+            const m = last ? z - 0.5 : a + 0.5 + ((z - 1 - a) * run) / len;
+            w.b.kfAt(v.id, m, { pos: way[i], facing: ax(bearing(way[last ? i - 1 : i]!, way[last ? i : i + 1]!)), formation: 'column', state: 'marching', confidence: ESTIMATED, src: S() });
+          }
+        } else w.b.kfAt(v.id, a + 0.5, { formation: v.garrison ? 'garrison' : undefined, state: 'engaged', confidence: ESTIMATED, src: S() });
+        w.b.kfAt(v.id, z, { pos: to, facing: v.facing, formation: v.f, state: 'engaged', morale: Math.min(v.l.morale, 40), confidence: ESTIMATED, src: S(), note: isFirst ? 'Driven from the suburbs back on the wall of the inner city (places and times estimated)' : undefined });
+      });
+      first = false;
+    }
+  }
+  if (failed.length) return failed;
+  for (const f of writes) f();
+  return [];
 }
 
 // ---------------------------------------------------------------------------------------------------------
@@ -373,7 +767,7 @@ function surrender(w: Leipzig): void {
     ['fr-27div-zoltowski', "Dombrowski's Poles, surrounded in the gardens, surrender"],
   ]);
   for (const id of [...REAR].sort()) {
-    if (id.startsWith('fr-xi-39div-emil')) continue;
+    if (id.startsWith('fr-xi-39div-emil') || w.b.last(id)!.state === 'surrendered') continue;
     if (id === 'fr-vii-32div-devaux') continue;
     give(w, id, T('13:00'), notes.get(id) ?? (id === 'fr-vi-21div-jamin-1-jn' ? 'Thousands surrender on the Leipzig side of the Elster' : undefined));
   }
@@ -392,7 +786,7 @@ function events(w: Leipzig): void {
   b.event(T('10:45'), "On the south, Poniatowski and his companions fight fiercely, but in vain, against overwhelming numbers: the Austrians storm the suburb houses the Poles hold (time and battalions estimated).", ['fr-viii', 'au-i-wimpffen-giffing'], 'reconstructed', s);
   b.event(T('11:00'), "At 11 A.M. Napoleon dismounts at the Lindenau mill, posts officers to direct stragglers to their corps, dictates orders and sleeps. Blücher, who would have sent Langeron after Yorck, sends instead the cavalry of both his corps over the Elster at Schkeuditz at 11 A.M. (not drawn).", ['fr-army', 'ru-langeron', 'ru-sacken'], 'documented', s);
   b.event(T('11:25'), 'At the Grimma Gate the fighting is more desperate than anywhere: the French, driven by Bülow against it, find it shut against them by the Baden troops, who have orders to let no one pass. The massacre is horrible, till at last the gate gives way; the French pour through and the Badeners close and barricade it again.', ['pr-iii-3bde', 'fr-vi-21div', 'fr-xi-39div-stockhorn'], 'documented', s);
-  b.event(T('11:30'), 'By 11.30 the French have everywhere been driven from the suburbs towards the inner city. The thought uppermost in all minds is now escape: the VII and XI Corps, farthest from the bridge, are in danger of being cut off from it as the Allies get forward from north and south. (Only the battalions at the flashpoints are drawn falling back; the rest stand engaged on their suburb lines.)', ['fr-vii-32div', 'fr-xi'], 'documented', s);
+  b.event(T('11:30'), 'By 11.30 the French have everywhere been driven from the suburbs towards the inner city. The thought uppermost in all minds is now escape: the VII and XI Corps, farthest from the bridge, are in danger of being cut off from it as the Allies get forward from north and south. (The rearguard is drawn falling back from its suburb lines to the open promenade and glacis outside the wall of the inner city, which has no room among its houses for it, and standing there, engaged, until 1 P.M.; places and times estimated.)', ['fr-vii-32div', 'fr-xi'], 'documented', s);
   b.event(T('11:50'), "Durutte has held out beyond the Parthe till the advance of Bülow's right, threatening his retreat, compels him to retire. The bridge over the Parthe is stormed by Langeron with fearful loss on both sides. Some of Durutte's men surrender; the rest make for the Elster bridge (time estimated).", ['fr-vii-32div', 'ru-langeron-x-22div-2bde'], 'documented', s);
   b.event(T('12:15'), "Towards the north-west corner of the city another fearful struggle: the French and Dombrowski's Poles find themselves between Blücher's troops on the north and Bülow's on the east. The Pleisse is choked in places by a dam of dead men and horses, across which their comrades escape to the gardens beyond, only to be surrounded there and forced to surrender (time estimated).", ['fr-27div', 'ru-sacken-10div'], 'documented', s);
   b.event(T('12:30'), "About 12.30 P.M. the defenders of the Grimma Gate are turned, and the Hessians who hold it surrender. Bülow's troops push westwards through the city; Blücher struggles forward from the north. The causeway is covered by a struggling crowd of desperate fugitives.", ['fr-xi-39div-emil', 'pr-iii'], 'documented', s);
@@ -411,6 +805,7 @@ export function phase6(w: Leipzig): void {
   state(w, ['pr-iii', 'ru-langeron-x', 'au-i-wimpffen-giffing', 'pr-ii-12bde', 'ru-dokhturov-26div'], T('10:30'), 'engaged', 'The attack recommences');
   for (const id of REAR) if (w.b.minutes(w.b.last(id)!.t) < w.b.minutes(T('10:30'))) w.b.hold(id, T('10:30'), { state: 'engaged', src: S() });
   storm(w);
+  toTheWall(w, STAY);
   surrender(w);
   events(w);
   w.b.holdAll(END);

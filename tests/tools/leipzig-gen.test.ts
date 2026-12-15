@@ -237,4 +237,37 @@ describe('Leipzig generator', () => {
       for (const k of list) if (k.t > '1813-10-19T12:55') expect(k.state, `${id} ${k.t}`).not.toBe('melee');
     }
   });
+
+  it('drives the rearguard from the suburbs by 11.30: none left east of the Grimma Gate, behind Bülow', () => {
+    const src = new TrackSource({ meta: inp.meta, oob: inp.oob, tracks: one.tracks, events: one.events });
+    for (const iso of ['1813-10-19T11:30', '1813-10-19T12:20']) {
+      for (const [id, u] of src.at(one.w.b.minutes(iso))) {
+        if (!id.startsWith('fr-') || one.w.b.node(id).children?.length || u.state === 'surrendered') continue;
+        // the ground either side of the Grimma road east of the gate, where Hessen-Homburg's brigade comes on (a
+        // battalion cut off there has laid down its arms)
+        const behind = u.pos[0] > 6450 && u.pos[1] > 5900 && u.pos[1] < 6700;
+        expect(behind, `${id} at ${iso}: ${u.pos.map(Math.round)}`).toBe(false);
+      }
+    }
+  });
+
+  it('keeps the Allies off the French who went over in the night (07:00-14:00 on the 19th)', () => {
+    const src = new TrackSource({ meta: inp.meta, oob: inp.oob, tracks: one.tracks, events: one.events });
+    for (let m = one.w.b.minutes('1813-10-19T07:00'); m <= one.w.b.minutes('1813-10-19T14:00'); m += 30) {
+      const snaps = [...src.at(m).values()];
+      const park = snaps.filter((u) => u.id.startsWith('fr-') && u.pos[0] < 2700 && u.pos[1] > 6300 && u.pos[1] < 8800);
+      for (const a of snaps) {
+        if (a.id.startsWith('fr-') || one.w.b.node(a.id).children?.length) continue;
+        for (const p of park) expect(Math.hypot(a.pos[0] - p.pos[0], a.pos[1] - p.pos[1]), `${a.id} / ${p.id}`).toBeGreaterThan(1000);
+      }
+    }
+  });
+
+  it("never raises a leaf's strength on the 19th", () => {
+    for (const [id, list] of Object.entries(one.tracks)) {
+      if (one.w.b.node(id).children?.length) continue;
+      const day = list.filter((k) => k.t >= '1813-10-19T07:00');
+      for (let i = 1; i < day.length; i++) expect(day[i]!.men, `${id} ${day[i]!.t}`).toBeLessThanOrEqual(day[i - 1]!.men);
+    }
+  });
 });
