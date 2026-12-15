@@ -211,6 +211,15 @@ interpenetrate, which put 80 % of all figures inside an enemy box. With that lay
   - redraw the block-layer Graphics only when something changes;
   - narrow the fade band.
 
+## Gun crews (ui/artillery-crew)
+
+Every gun is drawn with a visual crew of up to four (`src/sim/crew.ts`), y-sorted with the figures in the same
+pooled ParticleContainer (no per-frame allocation: struct-of-arrays extras in `FigureLayer`, per-unit texture
+caches). Borodino 08:30 (m = 180), near zoom at 3.86 m/px: 2,656 gun + crew sprites; `Scene.update` 4.3–4.6 ms
+against 3.4–3.6 ms with guns and crews switched off (dev build, headless Chrome on a busy M2). Not re-measured
+with the full Task 18 protocol. If this bites, the cheap fix is to draw crews only with the detailed atlas
+(<= 1 m/px), where they are actually legible.
+
 ## Leipzig (after Task 10)
 
 `?battle=leipzig&t=3300` (18 Oct 14:00), production build (`vite preview`), Chrome headless on the M2's GPU

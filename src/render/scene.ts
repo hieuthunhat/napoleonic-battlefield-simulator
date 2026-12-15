@@ -1,6 +1,6 @@
 import type { BattleData, OobNode } from '../data/schema';
 import { flattenOob } from '../data/validate';
-import type { Casualties } from '../sim/casualties';
+import type { Body, Casualties } from '../sim/casualties';
 import { placeFigures, type Figure } from '../sim/figures';
 import { frontage } from '../sim/formation';
 import { farThreshold, lodFor, type Lod } from '../sim/lod';
@@ -12,6 +12,7 @@ import type { Atlas } from './atlas';
 import { BlockLayer } from './blockLayer';
 import { blockGroups, lodAlphas } from './blockModel';
 import type { Camera } from './camera';
+import { DeathFx, newDeaths } from './deathFx';
 import { FigureLayer } from './figureLayer';
 import { Fx } from './fx';
 
@@ -36,6 +37,7 @@ export class Scene {
   readonly figures: FigureLayer;
   readonly blocks: BlockLayer;
   readonly fx: Fx;
+  readonly deaths: DeathFx;
   lod: Lod | undefined;
   /** the snapshots of the last update() (shared with the overlays and UI panels) */
   snapshots: ReadonlyMap<string, UnitSnapshot> = new Map();
@@ -49,6 +51,9 @@ export class Scene {
   private lastCount = 0;
   private stamp = 0;
   private animTime = 0;
+  /** battle minute of the previous update(): a playing frame animates the deaths in (mPrev, m] */
+  private mPrev = NaN;
+  private hideBody = (b: Body): boolean => this.deaths.hides(b);
 
   constructor(
     layers: Layers,
@@ -56,15 +61,18 @@ export class Scene {
     private track: SnapshotSource,
     private casualties: Casualties,
     private obstacles: Obstacles,
-    atlas: Atlas,
+    private atlas: Atlas,
     private camera: Camera,
+    /** detailed atlas for close zoom (detailAtlas.ts); optional */
+    private detail?: Atlas,
   ) {
     const flat = flattenOob(data.oob);
     this.nodes = new Map([...flat].map(([id, e]) => [id, e.node]));
     this.leaves = [...flat].filter(([, e]) => !e.node.children?.length).map(([id]) => id);
     this.leafOf = leafDescendants(data.oob);
-    this.figures = new FigureLayer(layers.bodies, layers.figures, atlas, this.nodes);
+    this.figures = new FigureLayer(layers.bodies, layers.figures, atlas, this.nodes, detail);
     this.fx = new Fx(layers.fx, this.nodes);
+    this.deaths = new DeathFx(layers.figures, layers.fx, this.nodes, this.leafOf);
     this.blocks = new BlockLayer(layers.blocks, blockGroups(data.oob), data.meta);
   }
 
@@ -88,10 +96,25 @@ export class Scene {
     if (alphas.near > 0) {
       const figs = this.place(snaps, m);
       this.smooth(figs, snaps, dtMinutes, playing && !scrubbed);
-      this.figures.draw(figs, this.casualties.bodiesAt(m), snaps, cam, this.animTime);
+      const bodies = this.casualties.bodiesAt(m);
+      if (scrubbed) this.deaths.clear();
+      else if (playing) {
+        // only this frame's deaths: (mPrev, m], and never more than the frame's own dtMinutes back, so a
+        // jump that was not flagged as a scrub still cannot replay a burst of old deaths
+        const from = Math.max(this.mPrev, m - dtMinutes);
+        if (from < m) this.deaths.spawn(newDeaths(bodies, from, m), snaps, cam);
+        this.deaths.step(dtSeconds);
+      }
+      this.figures.draw(figs, bodies, snaps, cam, this.animTime, m, this.hideBody);
+      this.deaths.draw(this.figures.usesDetail(cam.metresPerPixel) && this.detail ? this.detail : this.atlas, cam);
       if (scrubbed) this.fx.clear();
-      else if (playing) this.fx.step(dtMinutes, snaps, figs);
-    } else this.fx.clear(); // not stepped while hidden: drop them rather than show stale smoke on return
+      else if (playing) this.fx.step(dtMinutes, snaps, figs, m);
+    } else {
+      this.fx.clear(); // not stepped while hidden: drop them rather than show stale smoke on return
+      this.deaths.clear(); // and no death replays on zooming back in
+    }
+    this.mPrev = m;
+    this.deaths.alpha = alphas.near;
     this.fx.alpha = alphas.near;
     this.fx.draw(cam);
     this.blocks.draw(snaps, cam, alphas);

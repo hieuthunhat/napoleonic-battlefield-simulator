@@ -4,7 +4,8 @@ import type { OobNode } from '../../src/data/schema';
 import type { Figure } from '../../src/sim/figures';
 import type { UnitSnapshot } from '../../src/sim/snapshot';
 import { Camera } from '../../src/render/camera';
-import { Fx, POOL_MAX } from '../../src/render/fx';
+import { Fx, GLINT, POOL_MAX } from '../../src/render/fx';
+import { CYCLE_MIN } from '../../src/sim/crew';
 
 const node = (id: string, arm: string, extra: object = {}) => ({ id, arm, side: 'a', ...extra }) as unknown as OobNode;
 const snap = (id: string, state: string, formation = 'line'): UnitSnapshot =>
@@ -31,10 +32,39 @@ describe('Fx', () => {
     expect(fx.count).toBeGreaterThan(0);
   });
 
-  it('artillery fires per gun', () => {
+  it('artillery fires per gun, once per drill cycle each, staggered (sim/crew.ts)', () => {
     const fx = mk([node('a', 'artillery', { guns: 4 })]);
-    fx.step(1, new Map([['a', snap('a', 'engaged', 'battery')]]), figs('a', 8));
-    expect(fx.count).toBeGreaterThanOrEqual(4);
+    const s = new Map([['a', snap('a', 'engaged', 'battery')]]);
+    // one whole cycle in small steps: every gun fired once, never all four in the same step
+    let maxPerStep = 0;
+    for (let m = 0.05; m <= CYCLE_MIN + 1e-9; m += 0.05) {
+      const before = fx.count;
+      fx.step(0.05, s, figs('a', 8), 100 + m);
+      maxPerStep = Math.max(maxPerStep, fx.count - before);
+    }
+    const flashes = 4; // particles per shot
+    expect(fx.count).toBeGreaterThanOrEqual(4 * flashes - 4); // flashes may have aged out
+    expect(maxPerStep).toBeLessThan(4 * flashes);
+    // holding guns are silent
+    const quiet = mk([node('a', 'artillery', { guns: 4 })]);
+    quiet.step(CYCLE_MIN, new Map([['a', snap('a', 'holding', 'battery')]]), figs('a', 8), 100);
+    expect(quiet.count).toBe(0);
+  });
+
+  it('gun fire is deterministic in the battle minute (same shots for the same clock)', () => {
+    const s = new Map([['a', snap('a', 'engaged', 'battery')]]);
+    const shots = () => {
+      const fx = mk([node('a', 'artillery', { guns: 6 })]);
+      const out: number[] = [];
+      for (let m = 0.1; m < 2 * CYCLE_MIN; m += 0.1) {
+        const before = fx.count;
+        fx.step(0.1, s, figs('a', 8), 300 + m);
+        if (fx.count > before) out.push(Math.round(m * 10));
+      }
+      return out;
+    };
+    expect(shots()).toEqual(shots());
+    expect(shots().length).toBeGreaterThan(0);
   });
 
   it('pool never exceeds 4000', () => {
@@ -104,5 +134,18 @@ describe('Fx', () => {
     fx.clear(); // already empty: nothing to redraw
     fx.draw(cam);
     expect(fx.redraws).toBe(4);
+  });
+
+  it('sabre glints: cavalry in melee flashes white, engaged infantry does not', () => {
+    const fx = mk([node('c', 'cavalry'), node('i', 'infantry')]);
+    expect(GLINT).toBe(0xf4f6f8);
+    fx.step(1, new Map([['i', snap('i', 'engaged')]]), figs('i', 200));
+    expect(fx.countOf(GLINT)).toBe(0);
+    fx.step(1, new Map([['c', snap('c', 'engaged')]]), figs('c', 40));
+    expect(fx.countOf(GLINT)).toBe(0);
+    fx.step(0.01, new Map([['c', snap('c', 'melee')]]), figs('c', 40));
+    expect(fx.countOf(GLINT)).toBeGreaterThan(0);
+    fx.step(0.03, new Map(), []); // a glint lives 0.02 min
+    expect(fx.countOf(GLINT)).toBe(0);
   });
 });

@@ -93,13 +93,16 @@ describe('buildAtlas', () => {
     for (const uniform of Object.keys(UNIFORMS)) {
       for (const mounted of [false, true]) {
         for (const wave of [0, 1] as const) {
-          expect(atlas.flag(uniform, wave, false, mounted).width).toBeGreaterThan(0);
-          expect(atlas.flag(uniform, wave, true, mounted).width).toBeGreaterThan(0);
+          expect(atlas.flag(uniform, wave, false, mounted)!.width).toBeGreaterThan(0);
+          expect(atlas.flag(uniform, wave, true, mounted)!.width).toBeGreaterThan(0);
         }
       }
     }
     expect(atlas.flag('fr-line', 0, true, false)).toEqual(atlas.flag('br-line', 0, true, false));
     for (const q of [0, 1, 2, 3] as const) expect(atlas.gun(q).width).toBeGreaterThan(0);
+    // gun crews fall back to the foot frames at this scale
+    expect(atlas.crew('fr-artillery', 'ram', 0, 0)).toBe(atlas.frame('fr-artillery', 'artillery', 'stand', 0, 0));
+    expect(atlas.crew('fr-artillery', 'walk', 1, 2)).toBe(atlas.frame('fr-artillery', 'artillery', 'walk', 1, 2));
     expect(atlas.marker('wavering')).not.toEqual(atlas.marker('routed'));
   });
 
@@ -133,5 +136,14 @@ describe('buildAtlas', () => {
   it('unknown uniform falls back instead of throwing', () => {
     const { atlas } = build();
     expect(atlas.frame('no-such', 'infantry', 'stand', 0, 0).width).toBeGreaterThan(0);
+  });
+
+  it('coarse atlas has general, riderless, lying and star frames', () => {
+    const { atlas } = build();
+    expect(atlas.general('napoleon', 'stand', 1).width).toBeGreaterThan(0);
+    expect(atlas.riderless('br-heavy-cav', 'walk0', 1).width).toBeGreaterThan(0);
+    expect(atlas.lyingHorse('br-heavy-cav').width).toBeGreaterThan(0);
+    expect(atlas.marker('star').width).toBeGreaterThan(0);
+    expect(atlas.frame('fr-cuirassier', 'cavalry', 'rear', 0, 1)).toBe(atlas.frame('fr-cuirassier', 'cavalry', 'stand', 0, 1));
   });
 });

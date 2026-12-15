@@ -15,6 +15,8 @@ export interface Body {
   arm: Arm;
   unitId: string;
   idx: number;
+  /** battle-minute of death (bodiesAt(m) only returns t < m) */
+  t: number;
 }
 
 /** One continuous stretch during which a given death-rank is dead. */
@@ -139,7 +141,7 @@ export class Casualties {
       for (const iv of u.intervals) {
         if (m >= iv.end || m <= iv.t) continue;
         const pos = this.position(u, iv);
-        out.push({ x: pos[0], y: pos[1], uniform: u.node.uniform, arm: u.node.arm, unitId: id, idx: u.perm[iv.rank]! });
+        out.push({ x: pos[0], y: pos[1], uniform: u.node.uniform, arm: u.node.arm, unitId: id, idx: u.perm[iv.rank]!, t: iv.t });
       }
     }
     return out;

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { OobNode } from '../../src/data/schema';
-import { bearerSlot, cavalryWaveOffset, hash2, placeFigures } from '../../src/sim/figures';
+import { bearerSlot, cavalryWaveOffset, cavalryWavePhase, hash2, placeFigures } from '../../src/sim/figures';
 import { resolveOverlap } from '../../src/sim/overlap';
 import { frontage, slotLayout } from '../../src/sim/formation';
 import type { UnitSnapshot } from '../../src/sim/snapshot';
@@ -13,6 +13,11 @@ const snap = (over: Partial<UnitSnapshot> = {}): UnitSnapshot => ({
   men: 500, morale: 80, meleeWith: [], note: null, confidence: 'documented', sourceRefs: ['x'],
   moving: false, heading: 0, ...over,
 });
+import { hashString } from '../../src/sim/hash';
+const ctxOf = (unit: OobNode, sn: UnitSnapshot, m: number) => {
+  const uk = hashString(sn.id);
+  return { unit, snap: sn, m, uk, uh: hash2(uk, 7), age: m - sn.stateSince };
+};
 const range = (n: number) => Array.from({ length: n }, (_, i) => i);
 const meanDist = (fs: { x: number; y: number }[], p: [number, number]) =>
   fs.reduce((a, f) => a + Math.hypot(f.x - p[0], f.y - p[1]), 0) / fs.length;
@@ -148,5 +153,38 @@ describe('flag bearer (stable slot)', () => {
     const fs = placeFigures(node('infantry'), snap(), 5, range(20));
     const out = resolveOverlap(fs, new Map([['u1', { side: 'a', arm: 'infantry', facing: 0 }]]), { rects: [], polys: [] }, new Set());
     expect(bearers(out)).toEqual(bearers(fs));
+  });
+});
+
+describe('rearing cavalry', () => {
+  const cav = node('cavalry');
+  const eng = snap({ state: 'engaged' });
+  const n = 48;
+  it('rear only in the phase window 0.35-0.42, at least once per cycle', () => {
+    let rearIn = 0;
+    for (let m = 0; m < 6; m += 0.05) {
+      const fs = placeFigures(cav, eng, m, range(n));
+      const rears = fs.filter((f) => f.pose === 'rear');
+      if (rears.length) rearIn++;
+      for (const f of rears) expect(f.frame).toBe(0);
+    }
+    expect(rearIn).toBeGreaterThan(0);
+  });
+  it('no rear figure outside the window', () => {
+    for (let m = 0; m < 6; m += 0.05) {
+      const fs = placeFigures(cav, eng, m, range(n));
+      const k2 = (idx: number) => idx; // alive = range(n): slot k === idx
+      for (const f of fs) {
+        if (f.pose !== 'rear') continue;
+        const ph = cavalryWavePhase(ctxOf(cav, eng, m), k2(f.idx), n);
+        expect(ph).toBeGreaterThanOrEqual(0.35);
+        expect(ph).toBeLessThan(0.42);
+      }
+    }
+  });
+  it('infantry never rear', () => {
+    for (let m = 0; m < 6; m += 0.05) {
+      expect(placeFigures(node('infantry'), eng, m, range(n)).some((f) => f.pose === 'rear')).toBe(false);
+    }
   });
 });

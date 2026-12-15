@@ -1,6 +1,8 @@
 import './ui/style.css';
-import { showBattleSelect } from './ui/battleSelect';
+import { showLoading } from './ui/backdrop';
+import { showBattleSelect, type BattleIndexEntry } from './ui/battleSelect';
 import { h } from './ui/dom';
+import { paintingFor } from './ui/paintings';
 import { bootBattleView } from './view/battleView';
 
 const LEGEND = `<div class="panel-head">What you'll see</div><div class="pad legend">
@@ -11,9 +13,27 @@ const LEGEND = `<div class="panel-head">What you'll see</div><div class="pad leg
 <b style="color:#666">Surrendered</b>: hands up, white flag<br>Fallen soldiers stay on the ground.</div>`;
 
 async function bootReplay(mount: HTMLElement, root: string, battle: string): Promise<void> {
+  const loading = showLoading(root, paintingFor(battle), battle.charAt(0).toUpperCase() + battle.slice(1));
+  // the battle's display name, if the index answers before the battle is ready (it usually does)
+  fetch(`${root}/battles/index.json`)
+    .then((r) => (r.ok ? (r.json() as Promise<BattleIndexEntry[]>) : []))
+    .then((list) => {
+      const e = list.find((x) => x.id === battle);
+      if (e) loading.setTitle(e.name);
+    })
+    .catch(() => {});
+  try {
+    await startReplay(mount, root, battle);
+  } finally {
+    loading.done();
+  }
+}
+
+async function startReplay(mount: HTMLElement, root: string, battle: string): Promise<void> {
   await bootBattleView(mount, root, battle, {
     titleSuffix: 'Napoleonic Battle Replay',
     back: { href: location.pathname, text: '← Battles' },
+    music: true,
     side: ({ card, events, oob, toggles }) => {
       const legend = h('div', { class: 'panel' });
       legend.innerHTML = LEGEND;

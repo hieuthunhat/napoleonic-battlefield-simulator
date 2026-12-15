@@ -24,7 +24,7 @@ export class Toggles {
   readonly state: ToggleState;
 
   constructor(initial: Partial<ToggleState> = {}) {
-    this.state = { names: false, places: true, trails: true, estimated: false, ...initial };
+    this.state = { names: true, places: true, trails: true, estimated: false, ...initial };
     this.el = h('div', { class: 'panel toggles' }, h('div', { class: 'panel-head' }, 'Map'));
     const body = h('div', { class: 'pad' });
     for (const [k, label] of LABELS) {

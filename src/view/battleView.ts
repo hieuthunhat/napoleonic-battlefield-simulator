@@ -8,6 +8,7 @@ import type { BattleData, BattleMeta } from '../data/schema';
 import { stressBattle, stressTarget } from '../data/stress';
 import { createApp, type Layers } from '../render/app';
 import { buildAtlas } from '../render/atlas';
+import { buildDetailAtlas } from '../render/detailAtlas';
 import { cameraLodAlphas } from '../render/blockModel';
 import { Camera, wheelZoomFactor } from '../render/camera';
 import { Overlays } from '../render/overlays';
@@ -20,6 +21,7 @@ import { buildTimeline } from '../sim/time';
 import { TrackSource } from '../sim/track';
 import { createAbout } from '../ui/about';
 import { h } from '../ui/dom';
+import { createMusic } from '../ui/music';
 import { EventsPanel } from '../ui/events';
 import { ForcesBar } from '../ui/forces';
 import { OobTree } from '../ui/oobTree';
@@ -68,6 +70,8 @@ export interface ViewOptions {
   side(panels: ViewPanels, ctx: { meta: BattleMeta; index: UnitIndex }): HTMLElement[];
   /** Extra top-bar items, before the About button. */
   topbar?: HTMLElement[];
+  /** March-music player in the top bar, next to About. */
+  music?: boolean;
   /** Pointer down (left button) on the map: return a drag to take it over, or null for pan/click-select. */
   mapDrag?(x: number, y: number, e: PointerEvent): MapDrag | null;
   onSelect?(id: string | null): void;
@@ -132,8 +136,11 @@ export async function bootBattleView(mount: HTMLElement, root: string, battle: s
     frameUnit(id);
   });
   const panels: ViewPanels = { card, events, oob, toggles };
-  const about = createAbout(meta);
+  const about = createAbout(meta, { music: opts.music, root });
   const back = h('a', { class: 'back', href: opts.back.href }, opts.back.text);
+  const year = Number.parseInt(meta.date.slice(0, 4), 10);
+  const music = opts.music ? createMusic(data.oob, Number.isFinite(year) ? year : undefined) : null;
+  if (music) back.addEventListener('click', () => music.stop()); // leaving the battle
   const mapEl = h('div', { class: 'map' });
   mount.replaceChildren(
     h(
@@ -150,6 +157,7 @@ export async function bootBattleView(mount: HTMLElement, root: string, battle: s
           h('span', { class: 'muted' }, meta.date),
           h('span', { class: 'spacer' }),
           ...(opts.topbar ?? []),
+          ...(music ? [music.el] : []),
           about.button,
         ),
         mapEl,
@@ -169,9 +177,13 @@ export async function bootBattleView(mount: HTMLElement, root: string, battle: s
   );
   const terrain = new TerrainLayer(layers.terrain, base, tmeta);
   const atlas = buildAtlas();
+  // period colours and headgear follow the battle's year
+  const detailAtlas = buildDetailAtlas({ year: Number(data.meta.date.slice(0, 4)) || undefined });
   let casualties = new Casualties(data, track);
-  const scene = new Scene(layers, data, track, casualties, obstacles, atlas, cam);
+  const scene = new Scene(layers, data, track, casualties, obstacles, atlas, cam, detailAtlas);
   const overlays = new Overlays(layers.overlay, index, track, places);
+  // dev only: lets the browser checks drive the clock and camera (as music.ts exposes __music)
+  if (import.meta.env.DEV) (window as unknown as { __view?: object }).__view = { cam, bar, scene, index };
   new ResizeObserver(() => {
     cam.resize(mapEl.clientWidth, mapEl.clientHeight);
     app.resize();
@@ -270,7 +282,7 @@ export async function bootBattleView(mount: HTMLElement, root: string, battle: s
     scene.update(bar.m, dtMinutes, bar.playing, bar.scrubbed, dtSeconds);
     bar.scrubbed = false;
     const snaps = scene.snapshots;
-    overlays.update(cam, bar.m, snaps, selected, toggles.state, cameraLodAlphas(cam));
+    overlays.update(cam, bar.m, snaps, selected, toggles.state, cameraLodAlphas(cam), scene.blocks.labels);
     opts.onFrame?.();
     bar.sync();
     const now = performance.now();

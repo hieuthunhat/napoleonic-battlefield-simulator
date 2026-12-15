@@ -1,5 +1,8 @@
-/** Max zoom-in, metres per screen pixel. */
-export const MIN_MPP = 1.25;
+/**
+ * Max zoom-in, metres per screen pixel: close enough to see the detailed figures, where one 0.5 m texel
+ * is exactly 2 CSS px (crisp nearest-neighbour pixels).
+ */
+export const MIN_MPP = 0.25;
 
 /** One mouse-wheel notch (~100 px of deltaY) zooms by this factor. */
 export const WHEEL_NOTCH_FACTOR = 1.15;
