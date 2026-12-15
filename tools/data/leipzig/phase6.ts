@@ -37,11 +37,18 @@
  *   the open promenade and glacis outside the wall (toTheWall, places and times estimated) and stand there, engaged,
  *   until they surrender at 1 P.M. What part of each got over the causeway before the bridge went up is not
  *   recorded; they are drawn surrendering whole.
- * - Yorck's corps, which marched for Halle at 8 P.M. on the 18th, is drawn by the north-west edge of the map;
- *   Winzingerode and the Swedes stay off the map, as on the 18th.
+ * - Yorck's corps, which marched for Halle at 8 P.M. on the 18th, is drawn by the north-west edge of the map.
+ *
+ * Winzingerode and the Swedes (northBivouac, swedes). Petre does not name Winzingerode's corps in the storming: it is
+ * drawn in its bivouac north of the Wurzen road all day. He has the Swedes at Reudnitz after 1 P.M.; they are drawn
+ * marching there behind Bülow in the morning (route and times estimated). The English Wikipedia article (after
+ * Chandler p. 934, Vegesack and Mankell) has Charles John send his light infantry into the final assault, the
+ * Swedish jäger losing 35 dead and 173 wounded and taking 647 prisoners: they are drawn as Reuterskiöld's brigade
+ * (which had the Värmland Jäger) going in behind Hessen-Homburg on the Grimma road, engaged but in no melee (where
+ * and against whom they fought is not recorded).
  */
 import { ESTIMATED } from '../lib/builder';
-import { bearing, dist, type Vec } from '../lib/geo';
+import { bearing, dist, local, type Vec } from '../lib/geo';
 import { footprint } from '../lib/layout';
 import type { Formation, UnitState } from '../../../src/data/schema';
 import { src, type Leipzig, type Pose } from './common';
@@ -287,6 +294,60 @@ function closeIn(w: Leipzig): void {
   toward(w, 'pr-ii-resart', T('07:05'), T('07:30'), [9350, 11000], 345);
   w.gmarch('pr-ii-12bde', T('07:20'), T('09:50'), [[8200, 10900], [7300, 9300], [6900, 8600]], P(6700, 8100, 350, 'column', { gap: 30 }), { ...E, note: "Kleist's Prussians of Barclay's column against the south side" });
   w.gmarch('ru-dokhturov-26div', T('07:10'), T('09:55'), [[12900, 9600], [11000, 8800], [9000, 8000]], P(8050, 7700, 300, 'column', { gap: 25 }), { ...E, note: "Bennigsen's Russians (Doctorow) on the south-east" });
+}
+
+// ---------------------------------------------------------------------------------------------------------
+// Winzingerode and the Swedes on the 19th
+// ---------------------------------------------------------------------------------------------------------
+
+/** Swedish light infantry in the final assault: drawn with Reuterskiöld's brigade, which had the Värmland Jäger. */
+const SW_JAGER = 'sw-2div-reuterskiold';
+
+/**
+ * Winzingerode's corps in its bivouac of the night, north of the Wurzen road between Paunsdorf and the Parthe (its
+ * guns drawn back from the line before Schönefeld): it is not recorded in the storming. The Swedes' reserve
+ * artillery rejoins them. Places estimated (the nights are never drawn).
+ */
+function northBivouac(w: Leipzig): void {
+  const F = 205;
+  const inf = w.leaves('ru-wintz').filter((id) => w.b.node(id).arm === 'infantry');
+  const row = w.row([10400, 3050], F, inf.map((id) => ({ id, formation: 'column' as Formation })), 30);
+  inf.forEach((id, i) => put(w, id, row.get(id)!, F, 'column', { note: i === 0 ? "Winzingerode's corps in its bivouac between Paunsdorf and the Parthe; it is not recorded in the storming of the city (place estimated)" : undefined }));
+  const guns = ['ru-wintz-21div-art', 'ru-wintz-harpe-art', 'ru-wintz-24div-art'];
+  const gr = w.row(local([10400, 3050], F, 0, -250), F, guns.map((id) => ({ id, formation: 'battery' as Formation })), 40);
+  for (const id of guns) put(w, id, gr.get(id)!, F, 'battery');
+  put(w, 'sw-resart', [12100, 2650], F, 'battery');
+}
+
+/**
+ * Petre p. 381: after 1 P.M. the Tsar and the King of Prussia, at Bernadotte's request, inspect the Swedes at
+ * Reudnitz. The Swedes are drawn marching there behind Bülow in the morning (route and times estimated). Their light
+ * infantry goes into the final assault on the city (the Wikipedia article, after Chandler p. 934, Vegesack and
+ * Mankell): drawn beside Bülow's left on the Grimma road, behind Hessen-Homburg's brigade (place and times estimated).
+ */
+function swedes(w: Leipzig): void {
+  const via: Vec[] = [[12250, 3250], [10400, 4800], [10000, 5900], [9450, 6300]];
+  const k = { state: 'holding' as const, confidence: ESTIMATED, src: S() };
+  let m = w.b.minutes(T('08:30'));
+  const order: [string, Pose, string?][] = [
+    ['sw-resart', P(8300, 6700, 270, 'battery'), 'The Swedes follow Bülow towards Reudnitz (route and times estimated)'],
+    ['sw-2div', P(8700, 6450, 270, 'column', { gap: 30, artAhead: -70 })],
+    ['sw-1div', P(8700, 6980, 270, 'column', { gap: 30, artAhead: -70 })],
+    ['sw-cavbde', P(9250, 6950, 270, 'column')],
+    ['ru-attswe', P(9250, 6550, 270, 'column', { gap: 25 })],
+  ];
+  for (const [g, pose, note] of order) m = w.convoy(g, m, via, pose, 75, { ...k, note });
+  // Charles John sends his light infantry into the final assault: in behind Hessen-Homburg on the Grimma road
+  const sj = [...S(), ...src('wiki')];
+  const go = (t0: string, t1: string, to: Vec, note?: string) => {
+    const from = w.b.last(SW_JAGER, t0)!.pos as Vec;
+    w.holdUntil(SW_JAGER, w.b.minutes(t0), 0);
+    w.b.kfAt(SW_JAGER, w.b.minutes(t0) + 0.25, { facing: bearing(from, to), formation: 'column', state: 'marching', confidence: ESTIMATED, src: sj });
+    w.b.kfAt(SW_JAGER, w.b.minutes(t1) - 0.5, { pos: to, facing: bearing(from, to), formation: 'column', state: 'marching', confidence: ESTIMATED, src: sj });
+    w.b.kfAt(SW_JAGER, w.b.minutes(t1), { facing: 270, formation: 'column', state: 'engaged', confidence: ESTIMATED, src: sj, note });
+  };
+  go(T('11:30'), T('11:55'), [7150, 6330], "Charles John sends his light infantry into the final assault on the city: the Swedish jäger go in beside Bülow's left on the Grimma road (drawn with Reuterskiöld's brigade, which had the Värmland Jäger; place and times estimated)");
+  go(T('12:35'), T('12:50'), [6850, 6330]);
 }
 
 // ---------------------------------------------------------------------------------------------------------
@@ -787,6 +848,7 @@ function events(w: Leipzig): void {
   b.event(T('11:00'), "At 11 A.M. Napoleon dismounts at the Lindenau mill, posts officers to direct stragglers to their corps, dictates orders and sleeps. Blücher, who would have sent Langeron after Yorck, sends instead the cavalry of both his corps over the Elster at Schkeuditz at 11 A.M. (not drawn).", ['fr-army', 'ru-langeron', 'ru-sacken'], 'documented', s);
   b.event(T('11:25'), 'At the Grimma Gate the fighting is more desperate than anywhere: the French, driven by Bülow against it, find it shut against them by the Baden troops, who have orders to let no one pass. The massacre is horrible, till at last the gate gives way; the French pour through and the Badeners close and barricade it again.', ['pr-iii-3bde', 'fr-vi-21div', 'fr-xi-39div-stockhorn'], 'documented', s);
   b.event(T('11:30'), 'By 11.30 the French have everywhere been driven from the suburbs towards the inner city. The thought uppermost in all minds is now escape: the VII and XI Corps, farthest from the bridge, are in danger of being cut off from it as the Allies get forward from north and south. (The rearguard is drawn falling back from its suburb lines to the open promenade and glacis outside the wall of the inner city, which has no room among its houses for it, and standing there, engaged, until 1 P.M.; places and times estimated.)', ['fr-vii-32div', 'fr-xi'], 'documented', s);
+  b.event(T('11:30'), "Charles John, at the urging of his officers, who are embarrassed at having taken no part in the battle, sends his light infantry into the final assault on the city. The Swedish jäger do well, losing 35 dead and 173 wounded and taking 647 prisoners. (Drawn as Reuterskiöld's brigade, which had the Värmland Jäger, going in beside Bülow's left on the Grimma road; time and place estimated.)", ['sw-2div-reuterskiold', 'sw-north'], 'reconstructed', src('wiki'));
   b.event(T('11:50'), "Durutte has held out beyond the Parthe till the advance of Bülow's right, threatening his retreat, compels him to retire. The bridge over the Parthe is stormed by Langeron with fearful loss on both sides. Some of Durutte's men surrender; the rest make for the Elster bridge (time estimated).", ['fr-vii-32div', 'ru-langeron-x-22div-2bde'], 'documented', s);
   b.event(T('12:15'), "Towards the north-west corner of the city another fearful struggle: the French and Dombrowski's Poles find themselves between Blücher's troops on the north and Bülow's on the east. The Pleisse is choked in places by a dam of dead men and horses, across which their comrades escape to the gardens beyond, only to be surrounded there and forced to surrender (time estimated).", ['fr-27div', 'ru-sacken-10div'], 'documented', s);
   b.event(T('12:30'), "About 12.30 P.M. the defenders of the Grimma Gate are turned, and the Hessians who hold it surrender. Bülow's troops push westwards through the city; Blücher struggles forward from the north. The causeway is covered by a struggling crowd of desperate fugitives.", ['fr-xi-39div-emil', 'pr-iii'], 'documented', s);
@@ -794,13 +856,16 @@ function events(w: Leipzig): void {
   b.event(T('13:00'), 'The troops on the Leipzig side of the Elster are left with no choice but surrender or swimming. Thousands surrender; others try to swim; some succeed, many are drowned. Macdonald, plunging into the Elster on his horse, gets over; Poniatowski and Dumoustier are drowned. At 1 P.M. the fighting in the city is practically over.', ['fr-xi', 'fr-viii', 'fr-vi', 'fr-vii-32div', 'fr-iii', 'fr-27div'], 'documented', s);
   b.event(T('13:00'), "About 1 P.M. the Tsar and the King of Prussia, with Schwarzenberg, ride into Leipzig by the Grimma Gate to the market-place, troops lining the streets and bands playing; even the French prisoners, not yet disarmed, present arms. In the market-place they meet Bernadotte and Bennigsen; Blücher and Gneisenau come in a little later from the Ranstädt Gate. The King of Saxony is a prisoner of war.", ['pr-iii', 'ru-langeron'], 'documented', s);
   b.event(T('13:15'), "The monarchs cannot get through to the Ranstädt Gate for the blocked streets and the shells Marmont throws from beyond the river to stop the Allies coming out. Blücher alone thinks of pursuit: seeing there are already ample troops in Leipzig, he stops Sacken and Langeron and sends both on Schkeuditz (they march later in the afternoon; not drawn).", ['ru-sacken', 'ru-langeron'], 'documented', s);
+  b.event(T('13:30'), "The Tsar and the King of Prussia, at Bernadotte's request, go to inspect the Swedes at Reudnitz (time estimated).", ['sw-north'], 'documented', s);
   b.event(T('14:00'), 'The end of the battle of Leipzig. Of the four days, Friederich puts the Allied losses at about 54,000 killed and wounded, and the French at 38,000 killed and wounded, 15,000 prisoners, 15,000 sick and wounded left in the hospitals and 5,000 Germans gone over: 73,000 in all. The Allies take 28 flags and eagles, 325 guns and 900 ammunition waggons; 36 French generals are prisoners, among them Lauriston, Reynier, Charpentier and Hochberg; Poniatowski, Dumoustier, Vial, Rochambeau, Friederichs and Delmas are dead.', ['fr-army'], 'documented', s);
 }
 
 export function phase6(w: Leipzig): void {
   REAR.clear();
+  northBivouac(w);
   night(w);
   closeIn(w);
+  swedes(w);
   // the pause for the negotiations; the attack resumed soon after 10.30
   state(w, ['pr-iii', 'ru-langeron-x', 'au-i-wimpffen-giffing', 'pr-ii-12bde', 'ru-dokhturov-26div'], T('10:30'), 'engaged', 'The attack recommences');
   for (const id of REAR) if (w.b.minutes(w.b.last(id)!.t) < w.b.minutes(T('10:30'))) w.b.hold(id, T('10:30'), { state: 'engaged', src: S() });

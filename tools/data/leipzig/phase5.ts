@@ -22,8 +22,14 @@
  * Württemberg units that went over keep side 'fr'. Their tracks march them through the Allied rear to the east edge
  * of the map, where they stand for the rest of the battle; their keyframe notes say "went over to the Allies".
  *
- * Not on the map in this phase (events say where they are): Winzingerode's corps and the Swedes (over the Parthe at
- * Plaussig from 4 P.M.; their guns before Schönefeld after 5 P.M.), the Russian Guard light cavalry, the Allied
+ * The rest of the Army of the North (armyOfTheNorth): Winzingerode's corps follows Bülow over the Parthe by Taucha
+ * from about 2.30 P.M. and takes post between Paunsdorf and Langeron, its cavalry in reserve behind Bülow's left (the
+ * Cossacks he sent towards Eilenburg and Wurzen are off the map); the Swedes cross the Parthe at Plaussig from
+ * 4 P.M. and stand in reserve behind him; about 5.30 P.M. 60 of his guns go into line before Schönefeld in place of
+ * Langeron's, the 20 Swedish reserve guns, coming from Plaussig, a quarter of an hour later. Petre gives no times for the march by Taucha and no places: those
+ * are estimated (the gun line is 'reconstructed').
+ *
+ * Not on the map in this phase (events say where they are): the Russian Guard light cavalry, the Allied
  * army artillery reserves and Bülow's reserve artillery (its battery, drawn as one line of guns, is too wide for the
  * march by Taucha; the guns before Paunsdorf are his brigade batteries). Yorck, called up at 1 P.M., and Bertrand, on the road to Weissenfels, stand where the
  * morning left them.
@@ -31,7 +37,7 @@
  * Schönefeld, Paunsdorf and Probstheida are drawn at battalion level; the rest by brigade or division.
  */
 import { ESTIMATED } from '../lib/builder';
-import { bearing, dist, type Vec } from '../lib/geo';
+import { bearing, dist, local, type Vec } from '../lib/geo';
 import { footprint } from '../lib/layout';
 import type { Formation, UnitState } from '../../../src/data/schema';
 import { src, type Leipzig, type Pose } from './common';
@@ -248,6 +254,115 @@ function bulow(w: Leipzig): void {
 }
 
 // ---------------------------------------------------------------------------------------------------------
+// The rest of the Army of the North: Winzingerode by Taucha, the Swedes over the Parthe at Plaussig
+// ---------------------------------------------------------------------------------------------------------
+
+/** Winzingerode's corps and the Swedes face the French line Schönefeld - Sellerhausen. */
+const NORTH_FACING = 205;
+/** The lane south of the Parthe by which Winzingerode's column comes west from the Taucha road to its places. */
+const LANE_Y = 2850;
+
+interface Entry { id: string; pos: Vec; facing: number; formation: Formation; approach: Vec[]; note?: string; /** extra minutes behind the leaf in front */ delay?: number }
+
+/**
+ * Leaves come on at `entry` (the map edge) one behind another from minute `m0`, each by `xmarch` (over the Parthe)
+ * along `via` and its own `approach` to its place: as Bülow's corps comes up by Taucha (`bulow`). Returns the minute
+ * the last leaves the edge.
+ */
+function enterOver(w: Leipzig, items: Entry[], entry: Vec, via: Vec[], m0: number, speed: number, gap: number): number {
+  let m = m0;
+  let prevHalf = 0;
+  for (const it of items) {
+    const node = w.b.node(it.id);
+    const arty = node.arm === 'artillery';
+    const half = arty ? ((node.guns ?? 6) * 20) / 2 : footprint(node, 'column').depth / 2;
+    m += (prevHalf + half + gap) / speed + (it.delay ?? 0);
+    prevHalf = half;
+    const go = bearing(entry, via[0]!);
+    w.b.kfAt(it.id, m - 1, { pos: entry, facing: arty ? (go + 90) % 360 : go, formation: arty ? 'battery' : 'column', state: 'marching', morale: 80, confidence: ESTIMATED, src: S(), note: it.note });
+    w.xmarch(it.id, m, [...via, ...it.approach, it.pos], speed, { facing: it.facing, formation: it.formation, state: 'holding', confidence: ESTIMATED, src: S() });
+  }
+  return m;
+}
+
+/** The point `d` metres behind `p` for a leaf facing `facing`. */
+const behind = (p: Vec, facing: number, d: number): Vec => local(p, facing, 0, d);
+
+/** The gun line before Schönefeld at 5.30 P.M. (Petre: 60 of Winzingerode's guns and 20 Swedish), east to west. */
+const GUNS = ['sw-resart', 'ru-wintz-24div-art', 'ru-wintz-harpe-art', 'ru-wintz-21div-art'];
+const WGUNS = GUNS.slice(1);
+
+/**
+ * Petre pp. 361-367: Bernadotte orders Winzingerode to follow Bülow's movement on Taucha (sending cavalry towards
+ * Eilenburg and Wurzen, off the map), the Swedes to cross between Langeron and Winzingerode; the rest of the North
+ * army approaches slowly by Taucha; not till 4 P.M. do the Swedes cross the Parthe at Plaussig; as the rest of the
+ * North army comes up it takes post with its left on Paunsdorf and its right touching Langeron; Bernadotte replaces
+ * Langeron's guns before Schönefeld by 60 of Winzingerode's and 20 Swedish. The times of the march by Taucha, the
+ * order of march and the places are estimated; the 60 + 20 guns are drawn as the three foot batteries of
+ * Winzingerode's divisions (24 + 24 + 12 guns) and the Swedish reserve artillery (20 guns).
+ */
+function armyOfTheNorth(w: Leipzig): void {
+  const F = NORTH_FACING;
+  const node = (id: string) => w.b.node(id);
+  const leaves = (g: string) => w.leaves(g);
+  const wintz = leaves('ru-wintz');
+  const inf = wintz.filter((id) => node(id).arm === 'infantry');
+  const cav = wintz.filter((id) => node(id).arm !== 'infantry' && !GUNS.includes(id));
+  // the infantry in one line, its right towards Langeron, its left towards Paunsdorf
+  const infRow = w.row([10550, 3700], F, inf.map((id) => ({ id, formation: 'column' as Formation })), 30);
+  // the gun line 670 m in front, and the guns' place 420 m behind it until they go into action
+  const gunRow = w.row([10380, 4345], F, GUNS.map((id) => ({ id, formation: 'battery' as Formation })), 40);
+  const park = (id: string) => behind(gunRow.get(id)!, F, 420);
+  // the cavalry and the horse batteries in reserve, in three lines facing south, behind Bülow's left (Paunsdorf)
+  const items = (ids: string[]) => ids.map((id) => ({ id, formation: (node(id).arm === 'artillery' ? 'battery' : 'column') as Formation }));
+  const third = Math.ceil(cav.length / 3);
+  const cavRows: [Map<string, Vec>, string[]][] = [3510, 3330, 3150].map((y, i) => {
+    const ids = cav.slice(i * third, (i + 1) * third);
+    return [w.row([13040, y], 180, items(ids), 25), ids];
+  });
+  // come along the lane to the point behind the place, then forward into it
+  const fromLane = (p: Vec, f: number): Vec[] => {
+    const b = behind(p, f, 80);
+    const dir = behind([0, 0], f, 1);
+    const k = (LANE_Y - b[1]) / dir[1];
+    return [[b[0] + dir[0] * k, LANE_Y], b];
+  };
+  const plan: Entry[] = [];
+  for (const id of WGUNS) plan.push({ id, pos: park(id), facing: F, formation: 'battery', approach: fromLane(park(id), F), note: id === WGUNS[0] ? "Winzingerode follows Bülow's movement on Taucha, over the Parthe" : undefined });
+  for (const id of inf) plan.push({ id, pos: infRow.get(id)!, facing: F, formation: 'column', approach: fromLane(infRow.get(id)!, F), note: id === inf[0] ? 'Winzingerode takes post between Paunsdorf and Langeron' : undefined });
+  cavRows.forEach(([r, ids], i) => {
+    for (const id of ids) {
+      const p = r.get(id)!;
+      plan.push({ id, pos: p, facing: 180, formation: node(id).arm === 'artillery' ? 'battery' : 'column', approach: [[p[0], 2950], behind(p, 180, 80)], note: id === ids[0] && i === 0 ? "Winzingerode's cavalry in reserve behind Bülow's left (his Cossacks sent towards Eilenburg and Wurzen are off the map)" : undefined });
+    }
+  });
+  enterOver(w, plan, [14800, 5], [[14800, 1150], [14500, 2300], [13900, 3000]], w.b.minutes(T('14:25')), 90, 200);
+
+  // the Swedes cross the Parthe at Plaussig from 4 P.M.: the infantry in front, the cavalry and guns behind it
+  const swInf = ['sw-2div-brandstrom', 'sw-2div-reuterskiold', 'sw-2div-boije', 'sw-1div-schultzenheim', 'sw-1div-lagerbring'];
+  const swRear = ['sw-1div-art', 'sw-2div-art', 'sw-1div-cav', 'sw-cavbde', 'ru-attswe-kut6', 'ru-attswe-rebr'];
+  const swInfRow = w.row([12750, 2500], F, swInf.map((id) => ({ id, formation: 'column' as Formation })), 40);
+  const swRearRow = w.row([12980, 2120], F, items(swRear), 30);
+  // (each row filled from its far end, so none passes through a place already taken)
+  const fromEntry = (ids: string[], r: Map<string, Vec>) => [...ids].sort((x, y) => dist(r.get(y)!, [12100, 2000]) - dist(r.get(x)!, [12100, 2000]));
+  const rgun = gunRow.get('sw-resart')!;
+  const swPlan: Entry[] = [
+    ...fromEntry(swInf, swInfRow).map((id, i) => ({ id, pos: swInfRow.get(id)!, facing: F, formation: 'column' as Formation, approach: [behind(swInfRow.get(id)!, F, 120)], note: i === 0 ? 'The Swedes cross the Parthe at Plaussig' : undefined })),
+    ...fromEntry(swRear, swRearRow).map((id) => ({ id, pos: swRearRow.get(id)!, facing: F, formation: (node(id).arm === 'artillery' ? 'battery' : 'column') as Formation, approach: [behind(swRearRow.get(id)!, F, 100)] })),
+    // the reserve artillery last, by the east of Winzingerode's line to the gun line
+    { id: 'sw-resart', pos: rgun, facing: F, formation: 'battery', approach: [[11700, 3500], [11600, 4400], behind(rgun, F, 60)], delay: 4 },
+  ];
+  enterOver(w, swPlan, [11800, 5], [[11800, 1300], [12100, 2000]], w.b.minutes(T('15:50')), 80, 200);
+
+  // about 5.30 P.M. Bernadotte puts 60 of Winzingerode's guns and 20 Swedish in the place of Langeron's
+  WGUNS.forEach((id, i) => {
+    const p = gunRow.get(id)!;
+    move(w, id, T('17:15'), T('17:32'), P(p[0], p[1], F, 'battery'), { state: 'engaged', conf: 'reconstructed', note: i === 0 ? "Bernadotte replaces Langeron's guns by 60 of Winzingerode's and 20 Swedish: the French between Reudnitz and Schönefeld fall back" : undefined });
+  });
+  w.b.kfAt('sw-resart', Math.max(w.b.minutes(T('17:32')), w.b.minutes(w.b.last('sw-resart')!.t) + 1), { state: 'engaged', confidence: 'reconstructed', src: S(), note: 'The 20 Swedish guns in the line before Schönefeld' });
+}
+
+// ---------------------------------------------------------------------------------------------------------
 // Probstheida: Barclay's attacks
 // ---------------------------------------------------------------------------------------------------------
 
@@ -358,7 +473,7 @@ function events(w: Leipzig): void {
   b.event(T('15:00'), 'The French counter-attack drives the Russians back from the centre of Schönefeld to its outskirts (time estimated).', ['fr-vi-21div', 'ru-langeron-x'], 'reconstructed', s);
   b.event(T('15:05'), "The Prussians advance on Paunsdorf under a tremendous artillery fire and the rockets of Bogue's brigade, which have a demoralising effect on the defenders, and storm the village. Bogue, charging at the head of the squadron of dragoons escorting his rockets, is killed. Driven back, the French are forced again, largely by rocket fire, to retire on Sellerhausen (time estimated).", ['pr-iii-3bde', 'sw-rockets', 'fr-vii-32div'], 'documented', s);
   b.event(T('15:15'), 'Again the Prussians advance on Probstheida, this time right up to the centre of the village; again they are driven out by infantry, this time in disorder, though Ziethen sends reinforcements from Zuckelhausen (time estimated; the reinforcements are not drawn moving, and the fight is drawn at the southern houses).', ['pr-ii-12bde', 'pr-ii-11bde', 'fr-ii'], 'documented', s);
-  b.event(T('16:00'), "At 4 P.M. the Swedes cross the Parthe at Plaussig (off the map to the north-east; not drawn). Napoleon orders the 1st, 3rd and 5th cavalry corps to the heights beyond Lindenau and the artillery park to follow (they go in the evening; on the map they stand till nightfall). At Schönefeld, Durutte's retreat having opened its right flank, St Priest attacks it there while Kaptsevich renews the frontal attack; Marmont's guns are silenced by an overwhelming force.", ['ru-langeron-viii', 'ru-langeron-x', 'fr-icav', 'fr-vcav'], 'documented', s);
+  b.event(T('16:00'), "At 4 P.M. the Swedes cross the Parthe at Plaussig; the rest of the North army, Winzingerode's corps behind Bülow, has been approaching slowly by Taucha, and as it comes up it takes post with its left on Paunsdorf and its right touching Langeron (the order of march and the places are estimated). Napoleon orders the 1st, 3rd and 5th cavalry corps to the heights beyond Lindenau and the artillery park to follow (they go in the evening; on the map they stand till nightfall). At Schönefeld, Durutte's retreat having opened its right flank, St Priest attacks it there while Kaptsevich renews the frontal attack; Marmont's guns are silenced by an overwhelming force.", ['ru-langeron-viii', 'ru-langeron-x', 'fr-icav', 'fr-vcav'], 'documented', s);
   b.event(T('16:15'), 'About 4.30 P.M. Marmont withdraws Lagrange and Friederichs to Reudnitz (Lagrange is drawn falling back towards Reudnitz; Friederichs, already on the line towards Reudnitz, is drawn where he stands).', ['fr-vi-21div', 'fr-vi-22div'], 'documented', s);
   b.event(T('16:20'), "A little before 5 P.M. the two Saxon brigades abandon their French allies. The Saxon officers had decided on it in the morning; the king's answer, brought back at 2 P.M., they held to be ambiguous. When Reynier orders the Saxon 12-pounder battery back, it marches off to the enemy, followed by the two infantry brigades; De France's cavalry, thinking they are going to attack the Prussians, cheers them as they pass. Von Zeschau's authority recalls only 24 officers and 593 men (not drawn separately). With Normann's cavalry the defection probably does not exceed 4,000 men and 20 guns. The Saxons keep their French colours in this replay; they march through the Allied rear to the east edge of the map.", ['fr-vii-24div'], 'documented', s);
   b.event(T('16:45'), "Nansouty, with the French Guard cavalry, issuing from between Stünz and Stötteritz on Napoleon's personal order, attacks the gap between Bubna and the rest of Bennigsen's army. The attack never gets beyond the line Paunsdorf - Zweinaundorf. (Not drawn as a charge: its course and the squadrons in it are not recorded; the Guard cavalry divisions are marked engaged where they stand.)", ['fr-guard-cav'], 'documented', s);
@@ -366,13 +481,14 @@ function events(w: Leipzig): void {
   b.event(T('17:00'), 'Ney sends Ricard and Brayer, his last reserve of about 7,000 men and 40 guns, to retake Schönefeld; Ney and Souham are both wounded reconnoitring it. Langeron\'s artillery ammunition gives out and he has to retire again; the French burst into Schönefeld and are masters of it once more.', ['fr-iii-8div', 'fr-iii-11div', 'ru-langeron'], 'documented', s);
   b.event(T('17:05'), 'Bennigsen, seeing the Army of the North at last up, moves forward: Klenau, after getting into Zweinaundorf and being expelled again, finally takes it; Bubna storms Mölkau; the Russian cavalry fights Sebastiani and Walther north of Zweinaundorf. Klenau then fails before Stötteritz, strongly defended and flanked by guns from Probstheida; a French counter-attack on Zweinaundorf is repulsed before dark. (These evening moves are not drawn: Klenau and Bubna stand where the afternoon left them.)', ['au-iv', 'au-bubna-neipperg', 'fr-v'], 'documented', s);
   b.event(T('17:10'), "After 5 P.M. Eugen of Württemberg, with 1,400 men, all he has left, attacks Probstheida once more from the south; Napoleon has replaced Victor's exhausted troops by Lauriston's, and Eugen's feeble force is driven off in disorder. The monarchs forbid any further attack on Probstheida. Vial has fallen at the head of his brigade; Rochambeau is killed.", ['ru-witt-ii', 'fr-v-19div'], 'documented', s);
-  b.event(T('17:35'), "Bernadotte replaces Langeron's guns with 60 of Winzingerode's and 20 Swedish guns (not drawn). Brayer is wounded and his men fall back in disorder on Reudnitz with Ricard's, to a position between Reudnitz and Schönefeld. Lössnig has been taken at last; from Connewitz the Allies are repulsed by Augereau and Poniatowski. Sacken, renewing his attacks on the Rosenthal and the Pfaffendorf farm, has failed again.", ['fr-iii-8div', 'fr-iii-11div', 'au-i', 'ru-sacken'], 'documented', s);
+  b.event(T('17:35'), "Then the tide turns as Bernadotte replaces Langeron's guns with 60 of Winzingerode's and 20 Swedish guns (drawn as the three foot batteries of Winzingerode's divisions and the Swedish reserve artillery, in line east of Schönefeld; the place is estimated). Brayer is wounded and his men fall back in disorder on Reudnitz with Ricard's, to a position between Reudnitz and Schönefeld. Lössnig has been taken at last; from Connewitz the Allies are repulsed by Augereau and Poniatowski. Sacken, renewing his attacks on the Rosenthal and the Pfaffendorf farm, has failed again.", ['fr-iii-8div', 'fr-iii-11div', 'au-i', 'ru-sacken'], 'documented', s);
   b.event(T('18:00'), 'Night falls on the 18th. The Allies bivouac with Colloredo behind Lössnig, Dölitz and Dösen, Barclay before Probstheida, Bennigsen on the line Zuckelhausen - Zweinaundorf - Mölkau, Bernadotte about Stünz, Sellerhausen and Paunsdorf, Langeron at Schönefeld, Sacken between Gohlis and the Parthe. The French line runs from Connewitz by Probstheida, Stötteritz, Crottendorf and Reudnitz to the Halle suburb. Napoleon, waking at the tobacco mill, dictates the orders for the retreat.', ['fr-army'], 'documented', s);
 }
 
 export function phase5(w: Leipzig): void {
   schoenefeld(w);
   paunsdorf(w);
+  armyOfTheNorth(w);
   probstheida(w);
   bennigsen(w);
   southNorth(w);
