@@ -178,3 +178,6 @@ export const BattleDataSchema = z.object({
  * commanders; parsing always fills it with [] when hq.json is absent. Read it as `data.hq ?? []`.
  */
 export type BattleData = Omit<z.infer<typeof BattleDataSchema>, 'hq'> & { hq?: Commander[] };
+
+/** Loader output: `hq` is always present. */
+export type ParsedBattle = z.infer<typeof BattleDataSchema>;
