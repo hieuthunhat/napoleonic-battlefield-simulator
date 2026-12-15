@@ -7,7 +7,7 @@ import type { Block } from './blockModel';
 import type { Camera } from './camera';
 import { DETAIL_MPP } from './detailAtlas';
 import { STAR_ABOVE_COARSE, STAR_ABOVE_DETAIL } from './hqLayer';
-import { labelFontSize, placeLabels, shortName, TextSizeCache, type LabelCandidate, type LabelKind } from './labels';
+import { generalLabelRiders, labelFontSize, placeLabels, shortName, TextSizeCache, type LabelCandidate, type LabelKind } from './labels';
 import type { UnitIndex } from './select';
 
 
@@ -195,13 +195,13 @@ export class Overlays {
       const [x, y] = unitAt(selMain);
       if (inView(x, y)) add('u:' + selected, 'selected', selMain.men, { text: shortName(selMain.name), family: 'unit', x, y, alpha: 1 });
     }
-    if (toggles.commanders !== false && alphas.near >= 0.5) {
+    {
       const lift = (cam.metresPerPixel <= DETAIL_MPP ? STAR_ABOVE_DETAIL : STAR_ABOVE_COARSE) / cam.metresPerPixel + LABEL_GAP_PX;
-      for (const r of riders) {
-        if (!r.general) continue;
+      for (const { general, rider } of generalLabelRiders(riders, toggles.commanders, alphas.near)) {
+        const r = riders[rider]!;
         const [x, sy] = cam.worldToScreen(r.x, r.y);
         const y = sy - lift;
-        if (inView(x, y)) add('g:' + r.general.id, 'general', 0, { text: r.general.name, family: 'unit', x, y, alpha: 1 });
+        if (inView(x, y)) add('g:' + general.id, 'general', 0, { text: general.name, family: 'unit', x, y, alpha: alphas.near });
       }
     }
     if (toggles.places) {

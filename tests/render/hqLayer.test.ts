@@ -49,3 +49,32 @@ describe('HqLayer', () => {
     expect(pcs(c)).toEqual([0, 0, 8, 1]);
   });
 });
+
+describe('Scene commanders toggle', () => {
+  it('showCommanders=false draws no riders; true draws them', async () => {
+    const { Scene } = await import('../../src/render/scene');
+    const { Casualties } = await import('../../src/sim/casualties');
+    const { TrackSource } = await import('../../src/sim/track');
+    const { minimal } = await import('../data/fixture');
+    const d = minimal() as never;
+    const track = new TrackSource(d);
+    const c = new Camera(1000, 800, 8000, 6000);
+    c.metresPerPixel = 0.5;
+    c.x = 100;
+    c.y = 100;
+    const layers = { terrain: new Container(), bodies: new Container(), figures: new Container(), fx: new Container(), blocks: new Container(), overlay: new Container() };
+    const hq = { at: () => group() } as never;
+    const s = new Scene(layers, d, track, new Casualties(d, track), { rects: [], polys: [] }, coarse, c, detail, hq);
+    s.update(0, 0, false, true, 0);
+    expect(s.hqRiders.length).toBe(8);
+    expect(s.hqLayer.ridersDrawn).toBe(8);
+    expect(s.hqLayer.starsDrawn).toBe(1);
+    s.showCommanders = false;
+    s.update(0, 0, false, false, 0);
+    expect(s.hqRiders.length).toBe(0);
+    expect(s.hqLayer.ridersDrawn).toBe(0);
+    s.showCommanders = true;
+    s.update(0, 0, false, false, 0);
+    expect(s.hqLayer.ridersDrawn).toBe(8);
+  });
+});
