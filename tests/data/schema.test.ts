@@ -54,3 +54,16 @@ describe('ISO time validation', () => {
     expect(paths).toContain('events.0.t');
   });
 });
+
+describe('hq schema', () => {
+  it('defaults hq to [] when absent', () => {
+    expect(BattleDataSchema.parse(minimal()).hq).toEqual([]);
+  });
+  it('rejects a commander with no keyframes or bad rank', () => {
+    const d: any = minimal();
+    d.hq = [{ id: 'a', name: 'A', art: 'napoleon', side: 'fr', rank: 'corps', keyframes: [] }];
+    const paths = (BattleDataSchema.safeParse(d) as any).error.issues.map((i: any) => i.path.join('.'));
+    expect(paths).toContain('hq.0.rank');
+    expect(paths).toContain('hq.0.keyframes');
+  });
+});

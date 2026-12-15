@@ -142,3 +142,51 @@ describe('off-map positions', () => {
     expect(validateBattle(d)).toEqual([]);
   });
 });
+
+describe('validateBattle: hq', () => {
+  const cmd = (over: Record<string, unknown> = {}) => ({
+    id: 'nap', name: 'Napoleon', art: 'napoleon', side: 'fr', rank: 'army', commands: 'army-fr',
+    keyframes: [
+      { t: T('11:00'), pos: [100, 100], confidence: 'documented', sourceRefs: ['s1'] },
+      { t: T('12:00'), pos: [200, 100], confidence: 'documented', sourceRefs: ['s1'] },
+    ],
+    ...over,
+  });
+  const withHq = (...c: any[]) => {
+    const d = base();
+    d.hq = c;
+    return d;
+  };
+  const errPaths = (d: BattleData) => msgs(d, 'error').map((i) => i.path);
+
+  it('ok: valid commander -> no issues', () => {
+    expect(validateBattle(withHq(cmd()))).toEqual([]);
+  });
+  it('error: unknown art', () => {
+    expect(errPaths(withHq(cmd({ art: 'nobody' })))).toContain('hq[0].art');
+  });
+  it('error: unknown side', () => {
+    expect(errPaths(withHq(cmd({ side: 'xx' })))).toContain('hq[0].side');
+  });
+  it('error: unknown commands id', () => {
+    expect(errPaths(withHq(cmd({ commands: 'ghost' })))).toContain('hq[0].commands');
+  });
+  it('error: keyframe times not strictly increasing', () => {
+    const c = cmd();
+    c.keyframes[1].t = c.keyframes[0].t;
+    expect(errPaths(withHq(c))).toContain('hq[0].keyframes[1].t');
+  });
+  it('error: sourceRef not in meta.sources', () => {
+    const c = cmd();
+    c.keyframes[0].sourceRefs = ['nope'];
+    expect(errPaths(withHq(c))).toContain('hq[0].keyframes[0].sourceRefs[0]');
+  });
+  it('error: pos outside the extent', () => {
+    const c = cmd();
+    c.keyframes[1].pos = [99999, 100];
+    expect(errPaths(withHq(c))).toContain('hq[0].keyframes[1].pos');
+  });
+  it('error: duplicate commander ids', () => {
+    expect(errPaths(withHq(cmd(), cmd()))).toContain('hq[1].id');
+  });
+});

@@ -30,7 +30,16 @@ export function checkBattleDir(dir: string, id: string): BattleCheck {
     }
   }
   const [meta, oob, tracks, events] = raw;
-  const parsed = BattleDataSchema.safeParse({ meta, oob, tracks, events });
+  let hq: unknown = [];
+  if (existsSync(join(dir, 'hq.json'))) {
+    try {
+      hq = JSON.parse(readFileSync(join(dir, 'hq.json'), 'utf8'));
+    } catch (e) {
+      add('error', `hq.json: invalid JSON: ${(e as Error).message}`);
+      return { errors: 1, lines };
+    }
+  }
+  const parsed = BattleDataSchema.safeParse({ meta, oob, tracks, events, hq });
   if (!parsed.success) {
     for (const i of parsed.error.issues) add('error', `schema: ${i.path.join('.')}: ${i.message}`);
     return { errors: parsed.error.issues.length, lines };

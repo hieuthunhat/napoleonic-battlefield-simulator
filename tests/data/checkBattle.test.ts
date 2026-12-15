@@ -39,4 +39,13 @@ describe('checkBattleDir', () => {
     rmSync(join(dir, 'events.json'));
     expect(checkBattleDir(dir, 'x').errors).toBeNull();
   });
+
+  it('reads hq.json when present and reports its errors', () => {
+    const hq = [{ id: 'n', name: 'N', art: 'nobody', side: 'fr', rank: 'army',
+      keyframes: [{ t: '1815-06-18T11:00', pos: [1, 1], confidence: 'documented', sourceRefs: ['s1'] }] }];
+    writeFileSync(join(dir, 'hq.json'), JSON.stringify(hq));
+    const r = checkBattleDir(dir, 'x');
+    expect(r.errors).toBe(1);
+    expect(r.lines[0].text).toMatch(/hq\[0\]\.art/);
+  });
 });

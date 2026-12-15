@@ -42,7 +42,7 @@ export const IsoLocalSchema = z.string().refine(
   { message: 'Expected ISO local date-time like 1815-06-18T11:00' },
 );
 
-const Vec2 = z.tuple([z.number(), z.number()]);
+export const Vec2 = z.tuple([z.number(), z.number()]);
 
 export const SourceSchema = z.object({
   id: z.string().min(1),
@@ -142,10 +142,39 @@ export const EventSchema = z.object({
 });
 export type BattleEvent = z.infer<typeof EventSchema>;
 
+export const HqKeyframeSchema = z.object({
+  t: IsoLocalSchema,
+  pos: Vec2,
+  note: z.string().optional(),
+  confidence: ConfidenceSchema,
+  sourceRefs: z.array(z.string()).min(1),
+});
+export type HqKeyframe = z.infer<typeof HqKeyframeSchema>;
+
+export const CommanderSchema = z.object({
+  id: z.string().min(1),
+  name: z.string().min(1),
+  /** key into GENERALS (src/render/generalArt.ts) */
+  art: z.string().min(1),
+  side: z.string().min(1),
+  rank: z.enum(['army', 'wing']),
+  /** OOB id this commander leads */
+  commands: z.string().optional(),
+  /** last moment the commander is on the field */
+  until: IsoLocalSchema.optional(),
+  keyframes: z.array(HqKeyframeSchema).min(1),
+});
+export type Commander = z.infer<typeof CommanderSchema>;
+
 export const BattleDataSchema = z.object({
   meta: BattleMetaSchema,
   oob: z.array(OobNodeSchema),
   tracks: TracksSchema,
   events: z.array(EventSchema),
+  hq: z.array(CommanderSchema).default([]),
 });
-export type BattleData = z.infer<typeof BattleDataSchema>;
+/**
+ * Parsed battle. `hq` is optional in the type so hand-built BattleData (generators, tests) need not list
+ * commanders; parsing always fills it with [] when hq.json is absent. Read it as `data.hq ?? []`.
+ */
+export type BattleData = Omit<z.infer<typeof BattleDataSchema>, 'hq'> & { hq?: Commander[] };

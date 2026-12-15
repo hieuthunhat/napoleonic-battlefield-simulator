@@ -1,6 +1,7 @@
 import type { BattleData, Keyframe, OobNode } from './schema';
 import { parseLocalIso } from './isoTime';
 import { UNIFORMS } from '../render/palette';
+import { GENERALS } from '../render/generalArt';
 
 export interface ValidationIssue {
   level: 'error' | 'warn';
@@ -143,11 +144,37 @@ function checkEvents(d: BattleData, issues: Issues, oob: Map<string, FlatOobEntr
   });
 }
 
+function checkHq(d: BattleData, issues: Issues, oob: Map<string, FlatOobEntry>): void {
+  const sides = new Set<string>(d.meta.belligerents.map((b) => b.id));
+  for (const { node } of oob.values()) sides.add(node.side);
+  const seen = new Set<string>();
+  (d.hq ?? []).forEach((c, i) => {
+    const path = `hq[${i}]`;
+    if (seen.has(c.id)) err(issues, `${path}.id`, `duplicate commander id '${c.id}'`);
+    seen.add(c.id);
+    if (!Object.hasOwn(GENERALS, c.art)) err(issues, `${path}.art`, `commander '${c.id}' has unknown art '${c.art}' (not a GENERALS key)`);
+    if (!sides.has(c.side)) err(issues, `${path}.side`, `commander '${c.id}' has unknown side '${c.side}'`);
+    if (c.commands !== undefined && !oob.has(c.commands)) err(issues, `${path}.commands`, `commands id '${c.commands}' not in OOB`);
+    c.keyframes.forEach((kf, j) => {
+      const kp = `${path}.keyframes[${j}]`;
+      if (j > 0 && parseLocalIso(kf.t) <= parseLocalIso(c.keyframes[j - 1].t)) {
+        err(issues, `${kp}.t`, `keyframe times must be strictly increasing (${kf.t})`);
+      }
+      const [x, y] = kf.pos;
+      if (x < 0 || y < 0 || x > d.meta.extent.widthM || y > d.meta.extent.heightM) {
+        err(issues, `${kp}.pos`, `pos [${x}, ${y}] is outside the map (${d.meta.extent.widthM} x ${d.meta.extent.heightM} m)`);
+      }
+      kf.sourceRefs.forEach((r, k) => checkRef(d, issues, `${kp}.sourceRefs[${k}]`, r));
+    });
+  });
+}
+
 export function validateBattle(d: BattleData): ValidationIssue[] {
   const issues: Issues = [];
   const oob = flattenOob(d.oob);
   checkOob(d, issues);
   for (const [unit, kfs] of Object.entries(d.tracks)) checkTrack(d, issues, unit, kfs, oob);
   checkEvents(d, issues, oob);
+  checkHq(d, issues, oob);
   return issues;
 }
