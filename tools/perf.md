@@ -326,6 +326,10 @@ this M2 and missed on the 2× stand-in, and the baseline misses it there too.
   - Waterloo 19:45, Node, M2: **28 → 16–19 µs and 68 → 17 KB allocated per call**, from those two changes.
     There is no result memo: `Scene` passes a fresh snapshot `Map` every frame (`TrackSource.at`), so a memo
     keyed on it would never hit.
+  - Later (bcb7ad4) the HQs keep 50 m clear of standing enemy units, which needs every unit's footprint each
+    frame (one pass, cached extents and facings, bucketed by x-column) and a clearance query per group and
+    per riding aide: Waterloo 19:45, Node, M2, **16 → 22–23 µs per call** (16:30: 14 → 19 µs; Borodino
+    09:00: 23 → 28 µs). Still under 0.03 ms a frame.
 
 ### Not done, and why
 
