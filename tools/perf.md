@@ -236,3 +236,15 @@ the block tiers. Each run drifts 11 battle-minutes (14:00 → 14:11).
 **Verdict:** the ≥ 30 fps target is met with a wide margin, including at 2× CPU throttle.
 Multi-day scrubbing is covered by `tests/sim/time.test.ts` ("Leipzig: four segments…"). The final checker also
 confirmed in the app that the clock date changes at each night gap.
+
+**Re-measured after merging `master`** (gun crews, detailed figures, death animations), same protocol, built
+bundle served by a plain static server. `vite preview` answers the missing optional `hq.json` with index.html,
+so battles do not load there; GitHub Pages returns a real 404.
+
+| Zoom | m/px | 1× fps | 1× work mean / p95 (ms) | 2× throttle fps | 2× work mean / p95 (ms) |
+|---|---|---|---|---|---|
+| near | 2.90 | 60 | 3.54 / 4.5 | 60 | 6.77 / 7.9 |
+| fade | 3.83 | 60 | 5.86 / 6.6 | 59.7 | 12.77 / 14.6 |
+| far | 20.5 | 60 | 2.51 / 3.3 | 60 | 4.91 / 6.8 |
+
+Still met. The fade band at 2× is the tightest: 14.6 ms p95 against a 16.7 ms frame.
