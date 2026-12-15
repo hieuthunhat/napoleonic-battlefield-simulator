@@ -87,8 +87,8 @@
       {
         "t": "1815-06-18T19:48",
         "pos": [2350, 2720],
-        "note": "Gallops forward to the inner slope of the eminence left of the Charleroi road overlooking La Haye Sainte, where the leading column of the Guard passes him (Siborne ch. XIV); time from the battle's events. Shown a little back on the slope, clear of the passing columns and Milhaud's cuirassiers.",
-        "confidence": "documented",
+        "note": "Gallops forward to the inner slope of the eminence left of the Charleroi road overlooking La Haye Sainte, where the leading column of the Guard passes him (Siborne ch. XIV); Siborne gives no clock time, which comes from the battle's 19:40 event. Shown a little back on the slope, clear of the passing columns and Milhaud's cuirassiers.",
+        "confidence": "reconstructed",
         "sourceRefs": ["siborne"]
       },
       {
@@ -122,7 +122,7 @@
       {
         "t": "1815-06-18T21:10",
         "pos": [2620, 4800],
-        "note": "Off the map to the south, towards Le Caillou and Genappe.",
+        "note": "On the chaussée near the southern edge of the map, heading for Le Caillou and Genappe (off the map); the group leaves the field here.",
         "confidence": "reconstructed",
         "sourceRefs": ["houssaye"]
       }
@@ -174,8 +174,8 @@
       {
         "t": "1815-06-18T15:50",
         "pos": [2200, 2250],
-        "note": "Forms Milhaud's cuirassiers in the hollow west of La Haye Sainte (Siborne; the battle's 15:45 event).",
-        "confidence": "documented",
+        "note": "Forms Milhaud's cuirassiers in the hollow west of La Haye Sainte (Siborne); the clock time comes from the battle's 15:45 event, not from the source.",
+        "confidence": "reconstructed",
         "sourceRefs": ["siborne"]
       },
       {
@@ -275,8 +275,8 @@
       {
         "t": "1815-06-18T15:55",
         "pos": [2470, 1520],
-        "note": "At the elm during d'Erlon's attack and after (Houssaye p. 194).",
-        "confidence": "documented",
+        "note": "At the elm during d'Erlon's attack and after (Houssaye p. 194); the point is displaced about 180 m north of the crossroads to keep clear of the troops, and the end time is inferred.",
+        "confidence": "reconstructed",
         "sourceRefs": ["houssaye"]
       },
       {

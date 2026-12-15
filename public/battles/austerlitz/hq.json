@@ -24,7 +24,7 @@
       {
         "t": "1805-12-02T11:40",
         "pos": [3451, 3495],
-        "note": "Still on the Žuráň while Soult takes the plateau and the 4th column breaks (the battle's 09:00 event).",
+        "note": "Still on the Žuráň while Soult takes the plateau and the 4th column breaks (the battle's 09:00 event). He leaves at 11:40, after the heights are lost (10:52 event), and rides with the reserve. The 11:45 event puts the move at about this time; the sources give no exact hour, and the ride to the plateau (about 4.5 km) is drawn as 11:40–12:40, in step with the Guard's tracked march.",
         "confidence": "reconstructed",
         "sourceRefs": ["duffy", "goetz"]
       },
@@ -104,15 +104,15 @@
       {
         "t": "1805-12-02T08:05",
         "pos": [7900, 7550],
-        "note": "At the head of the 4th column 'at the moment when it was to advance': Kollowrat had orders not to move till towards eight (Stutterheim).",
-        "confidence": "documented",
+        "note": "At the head of the 4th column 'at the moment when it was to advance': Kollowrat had orders not to move till towards eight (Stutterheim). The time is the source's; the plotted point is placed by the column's tracked head.",
+        "confidence": "reconstructed",
         "sourceRefs": ["stutterheim"]
       },
       {
         "t": "1805-12-02T09:00",
         "pos": [6150, 7880],
-        "note": "Near nine, at the head of the column as its advance guard comes down on Pratzen and sees the French column in the bottom; orders it to show a front and hold the heights (Stutterheim; the battle's 09:00 event).",
-        "confidence": "documented",
+        "note": "Near nine, at the head of the column as its advance guard comes down on Pratzen and sees the French column in the bottom; orders it to show a front and hold the heights (Stutterheim; the battle's 09:00 event). Stutterheim states the time and that he was at the column's head, not this exact point.",
+        "confidence": "reconstructed",
         "sourceRefs": ["stutterheim"]
       },
       {
@@ -163,8 +163,8 @@
       {
         "t": "1805-12-02T09:00",
         "pos": [6400, 7700],
-        "note": "With the commander-in-chief at the head of the column above Pratzen (Stutterheim).",
-        "confidence": "documented",
+        "note": "With the commander-in-chief at the head of the column above Pratzen (Stutterheim); the point is plotted near the column, set apart from Kutuzov so both groups stay readable.",
+        "confidence": "reconstructed",
         "sourceRefs": ["stutterheim"]
       },
       {
