@@ -1,0 +1,82 @@
+import { describe, expect, it } from 'vitest';
+import type { BattleData, BattleMeta, Commander, OobNode } from '../../src/data/schema';
+import { ADC_PERIOD, ADC_SPEED, ADC_WAIT, adcPhase, CORPS_HQ_BEHIND, HqSource } from '../../src/sim/hq';
+import type { UnitSnapshot } from '../../src/sim/snapshot';
+
+const meta = { start: '1815-06-18T10:00', end: '1815-06-18T18:00', segments: [{ start: '1815-06-18T10:00', end: '1815-06-18T18:00' }] } as unknown as BattleMeta;
+const node = (id: string, extra: Partial<OobNode>, children?: OobNode[]): OobNode =>
+  ({ id, name: id, nation: 'France', side: 'fr', arm: 'infantry', uniform: 'fr-line', men: 100, sourceRefs: [], children, ...extra }) as OobNode;
+const oob = (cmd = true): OobNode[] => [
+  node('army', cmd ? { commander: 'Nap' } : {}, [
+    node('corps1', cmd ? { commander: 'Drouet' } : {}, [node('b1', {}), node('b2', {})]),
+    node('corps2', cmd ? { commander: 'Reille' } : {}, [node('b3', {})]),
+  ]),
+  node('bat', { side: 'br', uniform: 'br-line', nation: 'Britain' }, [node('b9', { side: 'br', uniform: 'br-line' })]),
+];
+const snap = (id: string, x: number, y: number, facing = 0) => ({ id, pos: [x, y], facing, moving: false }) as unknown as UnitSnapshot;
+const snaps = (...s: UnitSnapshot[]) => new Map(s.map((u) => [u.id, u]));
+const data = (hq: Commander[] | undefined, cmd = true) => ({ meta, oob: oob(cmd), tracks: {}, events: [], hq }) as unknown as BattleData;
+const army = (extra: Partial<Commander> = {}): Commander => ({
+  id: 'nap', name: 'Napoléon', art: 'napoleon', side: 'fr', rank: 'army',
+  keyframes: [
+    { t: '1815-06-18T10:00', pos: [0, 0], confidence: 'reconstructed', sourceRefs: [] },
+    { t: '1815-06-18T11:00', pos: [600, 0], confidence: 'reconstructed', sourceRefs: [] },
+  ],
+  ...extra,
+}) as Commander;
+
+describe('HqSource', () => {
+  const field = snaps(snap('b1', 1000, 1000), snap('b2', 1000, 1000), snap('b3', 3000, 1000));
+  it('interpolates sourced keyframes; absent before the first and after until', () => {
+    const h = new HqSource(data([army({ until: '1815-06-18T10:45' })]), meta);
+    expect(h.at(-1, field).filter((r) => r.general?.id === 'nap')).toHaveLength(0);
+    const g = h.at(30, field).find((r) => r.general?.id === 'nap')!;
+    expect(g.x).toBeCloseTo(300);
+    expect(g.general).toEqual({ name: 'Napoléon', id: 'nap' });
+    expect(h.at(46, field).filter((r) => r.general && r.general.id === 'nap')).toHaveLength(0);
+  });
+  it('corps HQ sits 300 m behind the centroid, opposite facing', () => {
+    const h = new HqSource(data([]), meta);
+    const g = h.at(0, snaps(snap('b1', 1000, 1000, 0), snap('b2', 1000, 1000, 0))).find((r) => r.general?.id === 'corps1')!;
+    expect(g.x).toBeCloseTo(1000);
+    expect(g.y).toBeCloseTo(1000 + CORPS_HQ_BEHIND);
+    expect(g.art).toBe('fr-general');
+  });
+  it('no leaves on the field gives no corps HQ; no commander gives none', () => {
+    expect(new HqSource(data([]), meta).at(0, snaps())).toEqual([]);
+    expect(new HqSource(data([], false), meta).at(0, field)).toEqual([]);
+    expect(new HqSource(data(undefined, false), meta).at(0, field)).toEqual([]);
+  });
+  it('a sourced commander commanding a node suppresses its automatic HQ', () => {
+    const w = army({ id: 'drouet', rank: 'wing', commands: 'corps1' });
+    const gens = new HqSource(data([w]), meta).at(30, field).filter((r) => r.general).map((r) => r.general!.id);
+    expect(gens).toContain('drouet');
+    expect(gens).toContain('corps2');
+    expect(gens.filter((g) => g === 'corps1')).toHaveLength(0);
+  });
+  it('army group has 8 riders incl. exactly one general; corps group has 3', () => {
+    const rs = new HqSource(data([army()]), meta).at(0, snaps(snap('b1', 1000, 1000), snap('b9', 0, 0)));
+    const own = rs.filter((r) => r.key.startsWith('nap'));
+    expect(own).toHaveLength(8);
+    expect(own.filter((r) => r.general)).toHaveLength(1);
+    expect(own.filter((r) => r.art === 'fr-guard-cav')).toHaveLength(4);
+    expect(rs.filter((r) => r.key.startsWith('corps1') && !r.key.includes('adc'))).toHaveLength(3);
+  });
+  it('ADC leaves the army HQ, reaches the corps HQ, waits and returns', () => {
+    const h = new HqSource(data([army({ keyframes: [{ t: '1815-06-18T10:00', pos: [0, 4000], confidence: 'reconstructed', sourceRefs: [] }] })]), meta);
+    const s = snaps(snap('b1', 0, 0), snap('b2', 0, 0)); // corps1 HQ at (0,300); distance 3700
+    const adc = (m: number) => h.at(m, s).find((r) => r.key === 'nap:adc:corps1');
+    const d = 3700;
+    const t0 = adcPhase('corps1') + ADC_PERIOD * 3;
+    expect(adc(t0)!.y).toBeCloseTo(4000);
+    expect(adc(t0 + d / ADC_SPEED)!.y).toBeCloseTo(300);
+    expect(adc(t0 + d / ADC_SPEED + 1)!.moving).toBe(false);
+    const back = t0 + (2 * d) / ADC_SPEED + ADC_WAIT;
+    expect(adc(back)!.y).toBeCloseTo(4000);
+    expect(adc(back + 0.5)).toBeUndefined();
+  });
+  it('is pure', () => {
+    const h = new HqSource(data([army()]), meta);
+    expect(h.at(37, field)).toEqual(h.at(37, field));
+  });
+});
