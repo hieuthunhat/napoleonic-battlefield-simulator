@@ -183,7 +183,8 @@ export class FigureLayer {
   /**
    * figs: placed (and overlap-resolved) figures; bodies: null to skip; animTime: real seconds,
    * drives the flag wave and the routed-marker blink (frozen while paused, as in the prototype);
-   * m: battle minute, drives the gun crews' drill cycle.
+   * m: battle minute, drives the gun crews' drill cycle; hideBody: bodies not to draw (a death animation
+   * is showing that figure falling instead).
    */
   draw(
     figs: readonly Figure[],
@@ -192,6 +193,7 @@ export class FigureLayer {
     camera: Camera,
     animTime = 0,
     m = 0,
+    hideBody?: (b: Body) => boolean,
   ): void {
     const set = this.usesDetail(camera.metresPerPixel) ? this.detail! : this.coarse;
     if (this.active && this.active !== set) this.active.clear();
@@ -205,6 +207,7 @@ export class FigureLayer {
       const [x1, y1] = camera.screenToWorld(camera.viewW, camera.viewH);
       for (const b of bodies) {
         if (b.x < x0 - BODY_MARGIN || b.x > x1 + BODY_MARGIN || b.y < y0 - BODY_MARGIN || b.y > y1 + BODY_MARGIN) continue;
+        if (hideBody?.(b)) continue;
         const node = this.nodes.get(b.unitId);
         const t = node ? set.figTex(node, 'fallen', 0, 0) : set.tex(atlas.frame(b.uniform, b.arm, 'fallen', 0, 0));
         set.bodies.add(t, set.snap(b.x), set.snap(b.y));
