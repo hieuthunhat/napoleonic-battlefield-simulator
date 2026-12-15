@@ -18,7 +18,7 @@ const meta = {
 const n = (id: string, side: string, men: number, children?: OobNode[]): OobNode =>
   ({ id, name: `N ${id}`, nation: 'x', side, arm: 'infantry', uniform: 'fr-line', men, sourceRefs: ['s1'], ...(children ? { children } : {}) });
 const oob = [n('fa', 'fr', 1000, [n('f1', 'fr', 600), n('f2', 'fr', 400)]), n('aa', 'al', 800, [n('a1', 'al', 800)])];
-const snap = (id: string, men: number) => ({ id, men }) as UnitSnapshot;
+const snap = (id: string, men: number, state = 'holding') => ({ id, men, state }) as UnitSnapshot;
 const ev = (t: string, units: string[]): BattleEvent => ({ t: `1815-06-18T${t}`, text: `ev ${t}`, units, confidence: 'documented', sourceRefs: ['s1'] });
 
 describe('EventsPanel', () => {
@@ -74,6 +74,12 @@ describe('forces', () => {
     const bar = new ForcesBar(meta, oob);
     bar.update(snaps);
     expect(bar.el.textContent).toBe('On the field: French 800 / 1,000 · Allied 700 / 800');
+  });
+
+  it('does not count surrendered units as on the field', () => {
+    const snaps = new Map([['f1', snap('f1', 500, 'surrendered')], ['f2', snap('f2', 300, 'routed')], ['a1', snap('a1', 700)]]);
+    const leaves = new Map([['f1', 'fr'], ['f2', 'fr'], ['a1', 'al']]);
+    expect(forceTotals(leaves, snaps)).toEqual(new Map([['fr', 300], ['al', 700]]));
   });
 });
 
