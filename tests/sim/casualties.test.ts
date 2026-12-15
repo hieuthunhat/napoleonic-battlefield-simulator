@@ -173,4 +173,15 @@ describe('Casualties', () => {
     expect(bs).toHaveLength(16);
     expect(bs.every((x) => Number.isFinite(x.x) && Number.isFinite(x.y))).toBe(true);
   });
+  it('bodies carry their death time t < m, bracketed by the keyframes where the figure dies', () => {
+    const { c } = make(curve);
+    const bodies = c.bodiesAt(45);
+    expect(bodies.length).toBeGreaterThan(0);
+    for (const b of bodies) {
+      expect(b.t).toBeLessThan(45);
+      expect(b.t).toBeGreaterThan(0);
+      expect(c.bodiesAt(b.t - 1e-6).some((o) => o.idx === b.idx)).toBe(false);
+      expect(c.bodiesAt(b.t + 1e-6).some((o) => o.idx === b.idx && o.t === b.t)).toBe(true);
+    }
+  });
 });
