@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Preview · hiệu ứng thương vong</title>
+    <style>
+      body { margin: 0; background: #1d1f1a; color: #e8e4d8; font: 14px/1.45 system-ui, sans-serif; }
+      main { max-width: 1100px; margin: 0 auto; padding: 20px; }
+      h1 { font-size: 20px; margin: 0 0 4px; }
+      .lead { color: #b9b4a5; margin: 0 0 18px; }
+      section { background: #262922; border: 1px solid #3a3e33; border-radius: 6px; padding: 12px; margin-bottom: 16px; }
+      h2 { font-size: 15px; margin: 0 0 4px; }
+      p.desc, ul.desc { margin: 0 0 8px; color: #b9b4a5; }
+      canvas { display: block; width: 100%; image-rendering: pixelated; border-radius: 3px; }
+      .ctl { display: flex; gap: 14px; align-items: center; margin-top: 8px; flex-wrap: wrap; }
+      button { background: #3d4234; color: #e8e4d8; border: 1px solid #555b48; border-radius: 4px; padding: 4px 12px; cursor: pointer; }
+      button:hover { background: #4b5140; }
+      label { display: inline-flex; gap: 6px; align-items: center; color: #cfcab9; }
+      .global { position: sticky; top: 0; z-index: 2; background: #1d1f1ae8; padding: 8px 0; margin-bottom: 8px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Preview: thương vong, kỵ binh xung phong và tướng lĩnh</h1>
+      <p class="lead">
+        Bản thử riêng, chưa gắn vào app. Dùng đúng sprite lính/ngựa/pháo của app (0,5 m/texel). Tick
+        “Hiện tại” để so với cách app đang vẽ: lính chỉ đổi ngay sang tư thế nằm.
+      </p>
+      <div class="global ctl">
+        <label><input type="checkbox" id="old" /> Hiện tại (so sánh)</label>
+        <label>Tốc độ <input type="range" id="speed" min="0.1" max="1.5" step="0.05" value="0.6" /> <span id="speedv">0.6×</span></label>
+        <label>Phóng to <select id="zoom"><option>3</option><option selected>4</option><option>5</option><option>6</option></select> px/texel</label>
+        <label><input type="checkbox" id="star" checked /> Đánh dấu tướng ★</label>
+        <button id="all">Phát lại tất cả</button>
+      </div>
+      <div id="panels"></div>
+    </main>
+    <script type="module" src="/src/preview/deaths.ts"></script>
+  </body>
+</html>
