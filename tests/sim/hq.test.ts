@@ -79,4 +79,14 @@ describe('HqSource', () => {
     const h = new HqSource(data([army()]), meta);
     expect(h.at(37, field)).toEqual(h.at(37, field));
   });
+  it('reuses the result for the same (m, snapshots) and recomputes otherwise', () => {
+    const h = new HqSource(data([army()]), meta);
+    const a = h.at(37, field);
+    expect(h.at(37, field)).toBe(a);
+    const moved = snaps(snap('b1', 2000, 1000), snap('b2', 2000, 1000), snap('b3', 3000, 1000));
+    const b = h.at(37, moved);
+    expect(b).not.toBe(a);
+    expect(b.find((r) => r.general?.id === 'corps1')!.x).toBeCloseTo(2000);
+    expect(h.at(38, moved)).not.toBe(b);
+  });
 });
