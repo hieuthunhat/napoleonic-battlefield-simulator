@@ -25,7 +25,7 @@
           3000,
           6875
         ],
-        "note": "The whole day he sits or walks about 'in front, and a little to the left of the redoubt which had been conquered on the 5th, on the borders of a ravine', far from the fighting (Ségur ch. X pp. 341–342; Foord: 'near which Napoleon stationed himself'). Shown just in front of the redoubt: the ground to its left is filled by Davout's light cavalry in the tracks.",
+        "note": "The whole day he sits or walks about 'in front, and a little to the left of the redoubt which had been conquered on the 5th, on the borders of a ravine', far from the fighting (Ségur ch. X pp. 341–342; Foord: 'near which Napoleon stationed himself'). 11:00 is a sample time: Ségur's 'whole of that day' is the only basis for it. Shown just in front of the redoubt: the ground to its left is filled by Davout's light cavalry in the tracks.",
         "confidence": "documented",
         "sourceRefs": [
           "segur",
@@ -39,7 +39,7 @@
           6875
         ],
         "note": "Still by the redoubt. The marshals' calls for the Guard reach him there from about mid-day (Ségur ch. X p. 344); he refuses again when Murat, Ney and Davout ask in the afternoon (the battle's 16:00 event).",
-        "confidence": "documented",
+        "confidence": "reconstructed",
         "sourceRefs": [
           "segur",
           "mikaberidze"
@@ -105,21 +105,21 @@
       {
         "t": "1812-09-07T05:30",
         "pos": [
-          6000,
-          3231
+          6350,
+          3300
         ],
-        "note": "At Gorki at dawn (the battle's 05:30 event). Foord: 'Kutuzov and Bennigsen were stationed between Gorki and Tzarévo, whence they could overlook nearly the entire field.'",
-        "confidence": "documented",
+        "note": "Foord: 'Kutuzov and Bennigsen were stationed between Gorki and Tzarévo, whence they could overlook nearly the entire field' (no time given); the battle's 05:30 event has him at Gorki at dawn. Shown just east of Gorki on the way to Tsarevo.",
+        "confidence": "reconstructed",
         "sourceRefs": [
-          "mikaberidze",
-          "foord"
+          "foord",
+          "mikaberidze"
         ]
       },
       {
         "t": "1812-09-07T07:40",
         "pos": [
-          6000,
-          3231
+          6350,
+          3300
         ],
         "note": "About 7.30 orders Baggovut's corps to the left and sends the Izmailovsky and Lithuanian Guards ahead; Barclay hurries to him to protest and Kutuzov agrees to spare the Guard (Foord).",
         "confidence": "reconstructed",
@@ -130,8 +130,8 @@
       {
         "t": "1812-09-07T12:30",
         "pos": [
-          6000,
-          3231
+          6350,
+          3300
         ],
         "note": "Uvarov, halted before the Voina, sends to him for orders (the battle's 12:30 event). Foord: his part in the battle 'seems to have been confined to approving his lieutenants' measures'.",
         "confidence": "reconstructed",
@@ -143,8 +143,8 @@
       {
         "t": "1812-09-07T19:00",
         "pos": [
-          6000,
-          3231
+          6350,
+          3300
         ],
         "note": "Still at Gorki at dusk; at first means to fight on the next day, then orders the retreat (the battle's 18:30 event; Foord).",
         "confidence": "reconstructed",

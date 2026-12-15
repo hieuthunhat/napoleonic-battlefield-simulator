@@ -52,8 +52,8 @@
           10100,
           12300
         ],
-        "note": "After Macdonald storms the Kolmberg he has the bells of Leipzig rung; 'Napoleon was still in rear of the centre, near Meusdorf' (Odeleben vol. II p. 20). Petre instead has him stay on the Galgenberg all morning (p. 336).",
-        "confidence": "documented",
+        "note": "After Macdonald storms the Kolmberg he has the bells of Leipzig rung; 'Napoleon was still in rear of the centre, near Meusdorf' (Odeleben vol. II p. 20). Petre instead has him stay on the Galgenberg all morning (p. 336). The farm is not identified and the time follows the storming of the Kolmberg.",
+        "confidence": "reconstructed",
         "sourceRefs": [
           "odeleben"
         ]
@@ -87,8 +87,8 @@
       {
         "t": "1813-10-16T15:45",
         "pos": [
-          10300,
-          12700
+          10450,
+          12950
         ],
         "note": "Struck by the fury of the attack on Markkleeberg, falls back some hundred paces to where the Old Guard forms squares facing Markkleeberg (Odeleben vol. II p. 21).",
         "confidence": "reconstructed",
@@ -99,8 +99,8 @@
       {
         "t": "1813-10-16T17:30",
         "pos": [
-          10300,
-          12700
+          10450,
+          12950
         ],
         "note": "With Friant's Old Guard division at nightfall (Petre p. 339).",
         "confidence": "reconstructed",
@@ -144,6 +144,44 @@
         "confidence": "reconstructed",
         "sourceRefs": [
           "odeleben"
+        ]
+      },
+      {
+        "t": "1813-10-18T02:00",
+        "pos": [
+          9850,
+          11900
+        ],
+        "note": "Leaves the bivouac in his carriage at two in the morning; stops at the junction of the Rochlitz and Grimma roads (Odeleben vol. II pp. 26–27).",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "odeleben"
+        ]
+      },
+      {
+        "t": "1813-10-18T03:00",
+        "pos": [
+          7418,
+          6837
+        ],
+        "note": "At Ney's quarters in Reudnitz, the house he had used himself before (Odeleben vol. II p. 27; Petre p. 358).",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "odeleben",
+          "petre"
+        ]
+      },
+      {
+        "t": "1813-10-18T05:00",
+        "pos": [
+          7418,
+          6837
+        ],
+        "note": "Stays at Reudnitz until about five (Odeleben vol. II p. 27).",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "odeleben",
+          "petre"
         ]
       },
       {
@@ -361,6 +399,31 @@
         ]
       },
       {
+        "t": "1813-10-18T20:00",
+        "pos": [
+          7825,
+          9327
+        ],
+        "note": "'Buonaparte remained until eight o'clock at his bivouac' by the windmill (Odeleben vol. II p. 39). Petre has him leave at 6.30 (p. 368).",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "odeleben"
+        ]
+      },
+      {
+        "t": "1813-10-18T21:00",
+        "pos": [
+          5880,
+          6760
+        ],
+        "note": "First at a building on the Thonberg, then, the houses filling with wounded, to the Hôtel de Prusse on the Rossplatz; the encumbered roads make it a long ride (Odeleben vol. II pp. 39–40; Petre pp. 368–369).",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "odeleben",
+          "petre"
+        ]
+      },
+      {
         "t": "1813-10-19T07:00",
         "pos": [
           5880,
@@ -393,7 +456,7 @@
           6345
         ],
         "note": "Towards nine rides through the Grimma gate to the King of Saxony's residence on the market and takes leave of him (Odeleben vol. II p. 40; Petre p. 378). Shown at the Königshaus on the Markt (OpenStreetMap), where the King lodged; the house is not named in these sources.",
-        "confidence": "documented",
+        "confidence": "reconstructed",
         "sourceRefs": [
           "odeleben",
           "petre",
@@ -482,7 +545,7 @@
           6500
         ],
         "note": "Not till 11 a.m. dismounts at the Lindenau mill, posts officers to direct the stragglers, then sleeps on the first floor of the windmill (Petre pp. 378–379; Odeleben vol. II p. 45). The mill is not on the map; shown behind Lindenau where the Weissenfels and Merseburg roads part.",
-        "confidence": "documented",
+        "confidence": "reconstructed",
         "sourceRefs": [
           "petre",
           "odeleben"
@@ -577,7 +640,7 @@
           10400,
           16800
         ],
-        "note": "With the sovereigns on the Wachtberg south of Güldengossa, where the Tsar has stood since about nine (Petre pp. 332, 337); the stone that marked the 'Standpunkt der drey Monarchen, den 16. October 1813' stood on the Wachtberg by Göhren (KuLaDig). No source read here states when Schwarzenberg joined them; the hill's exact site is not known, shown about a kilometre south of Güldengossa.",
+        "note": "With the sovereigns on the Wachtberg south of Güldengossa, where the Tsar has stood since about nine (Petre pp. 332, 337); the stone that marked the 'Standpunkt der drey Monarchen, den 16. October 1813' stood on the Wachtberg by Göhren, south of Güldengossa (KuLaDig). Göhren and the hill were lost to the Espenhain mine and the exact site is not known, so it is shown about a kilometre south of Güldengossa. No source read here states when Schwarzenberg joined the sovereigns.",
         "confidence": "reconstructed",
         "sourceRefs": [
           "petre",
@@ -749,10 +812,10 @@
       {
         "t": "1813-10-16T11:00",
         "pos": [
-          2600,
-          120
+          2700,
+          250
         ],
-        "note": "With Langeron at Radefeld, off the map to the north-west, after the army leaves its bivouacs at 10 a.m. (Petre pp. 343–344). Shown at the north edge.",
+        "note": "With Langeron at Radefeld, off the map to the north-west, after the army leaves its bivouacs at 10 a.m. (Petre pp. 343–344). Shown at the north edge towards Radefeld.",
         "confidence": "reconstructed",
         "sourceRefs": [
           "petre"
@@ -761,10 +824,10 @@
       {
         "t": "1813-10-16T14:00",
         "pos": [
-          3300,
-          150
+          3100,
+          330
         ],
-        "note": "Fearing an attack from Hohenossig and Düben, 'had remained with Langeron beyond Lindenthal' while Yorck fights at Möckern (Petre p. 347). Shown at the north edge above Lindenthal.",
+        "note": "Fearing an attack from Hohenossig and Düben, 'had remained with Langeron beyond Lindenthal' while Yorck fights at Möckern (Petre p. 347). Shown just north of Lindenthal.",
         "confidence": "reconstructed",
         "sourceRefs": [
           "petre"
@@ -773,10 +836,22 @@
       {
         "t": "1813-10-16T18:00",
         "pos": [
-          3300,
-          150
+          3100,
+          330
         ],
         "note": "Only at 5 p.m. calls Sacken up, too late for Möckern (Petre p. 347).",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "petre"
+        ]
+      },
+      {
+        "t": "1813-10-17T07:00",
+        "pos": [
+          3100,
+          330
+        ],
+        "note": "Held here overnight: no source read here says where he spent the night.",
         "confidence": "reconstructed",
         "sourceRefs": [
           "petre"
@@ -801,6 +876,18 @@
           2300
         ],
         "note": "Gives two-thirds of his army to Bernadotte for the 18th but goes himself with Langeron and St Priest (Petre p. 357).",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "petre"
+        ]
+      },
+      {
+        "t": "1813-10-18T05:00",
+        "pos": [
+          6400,
+          2300
+        ],
+        "note": "Held here overnight: no source read here says where he spent the night.",
         "confidence": "reconstructed",
         "sourceRefs": [
           "petre"
@@ -837,6 +924,18 @@
           3000
         ],
         "note": "Hears in the evening that the French are retreating and sends Yorck to the Saale crossings at Merseburg and Halle (Petre p. 367).",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "petre"
+        ]
+      },
+      {
+        "t": "1813-10-19T05:00",
+        "pos": [
+          8300,
+          3000
+        ],
+        "note": "Held here overnight: no source read here says where he spent the night.",
         "confidence": "reconstructed",
         "sourceRefs": [
           "petre"
