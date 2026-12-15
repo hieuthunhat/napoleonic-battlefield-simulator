@@ -390957,10 +390957,26 @@
     {
       "t": "1813-10-16T09:26",
       "pos": [
-        6444.1,
-        13080.1
+        6441.4,
+        13081.6
       ],
       "facing": 182,
+      "formation": "column",
+      "state": "holding",
+      "men": 2018,
+      "morale": 80,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "petre-1912"
+      ]
+    },
+    {
+      "t": "1813-10-16T09:27",
+      "pos": [
+        6440.1,
+        13072.8
+      ],
+      "facing": 181.8,
       "formation": "column",
       "state": "holding",
       "men": 2018,
@@ -392981,6 +392997,22 @@
       ]
     },
     {
+      "t": "1813-10-16T09:26",
+      "pos": [
+        6382.2,
+        13171.6
+      ],
+      "facing": 189,
+      "formation": "garrison",
+      "state": "rallying",
+      "men": 290,
+      "morale": 77,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "petre-1912"
+      ]
+    },
+    {
       "t": "1813-10-16T09:35",
       "pos": [
         6250,
@@ -392991,6 +393023,12 @@
       "state": "rallying",
       "men": 290,
       "morale": 45,
+      "waypoints": [
+        [
+          6230,
+          13090
+        ]
+      ],
       "note": "Driven out of Markkleeberg",
       "confidence": "reconstructed",
       "sourceRefs": [
@@ -394318,6 +394356,22 @@
         "pr-ii-12bde-11res"
       ],
       "confidence": "reconstructed",
+      "sourceRefs": [
+        "petre-1912"
+      ]
+    },
+    {
+      "t": "1813-10-16T09:27",
+      "pos": [
+        6555,
+        13294.7
+      ],
+      "facing": 184.5,
+      "formation": "garrison",
+      "state": "rallying",
+      "men": 300,
+      "morale": 77,
+      "confidence": "estimated",
       "sourceRefs": [
         "petre-1912"
       ]
@@ -561306,6 +561360,22 @@
       ]
     },
     {
+      "t": "1813-10-16T11:23",
+      "pos": [
+        2563,
+        7802
+      ],
+      "facing": 259.6,
+      "formation": "line",
+      "state": "holding",
+      "men": 1060,
+      "morale": 77,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "petre-1912"
+      ]
+    },
+    {
       "t": "1813-10-16T11:30",
       "pos": [
         2723.8,
@@ -562575,6 +562645,22 @@
         "au-iii-phhomburg-csollich-kottulinsky"
       ],
       "confidence": "reconstructed",
+      "sourceRefs": [
+        "petre-1912"
+      ]
+    },
+    {
+      "t": "1813-10-16T11:23",
+      "pos": [
+        2486.5,
+        8901.7
+      ],
+      "facing": 255.4,
+      "formation": "garrison",
+      "state": "rallying",
+      "men": 380,
+      "morale": 73,
+      "confidence": "estimated",
       "sourceRefs": [
         "petre-1912"
       ]
@@ -846243,7 +846329,23 @@
       "state": "engaged",
       "men": 4631,
       "morale": 55,
-      "confidence": "reconstructed",
+      "confidence": "estimated",
+      "sourceRefs": [
+        "petre-1912"
+      ]
+    },
+    {
+      "t": "1813-10-16T10:57",
+      "pos": [
+        9297.6,
+        14092
+      ],
+      "facing": 355.5,
+      "formation": "garrison",
+      "state": "engaged",
+      "men": 4624,
+      "morale": 54,
+      "confidence": "estimated",
       "sourceRefs": [
         "petre-1912"
       ]
@@ -846259,7 +846361,7 @@
       "state": "engaged",
       "men": 4601,
       "morale": 52,
-      "confidence": "reconstructed",
+      "confidence": "estimated",
       "sourceRefs": [
         "petre-1912"
       ]
@@ -846275,7 +846377,7 @@
       "state": "engaged",
       "men": 4581,
       "morale": 49,
-      "confidence": "reconstructed",
+      "confidence": "estimated",
       "sourceRefs": [
         "petre-1912"
       ]
@@ -848242,6 +848344,22 @@
       ]
     },
     {
+      "t": "1813-10-16T10:56",
+      "pos": [
+        9226.5,
+        13849.5
+      ],
+      "facing": 359,
+      "formation": "garrison",
+      "state": "engaged",
+      "men": 1498,
+      "morale": 54,
+      "confidence": "estimated",
+      "sourceRefs": [
+        "petre-1912"
+      ]
+    },
+    {
       "t": "1813-10-16T11:05",
       "pos": [
         9150,
@@ -849987,6 +850105,22 @@
         "fr-ii-5div-estko-1-26l"
       ],
       "confidence": "reconstructed",
+      "sourceRefs": [
+        "petre-1912"
+      ]
+    },
+    {
+      "t": "1813-10-16T10:57",
+      "pos": [
+        9375.5,
+        13896.5
+      ],
+      "facing": 359,
+      "formation": "garrison",
+      "state": "engaged",
+      "men": 1508,
+      "morale": 54,
+      "confidence": "estimated",
       "sourceRefs": [
         "petre-1912"
       ]

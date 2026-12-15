@@ -62,6 +62,43 @@ export function melee(w: Leipzig, a: string, b: string, t: string, t2: string, n
   return mid;
 }
 
+/**
+ * The loser of a melee leaves it when the winner does (at `at`, a minute after it ends): a keyframe on its way from
+ * the melee to its next keyframe (already set), exactly where the interpolation puts it then, so its motion is
+ * unchanged and only its state changes.
+ */
+function release(w: Leipzig, id: string, at: string, state: UnitState): void {
+  const ma = w.b.minutes(at);
+  const A = w.b.last(id, at)!;
+  const list = w.b.keyframes(id);
+  const N = list.find((k) => w.b.minutes(k.t) > ma)!;
+  const m0 = w.b.minutes(A.t);
+  const f = (ma - m0) / (w.b.minutes(N.t) - m0);
+  const pts: Vec[] = [A.pos as Vec, ...((N.waypoints ?? []) as Vec[]), N.pos as Vec];
+  const legs = pts.slice(1).map((p, i) => dist(pts[i]!, p));
+  let d = f * legs.reduce((a, l) => a + l, 0);
+  let i = 0;
+  while (i < legs.length - 1 && d > legs[i]!) d -= legs[i++]!;
+  const p = pts[i]!;
+  const q = pts[i + 1]!;
+  const g = legs[i]! ? d / legs[i]! : 0;
+  const turn = ((((N.facing - A.facing) % 360) + 540) % 360) - 180;
+  w.b.kf(id, at, {
+    pos: [p[0] + (q[0] - p[0]) * g, p[1] + (q[1] - p[1]) * g],
+    facing: (A.facing + turn * f + 360) % 360,
+    men: A.men + (N.men - A.men) * f,
+    morale: Math.round(A.morale + (N.morale - A.morale) * f),
+    state,
+    confidence: ESTIMATED,
+  });
+  // the waypoints already passed are behind it
+  if (N.waypoints) {
+    const rest = N.waypoints.slice(i);
+    if (rest.length) N.waypoints = rest;
+    else delete N.waypoints;
+  }
+}
+
 // ---------------------------------------------------------------------------------------------------------
 // The French south of Leipzig at 07:00 (Petre p. 329: the line Connewitz-Lössnig-Dölitz-Markkleeberg, Victor
 // on both sides of Wachau, Lauriston between Wachau and Liebertwolkwitz, Augereau behind Zuckelhausen, the
@@ -253,6 +290,8 @@ function wachau(w: Leipzig): void {
   melee(w, COUNTER[1]!, P9_STORM[1]!, '10:46', '10:56', [9370, 13760], 0, { menA: [470, 430], menB: [1630, 1510] });
   b.kf(P9_STORM[0]!, '11:05', { pos: [9150, 14250], facing: 350, formation: 'line', state: 'engaged', morale: 45, men: 1480, src: s, note: 'In a fold of the ground south of Wachau, keeping up a continuous fire' });
   b.kf(P9_STORM[1]!, '11:06', { pos: [9470, 14270], facing: 350, formation: 'line', state: 'engaged', morale: 45, men: 1490, src: s });
+  release(w, P9_STORM[0]!, '10:56', 'engaged');
+  release(w, P9_STORM[1]!, '10:57', 'engaged');
   b.kf(COUNTER[0]!, '10:56', { pos: w.spot(COUNTER[0]!, [9230, 13680], 180, 'garrison', 50), facing: 180, formation: 'garrison', state: 'engaged', morale: 70, src: s });
   b.kf(COUNTER[1]!, '10:57', { pos: w.spot(COUNTER[1]!, [9370, 13730], 180, 'garrison', 50), facing: 180, formation: 'garrison', state: 'engaged', morale: 70, src: s });
   // the beaten garrison battalions rejoin their brigade behind the village
@@ -303,8 +342,10 @@ function kleist(w: Leipzig): void {
   for (const id of MKB_GARRISON) b.hold(id, '09:13', { state: 'engaged', src: s });
   melee(w, P12_STORM[0]!, MKB_GARRISON[0]!, '09:15', '09:25', [6420, 13300], 190, { menA: [1760, 1640], menB: [358, 290], note: 'Kleist storms Markkleeberg' });
   melee(w, P12_STORM[1]!, MKB_GARRISON[1]!, '09:16', '09:26', [6560, 13360], 185, { menA: [1760, 1650], menB: [358, 300] });
-  b.kf(MKB_GARRISON[0]!, '09:35', { pos: [6250, 12900], facing: 180, formation: 'column', state: 'rallying', morale: 45, confidence: 'reconstructed', src: s, note: 'Driven out of Markkleeberg' });
+  b.kf(MKB_GARRISON[0]!, '09:35', { pos: [6250, 12900], facing: 180, formation: 'column', waypoints: [[6230, 13090]], state: 'rallying', morale: 45, confidence: 'reconstructed', src: s, note: 'Driven out of Markkleeberg' });
   b.kf(MKB_GARRISON[1]!, '09:36', { pos: [6790, 12930], facing: 180, formation: 'column', state: 'rallying', morale: 45, confidence: 'reconstructed', src: s });
+  release(w, MKB_GARRISON[0]!, '09:26', 'rallying');
+  release(w, MKB_GARRISON[1]!, '09:27', 'rallying');
   b.hold(MKB_GARRISON[0]!, '10:00', { state: 'holding', morale: 55, src: s });
   b.hold(MKB_GARRISON[1]!, '10:00', { state: 'holding', morale: 55, src: s });
   b.kf(P12_STORM[0]!, '09:26', { pos: w.spot(P12_STORM[0]!, [6440, 13260], 0, 'garrison', 50), facing: 0, formation: 'garrison', state: 'engaged', morale: 70, src: s, note: 'Kleist holds Markkleeberg but cannot get forward under the French artillery' });
@@ -577,6 +618,7 @@ function lindenau(w: Leipzig): void {
   b.hold(ZSCHOCHER, '11:08', { state: 'engaged', src: s });
   melee(w, KOTT, ZSCHOCHER, '11:10', '11:22', g.at('Kleinzschocher'), 260, { menA: [2214, 2050], menB: [500, 380], note: 'Klein Zschocher is taken after a desperate struggle with the French garrison' });
   b.kf(ZSCHOCHER, '11:35', { pos: [3180, 7650], facing: 200, formation: 'column', state: 'rallying', morale: 45, src: s, confidence: 'reconstructed', note: 'Retires on Plagwitz', waypoints: [[2800, 8500]] });
+  release(w, ZSCHOCHER, '11:23', 'rallying');
   b.hold(ZSCHOCHER, '12:00', { state: 'holding', morale: 55, src: s });
   b.kf(KOTT, '11:23', { pos: w.spot(KOTT, g.at('Kleinzschocher'), 80, 'garrison', 60), facing: 50, formation: 'garrison', state: 'holding', morale: 65, src: s, note: 'Holds Klein Zschocher' });
   w.gmarch('au-iii-phhomburg-csollich', '11:05', '11:40', [], P(2250, 8550, 40, 'column'), { except: [KOTT], state: 'engaged', src: s, note: 'Attacks on Plagwitz fail: it is strongly held and flanked by artillery beyond the Elster' }, false);
