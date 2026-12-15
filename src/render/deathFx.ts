@@ -80,6 +80,9 @@ const SPARKS = [0xffd040, 0xff7a20];
 const SMOKE = [0xf2f0ea, 0xd6d3ca];
 const BURST_SMOKE = [0xc8c2b4, 0x8f897c];
 const GROUND_DUST = [0xb8a684, 0x9c8c6c];
+/** Musket death: a small pale puff at the victim (powder smoke of the shot), short-lived. */
+const MUSKET_PUFF = [0xf4f2ec, 0xe2dfd6];
+const MUSKET_PUFF_LIFE = 0.6;
 
 /** Bodies whose death falls in (mPrev, m]: the deaths of one playing frame. */
 export function newDeaths(bodies: readonly Body[], mPrev: number, m: number): Body[] {
@@ -305,6 +308,7 @@ export class DeathFx {
       this.anims.push(a);
       if (!u) this.byUnit.set(b.unitId, (u = new Map()));
       u.set(b.idx, a);
+      if (animCause === 'musket') this.musketPuff(b.x, b.y);
       if (shot) {
         a.wait = Infinity;
         clusters ??= [];
@@ -588,6 +592,15 @@ export class DeathFx {
     }
   }
 
+  /** Two small pale puffs at chest height over a musket-shot victim, drifting up and gone in ~0.6 s. */
+  private musketPuff(x: number, y: number): void {
+    const rnd = this.rnd;
+    for (let i = 0; i < 2; i++) {
+      this.add('smoke', x + (rnd() - 0.5) * 0.8, y + (rnd() - 0.5) * 0.3, 1.2 + rnd() * 0.4, (rnd() - 0.5) * 0.8, 0,
+        0.6 + rnd() * 0.4, MUSKET_PUFF_LIFE * (0.7 + rnd() * 0.3), MUSKET_PUFF[i], 0.3 + rnd() * 0.15, 0.5, 2, 0, false);
+    }
+  }
+
   private dust(x: number, y: number, n: number, w: number): void {
     const rnd = this.rnd;
     for (let i = 0; i < n; i++) {
@@ -736,7 +749,8 @@ export class DeathFx {
         continue;
       }
       if (a.kind === 'rider-falls') {
-        // the horse first (the rider is thrown backward off it), then the rider in his foot figure
+        // the riderless horse first (it runs off, away from the enemy), then the rider in his foot figure,
+        // who drops where he sat: his body lies there (no drift, so no pop at the hand-over)
         const hf = riderlessAt(a.age, a.away);
         const hq: Quadrant = a.away[0] < 0 ? 3 : 1;
         const pose = a.age < 0.45 ? 'stand' : Math.floor(a.age / WALK_FRAME_S) % 2 === 0 ? 'walk0' : 'walk1';

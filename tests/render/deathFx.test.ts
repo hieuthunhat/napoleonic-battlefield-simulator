@@ -99,6 +99,26 @@ describe('DeathFx', () => {
     expect(d.live).toBe(1);
   });
 
+  it('a musket death adds a small pale puff at the victim that clears within a second', () => {
+    const figures = new Container();
+    const fx = new Container();
+    const nodes = [node('u', 'infantry')];
+    const musket = () => ({ cause: 'musket' as const, from: undefined });
+    const d = new DeathFx(figures, fx, new Map(nodes.map((n) => [n.id, n])), new Map([['u', ['u']]]), musket);
+    expect(d.particles).toBe(0);
+    d.spawn([body(0, 120, 110)], snaps, cam());
+    expect(d.particles).toBeGreaterThan(0);
+    expect(d.particles).toBeLessThanOrEqual(3);
+    // it is drawn (fx Graphics filled) and gone by 1 s, long before the fall ends
+    d.draw(coarse(), cam());
+    d.step(1);
+    expect(d.particles).toBe(0);
+    expect(d.live).toBe(1);
+    // and every musket death gets one
+    d.spawn([body(1, 130, 110), body(2, 140, 110)], snaps, cam());
+    expect(d.particles).toBeGreaterThanOrEqual(2);
+  });
+
   it('draws pooled sprites from the given atlas and empties when done', () => {
     const { d, figures, fx } = mk();
     const c = cam();
