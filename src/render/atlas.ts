@@ -20,9 +20,9 @@ import { UNIFORMS, type Uniform } from './palette';
  * passing quadrant 3 for odd figures.
  */
 
-export const POSES: readonly Pose[] = ['stand', 'walk', 'fire', 'hands-up', 'fallen'];
+export const POSES: readonly Pose[] = ['stand', 'walk', 'fire', 'hands-up', 'fallen', 'rear'];
 export type Quadrant = 0 | 1 | 2 | 3;
-export type MarkerKind = 'wavering' | 'routed';
+export type MarkerKind = 'wavering' | 'routed' | 'star';
 
 export const CELL_W = 8;
 export const CELL_H = 12;
@@ -83,6 +83,12 @@ export interface Atlas {
   /** Gun-crew man in a drill pose (sim/crew.ts), anchored like a figure. */
   crew(uniform: string, pose: CrewPose, frame: 0 | 1, facingQuadrant: Quadrant): Rectangle;
   marker(kind: MarkerKind): Rectangle;
+  /** Named or generic general on horseback (faces east; W is mirrored; N/S reuse E/W). */
+  general(key: string, pose: 'stand' | 'walk0' | 'walk1', facingQuadrant: Quadrant): Rectangle;
+  /** Saddled horse with no rider, in the uniform's horse colour. */
+  riderless(uniform: string, pose: 'stand' | 'walk0' | 'walk1', facingQuadrant: Quadrant): Rectangle;
+  /** Horse down on its side. */
+  lyingHorse(uniform: string): Rectangle;
   /** Anchor of a frame (0..1 of its size): the point that lands on the world position. */
   anchor(r: Rectangle): [number, number];
   /** Cached sub-texture for a frame (shares the atlas source; defaultAnchor = anchor(r)). */
@@ -172,7 +178,7 @@ function footVariant(pose: Pose, frame: 0 | 1, q: Quadrant): string {
     case 'fire': return `fire${q}`;
     case 'hands-up': return 'hands';
     case 'fallen': return 'fallen';
-    default: return 'stand';
+    default: return 'stand'; // rear is mounted only
   }
 }
 
@@ -181,7 +187,7 @@ function mountedVariant(pose: Pose, frame: 0 | 1, q: Quadrant): string {
   const side = q === 3 ? 'L' : 'R';
   if (pose === 'walk') return `walk${frame}${side}`;
   if (pose === 'hands-up') return `hands${side}`;
-  return `stand${side}`; // cavalry has no fire pose
+  return `stand${side}`; // cavalry has no fire pose; rear shows as stand
 }
 
 function defaultCanvas(): AtlasCanvas {
@@ -237,6 +243,10 @@ export function buildAtlas(opts: AtlasOptions = {}): CoarseAtlas {
       },
     });
   }
+  jobs.push({
+    key: 'marker|star',
+    draw: (fr, ox, oy) => fr('#ffd84a', ox + ORIGIN.marker[0] - 1, oy + ORIGIN.marker[1] - 1, 3, 3),
+  });
   for (const [kind, col] of [['wavering', '#f2c14e'], ['routed', '#ff3030']] as const) {
     jobs.push({
       key: `marker|${kind}`,
@@ -297,6 +307,9 @@ export function buildAtlas(opts: AtlasOptions = {}): CoarseAtlas {
     crew: (uniform, pose, frame, q) =>
       get(`${uni(uniform)}|foot|${pose === 'walk' ? `walk${frame}` : pose === 'linstock' ? `fire${q}` : 'stand'}`),
     marker: (kind) => get(`marker|${kind}`),
+    general: (_key, pose, q) => get(`${uni('fr-guard-cav')}|horse|${pose}${q === 3 ? 'L' : 'R'}`),
+    riderless: (uniform) => get(`${uni(uniform)}|horse|fallen`),
+    lyingHorse: (uniform) => get(`${uni(uniform)}|horse|fallen`),
     anchor: (r) => anchors.get(r) ?? [0, 0],
     sub: subCache(texture, (r) => anchors.get(r) ?? [0, 0]),
     allFrames: () => [...frames.values()],

@@ -14,7 +14,7 @@ import { DETAIL_MPP } from './detailAtlas';
 const MARKER_ABOVE_COARSE = 30;
 const MARKER_ABOVE_DETAIL = 11;
 const BODY_MARGIN = 50;
-const POSE_INDEX: Record<Pose, number> = { stand: 0, walk: 1, fire: 2, 'hands-up': 3, fallen: 4 };
+const POSE_INDEX: Record<Pose, number> = { stand: 0, walk: 1, fire: 2, 'hands-up': 3, fallen: 4, rear: 5 };
 const CREW_POSE_INDEX: Record<CrewPose, number> = { stand: 0, walk: 1, ram: 2, load: 3, aim: 4, match: 5, linstock: 6 };
 
 /**

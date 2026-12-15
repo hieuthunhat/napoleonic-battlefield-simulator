@@ -5,7 +5,7 @@ import type { UnitSnapshot } from './snapshot';
 
 export { hash2 } from './hash';
 
-export type Pose = 'stand' | 'walk' | 'fire' | 'hands-up' | 'fallen';
+export type Pose = 'stand' | 'walk' | 'fire' | 'hands-up' | 'fallen' | 'rear';
 export interface Figure {
   unitId: string;
   idx: number;
@@ -37,7 +37,7 @@ export function cavalryWaveOffset(phase: number): number {
   return smoothstep(adv) * CAV_WAVE_MAX;
 }
 
-interface Ctx {
+export interface Ctx {
   unit: OobNode;
   snap: UnitSnapshot;
   m: number;
@@ -62,10 +62,15 @@ const surrenderedLocal = (idx: number): Vec => {
   return [Math.cos(a) * r, Math.sin(a) * r];
 };
 
-const cavalryWaveOffsetFor = (c: Ctx, idx: number, k: number, n: number): Offset => {
+/** Wave phase 0..1 of the cavalry squadron holding slot k of n. */
+export const cavalryWavePhase = (c: Ctx, k: number, n: number): number => {
   const files = Math.ceil(n / 2);
   const squadron = Math.floor((k % files) / CAV_SQUADRON_FILES);
-  const phase = (c.m / 6 + squadron * 0.17 + c.uh * 0.3) % 1;
+  return (c.m / 6 + squadron * 0.17 + c.uh * 0.3) % 1;
+};
+
+const cavalryWaveOffsetFor = (c: Ctx, idx: number, k: number, n: number): Offset => {
+  const phase = cavalryWavePhase(c, k, n);
   const lx = phase >= 0.35 && phase < 0.5 ? Math.sin(((phase - 0.35) / 0.15) * Math.PI * 2 + idx) * 5 : 0;
   return [lx, -cavalryWaveOffset(phase)];
 };
@@ -192,6 +197,13 @@ export function placeFigures(
       y = snap.pos[1] + ry * lx - fy * ly;
     }
     const fig: Figure = { unitId: snap.id, idx, x, y, ...poseOf(c, idx) };
+    if (cavWave) {
+      const ph = cavalryWavePhase(c, k, n);
+      if (ph >= 0.35 && ph < 0.42 && hash2(idx, 77) < 0.5) {
+        fig.pose = 'rear';
+        fig.frame = 0;
+      }
+    }
     if (sub >= 0) fig.sub = sub;
     if (k === bearerK) fig.bearer = true;
     out.push(fig);

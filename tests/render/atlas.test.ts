@@ -137,4 +137,13 @@ describe('buildAtlas', () => {
     const { atlas } = build();
     expect(atlas.frame('no-such', 'infantry', 'stand', 0, 0).width).toBeGreaterThan(0);
   });
+
+  it('coarse atlas has general, riderless, lying and star frames', () => {
+    const { atlas } = build();
+    expect(atlas.general('napoleon', 'stand', 1).width).toBeGreaterThan(0);
+    expect(atlas.riderless('br-heavy-cav', 'walk0', 1).width).toBeGreaterThan(0);
+    expect(atlas.lyingHorse('br-heavy-cav').width).toBeGreaterThan(0);
+    expect(atlas.marker('star').width).toBeGreaterThan(0);
+    expect(atlas.frame('fr-cuirassier', 'cavalry', 'rear', 0, 1)).toBe(atlas.frame('fr-cuirassier', 'cavalry', 'stand', 0, 1));
+  });
 });

@@ -6,9 +6,10 @@ import {
   type Quadrant,
 } from './atlas';
 import type { CrewPose } from '../sim/crew';
-import { CARRIAGE, gun, gunner, GUNNER_POSES, horseman, marker, soldier, type FootPose, type HorsePose, type View } from './detailArt';
+import { CARRIAGE, gun, gunner, GUNNER_POSES, horseman, marker, outline, soldier, type FootPose, type HorsePose, type View } from './detailArt';
 import { colourSprite } from './flags';
-import { mirror, paint, type Sprite } from './pixelArt';
+import { GENERALS, generalSprite, lyingHorse, riderlessHorse, rearingHorseman } from './generalArt';
+import { fromRows, mirror, paint, type Sprite } from './pixelArt';
 import { headgearOf, UNIFORMS, type ColourPattern, type Uniform } from './palette';
 
 /**
@@ -29,6 +30,12 @@ const GUTTER = 1;
 
 const FOOT_VIEWS: [View, boolean][] = [['back', false], ['side', false], ['front', false], ['side', true]];
 const FOOT_POSES: FootPose[] = ['stand', 'walk0', 'walk1', 'fire'];
+const GEN_POSES = ['stand', 'walk0', 'walk1'] as const;
+const DEFAULT_HORSE = '#5a3a1e';
+/** 7x7 gold star on a dark outline, anchored at its centre. */
+function star(): Sprite {
+  return outline(fromRows(['..G..', 'GGGGG', '.GGG.', '.G.G.', 'G...G'], { G: '#ffd84a' }, 2, 2), '#2a2008');
+}
 const HORSE_POSES: HorsePose[] = ['stand', 'walk0', 'walk1', 'hands'];
 
 const NATION_OF: Partial<Record<ColourPattern, keyof typeof CARRIAGE>> = {
@@ -45,13 +52,14 @@ export function carriageOf(u: Uniform | undefined): keyof typeof CARRIAGE {
 const footKey = (q: Quadrant, pose: Pose, frame: 0 | 1): string => {
   if (pose === 'hands-up') return 'hands';
   if (pose === 'fallen') return 'fallen';
-  const p = pose === 'walk' ? `walk${frame}` : pose === 'fire' ? 'fire' : 'stand';
+  const p = pose === 'walk' ? `walk${frame}` : pose === 'fire' ? 'fire' : 'stand'; // rear is mounted only
   return `${q}|${p}`;
 };
 
 const HORSE_SIDE = ['B', 'R', 'F', 'L'] as const;
 const horseKey = (q: Quadrant, pose: Pose, frame: 0 | 1): string => {
   if (pose === 'fallen') return 'fallen';
+  if (pose === 'rear') return `rear|${q === 3 ? 'L' : 'R'}`; // N/S use the E/W view
   const side = HORSE_SIDE[q];
   const p = pose === 'walk' ? `walk${frame}` : pose === 'hands-up' ? 'hands' : 'stand'; // no mounted fire pose
   return `${p}|${side}`;
@@ -61,6 +69,7 @@ export function buildDetailAtlas(opts: AtlasOptions = {}): Atlas {
   const year = opts.year ?? 1815;
   const uniforms: [string, Uniform][] = [...Object.entries(UNIFORMS), [FALLBACK_UNIFORM, FALLBACK]];
   const jobs: { key: string; s: Sprite }[] = [];
+  const horses = new Set<string>();
 
   for (const [name, u] of uniforms) {
     const head = headgearOf(u, year);
@@ -85,6 +94,19 @@ export function buildDetailAtlas(opts: AtlasOptions = {}): Atlas {
       jobs.push({ key: `${name}|horse|${p}|B`, s: horseman(u, head, p, ride, 'back') });
     }
     jobs.push({ key: `${name}|horse|fallen`, s: horseman(u, head, 'fallen', ride) });
+    const rear = rearingHorseman(horseman(u, head, 'stand', ride), 4, -0.5);
+    jobs.push({ key: `${name}|horse|rear|R`, s: rear });
+    jobs.push({ key: `${name}|horse|rear|L`, s: mirror(rear) });
+    const hc = u.horse ?? DEFAULT_HORSE;
+    if (!horses.has(hc)) {
+      horses.add(hc);
+      for (const p of GEN_POSES) {
+        const r = riderlessHorse(hc, p);
+        jobs.push({ key: `rl|${hc}|${p}|R`, s: r });
+        jobs.push({ key: `rl|${hc}|${p}|L`, s: mirror(r) });
+      }
+      jobs.push({ key: `lying|${hc}`, s: lyingHorse(hc) });
+    }
     for (const mounted of [false, true]) {
       for (const wave of [0, 1] as const) {
         const s = colourSprite(u, year, wave, false, mounted);
@@ -98,6 +120,14 @@ export function buildDetailAtlas(opts: AtlasOptions = {}): Atlas {
   for (const [nation, colour] of Object.entries(CARRIAGE)) {
     for (const q of [0, 1, 2, 3] as const) jobs.push({ key: `gun|${nation}|${q}`, s: gun(colour, q) });
   }
+  for (const [key, g] of Object.entries(GENERALS)) {
+    for (const p of GEN_POSES) {
+      const s = generalSprite(g, p);
+      jobs.push({ key: `gen|${key}|${p}|R`, s });
+      jobs.push({ key: `gen|${key}|${p}|L`, s: mirror(s) });
+    }
+  }
+  jobs.push({ key: 'marker|star', s: star() });
   jobs.push({ key: 'marker|wavering', s: marker('#f2c14e') });
   jobs.push({ key: 'marker|routed', s: marker('#ff3030') });
 
@@ -161,6 +191,9 @@ export function buildDetailAtlas(opts: AtlasOptions = {}): Atlas {
       get(`${uni(uniform)}|crew|${q}|${pose === 'walk' || pose === 'ram' ? `${pose}${frame}` : pose}`),
     gun: (q, uniform) => get(`gun|${carriageOf(uniform ? UNIFORMS[uniform] : undefined)}|${q}`),
     marker: (kind: MarkerKind) => get(`marker|${kind}`),
+    general: (key: string, pose, q) => get(`gen|${key in GENERALS ? key : 'fr-general'}|${pose}|${q === 3 ? 'L' : 'R'}`),
+    riderless: (uniform, pose, q) => get(`rl|${UNIFORMS[uni(uniform)]?.horse ?? DEFAULT_HORSE}|${pose}|${q === 3 ? 'L' : 'R'}`),
+    lyingHorse: (uniform) => get(`lying|${UNIFORMS[uni(uniform)]?.horse ?? DEFAULT_HORSE}`),
     anchor,
     sub: subCache(texture, anchor),
     allFrames: () => [...frames.values()],

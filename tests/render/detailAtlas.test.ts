@@ -76,7 +76,7 @@ describe('buildDetailAtlas', () => {
           if (pose !== 'fallen') expect(foot.height * m, `${uniform}/${pose}/${q}`).toBeLessThanOrEqual(9.5);
         }
         // the horse itself; lances and sabres may reach over the next file
-        if (pose !== 'fallen' && !UNIFORMS[uniform].pennon) {
+        if (pose !== 'fallen' && pose !== 'rear' && !UNIFORMS[uniform].pennon) { // a rearing horse is wider by design
           expect(atlas.frame(uniform, 'cavalry', pose, 0, 1).width * m, `${uniform}/${pose}`).toBeLessThanOrEqual(CAV_SPACING);
         }
       }
@@ -177,5 +177,27 @@ describe('buildDetailAtlas', () => {
   it('unknown uniform falls back instead of throwing', () => {
     expect(atlas.frame('no-such', 'infantry', 'stand', 0, 0).width).toBeGreaterThan(0);
     expect(atlas.flag('no-such', 0, false, false)).not.toBeNull();
+  });
+
+  it('has rear, general, riderless, lying and star frames', () => {
+    const rear = atlas.frame('fr-cuirassier', 'cavalry', 'rear', 0, 1);
+    const stand = atlas.frame('fr-cuirassier', 'cavalry', 'stand', 0, 1);
+    expect(look(rects, rear)).not.toBe(look(rects, stand));
+    const e = atlas.general('napoleon', 'stand', 1);
+    const w = atlas.general('napoleon', 'stand', 3);
+    expect(e).not.toBe(w);
+    expect([e.x, e.y]).not.toEqual([w.x, w.y]);
+    expect([e.width, e.height]).toEqual([w.width, w.height]);
+    expect(atlas.general('napoleon', 'walk1', 0).width).toBeGreaterThan(0);
+    expect(atlas.marker('star').width).toBe(7);
+    expect(atlas.marker('star').height).toBe(7);
+    expect(atlas.riderless('br-heavy-cav', 'walk0', 1).width).toBeGreaterThan(0);
+    expect(atlas.lyingHorse('br-heavy-cav').width).toBeGreaterThan(0);
+    expect(atlas.riderless('no-such', 'stand', 2).width).toBeGreaterThan(0);
+  });
+
+  it('atlas stays 1024 wide and at most 4096 tall', () => {
+    expect(canvas.width).toBe(1024);
+    expect(canvas.height).toBeLessThanOrEqual(4096);
   });
 });
