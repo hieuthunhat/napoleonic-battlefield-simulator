@@ -77,6 +77,26 @@ describe('HqSource', () => {
     expect(gens).toContain('corps2');
     expect(gens.filter((g) => g === 'corps1')).toHaveLength(0);
   });
+  it('fromCorps: the automatic corps HQ until the first keyframe, then the keyframes, then gone after until', () => {
+    const w = army({
+      id: 'poniatowski', name: 'Poniatowski', art: 'fr-general', rank: 'wing', commands: 'corps1', fromCorps: true, until: '1815-06-18T11:00',
+      keyframes: [
+        { t: '1815-06-18T10:30', pos: [0, 0], confidence: 'estimated', sourceRefs: [] },
+        { t: '1815-06-18T10:50', pos: [200, 0], confidence: 'estimated', sourceRefs: [] },
+      ],
+    });
+    const h = new HqSource(data([w]), meta);
+    const gen = (m: number) => h.at(m, field).filter((r) => r.general).map((r) => ({ id: r.general!.id, x: r.x, y: r.y }));
+    // before 10:30 the corps HQ rides with its troops under its own key
+    expect(gen(10).find((g) => g.id === 'corps1')).toMatchObject({ x: 1000, y: 1000 + CORPS_HQ_BEHIND });
+    expect(gen(10).find((g) => g.id === 'poniatowski')).toBeUndefined();
+    // from 10:30 the sourced keyframes take over and the automatic HQ is gone
+    expect(gen(40).find((g) => g.id === 'corps1')).toBeUndefined();
+    expect(gen(40).find((g) => g.id === 'poniatowski')!.x).toBeCloseTo(100);
+    // after until (11:00) neither is drawn
+    expect(gen(61).filter((g) => g.id === 'corps1' || g.id === 'poniatowski')).toHaveLength(0);
+    expect(gen(61).find((g) => g.id === 'corps2')).toBeDefined();
+  });
   it('army group has 8 riders incl. exactly one general; corps group has 3', () => {
     const rs = new HqSource(data([army()]), meta).at(0, snaps(snap('b1', 1000, 1000), snap('b9', 5000, -3000)));
     const own = rs.filter((r) => r.key.startsWith('nap'));

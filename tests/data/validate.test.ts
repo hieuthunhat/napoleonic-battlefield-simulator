@@ -171,6 +171,9 @@ describe('validateBattle: hq', () => {
   it('error: unknown commands id', () => {
     expect(errPaths(withHq(cmd({ commands: 'ghost' })))).toContain('hq[0].commands');
   });
+  it('error: fromCorps without commands', () => {
+    expect(errPaths(withHq(cmd({ fromCorps: true, commands: undefined })))).toContain('hq[0].fromCorps');
+  });
   it('error: keyframe times not strictly increasing', () => {
     const c = cmd();
     c.keyframes[1].t = c.keyframes[0].t;

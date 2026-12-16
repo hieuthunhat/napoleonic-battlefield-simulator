@@ -172,7 +172,8 @@ export class HqSource {
   private readonly sideUniform = new Map<string, string>();
   private readonly sideCav = new Map<string, string>();
   private readonly sourced: { c: Commander; k: HqConst; ts: number[]; until: number }[];
-  private readonly auto: { n: OobNode; k: HqConst }[] = [];
+  /** automatic corps HQs; `until`: the battle-minute a fromCorps commander takes over (Infinity if none) */
+  private readonly auto: { n: OobNode; k: HqConst; until: number }[] = [];
   /** per-side facing sums, reused */
   private sx: Float64Array;
   private sy: Float64Array;
@@ -214,12 +215,14 @@ export class HqSource {
         until: c.until ? toMinutes(meta, c.until) : Infinity,
       });
     }
-    const commanded = new Set(hq.map((c) => c.commands).filter((x): x is string => !!x));
+    const commanded = new Set(hq.filter((c) => c.commands && !c.fromCorps).map((c) => c.commands!));
+    /** corps id -> minute its fromCorps commander's keyframes take over */
+    const handover = new Map(hq.filter((c) => c.commands && c.fromCorps).map((c) => [c.commands!, toMinutes(meta, c.keyframes[0].t)]));
     for (const root of data.oob) {
       for (const n of root.children ?? []) {
         if (n.commander && !commanded.has(n.id)) {
           const art = genericGeneralKey(n.uniform) ?? this.sideGeneral(n.side) ?? 'fr-general';
-          this.auto.push({ n, k: this.konst(n.id, n.commander, art, n.side, false, sideIdx(n.side)) });
+          this.auto.push({ n, k: this.konst(n.id, n.commander, art, n.side, false, sideIdx(n.side)), until: handover.get(n.id) ?? Infinity });
         }
       }
     }
@@ -464,6 +467,7 @@ export class HqSource {
       if (h) hqs.push(h);
     }
     for (const e of this.auto) {
+      if (m >= e.until) continue;
       const h = this.corpsAt(e, snaps);
       if (h) hqs.push(h);
     }

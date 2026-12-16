@@ -155,6 +155,7 @@ function checkHq(d: BattleData, issues: Issues, oob: Map<string, FlatOobEntry>):
     if (!Object.hasOwn(GENERALS, c.art)) err(issues, `${path}.art`, `commander '${c.id}' has unknown art '${c.art}' (not a GENERALS key)`);
     if (!sides.has(c.side)) err(issues, `${path}.side`, `commander '${c.id}' has unknown side '${c.side}'`);
     if (c.commands !== undefined && !oob.has(c.commands)) err(issues, `${path}.commands`, `commands id '${c.commands}' not in OOB`);
+    if (c.fromCorps && c.commands === undefined) err(issues, `${path}.fromCorps`, `commander '${c.id}' has fromCorps but no commands`);
     c.keyframes.forEach((kf, j) => {
       const kp = `${path}.keyframes[${j}]`;
       if (j > 0 && parseLocalIso(kf.t) <= parseLocalIso(c.keyframes[j - 1].t)) {

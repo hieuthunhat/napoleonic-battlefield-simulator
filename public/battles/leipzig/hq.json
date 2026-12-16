@@ -567,6 +567,137 @@
     ]
   },
   {
+    "id": "hq-poniatowski",
+    "name": "Prince Poniatowski",
+    "art": "fr-general",
+    "side": "fr",
+    "rank": "wing",
+    "commands": "fr-viii",
+    "fromCorps": true,
+    "until": "1813-10-19T13:03",
+    "keyframes": [
+      {
+        "t": "1813-10-19T12:55",
+        "pos": [
+          4954,
+          6829
+        ],
+        "note": "With his Poles in the south suburbs when the Elster bridge is blown, shortly before 1 p.m. (Petre p. 380). Until now drawn with VIII Corps.",
+        "confidence": "estimated",
+        "sourceRefs": [
+          "petre"
+        ]
+      },
+      {
+        "t": "1813-10-19T13:01",
+        "pos": [
+          4935,
+          6105
+        ],
+        "note": "Already wounded, makes for the Elster to swim it; the place is estimated.",
+        "confidence": "estimated",
+        "sourceRefs": [
+          "petre"
+        ]
+      },
+      {
+        "t": "1813-10-19T13:03",
+        "pos": [
+          4918,
+          6084
+        ],
+        "note": "Plunges into the Elster on his horse and is drowned (Petre p. 380). The place is estimated.",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "petre"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hq-macdonald",
+    "name": "Maréchal Macdonald",
+    "art": "fr-general",
+    "side": "fr",
+    "rank": "wing",
+    "commands": "fr-xi",
+    "fromCorps": true,
+    "keyframes": [
+      {
+        "t": "1813-10-19T12:55",
+        "pos": [
+          5371,
+          6561
+        ],
+        "note": "Commanding the rearguard in the city when the Elster bridge is blown, shortly before 1 p.m. (Petre p. 380). Until now drawn with XI Corps.",
+        "confidence": "estimated",
+        "sourceRefs": [
+          "petre"
+        ]
+      },
+      {
+        "t": "1813-10-19T13:01",
+        "pos": [
+          4825,
+          6215
+        ],
+        "note": "Cut off by the blown bridge, makes for the Elster below the causeway, where Poniatowski also tries it; the place is estimated.",
+        "confidence": "estimated",
+        "sourceRefs": [
+          "petre"
+        ]
+      },
+      {
+        "t": "1813-10-19T13:03",
+        "pos": [
+          4792,
+          6180
+        ],
+        "note": "Plunges into the Elster on his horse and gets over (Petre p. 380). The place is estimated.",
+        "confidence": "reconstructed",
+        "sourceRefs": [
+          "petre"
+        ]
+      },
+      {
+        "t": "1813-10-19T13:05",
+        "pos": [
+          4765,
+          6150
+        ],
+        "note": "On the far bank.",
+        "confidence": "estimated",
+        "sourceRefs": [
+          "petre"
+        ]
+      },
+      {
+        "t": "1813-10-19T13:09",
+        "pos": [
+          4650,
+          6021
+        ],
+        "note": "Up onto the Lindenau causeway.",
+        "confidence": "estimated",
+        "sourceRefs": [
+          "petre"
+        ]
+      },
+      {
+        "t": "1813-10-19T13:40",
+        "pos": [
+          2700,
+          6440
+        ],
+        "note": "Along the causeway to Lindenau, after the army; the route and time are estimated.",
+        "confidence": "estimated",
+        "sourceRefs": [
+          "petre"
+        ]
+      }
+    ]
+  },
+  {
     "id": "hq-schwarzenberg-16",
     "name": "Schwarzenberg",
     "art": "schwarzenberg",

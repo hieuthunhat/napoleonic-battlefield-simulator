@@ -160,6 +160,12 @@ export const CommanderSchema = z.object({
   rank: z.enum(['army', 'wing']),
   /** OOB id this commander leads */
   commands: z.string().optional(),
+  /**
+   * With `commands`: before the first keyframe the commander is drawn as the automatic HQ of that corps (riding with
+   * its troops), and the keyframes take over from then on. For a commander whose sourced moves are only a part of the
+   * battle (Poniatowski and Macdonald at the Elster on 19 October 1813).
+   */
+  fromCorps: z.boolean().optional(),
   /** last moment the commander is on the field */
   until: IsoLocalSchema.optional(),
   keyframes: z.array(HqKeyframeSchema).min(1),
