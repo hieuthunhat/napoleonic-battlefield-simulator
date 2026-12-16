@@ -26,7 +26,7 @@
  * from about 2.30 P.M. and takes post between Paunsdorf and Langeron, its cavalry in reserve behind Bülow's left (the
  * Cossacks he sent towards Eilenburg and Wurzen are off the map); the Swedes cross the Parthe at Plaussig from
  * 4 P.M. and stand in reserve behind him; about 5.30 P.M. 60 of his guns go into line before Schönefeld in place of
- * Langeron's, the 20 Swedish reserve guns, coming from Plaussig, a quarter of an hour later. Petre gives no times for the march by Taucha and no places: those
+ * Langeron's with the 20 Swedish reserve guns, which lead the Swedes over at Plaussig. Petre gives no times for the march by Taucha and no places: those
  * are estimated (the gun line is 'reconstructed').
  *
  * Not on the map in this phase (events say where they are): the Russian Guard light cavalry, the Allied
@@ -345,21 +345,19 @@ function armyOfTheNorth(w: Leipzig): void {
   const swRearRow = w.row([12980, 2120], F, items(swRear), 30);
   // (each row filled from its far end, so none passes through a place already taken)
   const fromEntry = (ids: string[], r: Map<string, Vec>) => [...ids].sort((x, y) => dist(r.get(y)!, [12100, 2000]) - dist(r.get(x)!, [12100, 2000]));
-  const rgun = gunRow.get('sw-resart')!;
   const swPlan: Entry[] = [
+    // the reserve artillery first (once Winzingerode's column has passed along the lane), by the east of his line to its place behind the gun line
+    { id: 'sw-resart', pos: park('sw-resart'), facing: F, formation: 'battery', approach: [[11700, 3500], [11600, 4100]], delay: 10 },
     ...fromEntry(swInf, swInfRow).map((id, i) => ({ id, pos: swInfRow.get(id)!, facing: F, formation: 'column' as Formation, approach: [behind(swInfRow.get(id)!, F, 120)], note: i === 0 ? 'The Swedes cross the Parthe at Plaussig' : undefined })),
     ...fromEntry(swRear, swRearRow).map((id) => ({ id, pos: swRearRow.get(id)!, facing: F, formation: (node(id).arm === 'artillery' ? 'battery' : 'column') as Formation, approach: [behind(swRearRow.get(id)!, F, 100)] })),
-    // the reserve artillery last, by the east of Winzingerode's line to the gun line
-    { id: 'sw-resart', pos: rgun, facing: F, formation: 'battery', approach: [[11700, 3500], [11600, 4400], behind(rgun, F, 60)], delay: 4 },
   ];
   enterOver(w, swPlan, [11800, 5], [[11800, 1300], [12100, 2000]], w.b.minutes(T('15:50')), 80, 200);
 
   // about 5.30 P.M. Bernadotte puts 60 of Winzingerode's guns and 20 Swedish in the place of Langeron's
-  WGUNS.forEach((id, i) => {
+  for (const id of GUNS) {
     const p = gunRow.get(id)!;
-    move(w, id, T('17:15'), T('17:32'), P(p[0], p[1], F, 'battery'), { state: 'engaged', conf: 'reconstructed', note: i === 0 ? "Bernadotte replaces Langeron's guns by 60 of Winzingerode's and 20 Swedish: the French between Reudnitz and Schönefeld fall back" : undefined });
-  });
-  w.b.kfAt('sw-resart', Math.max(w.b.minutes(T('17:32')), w.b.minutes(w.b.last('sw-resart')!.t) + 1), { state: 'engaged', confidence: 'reconstructed', src: S(), note: 'The 20 Swedish guns in the line before Schönefeld' });
+    move(w, id, T('17:15'), T('17:32'), P(p[0], p[1], F, 'battery'), { state: 'engaged', conf: 'reconstructed', note: id === WGUNS[0] ? "Bernadotte replaces Langeron's guns by 60 of Winzingerode's and 20 Swedish: the French between Reudnitz and Schönefeld fall back" : id === 'sw-resart' ? 'The 20 Swedish guns in the line before Schönefeld' : undefined });
+  }
 }
 
 // ---------------------------------------------------------------------------------------------------------
